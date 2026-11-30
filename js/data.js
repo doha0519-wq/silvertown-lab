@@ -7,9 +7,10 @@
    ========================================================================= */
 window.SITE = {
   brand: {
-    name: "김대한의 실버타운연구소",    // 사이트 이름 (브라우저 제목·푸터)
+    name: "김대한의 실버타운연구소(수도권)", // 사이트 이름 (브라우저 제목·푸터)
     logoSmall: "김대한의",              // 로고 위 작은 글자
     logoMain: "실버타운연구소",         // 로고 큰 글자
+    logoTag: "수도권",                  // 로고 옆 작은 표시 (비우면 없음)
     logo: "",                               // 로고 이미지 경로. 비우면 글자 로고
     tagline: "부모님께 맞는 실버타운, 함께 찾아드립니다"
   },
@@ -18,7 +19,19 @@ window.SITE = {
      index=메인, list=실버타운 찾기, detail=상세, apply=상담 신청, guide=보증금 가이드, privacy=개인정보처리방침 */
   routes: {
     index: "index.html", list: "list.html", detail: "detail.html",
-    apply: "apply.html", guide: "guide.html", privacy: "privacy.html", qna: "qna.html"
+    apply: "apply.html", guide: "guide.html", privacy: "privacy.html", qna: "qna.html", local: "local.html", join: "join.html"
+  },
+
+  /* 회원가입 (100문 100답·Q&A 도우미는 가입 후 이용. 상담 신청은 가입 없이 가능)
+     - endpoint: 가입 정보를 받을 구글 Apps Script 웹 앱 주소 (신청 폼·챗봇과 같은 주소 사용 가능)
+       비워 두면 "연습 모드": 가입은 진행되지만 정보가 저장·전송되지 않습니다.
+     - 가입 정보 메일 수신 주소는 apps-script/Code.gs 의 SIGNUP_EMAIL 에서 정합니다 (현재 doha00@naver.com) */
+  join: {
+    required: true,                              // false 로 바꾸면 가입 없이 누구나 이용
+    endpoint: "",
+    benefits: ["『실버타운 100문 100답』 전체 보기", "Q&A 도우미에게 무엇이든 묻기", "부모님 조건에 맞는 실버타운 맞춤 안내", "오픈 예정 실버타운 소식 먼저 받기"],
+    residences: ["서울", "경기", "인천", "부산", "대구", "대전", "광주", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주", "해외"],
+    wishRegions: ["서울", "경기", "인천", "부산", "아직 모름"]
   },
 
   /* Q&A 도우미 (챗봇)
@@ -49,6 +62,7 @@ window.SITE = {
     channel: "김대한의 실버타운 이야기",
     name: "김대한",
     role: "김대한의 실버타운연구소 대표",
+    roleShort: "실버타운연구소 · VL르웨스트 입주상담팀장",
     headline: "직접 가 보고, 먹어 보고, 따져 본\n실버타운 이야기를 전해 드립니다",
     intro: "실버타운을 직접 찾아가 보증금, 의무식, 의료·요양, 교통까지 꼼꼼히 확인해 영상으로 소개하고 있습니다. 부모님께 맞는 '두 번째 집'을 가족의 마음으로 함께 찾아 드리겠습니다.",
     directPhone: "010-8818-1562",                // 대표 직통 번호 (프로필에 표시)
@@ -91,10 +105,7 @@ window.SITE = {
   regions: [
     { key: "서울",      match: ["서울"] },
     { key: "경기·인천", match: ["경기", "인천"] },
-    { key: "강원",      match: ["강원"] },
-    { key: "충청",      match: ["충북", "충남", "대전", "세종", "충청"] },
-    { key: "경상",      match: ["부산", "대구", "울산", "경북", "경남", "경상"] },
-    { key: "전라·제주", match: ["광주", "전북", "전남", "전라", "제주"] }
+    { key: "부산",      match: ["부산"] }   // 메인 사이트는 수도권 + 부산(라우어·라티브). 지방 시설은 facilities.js 에서 group: "local" → 지방 실버타운 페이지
   ],
 
   /* 가격대 필터 (단위: 만원) */
@@ -114,9 +125,11 @@ window.SITE = {
   /* 메인 히어로 */
   hero: {
     img: { pc: "images/ai-hero.jpg", mo: "" },               // 사진 경로 (권장 1920x1080 / 720x1120)
-    eyebrow: "유튜브 「김대한의 실버타운 이야기」 운영자가 직접 상담합니다",
-    title: "부모님께 꼭 맞는\n실버타운을 찾아드립니다",
-    sub: "실버타운을 직접 찾아가 확인한 김대한이\n비용·보증금 안전·의료 연계까지 꼼꼼히 비교해 드립니다."
+    eyebrow: "유튜브 「김대한의 실버타운 이야기」 운영자 직접 상담",
+    title: "부모님께 *꼭 맞는*\n*실버타운*을 찾아드립니다",   // *별표* 사이 글자는 강조 색으로 표시
+    sub: "서울·경기·인천 실버타운을 직접 찾아가 확인한 김대한이\n비용·보증금 안전·의료 연계까지 꼼꼼히 비교해 드립니다.",
+    subMobile: "수도권 실버타운, 김대한이 직접 가 보고\n비용·보증금·의료까지 비교해 드립니다.",
+    trust: ["유튜브 「김대한의 실버타운 이야기」 운영", "현) VL르웨스트 입주상담팀장", "수도권 실버타운 {count}곳 비교 정보"]   // 신뢰 표시 ({count} = 운영 중 시설 수)
   },
 
   /* 입지 유형 (시설의 locationType 값) */
@@ -142,7 +155,7 @@ window.SITE = {
       filter: { locationType: "도심형" }, more: { label: "도심형 모두 보기", href: "list.html?loc=도심형" } },
     { kv: { img: "images/ai-kv-suburb.jpg", theme: "dark", title: "도심근교형 실버타운", desc: "도시와 가까우면서 넓은 정원과 산책로가 있어요.", note: "AI 생성 이미지" },
       filter: { locationType: "도심근교형" }, more: { label: "도심근교형 모두 보기", href: "list.html?loc=도심근교형" } },
-    { kv: { img: "images/ai-kv-rural.jpg", theme: "dark", title: "공기 좋은\n전원형 실버타운", desc: "숲·온천·바다 가까이에서 여유로운 노후를 보내세요.", note: "AI 생성 이미지" },
+    { kv: { img: "images/ai-kv-rural.jpg", theme: "dark", title: "공기 좋은\n전원형 실버타운", desc: "수도권 가까운 숲·호수 곁에서 여유로운 노후를 보내세요.", note: "AI 생성 이미지" },
       filter: { locationType: "전원형" }, more: { label: "전원형 모두 보기", href: "list.html?loc=전원형" } }
   ],
 
@@ -252,7 +265,9 @@ window.SITE = {
         { label: "전체 실버타운", href: "list.html" },
         { label: "서울", href: "list.html?region=서울" },
         { label: "경기·인천", href: "list.html?region=경기·인천" },
-        { label: "지방", href: "list.html?region=충청" } ] },
+        { label: "부산", href: "list.html?region=부산" },
+        { label: "오픈 예정지", href: "list.html?x=planned" },
+        { label: "지방 실버타운 (별도)", href: "local.html" } ] },
       { title: "신청하기", links: [
         { label: "상담 신청", href: "apply.html?type=consult" },
         { label: "방문 상담", href: "apply.html?type=visit" },
@@ -263,6 +278,9 @@ window.SITE = {
         { label: "실버타운 100문 100답", href: "qna.html" },
         { label: "입주 후기", href: "index.html#stories" },
         { label: "부가 서비스", href: "index.html#services" } ] },
+      { title: "회원", links: [
+        { label: "회원가입", href: "join.html", bold: true },
+        { label: "실버타운 100문 100답", href: "qna.html" } ] },
       { title: "회사", links: [
         { label: "개인정보처리방침", href: "privacy.html", bold: true },
         { label: "제휴 문의", href: "apply.html?type=service" } ] }

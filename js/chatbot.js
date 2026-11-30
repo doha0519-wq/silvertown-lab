@@ -154,6 +154,7 @@
     }
     var started = false;
     function open() {
+      if (!A.isMember()) { A.goJoin(location.pathname + location.search + "#chat"); return; } // Q&A 도우미는 회원 전용
       panel.hidden = false; openBtn.setAttribute("aria-expanded", "true");
       document.documentElement.classList.add("chat-open");
       if (!started) {
@@ -188,7 +189,8 @@
         setTimeout(function () { wait.innerHTML = local.html + cta() + chips(local.related); done(); }, 250);
       }
     }
-    window.Chatbot = { open: open, ask: function (q) { open(); ask(q); }, _search: searchKnowledge, _clean: cleanQ };
+    if (location.hash === "#chat" && A.isMember()) setTimeout(open, 300); // 가입 후 돌아오면 바로 열기
+    window.Chatbot = { open: open, ask: function (q) { if (!A.isMember()) { A.goJoin(location.pathname + location.search + "#chat"); return; } open(); ask(q); }, _search: searchKnowledge, _clean: cleanQ };
     document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-open-chat]"); if (b) { e.preventDefault(); b.dataset.q ? window.Chatbot.ask(b.dataset.q) : open(); } });
   });
 })();

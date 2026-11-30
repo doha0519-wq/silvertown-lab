@@ -101,10 +101,13 @@
       }).join("") + "</div>" +
       (pics.length > 1 ? '<div class="gallery-ctrl"><button type="button" class="arrow-btn" data-gprev>← 이전</button><span class="carousel-count" data-gcount aria-live="polite">1 / ' + pics.length + '</span><button type="button" class="arrow-btn" data-gnext>다음 →</button></div>' : "") +
       "</div>" +
-      '<p class="fcard-meta" style="margin-top:1.25rem"><span class="type-badge type-badge--' + esc(f.type) + '">' + esc(f.type) + "</span>" + term(f.type, "") +
+      '<p class="fcard-meta" style="margin-top:1.25rem">' + A.statusBadge(f) + '<span class="type-badge type-badge--' + esc(f.type) + '">' + esc(f.type) + "</span>" + term(f.type, "") +
         (f.locationType ? '<span class="loc-badge">' + esc(f.locationType) + "</span>" : "") +
         (f.category || []).map(function (c) { return '<span class="tag">' + esc(c) + "</span>"; }).join("") + (f.sample ? '<span class="badge-sample">예시 데이터</span>' : f.verified === false ? '<span class="badge-sample badge-unverified">공개 자료 기준 · 시설 확인 전</span>' : "") + "</p>" +
       '<h1 id="d-name">' + esc(f.name) + "</h1>" +
+      (A.isPlanned(f) ? '<p class="d-note" style="margin:.5rem 0">아직 문을 열지 않은 <b>오픈 예정</b> 실버타운입니다' + (f.openPlanned ? " (예정 " + esc(f.openPlanned) + ")" : "") + ". 일정·비용·조건은 바뀔 수 있으니 상담으로 최신 내용을 확인하세요.</p>" : "") +
+      (f.notice ? '<p class="d-note" style="margin:.5rem 0"><b>안내</b> ' + esc(f.notice) + "</p>" : "") +
+      (f.group === "local" ? '<p class="d-note" style="margin:.5rem 0">지방 실버타운은 참고 정보로 따로 안내합니다. <a href="local.html">지방 실버타운 목록</a></p>' : "") +
       "<p>" + esc(f.address || f.region) + "</p>" +
       (f.summary ? '<p style="margin-top:.5rem;font-size:var(--fs-lg)">' + esc(f.summary) + "</p>" : "") +
       '<dl class="d-keyprices"><div><dt>' + term("보증금") + "</dt><dd>" + A.priceFrom(f, "deposit") + "</dd></div>" +

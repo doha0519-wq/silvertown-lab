@@ -238,7 +238,10 @@ window.FACILITIES = [
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
-    }
+    },
+    "group": "main",
+    "status": "운영중",
+    "openPlanned": ""
   },
   {
     "id": "seoul-002",
@@ -435,7 +438,10 @@ window.FACILITIES = [
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
-    }
+    },
+    "group": "main",
+    "status": "운영중",
+    "openPlanned": ""
   },
   {
     "id": "seoul-003",
@@ -616,7 +622,10 @@ window.FACILITIES = [
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
-    }
+    },
+    "group": "main",
+    "status": "운영중",
+    "openPlanned": ""
   },
   {
     "id": "seoul-004",
@@ -807,7 +816,10 @@ window.FACILITIES = [
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
-    }
+    },
+    "group": "main",
+    "status": "운영중",
+    "openPlanned": ""
   },
   {
     "id": "seoul-005",
@@ -1052,7 +1064,10 @@ window.FACILITIES = [
       "label": "VL르웨스트 안내 홈페이지 (김대한 대표)",
       "url": "https://xn--vl-rc2iu0tyug3sbwqg18c16iby4a.com/"
     },
-    "imagesNote": "사진 5장: 사용 허락 확인 (2026-11-30)"
+    "imagesNote": "사진 5장: 사용 허락 확인 (2026-11-30)",
+    "group": "main",
+    "status": "운영중",
+    "openPlanned": ""
   },
   {
     "id": "seoul-006",
@@ -1245,7 +1260,10 @@ window.FACILITIES = [
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
-    }
+    },
+    "group": "main",
+    "status": "운영중",
+    "openPlanned": ""
   },
   {
     "id": "gyeonggi-001",
@@ -1435,7 +1453,10 @@ window.FACILITIES = [
       "inHouseCare": null,
       "inHouseCareNote": "생활보조거실 운영(보도) - 장기요양 재가급여 여부 미확인",
       "nearby": []
-    }
+    },
+    "group": "main",
+    "status": "운영중",
+    "openPlanned": ""
   },
   {
     "id": "gyeonggi-002",
@@ -1619,7 +1640,10 @@ window.FACILITIES = [
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
-    }
+    },
+    "group": "main",
+    "status": "운영중",
+    "openPlanned": ""
   },
   {
     "id": "gyeonggi-003",
@@ -1796,7 +1820,10 @@ window.FACILITIES = [
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
-    }
+    },
+    "group": "main",
+    "status": "운영중",
+    "openPlanned": ""
   },
   {
     "id": "gyeonggi-004",
@@ -1984,7 +2011,10 @@ window.FACILITIES = [
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
-    }
+    },
+    "group": "main",
+    "status": "운영중",
+    "openPlanned": ""
   },
   {
     "id": "gyeonggi-005",
@@ -2165,7 +2195,10 @@ window.FACILITIES = [
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
-    }
+    },
+    "group": "main",
+    "status": "운영중",
+    "openPlanned": ""
   },
   {
     "id": "gyeonggi-006",
@@ -2366,7 +2399,10 @@ window.FACILITIES = [
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
-    }
+    },
+    "group": "main",
+    "status": "운영중",
+    "openPlanned": ""
   },
   {
     "id": "incheon-001",
@@ -2554,7 +2590,969 @@ window.FACILITIES = [
       "inHouseCare": null,
       "inHouseCareNote": "프리미엄 27세대에 생활보조 일부 제공(보도) - 장기요양 재가급여 여부 미확인. 너싱홈 여부 미확인",
       "nearby": []
-    }
+    },
+    "group": "main",
+    "status": "운영중",
+    "openPlanned": ""
+  },
+  {
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "phone": "",
+    "images": [],
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": true,
+    "updatedAt": "2026-11-30",
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2026-11-30",
+    "id": "seoul-101",
+    "name": "위례 심포니아",
+    "region": "서울",
+    "district": "송파구",
+    "address": "서울특별시 송파구 장지동 891 (위례신도시, 지번 - 도로명 주소 확인 필요)",
+    "status": "운영중",
+    "openPlanned": "2025-04",
+    "type": "임대형",
+    "locationType": "도심형",
+    "category": [
+      "액티브시니어형"
+    ],
+    "summary": "한미글로벌디앤아이가 위례신도시(송파구 장지동)에 공급·운영하는 도심형 시니어 레지던스. 지하4층~지상9층 1개동, 102실(준공 기준). 2025년 4~5월 입주 시작 보도. 월 50식 식단(삼성웰스토리 협업)·주 2회 청소·주간 간호사 상주.",
+    "tags": [
+      "임대형",
+      "도심형",
+      "송파 위례",
+      "2025 신규 입주"
+    ],
+    "prices": [
+      {
+        "area": "13평형",
+        "deposit": 55500,
+        "monthly": 170,
+        "meal": 60,
+        "includes": [
+          "주 2회 세대 청소"
+        ],
+        "note": "헤럴드경제 2026-04~05 보도: 보증금 약 5억5,500만원(프로모션 시 일부 2년 유예해 4억5,000만원 입주 가능), 1인 월 생활비 평형별 170·200·275만원 중 하한 기재(당시 20만원 할인 중). 식대 1인 월 60만원(50식) - 생활비에 포함인지 별도인지 확인 필요."
+      },
+      {
+        "area": "26평형",
+        "deposit": 110000,
+        "monthly": 0,
+        "meal": 60,
+        "includes": [
+          "주 2회 세대 청소"
+        ],
+        "note": "헤럴드경제 2026 보도: 보증금 약 11억원(프로모션 시 8억8,000만원). 월 생활비는 평형별 170·200·275만원으로만 보도되어 26평형 금액 미기재(275만원일 가능성, 확인 필요). 2024-06 분양 당시 보도: 월세형 보증금 4억~5억7천만원, 전세형 5억6천만~7억7천만원. 다음 기사 제목 '보증금 7억7천·월세 440만원'(구성 미확인)."
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": true,
+      "couple": true,
+      "pet": null,
+      "note": "입주지정기간 만료일 기준 만 60세 이상, 독립 주거생활 가능자(2024 보도). 13평형은 주로 1인, 17평형 이상은 부부 입주가 많다고 시설 측 설명(2026 보도). 반려동물 미확인."
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": "보도: 4년 단위 계약 연장, 2년 의무거주 후 6개월 전 고지 시 위약금 없이 보증금 반환(대표 인터뷰). 2025 보도: 4년간 보증금 동결."
+      },
+      "checkedAt": "2026-11-30",
+      "sources": [
+        "공개 자료(언론 보도) - 시설 확인 전"
+      ]
+    },
+    "entities": {
+      "developer": "한미글로벌디앤아이(한미글로벌 자회사)",
+      "builder": "",
+      "builtYear": 2025,
+      "operator": "한미글로벌디앤아이",
+      "operatingSince": 2025,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": "서울특별시 송파구"
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [],
+      "checkedAt": "2026-11-30"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "주간 간호사 상주(건강상담·진료예약 지원), 야간 보안직원 상주(보도)",
+      "programs": [],
+      "list": [
+        "월 50식 건강식(삼성웰스토리 협업)",
+        "주 2회 세대 청소",
+        "세대 내 모션센서(4시간 무감지 시 간호사실 알람)",
+        "비상벨·미닫이문·낮은 단차 등 안전설계"
+      ],
+      "shuttle": null
+    },
+    "community": [
+      "스크린골프",
+      "사우나",
+      "당구장",
+      "탁구장"
+    ],
+    "scale": {
+      "households": 102,
+      "floors": "지하4층~지상9층(1개동)",
+      "builtYear": 2025,
+      "note": "2024년 분양 발표 시 115실, 2025 준공·입주 보도 102실로 엇갈림. 공급 평형 12·13·14·17·26평(전용 약 43~86㎡) 보도."
+    },
+    "meal": {
+      "mandatory": 50,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": "월 50식 제공·1인 식대 월 60만원 보도. 의무식 여부(미이용 시 공제 여부)는 확인 필요."
+    },
+    "medical": {
+      "inHouse": "주간 간호사 상주(보도). 협약 병원은 공개 자료로 미확인",
+      "nurse24": false,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "transport": {
+      "subway": {
+        "name": "장지역(8호선)·복정역·남위례역 - 차량 약 10분(보도)",
+        "walkMinutes": null
+      },
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "남한산성 인접(보도)",
+      "farm": null,
+      "note": ""
+    },
+    "location": {
+      "nearby": [
+        {
+          "label": "장지역·복정역·남위례역",
+          "dist": "차량 약 10분(보도)"
+        },
+        {
+          "label": "남한산성",
+          "dist": "인접(보도)"
+        }
+      ],
+      "note": "입지 유형 판단 근거: 서울 송파구 위례신도시"
+    },
+    "sources": [
+      {
+        "label": "파이낸셜뉴스 위례 심포니아 준공·입주 시작(2025-05)",
+        "url": "https://www.fnnews.com/news/202505140801532848"
+      },
+      {
+        "label": "스마트투데이 액티브 시니어 레지던스 위례 심포니아 공급(2024)",
+        "url": "https://www.smarttoday.co.kr/ko-kr/articles/51270"
+      },
+      {
+        "label": "비즈워치 위례 심포니아 기사(2024-06)",
+        "url": "https://news.bizwatch.co.kr/article/real_estate/2024/06/04/0033"
+      },
+      {
+        "label": "머니투데이 르포 비상벨·미닫이문 시니어 맞춤 주택(2024-06)",
+        "url": "https://www.mt.co.kr/estate/2024/06/04/2024060411064227033"
+      },
+      {
+        "label": "CEO스코어데일리 위례 심포니아 안전장치(2024-06)",
+        "url": "https://ceoscoredaily.com/page/view/2024060415065223735"
+      },
+      {
+        "label": "헤럴드경제 르포 송파 실버타운(2026-04)",
+        "url": "https://www.heraldk.com/article/2026043014000056966"
+      },
+      {
+        "label": "헤럴드경제 송파 도심형 시니어 레지던스 인기(2026-05)",
+        "url": "https://www.heraldk.com/article/2026050718281259536"
+      },
+      {
+        "label": "다음 '보증금 7억7천에 월세 440만원' 기사",
+        "url": "https://v.daum.net/v/1bvs8471J0"
+      },
+      {
+        "label": "한국경제 집코노미 강남권 근처 노인을 위한 집(2025-05)",
+        "url": "https://www.hankyung.com/article/202505191849i"
+      }
+    ],
+    "group": "main"
+  },
+  {
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "phone": "",
+    "images": [],
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2026-11-30",
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2026-11-30",
+    "id": "gyeonggi-101",
+    "name": "남판교 더 힐 (고기동 노인복지주택)",
+    "region": "경기",
+    "district": "용인시 수지구",
+    "address": "경기도 용인시 수지구 고기동 산20-12번지 일원(사업부지, 보도)",
+    "status": "분양중",
+    "openPlanned": "2030",
+    "type": "분양형",
+    "locationType": "도심근교형",
+    "category": [
+      "대단지",
+      "분양형"
+    ],
+    "summary": "용인 수지구 고기동 18만4,176㎡ 부지에 조성되는 892세대 노인복지주택. 시행 ㈜시원, 시공 현대건설, 위탁운영 케어닥(케어오퍼레이션) MOU. 2015년 노인복지법 개정 전 인허가 물량으로 '국내 마지막 분양형 실버타운'으로 소개. 2030년 준공 목표, 2026-11 서초동 홍보관 설명회 진행 보도.",
+    "tags": [
+      "분양형",
+      "노인복지주택",
+      "대단지",
+      "2030 준공 목표",
+      "공사차량 갈등 이력"
+    ],
+    "prices": [
+      {
+        "area": "확인중(18~30평형, 전용 59~99㎡)",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "분양가·관리비는 공개 자료로 미확인. 분양형·임대형 혼합 구성(보도)."
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": null,
+      "couple": null,
+      "pet": null,
+      "note": "사업자 측: 만 60세 이상이면 청약통장·주택 보유 여부와 무관하게 신청 가능, 소유권 취득 가능(보도). 노인복지주택 입소 요건·배우자 조건은 확인 필요."
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": "분양형이므로 보증금 반환 구조 대신 소유권·전매·임대 제한(노인복지법상 60세 이상에게만 양도·임대 가능 여부) 확인 필요"
+      },
+      "checkedAt": "2026-11-30",
+      "sources": [
+        "공개 자료(언론 보도) - 시설 확인 전"
+      ]
+    },
+    "entities": {
+      "developer": "㈜시원",
+      "builder": "현대건설",
+      "builtYear": null,
+      "operator": "케어닥 자회사 케어오퍼레이션(총괄 위탁운영 MOU 2026-04, 본계약 2026-05 예정으로 보도)",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": "경기도 용인시"
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [
+        "2019 실시계획 인가(보도)",
+        "2023-08 용인시 공사차량 운행제한 통보(고기초 통학로 문제)",
+        "2025 국민권익위 의견·용인시 재심의 요청, 경기도행심위 예비적 청구 일부 인용(2025-07 보도)",
+        "2025-12 행심위 간접강제 신청 기각(보도)",
+        "2026-03 조건부 정리 후 본PF 약 900억원 조달(2026-06 보도)",
+        "2026-11-10 서초동 홍보관 설명회 시작(보도)"
+      ],
+      "checkedAt": "2026-11-30"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [
+        "생애주기 맞춤 건강관리 프로그램(계획, 보도)"
+      ],
+      "list": [
+        "건강관리·응급대응·보호자 소통 중점(계획)",
+        "필요 시 인근 병원 연계 진료(계획)",
+        "식음 서비스 - 현대그린푸드 업무협약 기반(계획)"
+      ],
+      "shuttle": null
+    },
+    "community": [
+      "8개 층 규모 커뮤니티 시설(분양 측 설명, 세부 구성 미확인)"
+    ],
+    "scale": {
+      "households": 892,
+      "floors": "지상 최고 15층, 16개동(지하 3층/8층 보도 엇갈림)",
+      "builtYear": null,
+      "note": "892세대는 여러 보도 일치. 지하층수는 '지하3층'(경기일보 등)과 '지하8층'(브라보마이라이프 등)로 엇갈림."
+    },
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": "현대그린푸드 협약 기반 식음 서비스 계획. 의무식 여부 미확인."
+    },
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "케어닥(방문요양 등 시니어케어 기업)이 운영 예정이나 단지 내 요양서비스 구체 내용 미확인",
+      "nearby": []
+    },
+    "transport": {
+      "subway": {
+        "name": "",
+        "walkMinutes": null
+      },
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": "분양 측: 녹지 약 3만6,000평 확보 계획(보도). 사업부지 18만4,176㎡(산지)."
+    },
+    "location": {
+      "nearby": [],
+      "note": "판교·강남 접근성 강조(분양 측). 최근접 역(신분당선 동천역 등) 거리 미확인. 입지 유형 판단 근거: 용인 수지구 고기동 산지 부지"
+    },
+    "sources": [
+      {
+        "label": "브라보마이라이프 케어닥 '마지막 분양형 실버타운' 남판교 더 힐 운영",
+        "url": "https://bravo.etoday.co.kr/view/atc_view/19004"
+      },
+      {
+        "label": "유니콘팩토리 케어닥, 분양형 실버타운 남판교 더 힐 위탁 운영(2026-04)",
+        "url": "https://www.unicornfactory.co.kr/article/2026040712550782689"
+      },
+      {
+        "label": "이코노미스트 남판교 더 힐 설명회 관련(2026-11)",
+        "url": "https://economist.co.kr/article/view/ecn202611120019"
+      },
+      {
+        "label": "Businesskorea 남판교 더힐 프라이빗 설명회",
+        "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=280770"
+      },
+      {
+        "label": "딜사이트 고기동 노인복지주택 PF·분양 준비",
+        "url": "https://dealsite.co.kr/articles/146312"
+      },
+      {
+        "label": "경기일보 고기동 노인복지주택 행정심판(2025-07)",
+        "url": "https://www.kyeonggi.com/article/20250703580157"
+      },
+      {
+        "label": "경기일보 용인시 권익위 재심의 요청(2025-02)",
+        "url": "https://kyeonggi.com/article/20250210580204"
+      },
+      {
+        "label": "데일리안 경기도행심위 ㈜시원 간접강제 신청 기각",
+        "url": "https://www.dailian.co.kr/news/view/1582745/"
+      },
+      {
+        "label": "이코노미스트 현대건설 고기동 시니어 레지던스 892가구(2025-01)",
+        "url": "https://economist.co.kr/article/view/ecn202501070054"
+      }
+    ],
+    "group": "main",
+    "notice": "분양 조건과 일정은 공식 공고로 확정됩니다."
+  },
+  {
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "phone": "",
+    "images": [],
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2026-11-30",
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2026-11-30",
+    "id": "seoul-102",
+    "name": "파크로쉬 서울원",
+    "region": "서울",
+    "district": "노원구",
+    "address": "서울특별시 노원구 화랑로45길 145 일대(월계동 서울원 아이파크 내, 보도)",
+    "status": "공사중",
+    "openPlanned": "2028-07",
+    "type": "임대형",
+    "locationType": "도심형",
+    "category": [
+      "웰니스형",
+      "민간임대"
+    ],
+    "summary": "HDC현대산업개발이 광운대역세권 복합개발 '서울원' 내에 공급하는 웰니스 민간임대주택(768세대, 전용 70~80㎡). 웰니스 리조트 브랜드 '파크로쉬'를 주거에 처음 적용. 호텔식 식사(고메드갤러리아)·컨시어지·서울아산병원/노원을지대병원 연계. 2026-06 청약 평균 5.8대1, 입주 2028년 7월 예정. 연령 제한 없는 민간임대로 보도되어 엄밀한 의미의 노인복지주택은 아님.",
+    "tags": [
+      "연령 제한 없음",
+      "민간임대",
+      "웰니스",
+      "역세권",
+      "연령제한 없음",
+      "2028 입주 예정"
+    ],
+    "prices": [
+      {
+        "area": "전용 70㎡(192세대)",
+        "deposit": 101000,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "임대보증금 10억1,000만원부터(2026 보도). 2인 기준 월 생활비(임대료+멤버십+관리비) 300만원대로 보도 - 항목별 금액 미확인."
+      },
+      {
+        "area": "전용 73㎡(192세대)",
+        "deposit": 106000,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "임대보증금 10억6,000만원부터(보도)."
+      },
+      {
+        "area": "전용 80㎡(384세대)",
+        "deposit": 119000,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "임대보증금 11억9,000만원부터(보도)."
+      }
+    ],
+    "eligibility": {
+      "minAge": null,
+      "independentLiving": null,
+      "couple": true,
+      "pet": null,
+      "note": "연령 제한 없는 민간임대 768가구로 보도. 2025년 보도에서는 주요 대상을 고령층으로 소개."
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "주택도시보증공사(HUG) - 보도상 가입",
+        "scope": "임대보증금 반환보증(보도, 공고문 대조 필요)"
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": "최대 10년 거주 가능(보도). 중도해지 조건 미확인."
+      },
+      "checkedAt": "2026-11-30",
+      "sources": [
+        "공개 자료(언론 보도) - 시설 확인 전"
+      ]
+    },
+    "entities": {
+      "developer": "HDC현대산업개발(IPARK현대산업개발)",
+      "builder": "HDC현대산업개발",
+      "builtYear": null,
+      "operator": "HDC현대산업개발 직접 소유·운영(2025 보도). 식사 고메드갤러리아, 컨시어지는 HDC 호텔 운영 경험 기반(보도)",
+      "operatingSince": null,
+      "otherSites": "파크로쉬 리조트앤웰니스(정선)",
+      "registered": {
+        "status": "확인중",
+        "authority": "서울특별시 노원구"
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [
+        "2026-03 파크로쉬 서울원 공개 보도",
+        "2026-06 갤러리 오픈·청약(6/29~30) 평균 5.8대1, 최고 20.5대1(전용 70㎡ 2군)",
+        "2026-07-03 당첨자 발표(보도)"
+      ],
+      "checkedAt": "2026-11-30"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "서울아산병원·노원을지대학교병원(업무협약, 보도)",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [
+        "피트니스 멤버십",
+        "자산관리 컨설팅"
+      ],
+      "list": [
+        "호텔식 식사(고메드갤러리아)",
+        "하우스키핑",
+        "호텔식 컨시어지",
+        "서울아산병원·노원을지대병원 진료 연계·응급 대응(보도)"
+      ],
+      "shuttle": null
+    },
+    "community": [
+      "카페테리아",
+      "프라이빗 다이닝룸",
+      "루프테라스",
+      "웰니스 요가존",
+      "스포츠라운지",
+      "다목적실",
+      "오픈 라이브러리"
+    ],
+    "scale": {
+      "households": 768,
+      "floors": "지하3~4층(보도 엇갈림)~지상 최고 49층, 2개동",
+      "builtYear": null,
+      "note": "전용 70㎡ 192·73㎡ 192·80㎡ 384세대."
+    },
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": "호텔식 식사 서비스 제공 예정. 의무식 여부 미확인(식사비 별도 생활비 발생 보도)."
+    },
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "노원을지대학교병원 / 서울아산병원(협약)",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "transport": {
+      "subway": {
+        "name": "광운대역(1호선)·석계역(1·6호선) 인근(서울원 아이파크 기준 광운대역 도보 약 10분·석계역 약 3분으로 보도, 파크로쉬 동 기준 미확인)",
+        "walkMinutes": null
+      },
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": "루프테라스 계획. 주변 녹지 미확인."
+    },
+    "location": {
+      "nearby": [
+        {
+          "label": "광운대역",
+          "dist": "확인 필요"
+        },
+        {
+          "label": "석계역",
+          "dist": "확인 필요"
+        },
+        {
+          "label": "노원을지대학교병원",
+          "dist": "확인 필요"
+        }
+      ],
+      "note": "입지 유형 판단 근거: 서울 노원구 광운대역세권 복합개발"
+    },
+    "sources": [
+      {
+        "label": "아시아경제 HDC현대산업개발 파크로쉬 서울원 선보인다(2026-03)",
+        "url": "https://view.asiae.co.kr/article/2026030914274139852"
+      },
+      {
+        "label": "서울신문 서울원 유니버스 차기 주거시설(2026-03)",
+        "url": "https://m.seoul.co.kr/news/2026/03/12/20260312500072"
+      },
+      {
+        "label": "SBS Biz IPARK현산 노원 프리미엄 민간임대 파크로쉬 서울원 분양",
+        "url": "https://biz.sbs.co.kr/amp/article/20000317719"
+      },
+      {
+        "label": "뉴스1 파크로쉬 서울원 6월 분양",
+        "url": "https://www.news1.kr/amp/realestate/general/6202357"
+      },
+      {
+        "label": "더팩트 [TF현장] 호텔·병원 서비스 누리는 집",
+        "url": "https://news.tf.co.kr/read/economy/2334638.htm"
+      },
+      {
+        "label": "헤럴드경제 최고 20.5대1(2026-06)",
+        "url": "https://www.heraldk.com/article/2026063017583882669"
+      },
+      {
+        "label": "헤럴드경제 치솟는 서울 월세 파크로쉬 서울원(2026-08)",
+        "url": "https://www.heraldk.com/article/2026081918002792080"
+      },
+      {
+        "label": "이코노미스트 파크로쉬 서울원 관련(2026-06)",
+        "url": "https://economist.co.kr/article/view/ecn202606180041"
+      },
+      {
+        "label": "뉴시스 지하철 1·6호선 역세권 단지(2026-07)",
+        "url": "https://mobile.newsis.com/view/NISX20260724_0003722080"
+      }
+    ],
+    "group": "main",
+    "notice": "연령 제한이 없는 웰니스 민간임대주택입니다(법적 실버타운은 아님)."
+  },
+  {
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "phone": "",
+    "images": [],
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2026-11-30",
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2026-11-30",
+    "id": "gyeonggi-102",
+    "name": "화성동탄2 헬스케어 리츠 시니어타운 (가칭)",
+    "region": "경기",
+    "district": "화성시",
+    "address": "경기도 화성시 동탄2택지개발지구 내 의료복지시설용지 약 18만㎡(블록·지번 미확인)",
+    "status": "계획",
+    "openPlanned": "2030",
+    "type": "임대형",
+    "locationType": "도심근교형",
+    "category": [
+      "대단지",
+      "공공택지",
+      "헬스케어 리츠"
+    ],
+    "summary": "LH 화성동탄2 헬스케어 리츠 사업으로 추진 중인 대규모 노인복지주택(보도 기준). 사업명·일정은 확정 전입니다.",
+    "tags": [
+      "계획",
+      "헬스케어 리츠",
+      "LH 공공택지",
+      "이름 확인 필요"
+    ],
+    "prices": [
+      {
+        "area": "확인중",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "공개된 임대 조건 없음. 참고: 실버스테이 제도는 초기 임대료를 시세 약 95% 수준으로 정하고 서비스 이용료 별도(제도 일반, 본 사업 적용 여부 불명)."
+      }
+    ],
+    "eligibility": {
+      "minAge": null,
+      "independentLiving": null,
+      "couple": null,
+      "pet": null,
+      "note": "입주 자격 미공개"
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2026-11-30",
+      "sources": [
+        "공개 자료(언론 보도) - 시설 확인 전"
+      ]
+    },
+    "entities": {
+      "developer": "엠디엠플러스(MDM그룹) 설립 리츠 / 토지공급 LH",
+      "builder": "",
+      "builtYear": null,
+      "operator": "리츠가 노인복지주택·병원 직접 임대·운영(보도), 실제 운영사 미정/미확인",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": "경기도 화성시"
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [
+        "2023-12 국토부·LH 헬스케어 리츠 시범사업 공모(화성동탄2 의료복지시설용지)",
+        "2024-04 엠디엠플러스 우선협상대상자 선정",
+        "2024-07-05 LH-엠디엠플러스 사업협약",
+        "2025-06 MDM 2조원 규모 시니어타운 개발 보도",
+        "2025-12 노인복지주택 2,898가구·오피스텔 1,150가구·한방병원, 총사업비 2.2조원, 2030 준공 예정 보도"
+      ],
+      "checkedAt": "2026-11-30"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "한방병원(단지 내 계획, 보도)",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "community": [],
+    "scale": {
+      "households": 2898,
+      "floors": "",
+      "builtYear": null,
+      "note": "가구수 엇갈림: 2024 계획 시니어주택 2,550가구(+오피스텔 874) vs 2025-12 보도 노인복지주택 2,898가구(+오피스텔 1,150). 최신 수치 기재, 확인 필요."
+    },
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "medical": {
+      "inHouse": "한방병원 계획(보도)",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "transport": {
+      "subway": {
+        "name": "",
+        "walkMinutes": null
+      },
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "location": {
+      "nearby": [],
+      "note": "동탄2 내 별도 사업으로 700병상 상급종합병원(고려대의료원-우미건설 MOU, 2026-03 보도) 추진 중이나 본 사업과 다른 사업. 혼동 주의."
+    },
+    "sources": [
+      {
+        "label": "아시아경제 동탄 '고령화 대응'(2025-12)",
+        "url": "https://view.asiae.co.kr/article/2025122219022760157"
+      },
+      {
+        "label": "Asiae(EN) MDM Group to Develop 2 Trillion Won Senior Town in Dongtan(2025-06)",
+        "url": "https://www.asiae.co.kr/en/article/2025061916244758941"
+      },
+      {
+        "label": "아주경제 LH 헬스케어 리츠 협약 체결(2024-07)",
+        "url": "https://www.ajunews.com/view/20240705161008681"
+      },
+      {
+        "label": "스마트투데이 화성동탄 국내 최대 시니어타운 헬스케어 리츠 협약",
+        "url": "https://www.smarttoday.co.kr/ko-kr/articles/54503"
+      },
+      {
+        "label": "Asiae(EN) M.D.M Plus 우선협상대상자 선정(2024-04)",
+        "url": "https://www.asiae.co.kr/en/article/2024041919001210040"
+      },
+      {
+        "label": "MTN LH·SH·GH 시니어 레지던스 사업 본격화(2025-05)",
+        "url": "https://news.mtn.co.kr/news-detail/2025050301112487749"
+      },
+      {
+        "label": "한국경제 실버스테이 1기 구리갈매 우미건설 컨소시엄(2026-01)",
+        "url": "https://www.hankyung.com/article/202601262735i"
+      },
+      {
+        "label": "서울STV뉴스 국토부 실버스테이 공급 확대(2026-02)",
+        "url": "https://www.stvnews.kr/news/articleView.html?idxno=14902"
+      }
+    ],
+    "group": "main",
+    "notice": "사업명·일정이 확정되지 않은 계획 단계 사업입니다."
   },
   {
     "id": "gangwon-001",
@@ -2739,7 +3737,10 @@ window.FACILITIES = [
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
-    }
+    },
+    "group": "local",
+    "status": "운영중",
+    "openPlanned": ""
   },
   {
     "id": "daejeon-001",
@@ -2926,7 +3927,10 @@ window.FACILITIES = [
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
-    }
+    },
+    "group": "local",
+    "status": "운영중",
+    "openPlanned": ""
   },
   {
     "id": "chungbuk-001",
@@ -3106,7 +4110,10 @@ window.FACILITIES = [
       "inHouseCare": null,
       "inHouseCareNote": "같은 건물 1층 주야간보호센터 운영(보도)",
       "nearby": []
-    }
+    },
+    "group": "local",
+    "status": "운영중",
+    "openPlanned": ""
   },
   {
     "id": "busan-001",
@@ -3288,11 +4295,14 @@ window.FACILITIES = [
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
-    }
+    },
+    "group": "local",
+    "status": "운영중",
+    "openPlanned": ""
   },
   {
     "id": "busan-002",
-    "name": "라우어(VL 라우어) 시니어타운",
+    "name": "라우어 라티브 (LHOUR 시니어타운)",
     "region": "부산",
     "district": "기장군",
     "address": "부산광역시 기장군 오시리아관광단지 내(상세 주소 확인 필요)",
@@ -3306,11 +4316,12 @@ window.FACILITIES = [
     ],
     "phone": "",
     "images": [],
-    "summary": "지하4층~지상18층, 7개동 944세대 시니어 복합단지. 2025년 6월 오픈식, 2026년 노인복지주택으로 시설 종류 변경 보도.",
+    "summary": "지하4층~지상18층, 7개동 944세대 시니어 복합단지. 2025년 6월 오픈식, 2026년 노인복지주택으로 시설 종류 변경 보도. 단지 안 헬스케어 레지던스 '라티브'(408실, 보도 기준) 포함.",
     "tags": [
       "임대형",
       "대단지",
-      "한방병원·메디컬센터 단지 내(보도)"
+      "한방병원·메디컬센터 단지 내(보도)",
+      "라티브"
     ],
     "prices": [
       {
@@ -3323,11 +4334,11 @@ window.FACILITIES = [
       }
     ],
     "eligibility": {
-      "minAge": null,
+      "minAge": 60,
       "independentLiving": null,
       "couple": null,
       "pet": null,
-      "note": ""
+      "note": "양로시설 시절 블로그: 부부 중 1인 만 60세 이상(오래된 정보). 노인복지주택 전환 후 기준 확인 필요."
     },
     "deposit": {
       "guarantee": {
@@ -3359,9 +4370,9 @@ window.FACILITIES = [
       ]
     },
     "entities": {
-      "developer": "",
-      "builder": "",
-      "builtYear": null,
+      "developer": "㈜썬시티(라우어 시니어타운 시행으로 추정 - 확인 필요)",
+      "builder": "한화건설(현 한화 건설부문)",
+      "builtYear": 2025,
       "operator": "확인중(롯데호텔 운영 컨설팅 574세대, ㈜썬시티 관리 408세대로 2022년 보도)",
       "operatingSince": 2025,
       "otherSites": null,
@@ -3373,18 +4384,29 @@ window.FACILITIES = [
         "public": false,
         "url": ""
       },
-      "history": [],
+      "history": [
+        "2021 한화건설 수주(412실 계획, 보도)",
+        "2025-02 라우어 단지 준공 보도",
+        "2025-06 라우어 오픈식 보도",
+        "2026-11 라티브 시설 종류 양로시설→노인복지주택 변경 보도"
+      ],
       "checkedAt": "2026-11-30"
     },
     "services": {
       "mealsPerDay": null,
       "hospital": {
-        "name": "",
-        "distance": ""
+        "name": "라우어 한방병원(무이재한방병원으로 2026 보도, 249~250병상)·라우어 르메디 센터",
+        "distance": "단지 내"
       },
-      "nurse": "",
+      "nurse": "라티브 건강관리센터 전담 간호인력 24시간 상주(예정, 보도)",
       "programs": [],
-      "list": [],
+      "list": [
+        "건강 상태별 1~2인실 케어 서비스(보도)",
+        "24시간 의료케어 콜센터(간호사 상담)",
+        "응급·거동불편 입주민 이송 서비스",
+        "컨시어지(예약대행·우편물·방문객 안내)",
+        "하우스키핑"
+      ],
       "shuttle": null
     },
     "trial": {
@@ -3426,6 +4448,34 @@ window.FACILITIES = [
       {
         "label": "이코노미스트 노인복지주택 관련 기사(2023-05) - VL르웨스트·VL라우어 임대형, 최소 의무거주 2년 언급(원문 대조 필요)",
         "url": "https://economist.co.kr/article/view/ecn202305080064"
+      },
+      {
+        "label": "문화일보 라티브 기사(408실, 한화건설 시공·자이S&D 운영지원)",
+        "url": "https://www.munhwa.com/article/11399569"
+      },
+      {
+        "label": "문화일보 국내 최초 의료시설 포함 헬스케어 복합단지",
+        "url": "https://www.munhwa.com/article/11246204"
+      },
+      {
+        "label": "파이낸셜뉴스 라우어 시니어타운 노인복지주택 변경(2026-11)",
+        "url": "https://www.fnnews.com/news/202611112003085623"
+      },
+      {
+        "label": "아시아경제 롯데호텔 VL 브랜드·기장 단지 구성(2022-04)",
+        "url": "https://view.asiae.co.kr/article/2022042008350070349"
+      },
+      {
+        "label": "케어닥 라우어 시니어타운 시설 페이지(가격 참고)",
+        "url": "https://www.caredoc.kr/facility/vl%EB%9D%BC%EC%9A%B0%EC%96%B4%EC%98%A4%EC%8B%9C%EB%A6%AC%EC%95%84-SVT-07976ff9de"
+      },
+      {
+        "label": "COCONEWS 기장 라티브 라우어 계약·입주 정리(2025-08, 비공식)",
+        "url": "https://coconews.co.kr/2025/08/16/%EA%B8%B0%EC%9E%A5-%EB%9D%BC%ED%8B%B0%EB%B8%8C-%EB%9D%BC%EC%9A%B0%EC%96%B4-%EC%8B%9C%EB%8B%88%EC%96%B4%ED%95%98%EC%9A%B0%EC%8A%A4-%EA%B3%84%EC%95%BD-%EB%B0%8F-%EC%9E%85%EC%A3%BC-%EC%B4%9D%EC%A0%95/"
+      },
+      {
+        "label": "한국경제 관련 기사(2026-09)",
+        "url": "https://www.hankyung.com/article/2026090327851"
       }
     ],
     "verified": false,
@@ -3446,7 +4496,10 @@ window.FACILITIES = [
       "builtYear": 2025,
       "note": "2025년 2월 준공 보도. 2022년 보도상 시니어 레지던스 574세대 + 헬스케어 레지던스(라티브) 408세대 구성"
     },
-    "community": [],
+    "community": [
+      "16층 루프톱 가든",
+      "천연잔디 골프장(단지, 보도)"
+    ],
     "medical": {
       "inHouse": "라우어 한방병원, 종합 메디컬센터(라우어 르메디 센터) - 단지 내(2022년 보도)",
       "nurse24": null,
@@ -3469,19 +4522,22 @@ window.FACILITIES = [
       }
     },
     "green": {
-      "garden": null,
+      "garden": true,
       "trail": null,
       "parkNearby": "",
       "farm": null,
-      "note": ""
+      "note": "루프톱 가든·천연잔디 골프장 보도"
     },
     "care": {
       "nursingHome": null,
       "nursingHomeNote": "헬스케어 레지던스(라티브)의 시설 종류를 양로시설에서 노인복지주택으로 변경(2026-11 보도). 요양원 여부 미확인",
-      "inHouseCare": null,
-      "inHouseCareNote": "",
+      "inHouseCare": true,
+      "inHouseCareNote": "건강 상태에 따른 1~2인실 케어 서비스 보도(2021~22). 노인복지주택 전환 후 유지 여부 확인 필요",
       "nearby": []
-    }
+    },
+    "group": "main",
+    "status": "운영중",
+    "openPlanned": ""
   },
   {
     "id": "jeonbuk-001",
@@ -3680,6 +4736,9 @@ window.FACILITIES = [
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
-    }
+    },
+    "group": "local",
+    "status": "운영중",
+    "openPlanned": ""
   }
 ];

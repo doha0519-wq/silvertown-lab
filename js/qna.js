@@ -6,6 +6,12 @@
   document.addEventListener("app:ready", function () {
     var root = document.getElementById("qna-page"); if (!root) return;
     var A = window.App, esc = A.esc, KN = window.KNOWLEDGE || { items: [] };
+    if (!A.isMember()) { // 100문 100답은 회원 전용 → 가입 페이지로
+      root.innerHTML = '<div class="container section"><div class="empty"><h1 style="font-size:var(--fs-h2)">회원가입 후 볼 수 있어요</h1><p>가입 페이지로 이동합니다…</p><a class="btn btn--gold btn--lg" href="join.html?next=' + encodeURIComponent(location.pathname + location.search) + '">무료 가입하기</a></div></div>';
+      A.fixLinks(root);
+      setTimeout(function () { A.goJoin(); }, 600);
+      return;
+    }
     var chapters = [];
     KN.items.forEach(function (it) { if (chapters.indexOf(it.chapter) < 0) chapters.push(it.chapter); });
     root.innerHTML =

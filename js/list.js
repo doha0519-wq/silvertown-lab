@@ -15,7 +15,9 @@
       { value: "trial",   label: "체험 입주 가능", test: function (f) { return f.trial && f.trial.available; } },
       { value: "meal",    label: "식사 체험 가능", test: function (f) { return f.mealTrial && f.mealTrial.available; } },
       { value: "nomeal",  label: "의무식 30식 이하", test: function (f) { return f.meal && f.meal.mandatory != null && f.meal.mandatory <= 30; } },
-      { value: "shuttle", label: "셔틀버스 운행", test: function (f) { return f.transport && f.transport.shuttle && f.transport.shuttle.available; } }
+      { value: "shuttle", label: "셔틀버스 운행", test: function (f) { return f.transport && f.transport.shuttle && f.transport.shuttle.available; } },
+      { value: "planned", label: "오픈 예정지", test: function (f) { return A.isPlanned(f); } },
+      { value: "open", label: "운영 중", test: function (f) { return !A.isPlanned(f); } }
     ];
     var groups = A.filterGroups().concat([{ param: "x", title: "추가 조건", options: EXTRA }]);
     var SORTS = [
@@ -41,6 +43,7 @@
     var title = "실버타운 찾기";
     if (state.region.length === 1) title = state.region[0] + " 실버타운";
     if (state.loc.length === 1) title = state.loc[0] + " 실버타운";
+    if (state.x.length === 1 && state.x[0] === "planned") title = "오픈 예정 실버타운";
 
     root.innerHTML =
       '<div class="page-head"><div class="container"><nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">처음</a> › 실버타운 찾기</nav>' +
@@ -62,6 +65,7 @@
           '<div class="chips" role="group" aria-label="정렬">' + SORTS.map(function (s) {
             return '<button type="button" class="chip" data-sort="' + s.value + '" aria-pressed="' + (state.sort === s.value) + '">' + esc(s.label) + "</button>";
           }).join("") + "</div></div>" +
+        '<p class="hint" style="margin-bottom:.5rem">시설 정보는 공개 자료 기준이며, 시설 확인 전 내용이 포함되어 있습니다.</p>' +
         '<p class="hint" style="margin-bottom:1rem">카드의 육각형은 비용·식사·의료요양·교통·녹지·시설 6가지를 한눈에 비교하는 그림입니다. 바깥쪽일수록 해당 항목이 좋습니다. ' +
           '<a href="#hex-rules" class="link-u" style="min-height:auto">점수 기준 보기</a></p>' +
         '<div class="card-grid" id="results"></div>' +
