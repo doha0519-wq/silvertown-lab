@@ -66,10 +66,10 @@
             return '<button type="button" class="chip" data-sort="' + s.value + '" aria-pressed="' + (state.sort === s.value) + '">' + esc(s.label) + "</button>";
           }).join("") + "</div></div>" +
         '<p class="hint" style="margin-bottom:.5rem">시설 정보는 공개 자료 기준이며, 시설 확인 전 내용이 포함되어 있습니다.</p>' +
-        '<p class="hint" style="margin-bottom:1rem">카드의 육각형은 비용·식사·의료요양·교통·녹지·시설 6가지를 한눈에 비교하는 그림입니다. 바깥쪽일수록 해당 항목이 좋습니다. ' +
-          '<a href="#hex-rules" class="link-u" style="min-height:auto">점수 기준 보기</a></p>' +
+        (SITE.showHexagon !== false ? '<p class="hint" style="margin-bottom:1rem">카드의 육각형은 비용·식사·의료요양·교통·녹지·시설 6가지를 한눈에 비교하는 그림입니다. 바깥쪽일수록 해당 항목이 좋습니다. ' +
+          '<a href="#hex-rules" class="link-u" style="min-height:auto">점수 기준 보기</a></p>' : "") +
         '<div class="card-grid" id="results"></div>' +
-        '<div class="box" id="hex-rules" style="margin-top:3rem"><h2 style="font-size:var(--fs-h3);margin-bottom:.75rem">육각형 점수는 이렇게 계산합니다</h2>' + rulesHtml() + "</div>" +
+        (SITE.showHexagon !== false ? '<div class="box" id="hex-rules" style="margin-top:3rem"><h2 style="font-size:var(--fs-h3);margin-bottom:.75rem">육각형 점수는 이렇게 계산합니다</h2>' + rulesHtml() + "</div>" : "") +
       "</div>" +
       '<div class="compare-bar" id="compare-bar" hidden><span id="compare-text"></span><button type="button" class="btn btn--fill" id="compare-open">비교 보기</button><button type="button" class="btn" id="compare-clear">비우기</button></div>' +
       '<div class="modal" id="compare-modal" hidden role="dialog" aria-modal="true" aria-labelledby="compare-title"><div class="modal-panel"><div class="modal-head"><h2 id="compare-title">실버타운 비교</h2><button type="button" class="close-btn" data-close>닫기 ✕</button></div><div id="compare-body"></div></div></div>';
@@ -182,8 +182,8 @@
         ["운영사", function (f) { var o = (f.entities || {}).operator; return o ? esc(o) : A.statusHtml("확인중"); }]
       ];
       var legend = '<div class="hex-legend">' + list.map(function (f, i) { var c = Hex.COLORS[i]; return '<span><i style="border-color:' + c.stroke + ";border-top-style:" + (c.dash ? (i === 1 ? "dashed" : "dotted") : "solid") + '"></i>' + esc(f.name) + "</span>"; }).join("") + "</div>";
-      return '<div class="compare-hexes"><div>' + Hex.svg(list, {}) + "</div><div>" + legend +
-        '<p class="hint">선 모양(실선·긴 점선·짧은 점선)으로도 구분됩니다. 바깥쪽일수록 해당 항목이 좋습니다.</p></div></div>' +
+      return (SITE.showHexagon !== false ? '<div class="compare-hexes"><div>' + Hex.svg(list, {}) + "</div><div>" + legend +
+        '<p class="hint">선 모양(실선·긴 점선·짧은 점선)으로도 구분됩니다. 바깥쪽일수록 해당 항목이 좋습니다.</p></div></div>' : "") +
         '<div class="table-wrap"><table class="table compare-table"><thead><tr><th scope="col">항목</th>' +
         list.map(function (f) { return '<th scope="col"><a href="detail.html?id=' + encodeURIComponent(f.id) + '">' + esc(f.name) + "</a></th>"; }).join("") + "</tr></thead><tbody>" +
         rows.map(function (r) { return '<tr><th scope="row">' + r[0] + "</th>" + list.map(function (f) { return "<td>" + r[1](f) + "</td>"; }).join("") + "</tr>"; }).join("") +

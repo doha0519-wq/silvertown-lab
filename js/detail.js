@@ -72,12 +72,16 @@
         var x = 60 + (i % 2) * 490, y = 270 + Math.floor(i / 2) * 130;
         s += '<rect x="' + x + '" y="' + y + '" width="470" height="110" rx="16" fill="#f5f3ee"/>' + t(x + 28, y + 42, k[0], 28, 600, "#333") + t(x + 28, y + 90, k[1], 40, 800);
       });
-      // 육각형 (작게)
-      var hex = Hex.svg([f], { compact: true }).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "").replace('<rect width="100%" height="100%" fill="#fff"/>', "");
-      s += '<g transform="translate(40,560) scale(1.15)">' + hex + "</g>";
+      var showHex = SITE.showHexagon !== false;
+      if (showHex) { // 육각형 (작게)
+        var hex = Hex.svg([f], { compact: true }).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "").replace('<rect width="100%" height="100%" fill="#fff"/>', "");
+        s += '<g transform="translate(40,560) scale(1.15)">' + hex + "</g>";
+      }
       rows.forEach(function (r, i) {
-        var y = 600 + i * 92;
-        s += t(560, y, r[0], 28, 700, "#1d5c4a") + t(560, y + 40, cut(r[1], 20), 28, 500);
+        if (showHex) { var y = 600 + i * 92; s += t(560, y, r[0], 28, 700, "#1d5c4a") + t(560, y + 40, cut(r[1], 20), 28, 500); return; }
+        var x2 = 60 + (i % 2) * 490, y2 = 580 + Math.floor(i / 2) * 190; // 육각형 없이 2칸 × 3줄
+        s += '<rect x="' + x2 + '" y="' + (y2 - 40) + '" width="470" height="165" rx="16" fill="#fbfaf7" stroke="#e2ddd3" stroke-width="2"/>' +
+          t(x2 + 28, y2 + 10, r[0], 30, 800, "#1d5c4a") + t(x2 + 28, y2 + 58, String(r[1]).slice(0, 17), 28, 500) + (String(r[1]).length > 17 ? t(x2 + 28, y2 + 98, cut(String(r[1]).slice(17), 17), 28, 500) : "");
       });
       s += '<line x1="60" x2="1020" y1="1190" y2="1190" stroke="#e2ddd3" stroke-width="2"/>';
       s += t(60, 1245, SITE.brand.name + "  ·  상담 " + SITE.contact.phone, 32, 800, "#b4400b");
@@ -120,14 +124,15 @@
     // 2. 신청 버튼 (모바일에서 보이도록 본문에도)
     html += '<section class="d-sec" aria-labelledby="d-apply"><h2 id="d-apply">이 실버타운 신청하기</h2>' + applyHtml() + "</section>";
 
-    // 3. 한눈에 보기: 육각형 + 인포그래픽
-    html += '<section class="d-sec" aria-labelledby="d-hex"><h2 id="d-hex">한눈에 보기</h2>' +
+    // 3. 한눈에 보기: (육각형) + 요약 카드
+    var hexOn = SITE.showHexagon !== false;
+    html += '<section class="d-sec" aria-labelledby="d-hex"><h2 id="d-hex">한눈에 보기</h2>' + (hexOn ?
       '<div class="hex-wrap"><div>' + Hex.svg([f], {}) + "</div>" +
       '<ul class="hex-reasons">' + Hex.AXES.map(function (a) {
         var x = scores[a.key];
         return "<li><b>" + a.label + '</b><span class="sc' + (x.score == null ? " none" : "") + '">' + (x.score == null ? "정보 부족" : x.score + " / 5") + "</span><span>" + esc(x.reasons.join(" · ") || "-") + "</span></li>";
       }).join("") + "</ul></div>" +
-      '<p class="hint" style="margin-top:1rem">시설 공개 자료로 자동 계산한 선택 참고용 지표입니다. 안전성·품질 평가가 아닙니다. <a href="list.html#hex-rules">점수 기준 보기</a></p>' +
+      '<p class="hint" style="margin-top:1rem">시설 공개 자료로 자동 계산한 선택 참고용 지표입니다. 안전성·품질 평가가 아닙니다. <a href="list.html#hex-rules">점수 기준 보기</a></p>' : "") +
       '<h3>요약 카드 (가족에게 보내기)</h3><div class="infographic" id="info-card">' + infographic() + "</div>" +
       '<div class="btn-row" style="margin-top:1rem"><button type="button" class="btn btn--fill" id="save-card">⬇ 요약 카드 이미지로 저장</button>' +
       (navigator.share ? '<button type="button" class="btn" id="share-page">↗ 이 페이지 공유하기</button>' : "") + "</div>" +

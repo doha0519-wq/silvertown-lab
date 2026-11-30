@@ -398,7 +398,7 @@
         (f.summary ? '<p class="fcard-summary">' + esc(f.summary) + "</p>" : "") +
         (f.notice ? '<p class="fcard-notice">' + esc(f.notice) + "</p>" : "") +
         '<dl class="fcard-prices"><dt>보증금</dt><dd>' + priceFrom(f, "deposit") + "</dd><dt>월 생활비</dt><dd>" + priceFrom(f, "monthly") + "</dd></dl>" +
-        (window.Hex ? '<div class="fcard-hexrow"><figure class="fcard-hex" aria-label="' + esc(f.name + " 6개 항목: " + Hex.summary(f)) + '">' + Hex.svg([f], { compact: true }).replace('role="img"', 'aria-hidden="true"') + "</figure>" +
+        (window.Hex && SITE.showHexagon !== false ? '<div class="fcard-hexrow"><figure class="fcard-hex" aria-label="' + esc(f.name + " 6개 항목: " + Hex.summary(f)) + '">' + Hex.svg([f], { compact: true }).replace('role="img"', 'aria-hidden="true"') + "</figure>" +
           '<ul class="fcard-scores" aria-hidden="true">' + (function () { var sc = Hex.score(f); return Hex.AXES.map(function (x) { var v = sc[x.key].score; return "<li><span>" + x.short.split("·")[0] + "</span><b" + (v == null ? ' class="na"' : "") + ">" + (v == null ? "-" : v) + "</b></li>"; }).join(""); })() + "</ul></div>" : "") +
         '<div class="fcard-tags">' + (f.tags || []).slice(0, 3).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
         '<p class="fcard-protect">' + (hasProtectInfo(f) ? "🛡 보증금 보호 정보 공개" : '<span class="status status--pending">보증금 보호 정보 확인 중</span>') + "</p>" +

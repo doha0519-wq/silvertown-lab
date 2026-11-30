@@ -15,6 +15,8 @@ window.SITE = {
     tagline: "부모님께 맞는 실버타운, 함께 찾아드립니다"
   },
 
+  showHexagon: false,   // 육각형 그래프 표시 여부 (true 로 바꾸면 다시 표시)
+
   /* 페이지 주소 — 아임웹에 올릴 때는 아임웹 페이지 주소로 바꿉니다 (예: list: "/list")
      index=메인, list=실버타운 찾기, detail=상세, apply=상담 신청, guide=보증금 가이드, privacy=개인정보처리방침 */
   routes: {
