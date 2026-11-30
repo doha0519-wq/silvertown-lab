@@ -108,12 +108,12 @@
   /** 찾기 구분 정의 (메인·목록 필터 공통) */
   function filterGroups() {
     return [
-      { param: "region", title: "지역별", options: (SITE.regions || []).map(function (r) { return { value: r.key, label: r.key }; }) },
-      { param: "dep", title: "보증금별", term: "보증금", options: (SITE.depositBands || []).map(function (b) { return { value: b.key, label: b.label }; }) },
-      { param: "mon", title: "월 생활비별", term: "월 생활비", options: (SITE.monthlyBands || []).map(function (b) { return { value: b.key, label: b.label }; }) },
+      { param: "region", title: "지역별", icon: "📍", options: (SITE.regions || []).map(function (r) { return { value: r.key, label: r.key }; }) },
+      { param: "dep", title: "보증금별", icon: "💰", term: "보증금", options: (SITE.depositBands || []).map(function (b) { return { value: b.key, label: b.label }; }) },
+      { param: "mon", title: "월 생활비별", icon: "🧾", term: "월 생활비", options: (SITE.monthlyBands || []).map(function (b) { return { value: b.key, label: b.label }; }) },
       { param: "loc", title: "입지 유형별", options: (SITE.locationTypes || []).map(function (t) { return { value: t.key, label: t.key, icon: t.icon, desc: t.desc }; }) },
-      { param: "size", title: "규모(세대수)별", options: (SITE.sizeBands || []).map(function (b) { return { value: b.key, label: b.label }; }) },
-      { param: "type", title: "분양·임대", term: "임대형", options: (SITE.contractTypes || []).map(function (t) { return { value: t, label: t }; }) }
+      { param: "size", title: "규모(세대수)별", icon: "🏢", options: (SITE.sizeBands || []).map(function (b) { return { value: b.key, label: b.label }; }) },
+      { param: "type", title: "분양·임대", icon: "📄", term: "임대형", options: (SITE.contractTypes || []).map(function (t) { return { value: t, label: t }; }) }
     ];
   }
   function countFor(param, value) { var c = {}; c[param] = [value]; return FACILITIES.filter(function (f) { return matches(f, c); }).length; }
@@ -385,29 +385,51 @@
   }
 
   /* ---------- 시설 카드 (목록·메인 공통) ---------- */
+  /** 금액 짧게: 75800 → "7억 5,800만", 400 → "400만" */
+  function moneyShort(v) {
+    if (!v) return "문의";
+    var e = Math.floor(v / 10000), r = v % 10000;
+    return (e ? e + "억" : "") + (r ? (e ? " " : "") + r.toLocaleString("ko-KR") + "만" : "");
+  }
   function facilityCard(f, opts) {
     opts = opts || {};
     var im = (f.images && f.images[0]) || {};
-    return '<article class="fcard" data-id="' + esc(f.id) + '">' +
+    var dep = minOf(f, "deposit"), mon = minOf(f, "monthly");
+    var url = "detail.html?id=" + encodeURIComponent(f.id);
+    // PC: 기존 상세 카드 / 휴대폰: 축약 타일 (화면 너비에 따라 하나만 보임)
+    var pc = '<article class="fcard pc-only" data-id="' + esc(f.id) + '">' +
       '<div class="fcard-img">' + img(im.src, 640, 480, im.alt || f.name + " 사진") + (f.sample ? '<span class="badge-sample">예시</span>' : f.verified === false ? '<span class="badge-sample badge-unverified">공개 자료 기준 · 시설 확인 전</span>' : "") + "</div>" +
       '<div class="fcard-body">' +
         '<p class="fcard-meta">' + statusBadge(f) + '<span class="type-badge type-badge--' + esc(f.type) + '">' + esc(f.type) + "</span>" +
           (f.locationType ? '<span class="loc-badge">' + esc(f.locationType) + "</span>" : "") + "</p>" +
         '<p class="fcard-region">' + esc(f.region + " " + (f.district || "")) + (households(f) ? " · " + households(f) + "세대" : "") + "</p>" +
-        '<h3 class="fcard-name"><a href="detail.html?id=' + encodeURIComponent(f.id) + '">' + esc(f.name) + "</a></h3>" +
+        '<h3 class="fcard-name"><a href="' + url + '">' + esc(f.name) + "</a></h3>" +
         (f.summary ? '<p class="fcard-summary">' + esc(f.summary) + "</p>" : "") +
         (f.notice ? '<p class="fcard-notice">' + esc(f.notice) + "</p>" : "") +
         '<dl class="fcard-prices"><dt>보증금</dt><dd>' + priceFrom(f, "deposit") + "</dd><dt>월 생활비</dt><dd>" + priceFrom(f, "monthly") + "</dd></dl>" +
-        (window.Hex && SITE.showHexagon !== false ? '<div class="fcard-hexrow"><figure class="fcard-hex" aria-label="' + esc(f.name + " 6개 항목: " + Hex.summary(f)) + '">' + Hex.svg([f], { compact: true }).replace('role="img"', 'aria-hidden="true"') + "</figure>" +
-          '<ul class="fcard-scores" aria-hidden="true">' + (function () { var sc = Hex.score(f); return Hex.AXES.map(function (x) { var v = sc[x.key].score; return "<li><span>" + x.short.split("·")[0] + "</span><b" + (v == null ? ' class="na"' : "") + ">" + (v == null ? "-" : v) + "</b></li>"; }).join(""); })() + "</ul></div>" : "") +
+        (window.Hex && SITE.showHexagon !== false ? '<div class="fcard-hexrow"><figure class="fcard-hex" aria-label="' + esc(f.name + " 6개 항목: " + Hex.summary(f)) + '">' + Hex.svg([f], { compact: true }).replace('role="img"', 'aria-hidden="true"') + "</figure></div>" : "") +
         '<div class="fcard-tags">' + (f.tags || []).slice(0, 3).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
         '<p class="fcard-protect">' + (hasProtectInfo(f) ? "🛡 보증금 보호 정보 공개" : '<span class="status status--pending">보증금 보호 정보 확인 중</span>') + "</p>" +
       "</div>" +
-      (opts.compare ? '<label class="fcard-compare"><input type="checkbox" data-compare value="' + esc(f.id) + '"> 비교 담기</label>' : "") +
+      (opts.compare ? '<label class="fcard-compare"><input type="checkbox" data-compare value="' + esc(f.id) + '"> 비교하기에 담기</label>' : "") +
       '<div class="fcard-actions">' +
-        '<a class="btn" href="detail.html?id=' + encodeURIComponent(f.id) + '">자세히 보기</a>' +
+        '<a class="btn" href="' + url + '">자세히 보기</a>' +
         '<a class="btn btn--fill" href="apply.html?type=consult&id=' + encodeURIComponent(f.id) + '">상담 신청</a>' +
       "</div></article>";
+    return pc + '<article class="ftile mo-only" data-id="' + esc(f.id) + '">' +
+      '<a class="ftile-link" href="' + url + '">' +
+        '<span class="ftile-img">' + img(im.src, 480, 360, im.alt || f.name + " 사진") +
+          (isPlanned(f) ? '<span class="ftile-flag">' + statusBadge(f) + "</span>" : "") + "</span>" +
+        '<span class="ftile-body">' +
+          '<b class="ftile-name">' + esc(f.name) + "</b>" +
+          '<span class="ftile-meta">' + esc(f.region + " " + (f.district || "")) + " · " + esc(f.type) + (f.locationType ? " · " + esc(f.locationType) : "") + "</span>" +
+          '<span class="ftile-price"><span>보증금</span><b>' + (dep ? moneyShort(dep) + "~" : "문의") + "</b></span>" +
+          '<span class="ftile-price"><span>월 생활비</span><b>' + (mon ? moneyShort(mon) + "원~" : "문의") + "</b></span>" +
+          '<span class="ftile-go">자세히 보기 →</span>' +
+        "</span>" +
+      "</a>" +
+      (opts.compare ? '<label class="ftile-compare"><input type="checkbox" data-compare value="' + esc(f.id) + '"> 비교 담기</label>' : "") +
+    "</article>";
   }
 
   /* ---------- 메인 화면 ---------- */
@@ -491,7 +513,7 @@
     var groups = filterGroups();
     html += '<section class="section" aria-labelledby="qf-title"><div class="container">' +
       '<h2 class="section-title" id="qf-title">조건별로 찾아보세요</h2>' +
-      '<p class="section-desc">원하시는 기준을 누르면 해당 실버타운만 모아 보여 드립니다. 괄호 안 숫자는 등록된 곳의 수입니다.</p>' +
+      '<p class="section-desc">기준을 고른 뒤 원하는 항목을 누르면 해당 실버타운만 모아 보여 드립니다.</p>' +
       '<div class="qf-tabs" role="tablist" aria-label="찾기 기준">' + groups.map(function (g, i) {
         return '<button type="button" role="tab" class="qf-tab" id="qf-tab-' + i + '" aria-controls="qf-panel-' + i + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '">' + esc(g.title) + "</button>";
       }).join("") + "</div>" +
@@ -500,9 +522,15 @@
           (g.term ? '<p class="qf-help">' + term(g.term, g.term + "이란?") + "</p>" : "") +
           '<div class="qf-grid">' + g.options.map(function (o) {
             var n = countFor(g.param, o.value);
-            return '<a class="qf-btn" href="list.html?' + g.param + "=" + encodeURIComponent(o.value) + '">' +
+            var ico = o.icon || g.icon || "🔍", href = "list.html?" + g.param + "=" + encodeURIComponent(o.value);
+            return '<a class="qf-btn pc-only" href="' + href + '">' +
               (o.icon ? '<span class="ico" aria-hidden="true">' + o.icon + "</span>" : "") +
-              "<b>" + esc(o.label) + ' <span class="qf-n">(' + n + ")</span></b>" + (o.desc ? "<span>" + esc(o.desc) + "</span>" : "") + "</a>";
+              "<b>" + esc(o.label) + ' <span class="qf-n">(' + n + ")</span></b>" + (o.desc ? "<span>" + esc(o.desc) + "</span>" : "") + "</a>" +
+              '<a class="qf-tile mo-only" href="' + href + '">' +
+              '<span class="ico" aria-hidden="true">' + ico + "</span>" +
+              "<b>" + esc(o.label) + "</b>" +
+              "<span>" + (o.desc ? esc(o.desc) : "등록 " + n + "곳") + "</span>" +
+              '<span class="go">' + (o.desc ? n + "곳 보기 →" : "보기 →") + "</span></a>";
           }).join("") + "</div></div>";
       }).join("") +
     "</div></section>";
@@ -623,7 +651,7 @@
     SITE: SITE, FACILITIES: FACILITIES, ALL: ALL, LOCAL: LOCAL, isPlanned: isPlanned, statusBadge: statusBadge, store: store, esc: esc, qs: qs, telHref: telHref,
     money: money, moneyMonthly: moneyMonthly, img: img, imgSrc: imgSrc,
     getFacility: getFacility, regionGroup: regionGroup, minOf: minOf, priceFrom: priceFrom,
-    hasProtectInfo: hasProtectInfo, matches: matches, filterGroups: filterGroups, bandOf: bandOf, households: households, initTabs: initTabs, statusHtml: statusHtml, term: term,
+    hasProtectInfo: hasProtectInfo, moneyShort: moneyShort, matches: matches, filterGroups: filterGroups, bandOf: bandOf, households: households, initTabs: initTabs, statusHtml: statusHtml, term: term,
     facilityCard: facilityCard, carousel: carousel, initCarousels: initCarousels, initReveal: initReveal,
     getUtm: getUtm, currentFs: currentFs, isMember: isMember, setMember: setMember, goJoin: goJoin, route: route, fixLinks: fixLinks
   };
