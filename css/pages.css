@@ -774,3 +774,10 @@ html.yt-open .float-bar { display: none; }
   .compare-bar { right: 9.25rem; }
 }
 @media (min-width: 768px) { .float-bar .float-btn, .float-bar.has-chat .float-btn { min-width: 12.75rem; } }
+
+/* ---------- 검색엔진용 기본 내용 (자바스크립트가 켜지면 꾸민 화면으로 바뀜) ---------- */
+.js-on .seo-static { display: none; }
+.seo-static { padding-top: 2rem; padding-bottom: 3rem; line-height: 1.7; }
+.seo-static h1 { font-size: var(--fs-h1); margin: 1rem 0; } .seo-static h2 { font-size: var(--fs-h3); margin: 2rem 0 .75rem; }
+.seo-dl { display: grid; grid-template-columns: max-content 1fr; gap: .375rem 1rem; } .seo-dl dt { font-weight: 700; }
+.seo-list li { margin: .375rem 0; }

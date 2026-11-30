@@ -16,6 +16,7 @@ window.SITE = {
   },
 
   showHexagon: false,   // 육각형 그래프 표시 여부 (true 로 바꾸면 다시 표시)
+  staticDetail: true,   // 시설 상세를 검색용 정적 페이지(st-시설ID.html)로 연결 (tools/build_seo.py 로 생성)
 
   /* 페이지 주소 — 아임웹에 올릴 때는 아임웹 페이지 주소로 바꿉니다 (예: list: "/list")
      index=메인, list=실버타운 찾기, detail=상세, apply=상담 신청, guide=보증금 가이드, privacy=개인정보처리방침 */

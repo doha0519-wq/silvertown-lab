@@ -7,7 +7,7 @@
   document.addEventListener("app:ready", function () {
     var root = document.getElementById("detail-page"); if (!root) return;
     var A = window.App, SITE = A.SITE, esc = A.esc, term = A.term, st = A.statusHtml;
-    var id = A.qs("id"), f = id ? A.getFacility(id) : null;
+    var id = A.qs("id") || document.body.getAttribute("data-fid"), f = id ? A.getFacility(id) : null;
     if (!f) {
       root.innerHTML = '<div class="container section"><div class="empty"><h1 style="font-size:var(--fs-h2)">실버타운을 찾을 수 없습니다</h1>' +
         "<p>주소가 바뀌었거나 정보가 내려갔을 수 있습니다.</p>" +
@@ -15,7 +15,7 @@
         '<a class="btn btn--call btn--lg" href="' + A.telHref(SITE.contact.phone) + '">📞 ' + esc(SITE.contact.phone) + "</a></div></div></div>";
       return;
     }
-    document.title = f.name + " | " + SITE.brand.name;
+    if (!document.body.getAttribute("data-fid")) document.title = f.name + " 실버타운 | 보증금·월 생활비·입주 조건 - " + SITE.brand.name; // 정적 페이지는 검색용 제목 유지
 
     var phone = f.phone || SITE.contact.phone;
     var applyBase = "apply.html?id=" + encodeURIComponent(f.id) + "&type=";

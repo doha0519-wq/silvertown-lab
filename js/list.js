@@ -185,7 +185,7 @@
       return (SITE.showHexagon !== false ? '<div class="compare-hexes"><div>' + Hex.svg(list, {}) + "</div><div>" + legend +
         '<p class="hint">선 모양(실선·긴 점선·짧은 점선)으로도 구분됩니다. 바깥쪽일수록 해당 항목이 좋습니다.</p></div></div>' : "") +
         '<div class="table-wrap"><table class="table compare-table"><thead><tr><th scope="col">항목</th>' +
-        list.map(function (f) { return '<th scope="col"><a href="detail.html?id=' + encodeURIComponent(f.id) + '">' + esc(f.name) + "</a></th>"; }).join("") + "</tr></thead><tbody>" +
+        list.map(function (f) { return '<th scope="col"><a href="' + A.detailUrl(f) + '">' + esc(f.name) + "</a></th>"; }).join("") + "</tr></thead><tbody>" +
         rows.map(function (r) { return '<tr><th scope="row">' + r[0] + "</th>" + list.map(function (f) { return "<td>" + r[1](f) + "</td>"; }).join("") + "</tr>"; }).join("") +
         "</tbody></table></div>" +
         '<div class="btn-row" style="margin-top:1.25rem">' + list.map(function (f) { return '<a class="btn btn--fill" href="apply.html?type=consult&id=' + encodeURIComponent(f.id) + '">' + esc(f.name) + " 상담</a>"; }).join("") + "</div>";

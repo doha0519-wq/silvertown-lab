@@ -41,6 +41,8 @@
       if (r !== v) el.setAttribute(at, r);
     });
   }
+  /* 시설 상세 주소: 검색 노출용 정적 페이지(st-시설ID.html)가 있으면 그쪽으로 */
+  function detailUrl(f) { var id = f && f.id ? f.id : f; return SITE.staticDetail ? "st-" + id + ".html" : "detail.html?id=" + encodeURIComponent(id); }
   function telHref(n) { return "tel:" + String(n || "").replace(/[^0-9+]/g, ""); }
 
   /** 만원 단위 숫자 → "3억 5,000만원" */
@@ -422,7 +424,7 @@
     opts = opts || {};
     var im = (f.images && f.images[0]) || {};
     var dep = minOf(f, "deposit"), mon = minOf(f, "monthly");
-    var url = "detail.html?id=" + encodeURIComponent(f.id);
+    var url = detailUrl(f);
     // PC: 기존 상세 카드 / 휴대폰: 축약 타일 (화면 너비에 따라 하나만 보임)
     var pc = '<article class="fcard pc-only" data-id="' + esc(f.id) + '">' +
       '<div class="fcard-img">' + img(im.src, 640, 480, im.alt || f.name + " 사진") + (f.sample ? '<span class="badge-sample">예시</span>' : f.verified === false ? '<span class="badge-sample badge-unverified">공개 자료 기준 · 시설 확인 전</span>' : "") + "</div>" +
@@ -611,7 +613,7 @@
         '<div class="section-head"><h2 class="section-title" id="rec-title">' + esc(SITE.recommendTitle) + '</h2><a class="link-u" href="list.html">전체 보기 →</a></div>' +
         carousel("rec", rec.map(function (f) {
           var im = (f.images && f.images[0]) || {};
-          return '<a class="rcard" href="detail.html?id=' + encodeURIComponent(f.id) + '"><div class="rcard-img">' + img(im.src, 680, 680, f.name) + "</div>" +
+          return '<a class="rcard" href="' + detailUrl(f) + '"><div class="rcard-img">' + img(im.src, 680, 680, f.name) + "</div>" +
             '<h3 class="rcard-title">' + esc(f.name) + "</h3>" + '<p class="rcard-desc">' + esc(f.summary || "") + "</p>" +
             '<p class="rcard-price"><span>보증금</span><b>' + priceFrom(f, "deposit") + "</b><span>월 생활비</span><b>" + priceFrom(f, "monthly") + "</b></p></a>";
         }).join(""), SITE.recommendTitle) +
@@ -737,7 +739,7 @@
     getFacility: getFacility, regionGroup: regionGroup, minOf: minOf, priceFrom: priceFrom,
     hasProtectInfo: hasProtectInfo, moneyShort: moneyShort, matches: matches, filterGroups: filterGroups, bandOf: bandOf, households: households, initTabs: initTabs, statusHtml: statusHtml, term: term,
     facilityCard: facilityCard, carousel: carousel, initCarousels: initCarousels, initReveal: initReveal,
-    getUtm: getUtm, currentFs: currentFs, isMember: isMember, setMember: setMember, goJoin: goJoin, route: route, fixLinks: fixLinks
+    detailUrl: detailUrl, getUtm: getUtm, currentFs: currentFs, isMember: isMember, setMember: setMember, goJoin: goJoin, route: route, fixLinks: fixLinks
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
   addEventListener("load", boot);
