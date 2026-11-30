@@ -571,3 +571,21 @@ html.chat-open .float-bar { display: none; }
   .compare-bar { bottom: calc(.75rem + env(safe-area-inset-bottom)); left: .75rem; right: 5.5rem; transform: none; }
   footer, .site-footer { padding-bottom: 6rem; }
 }
+
+/* ---------- 상담 버튼: 알약(둥근 사각) 모양 + 이모지 아이콘 ---------- */
+.float-bar, .float-bar.has-chat { align-items: flex-end; gap: .75rem; }
+.float-bar .float-btn, .float-bar.has-chat .float-btn { width: auto; height: auto; min-height: 4rem; padding: 0 1.75rem 0 1.5rem; border-radius: 999px; flex-direction: row; gap: .625rem; font-size: 1.25rem; font-weight: 900; letter-spacing: -0.02em; box-shadow: 0 6px 16px rgba(0,0,0,.2); }
+.fab-e { font-size: 1.25em; line-height: 1; }
+.float-bar .float-btn--chat, .float-bar.has-chat .float-btn--chat { background: #fff; color: var(--c-point-dark); border: 3px solid var(--c-point); }
+.float-bar .float-btn--apply { background: var(--c-point-dark); color: #fff; }
+.float-bar .float-btn--qna { background: #fff; color: #7a5a12; border: 3px solid #c8a24a; }
+.float-bar .float-btn--qna:hover { background: #fbf5e6; }
+.float-bar .to-top { align-self: flex-end; }
+@media (max-width: 767px) {
+  .float-bar, .float-bar.has-chat { gap: .4375rem; right: .625rem; }
+  .float-bar .float-btn, .float-bar.has-chat .float-btn { min-height: 2.75rem; padding: 0 .875rem 0 .75rem; gap: .375rem; font-size: .9375rem; border-width: 2px; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+  .float-bar .float-btn--call, .float-bar .float-btn--apply { border: 0; }
+  .compare-bar { right: 7.5rem; }
+}
+.float-bar .float-btn, .float-bar.has-chat .float-btn { min-width: 10.75rem; justify-content: center; }
+@media (max-width: 767px) { .float-bar .float-btn, .float-bar.has-chat .float-btn { min-width: 7.25rem; } }

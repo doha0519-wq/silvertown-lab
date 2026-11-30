@@ -137,8 +137,8 @@
       openBtn = document.createElement("button");
       openBtn.type = "button"; openBtn.className = "float-btn float-btn--chat chat-solo";
       openBtn.setAttribute("aria-controls", "st-chat"); openBtn.setAttribute("aria-expanded", "false");
-      openBtn.innerHTML = '<span class="fab-t">AI 상담</span>';
-      wrap.appendChild(openBtn);
+      openBtn.innerHTML = '<span class="fab-e" aria-hidden="true">💬</span><span class="fab-t">AI 상담</span>';
+      // 떠 있는 AI 상담 버튼은 사용하지 않음 (페이지 안의 "질문하기" 링크로만 열림)
     }
     openBtn.removeAttribute("data-open-chat");
 
