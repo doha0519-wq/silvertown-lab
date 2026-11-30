@@ -407,3 +407,5 @@ details.rules ul { display: grid; gap: .375rem; padding-left: 1.25rem; list-styl
 .logo-tag { display: inline-block; margin-left: .375rem; padding: .0625rem .375rem; border-radius: 4px; background: var(--c-point); color: #fff; font-size: .6em; font-style: normal; font-weight: 800; vertical-align: middle; letter-spacing: 0; }
 .local-region + .local-region { margin-top: 2.5rem; }
 .local-region .section-title .hint { font-size: var(--fs-body); font-weight: 600; }
+.call-sheet .cs-num { margin: .75rem 0 1rem; font-size: 2rem; font-weight: 900; letter-spacing: .02em; color: var(--c-call); user-select: all; -webkit-user-select: all; }
+.call-sheet .modal-panel { width: min(26rem, 100%); }
