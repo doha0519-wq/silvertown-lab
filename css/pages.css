@@ -781,3 +781,10 @@ html.yt-open .float-bar { display: none; }
 .seo-static h1 { font-size: var(--fs-h1); margin: 1rem 0; } .seo-static h2 { font-size: var(--fs-h3); margin: 2rem 0 .75rem; }
 .seo-dl { display: grid; grid-template-columns: max-content 1fr; gap: .375rem 1rem; } .seo-dl dt { font-weight: 700; }
 .seo-list li { margin: .375rem 0; }
+
+/* 100문답: 질문 공개, 답변은 회원 */
+.qna-lock-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1rem; padding: .875rem 1rem; border-radius: 1rem; background: #fbf5e6; border: 1.5px solid #e6cf8f; }
+.qna-lock-bar span { flex: 1 1 16rem; line-height: 1.5; }
+.qna-locked { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; background: #fbf5e6; border-radius: .75rem; }
+.qna-locked p { margin: 0; flex: 1 1 14rem; }
+.qna-item summary .chat-no { white-space: nowrap; flex: none; }
