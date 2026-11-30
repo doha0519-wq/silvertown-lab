@@ -270,7 +270,7 @@
     function openSheet(e) { if (innerWidth > 767) return; e.preventDefault(); last = document.activeElement; sheet.hidden = false; sheet.querySelector("[data-close]").focus(); }
     function closeSheet() { sheet.hidden = true; if (last) last.focus(); }
     var fa = document.querySelector(".float-btn--apply");
-    if (fa) { fa.innerHTML = '<span aria-hidden="true">✍</span> 신청하기'; fa.addEventListener("click", openSheet); }
+    if (fa) fa.addEventListener("click", openSheet);
     sheet.addEventListener("click", function (e) { if (e.target === sheet || e.target.closest("[data-close]")) closeSheet(); });
     sheet.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
   });

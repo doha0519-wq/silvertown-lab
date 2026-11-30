@@ -132,12 +132,15 @@
 
     // 고정 상담 바에 "질문하기" 버튼 추가
     var bar = document.querySelector(".float-bar");
-    var openBtn = document.createElement("button");
-    openBtn.type = "button"; openBtn.className = "float-btn float-btn--chat";
-    openBtn.setAttribute("aria-controls", "st-chat"); openBtn.setAttribute("aria-expanded", "false");
-    openBtn.innerHTML = '<span aria-hidden="true">💬</span> 질문하기';
-    if (bar) { bar.classList.add("has-chat"); bar.insertBefore(openBtn, bar.querySelector(".float-btn--apply")); }
-    else { openBtn.classList.add("chat-solo"); wrap.appendChild(openBtn); }
+    var openBtn = bar && bar.querySelector(".float-btn--chat");
+    if (!openBtn) {
+      openBtn = document.createElement("button");
+      openBtn.type = "button"; openBtn.className = "float-btn float-btn--chat chat-solo";
+      openBtn.setAttribute("aria-controls", "st-chat"); openBtn.setAttribute("aria-expanded", "false");
+      openBtn.innerHTML = '<span class="fab-t">AI 상담</span>';
+      wrap.appendChild(openBtn);
+    }
+    openBtn.removeAttribute("data-open-chat");
 
     function add(role, html) {
       var d = document.createElement("div");

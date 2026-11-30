@@ -293,8 +293,10 @@
     bar.className = "float-bar";
     bar.innerHTML =
       '<button type="button" class="to-top" aria-label="맨 위로">TOP</button>' +
-      '<a class="float-btn float-btn--call" href="' + telHref(phone) + '"><span aria-hidden="true">📞</span> 전화 상담</a>' +
-      '<a class="float-btn float-btn--apply" href="apply.html"><span aria-hidden="true">✍</span> 상담 신청</a>';
+      '<a class="float-btn float-btn--qna" href="qna.html"><svg class="fab-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg><span class="fab-t">100문답</span></a>' +
+      '<button type="button" class="float-btn float-btn--chat" data-open-chat aria-controls="st-chat" aria-expanded="false"><svg class="fab-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg><span class="fab-t">AI 상담</span></button>' +
+      '<a class="float-btn float-btn--apply" href="apply.html"><svg class="fab-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span class="fab-t">상담 신청</span></a>' +
+      '<a class="float-btn float-btn--call" href="' + telHref(phone) + '" aria-label="전화 상담 ' + esc(phone) + '"><svg class="fab-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="fab-t">전화 상담</span></a>';
     var wrap = document.createElement("div");
     wrap.className = "st-app st-float-wrap"; // 아임웹용 스타일 범위
     wrap.appendChild(bar);
