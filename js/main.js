@@ -505,7 +505,7 @@
       var career = (P.career || []).filter(filled);
       var shorts = (SITE.shorts || []).map(function (x) {
         var m = /(?:shorts\/|v=|youtu\.be\/)([\w-]{11})/.exec(x.url || "") || [null, x.id];
-        return m[1] ? { id: m[1], title: x.title || "" } : null;
+        return m[1] ? { id: m[1], title: x.title || "", img: x.img || "", url: x.url || "" } : null;
       }).filter(Boolean);
       var shortsUrl = (P.youtube || "").replace(/\/$/, "") + "/shorts";
       html += '<section class="profile" aria-labelledby="pf-title"><div class="container profile-inner">' +
@@ -524,14 +524,18 @@
         '<div class="shorts" aria-label="유튜브 쇼츠">' +
           '<div class="shorts-head"><b>김대한의 실버타운 이야기 <span>쇼츠</span></b>' + (P.youtube ? '<a href="' + esc(shortsUrl) + '" target="_blank" rel="noopener">전체 보기 ↗</a>' : "") + "</div>" +
           (shorts.length ? '<div class="shorts-track">' + shorts.map(function (v) {
-            return '<a class="short-card" href="https://www.youtube.com/shorts/' + v.id + '" target="_blank" rel="noopener" data-yt="' + v.id + '">' +
-              '<span class="short-thumb"><img src="https://i.ytimg.com/vi/' + v.id + '/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg\'"><i aria-hidden="true">▶</i></span>' +
-              '<span class="short-title">' + esc(v.title || "쇼츠 보기") + "</span></a>";
+            return '<a class="short-card" href="' + esc(v.url || "https://www.youtube.com/shorts/" + v.id) + '" target="_blank" rel="noopener" data-yt="' + v.id + '">' +
+              '<span class="short-thumb"><img src="' + esc(v.img || "https://i.ytimg.com/vi/" + v.id + "/oardefault.jpg") + '" alt="" loading="lazy" width="540" height="960"><span class="sp-yt" aria-hidden="true">' + YT_LOGO + "</span></span>" +
+              '<span class="short-title">' + esc(v.title || "쇼츠 보기") + '</span><span class="short-go">' + YT_LOGO + " 바로 보기</span></a>";
           }).join("") + "</div>"
           : (SITE.shortsBanner && SITE.shortsBanner.img ? '<a class="shorts-poster" href="' + esc(SITE.shortsBanner.url || shortsUrl) + '" target="_blank" rel="noopener"' + (ytId(SITE.shortsBanner.url) ? ' data-yt="' + ytId(SITE.shortsBanner.url) + '"' : "") + '><img src="' + esc(SITE.shortsBanner.img) + '" alt="' + esc(SITE.shortsBanner.alt || "쇼츠 보기") + '" loading="lazy">' +
               '<span class="sp-yt" aria-hidden="true">' + YT_LOGO + '</span><span class="sp-cta">' + YT_LOGO + ' 쇼츠 바로 보기</span></a>'
           : '<a class="shorts-banner" href="' + esc(shortsUrl) + '" target="_blank" rel="noopener"><span class="sb-play" aria-hidden="true">▶</span>' +
               "<b>실버타운, 1분 만에 알려 드려요</b><span>김대한이 직접 다녀온 실버타운 이야기를<br>유튜브 쇼츠로 만나 보세요</span><em>쇼츠 보러 가기 ↗</em></a>")) +
+          '<div class="shorts-links">' +
+            (P.youtube ? '<a class="sl-btn sl-btn--yt" href="' + esc(P.youtube) + '" target="_blank" rel="noopener">' + YT_LOGO + "<span>유튜브 채널 바로가기</span><i aria-hidden=\"true\">↗</i></a>" : "") +
+            '<a class="sl-btn sl-btn--qna" href="qna.html"><span class="sl-ico" aria-hidden="true">📖</span><span>실버타운 핵심질문 <b>100문답</b> 바로가기</span><i aria-hidden="true">→</i></a>' +
+          "</div>" +
         "</div>" +
       "</div></section>";
     }

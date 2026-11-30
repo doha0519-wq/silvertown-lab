@@ -90,6 +90,8 @@ window.SITE = {
      예) { url: "https://www.youtube.com/shorts/영상ID", title: "의무식, 꼭 알아야 할 3가지" }
      비워 두면 "쇼츠 보러 가기" 배너가 채널 쇼츠 목록으로 연결됩니다. */
   shorts: [
+    { url: "https://youtube.com/shorts/MyfG4CNzn6w?si=sx-qy64-hB1Cfl-q", title: "VL르웨스트 계약금과 잔금 준비 방법", img: "images/short-MyfG4CNzn6w.jpg" },
+    { url: "https://youtube.com/shorts/eqBZkxAp3Q0?si=v4-jhqTS4cx0Ro05", title: "VL르웨스트 부부 입주 비용은?", img: "images/short-eqBZkxAp3Q0.jpg" }
   ],
   /* 쇼츠 배너 이미지 (위 shorts 가 비어 있을 때 표시). url 을 비우면 채널의 쇼츠 목록으로 연결 */
   shortsBanner: { img: "images/shorts-vl-lewest.jpg", url: "https://youtube.com/shorts/Vz25jbHCsdo?si=C-kMQP3iV0GXlLNQ", alt: "VL르웨스트 실버타운의 모든 정보 - 평형대와 보증금? (현)입주상담팀 김대한 팀장 쇼츠 보기" },
