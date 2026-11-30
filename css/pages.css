@@ -626,3 +626,4 @@ html.chat-open .float-bar { display: none; }
   .chat-banner-txt span { font-size: .8125rem; }
 }
 .chat-foot { font-size: .8125rem; line-height: 1.5; padding: .5rem 1rem .75rem; }
+.chat-panel { animation: none; }

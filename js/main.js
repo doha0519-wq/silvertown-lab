@@ -294,7 +294,7 @@
     bar.innerHTML =
       '<button type="button" class="to-top" aria-label="맨 위로">TOP</button>' +
       '<a class="float-btn float-btn--call" href="' + telHref(phone) + '" aria-label="전화 상담 ' + esc(phone) + '"><span class="fab-e" aria-hidden="true">📞</span><span class="fab-t">전화 상담</span></a>' +
-      '<button type="button" class="float-btn float-btn--qna" aria-controls="st-chat" aria-expanded="false"><span class="fab-e" aria-hidden="true">📖</span><span class="fab-t">100문답</span></button>' +
+      '<button type="button" class="float-btn float-btn--qna" aria-controls="st-chat" aria-expanded="false"><span class="fab-e" aria-hidden="true">💬</span><span class="fab-t">Q&amp;A</span></button>' +
       '<a class="float-btn float-btn--apply" href="apply.html"><span class="fab-e" aria-hidden="true">✍️</span><span class="fab-t">상담 신청</span></a>';
     var wrap = document.createElement("div");
     wrap.className = "st-app st-float-wrap"; // 아임웹용 스타일 범위
