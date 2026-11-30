@@ -92,7 +92,7 @@ window.SITE = {
   shorts: [
   ],
   /* 쇼츠 배너 이미지 (위 shorts 가 비어 있을 때 표시). url 을 비우면 채널의 쇼츠 목록으로 연결 */
-  shortsBanner: { img: "images/shorts-vl-lewest.jpg", url: "", alt: "VL르웨스트 실버타운의 모든 정보 - 평형대와 보증금? (현)입주상담팀 김대한 팀장 쇼츠 보기" },
+  shortsBanner: { img: "images/shorts-vl-lewest.jpg", url: "https://youtube.com/shorts/Vz25jbHCsdo?si=C-kMQP3iV0GXlLNQ", alt: "VL르웨스트 실버타운의 모든 정보 - 평형대와 보증금? (현)입주상담팀 김대한 팀장 쇼츠 보기" },
 
   /* 상단 메뉴 (5개 권장) */
   gnb: [

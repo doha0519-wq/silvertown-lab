@@ -714,3 +714,21 @@ html.chat-open .float-bar { display: none; }
 }
 @keyframes fxFade { from { opacity: 0; } to { opacity: 1; } }
 .fx-on .hero-nameplate { animation: fxFade 1s ease .9s both; }
+
+/* ---------- 유튜브 쇼츠: 로고 + 바로 보기 + 화면 위 재생 ---------- */
+.yt-logo { width: 1.75em; height: 1.25em; flex: none; vertical-align: -0.2em; }
+.shorts-poster .sp-yt { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 5rem; height: 3.6rem; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); transition: transform .3s var(--fx-ease, ease); pointer-events: none; }
+.shorts-poster .sp-yt .yt-logo { width: 100%; height: 100%; }
+.shorts-poster:hover .sp-yt { transform: translate(-50%, -50%) scale(1.1); }
+.shorts-poster .sp-cta { position: absolute; left: .75rem; right: .75rem; bottom: .75rem; display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; border-radius: 999px; background: rgba(255,255,255,.95); color: #111; font-weight: 900; font-size: 1.0625rem; letter-spacing: -0.02em; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+@keyframes ytPulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.08); } }
+.fx-on .shorts-poster .sp-yt { animation: ytPulse 2.4s ease-in-out infinite; }
+.yt-modal { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 1rem; background: rgba(0,0,0,.82); }
+.yt-box { position: relative; width: min(24rem, 100%, calc((100vh - 9rem) * 9 / 16)); display: grid; gap: .75rem; justify-items: center; }
+.yt-frame { width: 100%; aspect-ratio: 9 / 16; border-radius: 1rem; overflow: hidden; background: #000; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.yt-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.yt-close { position: absolute; top: -3.25rem; right: 0; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; background: #fff; color: #111; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
+.yt-out { display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: 0 1.25rem; border-radius: 999px; background: #fff; color: #111; font-weight: 800; text-decoration: none; }
+html.yt-open, html.yt-open body { overflow: hidden; }
+html.yt-open .float-bar { display: none; }
+@media (max-width: 767px) { .yt-modal { padding: 4rem .75rem 1rem; } .yt-close { top: -3.25rem; } .shorts-poster .sp-cta { font-size: .9375rem; min-height: 2.5rem; } .shorts-poster .sp-yt { width: 3.75rem; height: 2.7rem; } }

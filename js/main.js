@@ -328,6 +328,29 @@
     "</div>";
   }
 
+  /* ---------- 유튜브 쇼츠 바로 보기 (누르면 화면 위에서 바로 재생) ---------- */
+  var YT_LOGO = '<svg class="yt-logo" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#FF0000"/><path d="M11.2 5.6v8.8L18.8 10z" fill="#fff"/></svg>';
+  function ytId(u) { var m = /(?:shorts\/|v=|youtu\.be\/|embed\/)([\w-]{11})/.exec(u || ""); return m ? m[1] : ""; }
+  function openYt(id, href) {
+    var w = document.createElement("div");
+    w.className = "st-app yt-modal"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-label", "유튜브 쇼츠 재생");
+    w.innerHTML = '<div class="yt-box"><button type="button" class="yt-close" aria-label="닫기">✕</button>' +
+      '<div class="yt-frame"><iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="유튜브 쇼츠" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
+      '<a class="yt-out" href="' + esc(href || "https://www.youtube.com/shorts/" + id) + '" target="_blank" rel="noopener">' + YT_LOGO + ' 유튜브 앱에서 보기 ↗</a></div>';
+    var last = document.activeElement;
+    function close() { w.remove(); document.documentElement.classList.remove("yt-open"); removeEventListener("keydown", esc_); if (last) last.focus(); }
+    function esc_(e) { if (e.key === "Escape") close(); }
+    w.addEventListener("click", function (e) { if (e.target === w || e.target.closest(".yt-close")) close(); });
+    addEventListener("keydown", esc_);
+    document.body.appendChild(w); document.documentElement.classList.add("yt-open");
+    w.querySelector(".yt-close").focus();
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-yt]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); openYt(a.getAttribute("data-yt"), a.getAttribute("href"));
+  });
+
   /* ---------- 캐러셀 (수동 넘김 + "3 / 10" 표시) ---------- */
   function initCarousels(root) {
     (root || document).querySelectorAll("[data-carousel]").forEach(function (c) {
@@ -501,11 +524,12 @@
         '<div class="shorts" aria-label="유튜브 쇼츠">' +
           '<div class="shorts-head"><b>김대한의 실버타운 이야기 <span>쇼츠</span></b>' + (P.youtube ? '<a href="' + esc(shortsUrl) + '" target="_blank" rel="noopener">전체 보기 ↗</a>' : "") + "</div>" +
           (shorts.length ? '<div class="shorts-track">' + shorts.map(function (v) {
-            return '<a class="short-card" href="https://www.youtube.com/shorts/' + v.id + '" target="_blank" rel="noopener">' +
+            return '<a class="short-card" href="https://www.youtube.com/shorts/' + v.id + '" target="_blank" rel="noopener" data-yt="' + v.id + '">' +
               '<span class="short-thumb"><img src="https://i.ytimg.com/vi/' + v.id + '/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg\'"><i aria-hidden="true">▶</i></span>' +
               '<span class="short-title">' + esc(v.title || "쇼츠 보기") + "</span></a>";
           }).join("") + "</div>"
-          : (SITE.shortsBanner && SITE.shortsBanner.img ? '<a class="shorts-poster" href="' + esc(SITE.shortsBanner.url || shortsUrl) + '" target="_blank" rel="noopener"><img src="' + esc(SITE.shortsBanner.img) + '" alt="' + esc(SITE.shortsBanner.alt || "쇼츠 보기") + '" loading="lazy"></a>'
+          : (SITE.shortsBanner && SITE.shortsBanner.img ? '<a class="shorts-poster" href="' + esc(SITE.shortsBanner.url || shortsUrl) + '" target="_blank" rel="noopener"' + (ytId(SITE.shortsBanner.url) ? ' data-yt="' + ytId(SITE.shortsBanner.url) + '"' : "") + '><img src="' + esc(SITE.shortsBanner.img) + '" alt="' + esc(SITE.shortsBanner.alt || "쇼츠 보기") + '" loading="lazy">' +
+              '<span class="sp-yt" aria-hidden="true">' + YT_LOGO + '</span><span class="sp-cta">' + YT_LOGO + ' 쇼츠 바로 보기</span></a>'
           : '<a class="shorts-banner" href="' + esc(shortsUrl) + '" target="_blank" rel="noopener"><span class="sb-play" aria-hidden="true">▶</span>' +
               "<b>실버타운, 1분 만에 알려 드려요</b><span>김대한이 직접 다녀온 실버타운 이야기를<br>유튜브 쇼츠로 만나 보세요</span><em>쇼츠 보러 가기 ↗</em></a>")) +
         "</div>" +
