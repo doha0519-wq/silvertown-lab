@@ -40,7 +40,7 @@
       '<form id="join-form" class="join-form" novalidate>' +
         '<section class="step" aria-labelledby="jh1"><h2 id="jh1">기본 정보</h2>' +
           '<div class="field" data-field="name"><label for="in-name">이름<span class="req">*</span></label><input class="input" type="text" id="in-name" name="name" autocomplete="name" maxlength="30" required><p class="error-msg" id="err-name" role="alert"></p></div>' +
-          '<div class="field" data-field="phone"><label for="in-phone">연락처 (휴대폰)<span class="req">*</span></label><p class="hint" id="hint-phone">숫자만 누르시면 - 가 자동으로 들어갑니다.</p><input class="input" type="tel" id="in-phone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" aria-describedby="hint-phone" required><p class="error-msg" id="err-phone" role="alert"></p></div>' +
+          '<div class="field" data-field="phone"><label for="in-phone">연락처 (휴대폰)<span class="req">*</span></label><p class="hint" id="hint-phone">숫자만 누르시면 하이픈(-)이 자동으로 들어갑니다.</p><input class="input" type="tel" id="in-phone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" aria-describedby="hint-phone" required><p class="error-msg" id="err-phone" role="alert"></p></div>' +
           chips("people", ["1인", "부부(2인)", "기타"], "radio", "입주 인원", true) +
           chips("age", ["60대", "70대", "80대", "90대 이상"], "radio", "입주하실 분 연령", true) +
           '<div class="field" data-field="residence"><label for="in-residence">현재 거주지<span class="req">*</span></label>' +
@@ -122,13 +122,13 @@
         root.innerHTML = '<div class="container section"><div class="done box">' +
           '<p class="big" tabindex="-1" id="join-done">' + esc(payload.name) + "님, 가입을 환영합니다</p>" +
           "<p>이제 100문 100답과 Q&amp;A 도우미를 이용하실 수 있습니다. 조건에 맞는 실버타운 소식도 알려 드릴게요.</p>" +
-          (res.demo ? '<p class="badge-sample">연습 모드: 가입 정보가 실제로 저장·전송되지 않았습니다 (data.js 의 join.endpoint 설정 필요)</p>' : "") +
+          (res.demo ? '<p class="badge-sample">연습 모드: 아직 가입 정보가 저장·전송되지 않습니다(관리자 연결 설정 전)</p>' : "") +
           '<div class="btn-row" style="justify-content:center"><a class="btn btn--gold btn--lg" href="' + esc(next || "qna.html") + '">' + (next ? "이어서 이용하기" : "100문 100답 보기") + "</a>" +
           '<a class="btn btn--lg" href="list.html">실버타운 찾아보기</a></div></div></div>';
         A.fixLinks(root);
         var d = root.querySelector("#join-done"); if (d) { d.scrollIntoView({ block: "center" }); d.focus(); }
       }).catch(function () {
-        root.querySelector("#err-submit").innerHTML = "가입 정보를 보내지 못했습니다. 잠시 후 다시 눌러 주시거나 " + esc(phone) + " 로 전화 주세요.";
+        root.querySelector("#err-submit").innerHTML = "가입 정보를 보내지 못했습니다. 잠시 후 다시 눌러 주시거나 " + esc(phone) + "로 전화 주세요.";
         sending = false; btn.disabled = false; btn.textContent = "가입하고 바로 이용하기";
       });
     });

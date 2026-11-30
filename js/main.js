@@ -52,6 +52,8 @@
     else out += "원";
     return out;
   }
+  function typeLabel(f) { return !f.type || f.type === "확인중" ? "유형 확인 중" : f.type; }
+  function nw(t) { return String(t).split(" ").map(function (w) { return '<span class="nw">' + w + "</span>"; }).join(" "); }
   function moneyMonthly(v) { return v ? "월 " + v.toLocaleString("ko-KR") + "만원" : "문의"; }
 
   /** 임시 이미지 (경로가 없거나 "1440x960" 처럼 크기만 있으면 SVG 회색 상자) */
@@ -60,7 +62,7 @@
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '">' +
       '<rect width="100%" height="100%" fill="#ebe7df"/>' +
       '<text x="50%" y="50%" fill="#555" font-family="sans-serif" font-size="' + Math.round(Math.min(w, h) / 14) + '" text-anchor="middle" dominant-baseline="middle">' +
-      esc(label || "사진 준비 중") + "</text></svg>";
+      "사진 준비 중</text></svg>";
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
   function img(src, w, h, alt, eager) {
@@ -73,7 +75,7 @@
   function isPlanned(f) { return f.status && f.status !== "운영중"; }
   function statusBadge(f) {
     if (!isPlanned(f)) return "";
-    var t = f.status === "오픈예정" ? "오픈 예정" : f.status;
+    var t = ({ "오픈예정": "오픈 예정", "공사중": "공사 중", "분양중": "분양 중", "계획": "계획 단계" })[f.status] || f.status;
     if (f.openPlanned) t += " · " + String(f.openPlanned).replace(/^(\d{4})-(\d{2})$/, "$1년 $2월").replace(/^(\d{4})$/, "$1년").replace(/년 0/, "년 ");
     return '<span class="plan-badge">' + esc(t) + "</span>";
   }
@@ -320,8 +322,8 @@
         '<div class="footer-call"><strong>상담 전화</strong><a class="num" href="' + telHref(SITE.contact.phone) + '">' + esc(SITE.contact.phone) + "</a>" +
         "<span>" + esc(SITE.contact.hours) + "</span></div>" +
       "</div>" +
-      '<div class="footer-company">' + F.company.map(function (c) { return "<p>" + esc(c) + "</p>"; }).join("") +
-        '<p class="footer-copy">' + esc(F.copyright) + "</p></div>" +
+      '<div class="footer-company">' + F.company.filter(function (c) { return c.indexOf("{{") < 0; }).map(function (c) { return "<p>" + esc(c) + "</p>"; }).join("") +
+        '<p class="footer-copy">' + esc(F.copyright.indexOf("{{") < 0 ? F.copyright : "© " + SITE.brand.name) + "</p></div>" +
     "</div>";
   }
 
@@ -400,13 +402,13 @@
     var pc = '<article class="fcard pc-only" data-id="' + esc(f.id) + '">' +
       '<div class="fcard-img">' + img(im.src, 640, 480, im.alt || f.name + " 사진") + (f.sample ? '<span class="badge-sample">예시</span>' : f.verified === false ? '<span class="badge-sample badge-unverified">공개 자료 기준 · 시설 확인 전</span>' : "") + "</div>" +
       '<div class="fcard-body">' +
-        '<p class="fcard-meta">' + statusBadge(f) + '<span class="type-badge type-badge--' + esc(f.type) + '">' + esc(f.type) + "</span>" +
+        '<p class="fcard-meta">' + statusBadge(f) + '<span class="type-badge type-badge--' + esc(f.type) + '">' + esc(typeLabel(f)) + "</span>" +
           (f.locationType ? '<span class="loc-badge">' + esc(f.locationType) + "</span>" : "") + "</p>" +
         '<p class="fcard-region">' + esc(f.region + " " + (f.district || "")) + (households(f) ? " · " + households(f) + "세대" : "") + "</p>" +
         '<h3 class="fcard-name"><a href="' + url + '">' + esc(f.name) + "</a></h3>" +
         (f.summary ? '<p class="fcard-summary">' + esc(f.summary) + "</p>" : "") +
         (f.notice ? '<p class="fcard-notice">' + esc(f.notice) + "</p>" : "") +
-        '<dl class="fcard-prices"><dt>보증금</dt><dd>' + priceFrom(f, "deposit") + "</dd><dt>월 생활비</dt><dd>" + priceFrom(f, "monthly") + "</dd></dl>" +
+        '<dl class="fcard-prices"><dt>보증금</dt><dd>' + nw(priceFrom(f, "deposit")) + "</dd><dt>월 생활비</dt><dd>" + nw(priceFrom(f, "monthly")) + "</dd></dl>" +
         (window.Hex && SITE.showHexagon !== false ? '<div class="fcard-hexrow"><figure class="fcard-hex" aria-label="' + esc(f.name + " 6개 항목: " + Hex.summary(f)) + '">' + Hex.svg([f], { compact: true }).replace('role="img"', 'aria-hidden="true"') + "</figure></div>" : "") +
         '<div class="fcard-tags">' + (f.tags || []).slice(0, 3).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
         '<p class="fcard-protect">' + (hasProtectInfo(f) ? "🛡 보증금 보호 정보 공개" : '<span class="status status--pending">보증금 보호 정보 확인 중</span>') + "</p>" +
@@ -422,9 +424,9 @@
           (isPlanned(f) ? '<span class="ftile-flag">' + statusBadge(f) + "</span>" : "") + "</span>" +
         '<span class="ftile-body">' +
           '<b class="ftile-name">' + esc(f.name) + "</b>" +
-          '<span class="ftile-meta">' + esc(f.region + " " + (f.district || "")) + " · " + esc(f.type) + (f.locationType ? " · " + esc(f.locationType) : "") + "</span>" +
-          '<span class="ftile-price"><span>보증금</span><b>' + (dep ? moneyShort(dep) + "~" : "문의") + "</b></span>" +
-          '<span class="ftile-price"><span>월 생활비</span><b>' + (mon ? moneyShort(mon) + "원~" : "문의") + "</b></span>" +
+          '<span class="ftile-meta">' + [esc(f.region + " " + (f.district || "")), esc(typeLabel(f)), esc(f.locationType || "")].filter(Boolean).map(function (x, i) { return '<span class="nw">' + (i ? "· " : "") + x + "</span>"; }).join(" ") + "</span>" +
+          '<span class="ftile-price"><span>보증금</span><b>' + (dep ? nw(moneyShort(dep) + "원~") : "문의") + "</b></span>" +
+          '<span class="ftile-price"><span>월 생활비</span><b>' + (mon ? nw(moneyShort(mon) + "원~") : "문의") + "</b></span>" +
           '<span class="ftile-go">자세히 보기 →</span>' +
         "</span>" +
       "</a>" +
@@ -649,7 +651,7 @@
 
   window.App = {
     SITE: SITE, FACILITIES: FACILITIES, ALL: ALL, LOCAL: LOCAL, isPlanned: isPlanned, statusBadge: statusBadge, store: store, esc: esc, qs: qs, telHref: telHref,
-    money: money, moneyMonthly: moneyMonthly, img: img, imgSrc: imgSrc,
+    money: money, moneyMonthly: moneyMonthly, nw: nw, typeLabel: typeLabel, img: img, imgSrc: imgSrc,
     getFacility: getFacility, regionGroup: regionGroup, minOf: minOf, priceFrom: priceFrom,
     hasProtectInfo: hasProtectInfo, moneyShort: moneyShort, matches: matches, filterGroups: filterGroups, bandOf: bandOf, households: households, initTabs: initTabs, statusHtml: statusHtml, term: term,
     facilityCard: facilityCard, carousel: carousel, initCarousels: initCarousels, initReveal: initReveal,

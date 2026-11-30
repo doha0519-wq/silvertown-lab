@@ -28,8 +28,8 @@ function sendLead(payload) {
     var TYPES = [
       { v: "consult", label: "일반 상담", desc: "어디가 맞을지 상담받고 싶어요" },
       { v: "visit",   label: "방문(견학) 신청", desc: "직접 가서 둘러보고 싶어요" },
-      { v: "trial",   label: "체험 입주 신청", desc: "며칠 살아보고 싶어요" },
-      { v: "meal",    label: "식사 체험 신청", desc: "점심·저녁을 먼저 먹어보고 싶어요" },
+      { v: "trial",   label: "체험 입주 신청", desc: "며칠 살아 보고 싶어요" },
+      { v: "meal",    label: "식사 체험 신청", desc: "점심·저녁을 먼저 먹어 보고 싶어요" },
       { v: "deposit", label: "보증금 안전 상담", desc: "계약 전 보증금이 걱정돼요" },
       { v: "service", label: "부가 서비스 문의", desc: "이사·상속증여·생활 지원" }
     ];
@@ -127,7 +127,7 @@ function sendLead(payload) {
         '<section class="step" data-step="3" hidden aria-labelledby="s3"><h2 id="s3" tabindex="-1">3. 연락받으실 분을 알려 주세요</h2>' +
           chips("who", ["본인", "자녀·가족", "기타"], "radio", [], "신청하시는 분", true) +
           input("name", "이름", "text", true, ' autocomplete="name" maxlength="30"') +
-          input("phone", "휴대폰 번호", "tel", true, ' inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" aria-describedby="hint-phone"', "숫자만 누르시면 자동으로 - 가 들어갑니다.") +
+          input("phone", "휴대폰 번호", "tel", true, ' inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" aria-describedby="hint-phone"', "숫자만 누르시면 하이픈(-)이 자동으로 들어갑니다.") +
           chips("age", ["60대", "70대", "80대", "90대"], "radio", [], "입주 예정자 나이대", true) +
           chips("household", ["1인", "부부"], "radio", [], "입주 형태") +
           chips("callTime", ["오전", "오후", "저녁", "언제나"], "radio", [], "연락 희망 시간") +
@@ -147,7 +147,7 @@ function sendLead(payload) {
             '<details><summary>자세히 보기</summary><div id="fac-consent"></div></details>' +
             '<p class="hint" id="fac-consent-note" hidden>동의하지 않으셔도 신청됩니다. 시설 예약은 상담사가 전화로 확인한 뒤 진행합니다.</p></div>' +
           '<div class="consent"><label class="check"><input type="checkbox" name="c_partner" id="c_partner"><span><b>[선택]</b> 부가 서비스 안내를 위한 제3자 제공 동의 (제휴사)</span></label>' +
-            "<details><summary>자세히 보기</summary>" + table([["제공받는 자", "목적", "항목", "보유 기간"]].concat((SITE.partners || []).map(function (x) { return [x.name + " (" + x.service + ")", x.purpose, x.items, x.retention]; })), true) + "</details></div>" +
+            "<details><summary>자세히 보기</summary>" + table([["제공받는 자", "목적", "항목", "보유 기간"]].concat((SITE.partners || []).map(function (x) { return [(x.name.indexOf("{{") < 0 ? x.name : x.service + " 제휴사 (확정 후 안내)") + (x.name.indexOf("{{") < 0 ? " (" + x.service + ")" : ""), x.purpose, x.items, x.retention]; })), true) + "</details></div>" +
           '<div class="consent"><span class="check" style="cursor:default"><span><b>[선택]</b> 마케팅 정보 수신 동의 — 새 실버타운·설명회 소식</span></span>' +
             '<label class="check"><input type="checkbox" name="c_sms" id="c_sms">문자로 받기</label><label class="check"><input type="checkbox" name="c_call" id="c_call">전화로 받기</label></div>' +
           '<p class="hint" style="margin-top:1rem">선택 항목은 동의하지 않아도 신청할 수 있습니다. (동의 문구 버전 ' + esc(SITE.consentVersion) + ")</p>" +
@@ -277,7 +277,7 @@ function sendLead(payload) {
         if (!res || !res.ok) throw new Error((res && res.error) || "fail");
         done(payload, res);
       }).catch(function () {
-        root.querySelector("#err-submit").innerHTML = "신청을 보내지 못했습니다. 잠시 후 다시 눌러 주시거나 <a href=\"" + A.telHref(phone) + "\">" + esc(phone) + "</a> 로 전화 주세요.";
+        root.querySelector("#err-submit").innerHTML = "신청을 보내지 못했습니다. 잠시 후 다시 눌러 주시거나 <a href=\"" + A.telHref(phone) + "\">" + esc(phone) + "</a>로 전화 주세요.";
       }).then(function () { sending = false; btn.disabled = false; btn.textContent = "신청하기"; });
     });
 
@@ -316,7 +316,7 @@ function sendLead(payload) {
         '<p class="big" tabindex="-1" id="done-title">신청이 접수되었습니다</p>' +
         "<p>" + esc(SITE.contact.replyPromise) + " 안에 전화드리겠습니다.</p>" +
         '<p class="receipt">접수번호 ' + esc(res.receiptNo || "") + "</p>" +
-        (res.demo ? '<p class="badge-sample">연습 모드: 신청 내용이 실제로 저장되지 않았습니다 (js/form.js 의 ENDPOINT 설정 필요)</p>' : "") +
+        (res.demo ? '<p class="badge-sample">연습 모드: 아직 신청 내용이 저장되지 않습니다(관리자 연결 설정 전)</p>' : "") +
         '<dl class="dl-grid"><dt>신청</dt><dd>' + esc(label) + "</dd>" +
         (pl.facilityNames ? "<dt>실버타운</dt><dd>" + esc(pl.facilityNames) + "</dd>" : "") +
         (pl.schedule ? "<dt>희망 일정</dt><dd>" + esc(pl.schedule) + "</dd>" : "") +

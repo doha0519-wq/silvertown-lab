@@ -30,6 +30,8 @@
         return '<a class="btn ' + (i === applyBtns.length - 1 ? "btn--fill" : "") + '" href="' + applyBase + b.type + '">' + b.label + "</a>";
       }).join("") + "</div>";
     }
+    function joinNote(main, extra) { if (!extra) return main; return main.indexOf("status--pending") > -1 ? main + note(extra) : main + " · " + extra; }
+    function note(h) { return h ? '<span class="dd-note">' + h + "</span>" : ""; }  // 상태 표시 아래 줄에 붙는 설명
     function yn(v, y, n) { return v == null ? st("확인중") : esc(v ? (y || "있음") : (n || "없음")); }
     function val(v, suffix) { return v == null || v === "" || String(v).indexOf("{{") > -1 ? st("확인중") : esc(v) + (suffix || ""); }
     function minNum(k) { return A.minOf(f, k); }
@@ -105,7 +107,7 @@
       }).join("") + "</div>" +
       (pics.length > 1 ? '<div class="gallery-ctrl"><button type="button" class="arrow-btn" data-gprev>← 이전</button><span class="carousel-count" data-gcount aria-live="polite">1 / ' + pics.length + '</span><button type="button" class="arrow-btn" data-gnext>다음 →</button></div>' : "") +
       "</div>" +
-      '<p class="fcard-meta" style="margin-top:1.25rem">' + A.statusBadge(f) + '<span class="type-badge type-badge--' + esc(f.type) + '">' + esc(f.type) + "</span>" + term(f.type, "") +
+      '<p class="fcard-meta" style="margin-top:1.25rem">' + A.statusBadge(f) + '<span class="type-badge type-badge--' + esc(f.type) + '">' + esc(A.typeLabel(f)) + "</span>" + term(f.type, "") +
         (f.locationType ? '<span class="loc-badge">' + esc(f.locationType) + "</span>" : "") +
         (f.category || []).map(function (c) { return '<span class="tag">' + esc(c) + "</span>"; }).join("") + (f.sample ? '<span class="badge-sample">예시 데이터</span>' : f.verified === false ? '<span class="badge-sample badge-unverified">공개 자료 기준 · 시설 확인 전</span>' : "") + "</p>" +
       '<h1 id="d-name">' + esc(f.name) + "</h1>" +
@@ -115,8 +117,8 @@
       "<p>" + esc(f.address || f.region) + "</p>" +
       (f.summary ? '<p style="margin-top:.5rem;font-size:var(--fs-lg)">' + esc(f.summary) + "</p>" : "") +
       '<dl class="d-keyprices"><div><dt>' + term("보증금") + "</dt><dd>" + A.priceFrom(f, "deposit") + "</dd></div>" +
-        "<div><dt>" + term("월 생활비") + "</dt><dd>" + A.priceFrom(f, "monthly") + "</dd></div>" +
-        "<div><dt>" + term("식비") + "</dt><dd>" + A.priceFrom(f, "meal") + "</dd></div></dl>" +
+        "<div><dt>" + term("월 생활비") + "</dt><dd>" + A.nw(A.priceFrom(f, "monthly")) + "</dd></div>" +
+        "<div><dt>" + term("식비") + "</dt><dd>" + A.nw(A.priceFrom(f, "meal")) + "</dd></div></dl>" +
       '<div class="btn-row"><a class="btn btn--call btn--lg" href="' + A.telHref(phone) + '">📞 ' + esc(phone) + " 전화 문의</a>" +
       (f.homepage && f.homepage.url ? '<a class="btn btn--lg" href="' + esc(f.homepage.url) + '" target="_blank" rel="noopener">' + esc(f.homepage.label || "안내 홈페이지") + " ↗</a>" : "") + "</div>" +
       "</section>";
@@ -164,26 +166,26 @@
     html += '<section class="d-sec" id="deposit" aria-labelledby="d-dep"><h2 id="d-dep">🛡 보증금 안전 정보</h2>' +
       '<p style="margin-bottom:1rem">이 사이트는 안전 여부를 판정하지 않습니다. 확인된 사실만 보여 드리고, 확인되지 않은 항목은 "확인 중"으로 표시합니다.</p>' +
       '<dl class="dl-grid">' +
-      "<dt>" + term("분양형", "계약 유형") + "</dt><dd>" + '<span class="type-badge type-badge--' + esc(f.type) + '">' + esc(f.type) + "</span></dd>" +
-      "<dt>" + term("반환 보증") + "</dt><dd>" + st((d.guarantee || {}).status) + (val((d.guarantee || {}).provider) && (d.guarantee || {}).provider ? " " + esc(d.guarantee.provider) : "") + ((d.guarantee || {}).scope && d.guarantee.scope.indexOf("{{") < 0 ? " · " + esc(d.guarantee.scope) : "") + "</dd>" +
-      "<dt>" + term("전세권", "전세권·근저당 설정") + "</dt><dd>" + st((d.leaseRight || {}).status) + ((d.leaseRight || {}).rank && d.leaseRight.rank.indexOf("{{") < 0 ? " · " + esc(d.leaseRight.rank) : "") + "</dd>" +
-      "<dt>" + term("선순위 담보", "선순위 담보(대출)") + "</dt><dd>" + st((d.seniorLiens || {}).status) + ((d.seniorLiens || {}).note ? " · " + esc(d.seniorLiens.note) : "") + "</dd>" +
-      "<dt>" + term("신탁·에스크로") + "</dt><dd>" + st((d.trust || {}).status) + ((d.trust || {}).agency && d.trust.agency.indexOf("{{") < 0 ? " · " + esc(d.trust.agency) : "") + "</dd>" +
+      "<dt>" + term("분양형", "계약 유형") + "</dt><dd>" + '<span class="type-badge type-badge--' + esc(f.type) + '">' + esc(A.typeLabel(f)) + "</span></dd>" +
+      "<dt>" + term("반환 보증") + "</dt><dd>" + st((d.guarantee || {}).status) + (val((d.guarantee || {}).provider) && (d.guarantee || {}).provider ? note(esc(d.guarantee.provider)) : "") + ((d.guarantee || {}).scope && d.guarantee.scope.indexOf("{{") < 0 ? note(esc(d.guarantee.scope)) : "") + "</dd>" +
+      "<dt>" + term("전세권", "전세권·근저당 설정") + "</dt><dd>" + st((d.leaseRight || {}).status) + ((d.leaseRight || {}).rank && d.leaseRight.rank.indexOf("{{") < 0 ? note(esc(d.leaseRight.rank)) : "") + "</dd>" +
+      "<dt>" + term("선순위 담보", "선순위 담보(대출)") + "</dt><dd>" + st((d.seniorLiens || {}).status) + ((d.seniorLiens || {}).note ? note(esc(d.seniorLiens.note)) : "") + "</dd>" +
+      "<dt>" + term("신탁·에스크로") + "</dt><dd>" + st((d.trust || {}).status) + ((d.trust || {}).agency && d.trust.agency.indexOf("{{") < 0 ? note(esc(d.trust.agency)) : "") + "</dd>" +
       "<dt>반환 시기</dt><dd>" + (rt.days ? "퇴거 후 " + rt.days + "일 이내" : st("확인중")) + "</dd>" +
       "<dt>공제 항목</dt><dd>" + val(rt.deductions) + "</dd>" +
       "<dt>사망·입원 시 해지</dt><dd>" + val(rt.deathOrHospital) + "</dd>" +
       "<dt>위약금</dt><dd>" + val(rt.penalty) + "</dd></dl>" +
       '<p class="src">확인일 ' + esc(d.checkedAt || "-") + " · 출처: " + esc((d.sources || []).join(", ") || "확인 중") + "</p>" +
-      '<p class="d-note">아래 정보는 ' + esc(d.checkedAt || "-") + " 기준이며 변동될 수 있습니다. 계약 전 계약서·" + term("등기사항증명서") + "·보증서 원본을 반드시 직접 확인하세요.</p>" +
+      '<p class="d-note">아래 정보는 ' + esc(d.checkedAt || "-") + " 기준이며 변동될 수 있습니다. 계약 전 계약서·등기사항증명서·보증서 원본을 반드시 직접 확인하세요.</p>" +
       '<div class="btn-row" style="margin-top:1.25rem"><a class="btn btn--fill btn--lg" href="' + applyBase + 'deposit">이 시설 보증금 안전 상담 신청</a><a class="btn btn--lg" href="guide.html">보증금 안전 가이드</a></div>' +
       "</section>";
 
     // 7. 시행·시공·운영 주체
     html += '<section class="d-sec" aria-labelledby="d-ent"><h2 id="d-ent">시행·시공·운영 주체</h2><dl class="dl-grid">' +
       "<dt>시행사</dt><dd>" + val(en.developer) + "</dd>" +
-      "<dt>시공사</dt><dd>" + val(en.builder) + (en.builtYear ? " · " + en.builtYear + "년 준공" : "") + "</dd>" +
-      "<dt>운영사</dt><dd>" + val(en.operator) + (en.operatingSince ? " · " + en.operatingSince + "년부터 운영" : "") + (en.otherSites ? " · 다른 시설 " + en.otherSites + "곳" : "") + "</dd>" +
-      "<dt>" + term("노인복지주택", "설치 신고") + "</dt><dd>" + st((en.registered || {}).status) + ((en.registered || {}).authority ? " · 관할 " + esc(en.registered.authority) : "") + "</dd>" +
+      "<dt>시공사</dt><dd>" + joinNote(val(en.builder), en.builtYear ? en.builtYear + "년 준공" : "") + "</dd>" +
+      "<dt>운영사</dt><dd>" + joinNote(val(en.operator), [en.operatingSince ? en.operatingSince + "년부터 운영" : "", en.otherSites ? "다른 시설 " + en.otherSites + "곳" : ""].filter(Boolean).join(" · ")) + "</dd>" +
+      "<dt>" + term("노인복지주택", "설치 신고") + "</dt><dd>" + st((en.registered || {}).status) + ((en.registered || {}).authority ? note("관할 " + esc(en.registered.authority)) : "") + "</dd>" +
       "<dt>재무 정보 공개</dt><dd>" + ((en.auditReport || {}).public ? "감사보고서 공개" + (en.auditReport.url ? ' · <a href="' + esc(en.auditReport.url) + '" target="_blank" rel="noopener">보기 ↗</a>' : "") : st("확인중")) + "</dd>" +
       "<dt>행정처분·분쟁 이력</dt><dd>" + ((en.history || []).length ? '<ul class="care-list">' + en.history.map(function (h) {
         return "<li>" + esc(h.text) + (h.url ? ' <a href="' + esc(h.url) + '" target="_blank" rel="noopener">출처 ↗</a>' : h.source ? " (" + esc(h.source) + ")" : "") + "</li>";
@@ -194,9 +196,9 @@
     html += '<section class="d-sec" aria-labelledby="d-care"><h2 id="d-care">의료·요양</h2><dl class="dl-grid">' +
       "<dt>입점 병원·의원</dt><dd>" + (med.inHouse ? esc(med.inHouse) : med.inHouse === "" ? "없음" : st("확인중")) + "</dd>" +
       "<dt>간호 인력</dt><dd>" + yn(med.nurse24, "간호사 24시간 상주", "24시간 상주 아님") + "</dd>" +
-      "<dt>가까운 종합병원</dt><dd>" + ((med.generalHospital || {}).distance ? val(med.generalHospital.name) + " · " + esc(med.generalHospital.distance) : st("확인중")) + "</dd>" +
-      "<dt>너싱홈(단지 내)</dt><dd>" + yn(care.nursingHome) + (care.nursingHomeNote ? " · " + esc(care.nursingHomeNote) : "") + "</dd>" +
-      "<dt>시설 내 요양 서비스</dt><dd>" + yn(care.inHouseCare, "가능", "없음") + (care.inHouseCareNote ? " · " + esc(care.inHouseCareNote) : "") + "</dd>" +
+      "<dt>가까운 종합병원</dt><dd>" + ((med.generalHospital || {}).distance ? val(med.generalHospital.name) + note(esc(med.generalHospital.distance)) : st("확인중")) + "</dd>" +
+      "<dt>너싱홈(단지 내)</dt><dd>" + yn(care.nursingHome) + (care.nursingHomeNote ? note(esc(care.nursingHomeNote)) : "") + "</dd>" +
+      "<dt>시설 내 요양 서비스</dt><dd>" + yn(care.inHouseCare, "가능", "없음") + (care.inHouseCareNote ? note(esc(care.inHouseCareNote)) : "") + "</dd>" +
       "<dt>근처 요양시설</dt><dd>" + ((care.nearby || []).length ? '<ul class="care-list">' + care.nearby.map(function (n) {
         return "<li><b>" + val(n.name) + "</b> (" + esc(n.type) + ") · " + esc(n.distance || "") + (n.source ? ' <a href="' + esc(n.source) + '" target="_blank" rel="noopener">출처 ↗</a>' : "") + "</li>";
       }).join("") + "</ul>" : st("확인중")) + "</dd></dl>" +
@@ -204,7 +206,7 @@
 
     // 9. 시설·서비스
     html += '<section class="d-sec" aria-labelledby="d-svc"><h2 id="d-svc">시설·서비스</h2><dl class="dl-grid">' +
-      "<dt>규모</dt><dd>" + (A.households(f) ? A.households(f) + "세대" : st("확인중")) + (f.scale && f.scale.floors ? " · " + esc(f.scale.floors) : "") + "</dd>" +
+      "<dt>규모</dt><dd>" + (A.households(f) ? A.households(f) + "세대" : st("확인중")) + (f.scale && f.scale.floors ? note(esc(f.scale.floors)) : "") + "</dd>" +
       "<dt>제공 서비스</dt><dd>" + ((sv.list || []).length ? esc(sv.list.join(", ")) : st("확인중")) + "</dd>" +
       "<dt>커뮤니티 시설</dt><dd>" + ((f.community || []).length ? esc(f.community.join(", ")) : st("확인중")) + "</dd>" +
       "<dt>프로그램</dt><dd>" + ((sv.programs || []).length ? esc(sv.programs.join(", ")) : st("확인중")) + "</dd>" +
@@ -226,8 +228,8 @@
     // 11. 체험 안내
     var tl = f.trial || {}, mt = f.mealTrial || {};
     html += '<section class="d-sec" aria-labelledby="d-trial"><h2 id="d-trial">체험 안내</h2><dl class="dl-grid">' +
-      "<dt>체험 입주</dt><dd>" + (tl.available == null ? "운영 여부 확인 중 (상담 시 안내)" : tl.available ? "가능 · " + esc((tl.options || []).join(" / ")) + (tl.price ? " · " + esc(tl.price) : "") : "현재 운영하지 않음") + "</dd>" +
-      "<dt>식사 체험</dt><dd>" + (mt.available == null ? "운영 여부 확인 중 (상담 시 안내)" : mt.available ? "가능 · " + [mt.lunch ? "점심" : "", mt.dinner ? "저녁" : ""].filter(Boolean).join("·") + (mt.days ? " · " + esc(mt.days) : "") + (mt.price ? " · " + esc(mt.price) : "") : "현재 운영하지 않음") + "</dd></dl></section>";
+      "<dt>체험 입주</dt><dd>" + (tl.available == null ? "운영 여부 확인 중 (상담 시 안내)" : tl.available ? ["가능", esc((tl.options || []).join(" / ")), esc(tl.price || "")].filter(Boolean).join(" · ") : "현재 운영하지 않음") + "</dd>" +
+      "<dt>식사 체험</dt><dd>" + (mt.available == null ? "운영 여부 확인 중 (상담 시 안내)" : mt.available ? ["가능", [mt.lunch ? "점심" : "", mt.dinner ? "저녁" : ""].filter(Boolean).join("·"), esc(mt.days || ""), esc(mt.price || "")].filter(Boolean).join(" · ") : "현재 운영하지 않음") + "</dd></dl></section>";
 
     // 12. 후기
     if ((f.reviews || []).length) {

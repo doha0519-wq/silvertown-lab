@@ -22,8 +22,8 @@
     var groups = A.filterGroups().concat([{ param: "x", title: "추가 조건", options: EXTRA }]);
     var SORTS = [
       { value: "rec", label: "추천순" },
-      { value: "dep", label: "보증금 낮은순" },
-      { value: "mon", label: "월 생활비 낮은순" }
+      { value: "dep", label: "보증금 낮은 순" },
+      { value: "mon", label: "월 생활비 낮은 순" }
     ];
 
     // URL → 상태

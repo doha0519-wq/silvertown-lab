@@ -27,7 +27,7 @@
 
   /* 글꼴 */
   --font: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --ls: -0.02em;
+  --ls: -0.01em;
 
   /* 글자 크기 (rem = 루트 16px 기준. 루트는 화면 폭에 비례 + 글자 크기 배율) */
   --fs-display: 3.25rem;   /* 52 */

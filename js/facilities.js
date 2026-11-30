@@ -51,7 +51,7 @@ window.FACILITIES = [
         "monthly": 400,
         "meal": 0,
         "includes": [],
-        "note": "머니투데이 2024-01 보도 기준: 보증금 9억원, 월 관리비 400만~500만원(범위 하한 기재). 평형·인원별 구분 및 식비 포함 여부 확인 필요. 2021-01 한경머니 인터뷰에서는 5년 계약상품 보증금 8억원으로 소개됨."
+        "note": "머니투데이 2024-01 보도 기준: 보증금 9억원, 월 관리비 400만~500만원. 평형·인원별 구분 및 식비 포함 여부 확인 중. 2021-01 한경머니 인터뷰에서는 5년 계약상품 보증금 8억원으로 소개됨."
       }
     ],
     "eligibility": {
@@ -83,18 +83,18 @@ window.FACILITIES = [
         "days": null,
         "deductions": "",
         "deathOrHospital": "",
-        "penalty": "기사별 상이: 계약기간 3년·의무거주 없음(브라보마이라이프, 시점 확인 필요) / 5년 계약 입주 방식(2021 인터뷰)"
+        "penalty": "자료마다 다름: 계약기간 3년·의무거주 없음(브라보마이라이프, 시점 확인 중) / 5년 계약 입주 방식(2021 인터뷰)"
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
       "developer": "",
       "builder": "",
       "builtYear": null,
-      "operator": "㈜더클래식500(운영 법인명은 시설 확인 필요)",
+      "operator": "㈜더클래식500(운영 법인명은 시설 확인 중)",
       "operatingSince": 2009,
       "otherSites": null,
       "registered": {
@@ -144,14 +144,14 @@ window.FACILITIES = [
         },
         {
           "label": "건대입구역",
-          "dist": "인근(거리 확인 필요)"
+          "dist": "인근(거리 확인 중)"
         }
       ],
       "note": "입지 유형 판단 근거: 서울 광진구, 건대입구역 인근"
     },
     "sources": [
       {
-        "label": "서울시 복지분야 누리집 - 노인주거복지시설 현황",
+        "label": "서울시 복지분야 누리집, 노인주거복지시설 현황",
         "url": "https://news.seoul.go.kr/welfare/archives/436"
       },
       {
@@ -171,7 +171,7 @@ window.FACILITIES = [
         "url": "https://bravo.etoday.co.kr/view/atc_view/18506"
       },
       {
-        "label": "브라보마이라이프 더클래식500 관련 기사(가구 구성·계약 조건, 원문 대조 필요)",
+        "label": "브라보마이라이프 더클래식500 관련 기사",
         "url": "https://bravo.etoday.co.kr/view/atc_view/18509"
       },
       {
@@ -195,7 +195,7 @@ window.FACILITIES = [
       "households": null,
       "floors": "",
       "builtYear": null,
-      "note": "전 세대 단일 평형(184㎡/38평형으로 보도). 세대수는 '380세대'(보도자료)와 '400여 가구'(언론)로 엇갈려 미기재 - 확인 필요"
+      "note": "전 세대 단일 평형(184㎡/38평형으로 보도). 세대수는 '380세대'(보도자료)와 '400여 가구'(언론)로 엇갈려 미기재, 확인 중"
     },
     "community": [
       "야외 수영장(지상 5층)",
@@ -308,7 +308,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
@@ -377,7 +377,7 @@ window.FACILITIES = [
         "url": "https://www.healthcareherald.co.kr/news/articleView.html?idxno=54596"
       },
       {
-        "label": "헬스케어헤럴드 '전호재의 노인복지주택 이야기 23. 정원속궁전(분양형)' - 서울시니어스타워 지점·분양 관련 언급",
+        "label": "헬스케어헤럴드 '전호재의 노인복지주택 이야기 23. 정원속궁전(분양형)', 서울시니어스타워 지점·분양 관련 언급",
         "url": "https://www.healthcareherald.co.kr/news/articleView.html?idxno=54647"
       }
     ],
@@ -502,7 +502,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
@@ -555,7 +555,7 @@ window.FACILITIES = [
     },
     "sources": [
       {
-        "label": "서울시 복지분야 누리집 - 노인주거복지시설 현황",
+        "label": "서울시 복지분야 누리집, 노인주거복지시설 현황",
         "url": "https://news.seoul.go.kr/welfare/archives/436"
       },
       {
@@ -583,7 +583,7 @@ window.FACILITIES = [
       "households": null,
       "floors": "",
       "builtYear": null,
-      "note": "서울시 목록상 이용(생활)인원 294명, 운영사 인터뷰상 '어르신 300명' - 세대수 아님, 확인 필요"
+      "note": "서울시 목록상 이용(생활)인원 294명, 운영사 인터뷰상 '어르신 300명', 세대수 아님, 확인 중"
     },
     "community": [
       "온천사우나(인터뷰 기사 제목에 언급)"
@@ -632,7 +632,7 @@ window.FACILITIES = [
     "name": "더 시그넘하우스 강남",
     "region": "서울",
     "district": "강남구",
-    "address": "서울특별시 강남구 자곡동(상세 주소 확인 필요)",
+    "address": "서울특별시 강남구 자곡동",
     "geo": {
       "lat": 0,
       "lng": 0
@@ -689,14 +689,14 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
       "developer": "",
       "builder": "",
       "builtYear": 2017,
-      "operator": "LTS그룹 계열 운영사(법인명 확인 필요)",
+      "operator": "LTS그룹 계열 운영사(법인명 확인 중)",
       "operatingSince": 2017,
       "otherSites": null,
       "registered": {
@@ -826,7 +826,7 @@ window.FACILITIES = [
     "name": "VL르웨스트",
     "region": "서울",
     "district": "강서구",
-    "address": "서울특별시 강서구 마곡동(마곡중앙3로 일대, 상세 주소 확인 필요)",
+    "address": "서울특별시 강서구 마곡동(마곡중앙3로 일대)",
     "geo": {
       "lat": 0,
       "lng": 0
@@ -869,7 +869,7 @@ window.FACILITIES = [
         "monthly": 170,
         "meal": 45,
         "includes": [],
-        "note": "이코노미스트 2026-11 보도, 2026년 기준: 보증금 7억5,800만~7억8,300만원(하한 기재), 1인 월 이용료 170만원+식비 45만원. 2인 가구는 이용료+식비 합계 290만원."
+        "note": "이코노미스트 2026-11 보도, 2026년 기준: 보증금 7억5,800만~7억8,300만원, 1인 월 이용료 170만원+식비 45만원. 2인 가구는 이용료+식비 합계 290만원."
       }
     ],
     "eligibility": {
@@ -877,7 +877,7 @@ window.FACILITIES = [
       "independentLiving": null,
       "couple": null,
       "pet": true,
-      "note": "반려견 허용 정책 보도. 연령 기준은 노인복지주택 일반 기준(60세 이상) - 시설 확인 필요"
+      "note": "반려견 허용 정책 보도. 연령 기준은 노인복지주택 일반 기준(60세 이상), 시설 확인 중"
     },
     "deposit": {
       "guarantee": {
@@ -905,14 +905,14 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
       "developer": "",
       "builder": "롯데건설",
       "builtYear": null,
-      "operator": "롯데호텔앤리조트(운영/운영 지원으로 보도, 계약 주체 확인 필요)",
+      "operator": "롯데호텔앤리조트(운영/운영 지원으로 보도, 계약 주체 확인 중)",
       "operatingSince": null,
       "otherSites": null,
       "registered": {
@@ -979,7 +979,7 @@ window.FACILITIES = [
         "url": "https://news.bizwatch.co.kr/article/real_estate/2023/02/28/0008"
       },
       {
-        "label": "이코노미스트 노인복지주택 관련 기사(2023-05) - VL르웨스트·VL라우어 임대형, 최소 의무거주 2년 언급(원문 대조 필요)",
+        "label": "이코노미스트 노인복지주택 관련 기사(2023-05), VL르웨스트·VL라우어 임대형, 최소 의무거주 2년 언급",
         "url": "https://economist.co.kr/article/view/ecn202305080064"
       },
       {
@@ -1074,7 +1074,7 @@ window.FACILITIES = [
     "name": "KB골든라이프케어 평창카운티",
     "region": "서울",
     "district": "종로구",
-    "address": "서울특별시 종로구 평창동(상세 주소 확인 필요)",
+    "address": "서울특별시 종로구 평창동",
     "geo": {
       "lat": 0,
       "lng": 0
@@ -1131,7 +1131,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
@@ -1183,7 +1183,7 @@ window.FACILITIES = [
     "updatedAt": "2026-11-30",
     "location": {
       "nearby": [],
-      "note": "입지 유형 판단 근거: 서울 종로구 평창동(서울 시내). 역 접근성 미확인 - 도심형/도심근교형 경계"
+      "note": "입지 유형 판단 근거: 서울 종로구 평창동(서울 시내). 역 접근성 미확인, 도심형/도심근교형 경계"
     },
     "sources": [
       {
@@ -1256,7 +1256,7 @@ window.FACILITIES = [
     },
     "care": {
       "nursingHome": null,
-      "nursingHomeNote": "단지 내 요양원 여부 미확인. 운영사 KB골든라이프케어의 요양시설(위례·서초빌리지 등)과 주야간보호센터로 이어서 서비스를 받을 수 있다고 설명(보도) - 다른 부지",
+      "nursingHomeNote": "단지 내 요양원 여부 미확인. 운영사 KB골든라이프케어의 요양시설(위례·서초빌리지 등)과 주야간보호센터로 이어서 서비스를 받을 수 있다고 설명(보도), 다른 부지",
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
@@ -1294,7 +1294,7 @@ window.FACILITIES = [
         "monthly": 0,
         "meal": 90,
         "includes": [],
-        "note": "보증금: 헤럴드경제 2026-03 보도 5억8,000만~15억8,000만원(평형별, 하한 기재), 일부 월세 전환 가능. 식비: 헬스케어헤럴드 2025-08 기사(2025-01 기준 표기) 1인 90식 90만원 별도."
+        "note": "보증금: 헤럴드경제 2026-03 보도 5억8,000만~15억8,000만원, 일부 월세 전환 가능. 식비: 헬스케어헤럴드 2025-08 기사(2025-01 기준 표기) 1인 90식 90만원 별도."
       }
     ],
     "eligibility": {
@@ -1330,7 +1330,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
@@ -1451,7 +1451,7 @@ window.FACILITIES = [
       "nursingHome": true,
       "nursingHomeNote": "요양센터(노인요양시설) 함께 운영, 건강 악화 시 단지 내 생활보조거실로 이동 후 요양시설 연계(보도)",
       "inHouseCare": null,
-      "inHouseCareNote": "생활보조거실 운영(보도) - 장기요양 재가급여 여부 미확인",
+      "inHouseCareNote": "생활보조거실 운영(보도), 장기요양 재가급여 여부 미확인",
       "nearby": []
     },
     "group": "main",
@@ -1521,7 +1521,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
@@ -1650,7 +1650,7 @@ window.FACILITIES = [
     "name": "유당마을",
     "region": "경기",
     "district": "수원시",
-    "address": "경기도 수원시(상세 주소 확인 필요)",
+    "address": "경기도 수원시",
     "geo": {
       "lat": 0,
       "lng": 0
@@ -1706,7 +1706,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
@@ -1755,7 +1755,7 @@ window.FACILITIES = [
     "updatedAt": "2026-11-30",
     "location": {
       "nearby": [],
-      "note": "입지 유형 판단 근거: 경기 수원시(광역시 아님) - 상세 주소 미확인"
+      "note": "입지 유형 판단 근거: 경기 수원시(광역시 아님), 상세 주소 미확인"
     },
     "sources": [
       {
@@ -1763,7 +1763,7 @@ window.FACILITIES = [
         "url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare08/welfare08-03.jsp"
       },
       {
-        "label": "이코노미스트 실버타운 관련 기사(2023-05) - 유당마을 1988년 설립 언급",
+        "label": "이코노미스트 실버타운 관련 기사(2023-05), 유당마을 1988년 설립 언급",
         "url": "https://economist.co.kr/article/view/ecn202305100043"
       }
     ],
@@ -1830,7 +1830,7 @@ window.FACILITIES = [
     "name": "동백 스프링카운티자이",
     "region": "경기",
     "district": "용인시 기흥구",
-    "address": "경기도 용인시 기흥구 중동(상세 주소 확인 필요)",
+    "address": "경기도 용인시 기흥구 중동",
     "geo": {
       "lat": 0,
       "lng": 0
@@ -1851,7 +1851,7 @@ window.FACILITIES = [
         "monthly": 0,
         "meal": 27,
         "includes": [],
-        "note": "이코노미스트 2023-05 보도: 운영사 측 제시 식대 27만원, 기본 관리비 공급면적 3.3㎡당 약 9,000원. 분양형이라 보증금 대신 매매/전월세 구조 - 확인 필요."
+        "note": "이코노미스트 2023-05 보도: 운영사 측 제시 식대 27만원, 기본 관리비 공급면적 3.3㎡당 약 9,000원. 분양형이라 보증금 대신 매매/전월세 구조, 확인 중."
       }
     ],
     "eligibility": {
@@ -1887,7 +1887,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
@@ -2021,7 +2021,7 @@ window.FACILITIES = [
     "name": "청심빌리지",
     "region": "경기",
     "district": "가평군",
-    "address": "경기도 가평군 설악면(상세 주소 확인 필요)",
+    "address": "경기도 가평군 설악면",
     "geo": {
       "lat": 0,
       "lng": 0
@@ -2080,14 +2080,14 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
       "developer": "",
       "builder": "",
       "builtYear": null,
-      "operator": "통일교 재단 계열(운영 법인명 확인 필요)",
+      "operator": "통일교 재단 계열(운영 법인명 확인 중)",
       "operatingSince": null,
       "otherSites": null,
       "registered": {
@@ -2105,7 +2105,7 @@ window.FACILITIES = [
       "mealsPerDay": null,
       "hospital": {
         "name": "HJ매그놀리아국제병원(협력병원)",
-        "distance": "확인 필요"
+        "distance": "확인 중"
       },
       "nurse": "24시간 간호사 상주(언론 보도)",
       "programs": [],
@@ -2131,7 +2131,7 @@ window.FACILITIES = [
       "nearby": [
         {
           "label": "청평역",
-          "dist": "셔틀버스 운행(거리 확인 필요)"
+          "dist": "셔틀버스 운행(거리 확인 중)"
         }
       ],
       "note": "입지 유형 판단 근거: 경기 가평 설악면 전원형, 청평역 셔틀 운행, 서울에서 차로 약 40분(보도)"
@@ -2227,7 +2227,7 @@ window.FACILITIES = [
         "monthly": 190,
         "meal": 0,
         "includes": [],
-        "note": "아시아경제 2026-05 보도: 보증금 5억7,000만~7억5,000만원(층·방향별, 하한 기재), 월 190만원(1인)·260만원(2인). 식비 포함 여부 확인 필요."
+        "note": "아시아경제 2026-05 보도: 보증금 5억7,000만~7억5,000만원, 월 190만원(1인)·260만원(2인). 식비 포함 여부 확인 중."
       },
       {
         "area": "전용 84㎡",
@@ -2235,7 +2235,7 @@ window.FACILITIES = [
         "monthly": 250,
         "meal": 0,
         "includes": [],
-        "note": "아시아경제 2026-05 보도: 보증금 7억5,000만~9억원(하한 기재), 월 250만원(1인)·320만원(2인). 식비 포함 여부 확인 필요."
+        "note": "아시아경제 2026-05 보도: 보증금 7억5,000만~9억원, 월 250만원(1인)·320만원(2인). 식비 포함 여부 확인 중."
       }
     ],
     "eligibility": {
@@ -2271,7 +2271,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
@@ -2430,7 +2430,7 @@ window.FACILITIES = [
         "monthly": 213,
         "meal": 0,
         "includes": [],
-        "note": "브라보마이라이프 기사(게재 연월 원문 확인 필요): 입주보증금 3억2,900만~17억7,000만원(하한 기재), 1인 생활비(일반관리비+식비) 213만~750만원, 2인 315만~822만원. monthly에 식비 포함."
+        "note": "브라보마이라이프 기사: 입주보증금 3억2,900만~17억7,000만원, 1인 생활비(일반관리비+식비) 213만~750만원, 2인 315만~822만원. monthly에 식비 포함."
       }
     ],
     "eligibility": {
@@ -2466,14 +2466,14 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
       "developer": "",
       "builder": "",
       "builtYear": null,
-      "operator": "LTS그룹 계열 운영사(법인명 확인 필요)",
+      "operator": "LTS그룹 계열 운영사(법인명 확인 중)",
       "operatingSince": 2024,
       "otherSites": null,
       "registered": {
@@ -2521,7 +2521,7 @@ window.FACILITIES = [
     },
     "sources": [
       {
-        "label": "브라보마이라이프 더시그넘하우스 청라 관련 기사(가격 문구 원문 대조 필요)",
+        "label": "브라보마이라이프 더시그넘하우스 청라 관련 기사",
         "url": "https://bravo.etoday.co.kr/view/atc_view/18513"
       },
       {
@@ -2588,7 +2588,7 @@ window.FACILITIES = [
       "nursingHome": null,
       "nursingHomeNote": "",
       "inHouseCare": null,
-      "inHouseCareNote": "프리미엄 27세대에 생활보조 일부 제공(보도) - 장기요양 재가급여 여부 미확인. 너싱홈 여부 미확인",
+      "inHouseCareNote": "프리미엄 27세대에 생활보조 일부 제공(보도), 장기요양 재가급여 여부 미확인. 너싱홈 여부 미확인",
       "nearby": []
     },
     "group": "main",
@@ -2624,7 +2624,7 @@ window.FACILITIES = [
     "name": "위례 심포니아",
     "region": "서울",
     "district": "송파구",
-    "address": "서울특별시 송파구 장지동 891 (위례신도시, 지번 - 도로명 주소 확인 필요)",
+    "address": "서울특별시 송파구 장지동 891 (위례신도시, 지번, 도로명 주소 확인 중)",
     "status": "운영중",
     "openPlanned": "2025-04",
     "type": "임대형",
@@ -2648,7 +2648,7 @@ window.FACILITIES = [
         "includes": [
           "주 2회 세대 청소"
         ],
-        "note": "헤럴드경제 2026-04~05 보도: 보증금 약 5억5,500만원(프로모션 시 일부 2년 유예해 4억5,000만원 입주 가능), 1인 월 생활비 평형별 170·200·275만원 중 하한 기재(당시 20만원 할인 중). 식대 1인 월 60만원(50식) - 생활비에 포함인지 별도인지 확인 필요."
+        "note": "헤럴드경제 2026-04~05 보도: 보증금 약 5억5,500만원(프로모션 시 일부 2년 유예해 4억5,000만원 입주 가능), 1인 월 생활비 평형별 170·200·275만원(당시 20만원 할인 중). 식대 1인 월 60만원(50식), 생활비에 포함인지 별도인지 확인 중."
       },
       {
         "area": "26평형",
@@ -2658,7 +2658,7 @@ window.FACILITIES = [
         "includes": [
           "주 2회 세대 청소"
         ],
-        "note": "헤럴드경제 2026 보도: 보증금 약 11억원(프로모션 시 8억8,000만원). 월 생활비는 평형별 170·200·275만원으로만 보도되어 26평형 금액 미기재(275만원일 가능성, 확인 필요). 2024-06 분양 당시 보도: 월세형 보증금 4억~5억7천만원, 전세형 5억6천만~7억7천만원. 다음 기사 제목 '보증금 7억7천·월세 440만원'(구성 미확인)."
+        "note": "헤럴드경제 2026 보도: 보증금 약 11억원(프로모션 시 8억8,000만원). 월 생활비는 평형별 170·200·275만원으로만 보도되어 26평형 금액 미기재(275만원일 가능성, 확인 중). 2024-06 분양 당시 보도: 월세형 보증금 4억~5억7천만원, 전세형 5억6천만~7억7천만원. 다음 기사 제목 '보증금 7억7천·월세 440만원'(구성 미확인)."
       }
     ],
     "eligibility": {
@@ -2694,7 +2694,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
@@ -2749,7 +2749,7 @@ window.FACILITIES = [
       "perMeal": null,
       "kitchenInUnit": null,
       "alternatives": [],
-      "note": "월 50식 제공·1인 식대 월 60만원 보도. 의무식 여부(미이용 시 공제 여부)는 확인 필요."
+      "note": "월 50식 제공·1인 식대 월 60만원 보도. 의무식 여부(미이용 시 공제 여부)는 확인 중."
     },
     "medical": {
       "inHouse": "주간 간호사 상주(보도). 협약 병원은 공개 자료로 미확인",
@@ -2769,7 +2769,7 @@ window.FACILITIES = [
     },
     "transport": {
       "subway": {
-        "name": "장지역(8호선)·복정역·남위례역 - 차량 약 10분(보도)",
+        "name": "장지역(8호선)·복정역·남위례역, 차량 약 10분(보도)",
         "walkMinutes": null
       },
       "busStop": null,
@@ -2900,7 +2900,7 @@ window.FACILITIES = [
       "independentLiving": null,
       "couple": null,
       "pet": null,
-      "note": "사업자 측: 만 60세 이상이면 청약통장·주택 보유 여부와 무관하게 신청 가능, 소유권 취득 가능(보도). 노인복지주택 입소 요건·배우자 조건은 확인 필요."
+      "note": "사업자 측: 만 60세 이상이면 청약통장·주택 보유 여부와 무관하게 신청 가능, 소유권 취득 가능(보도). 노인복지주택 입소 요건·배우자 조건은 확인 중."
     },
     "deposit": {
       "guarantee": {
@@ -2924,11 +2924,11 @@ window.FACILITIES = [
         "days": null,
         "deductions": "",
         "deathOrHospital": "",
-        "penalty": "분양형이므로 보증금 반환 구조 대신 소유권·전매·임대 제한(노인복지법상 60세 이상에게만 양도·임대 가능 여부) 확인 필요"
+        "penalty": "분양형이므로 보증금 반환 구조 대신 소유권·전매·임대 제한(노인복지법상 60세 이상에게만 양도·임대 가능 여부) 확인 중"
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
@@ -2969,7 +2969,7 @@ window.FACILITIES = [
       "list": [
         "건강관리·응급대응·보호자 소통 중점(계획)",
         "필요 시 인근 병원 연계 진료(계획)",
-        "식음 서비스 - 현대그린푸드 업무협약 기반(계획)"
+        "식음 서비스, 현대그린푸드 업무협약 기반(계획)"
       ],
       "shuttle": null
     },
@@ -2978,7 +2978,7 @@ window.FACILITIES = [
     ],
     "scale": {
       "households": 892,
-      "floors": "지상 최고 15층, 16개동(지하 3층/8층 보도 엇갈림)",
+      "floors": "지상 최고 15층, 16개동(지하 3층/8층 자료마다 다름)",
       "builtYear": null,
       "note": "892세대는 여러 보도 일치. 지하층수는 '지하3층'(경기일보 등)과 '지하8층'(브라보마이라이프 등)로 엇갈림."
     },
@@ -3124,7 +3124,7 @@ window.FACILITIES = [
         "monthly": 0,
         "meal": 0,
         "includes": [],
-        "note": "임대보증금 10억1,000만원부터(2026 보도). 2인 기준 월 생활비(임대료+멤버십+관리비) 300만원대로 보도 - 항목별 금액 미확인."
+        "note": "임대보증금 10억1,000만원부터(2026 보도). 2인 기준 월 생활비(임대료+멤버십+관리비) 300만원대로 보도, 항목별 금액 미확인."
       },
       {
         "area": "전용 73㎡(192세대)",
@@ -3153,7 +3153,7 @@ window.FACILITIES = [
     "deposit": {
       "guarantee": {
         "status": "확인중",
-        "provider": "주택도시보증공사(HUG) - 보도상 가입",
+        "provider": "주택도시보증공사(HUG), 보도상 가입",
         "scope": "임대보증금 반환보증(보도, 공고문 대조 필요)"
       },
       "leaseRight": {
@@ -3176,7 +3176,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
@@ -3231,7 +3231,7 @@ window.FACILITIES = [
     ],
     "scale": {
       "households": 768,
-      "floors": "지하3~4층(보도 엇갈림)~지상 최고 49층, 2개동",
+      "floors": "지하3~4층(자료마다 다름)~지상 최고 49층, 2개동",
       "builtYear": null,
       "note": "전용 70㎡ 192·73㎡ 192·80㎡ 384세대."
     },
@@ -3282,15 +3282,15 @@ window.FACILITIES = [
       "nearby": [
         {
           "label": "광운대역",
-          "dist": "확인 필요"
+          "dist": "확인 중"
         },
         {
           "label": "석계역",
-          "dist": "확인 필요"
+          "dist": "확인 중"
         },
         {
           "label": "노원을지대학교병원",
-          "dist": "확인 필요"
+          "dist": "확인 중"
         }
       ],
       "note": "입지 유형 판단 근거: 서울 노원구 광운대역세권 복합개발"
@@ -3380,7 +3380,7 @@ window.FACILITIES = [
       "계획",
       "헬스케어 리츠",
       "LH 공공택지",
-      "이름 확인 필요"
+      "이름 확인 중"
     ],
     "prices": [
       {
@@ -3425,7 +3425,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
@@ -3468,7 +3468,7 @@ window.FACILITIES = [
       "households": 2898,
       "floors": "",
       "builtYear": null,
-      "note": "가구수 엇갈림: 2024 계획 시니어주택 2,550가구(+오피스텔 874) vs 2025-12 보도 노인복지주택 2,898가구(+오피스텔 1,150). 최신 수치 기재, 확인 필요."
+      "note": "가구수 엇갈림: 2024 계획 시니어주택 2,550가구(+오피스텔 874) vs 2025-12 보도 노인복지주택 2,898가구(+오피스텔 1,150). 최신 수치 기재, 확인 중."
     },
     "meal": {
       "mandatory": null,
@@ -3579,7 +3579,7 @@ window.FACILITIES = [
         "monthly": 0,
         "meal": 0,
         "includes": [],
-        "note": "블로그 등에 가격이 돌지만 신뢰 가능한 출처 미확인 - 기재하지 않음"
+        "note": "블로그 등에 가격이 돌지만 신뢰 가능한 출처 미확인, 기재하지 않음"
       }
     ],
     "eligibility": {
@@ -3615,7 +3615,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
@@ -3804,7 +3804,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
@@ -3937,7 +3937,7 @@ window.FACILITIES = [
     "name": "청주 아침햇살 실버빌리지",
     "region": "충북",
     "district": "청주시",
-    "address": "충청북도 청주시(상세 주소 확인 필요)",
+    "address": "충청북도 청주시",
     "geo": {
       "lat": 0,
       "lng": 0
@@ -3959,7 +3959,7 @@ window.FACILITIES = [
         "monthly": 0,
         "meal": 0,
         "includes": [],
-        "note": "헬스케어헤럴드 2025-08 기사: 보증금 3,000만~1억3,000만원(하한 기재), 월 생활비 식사·공과금 포함 100만원대. 정확한 월 금액 미확인."
+        "note": "헬스케어헤럴드 2025-08 기사: 보증금 3,000만~1억3,000만원, 월 생활비 식사·공과금 포함 100만원대. 정확한 월 금액 미확인."
       }
     ],
     "eligibility": {
@@ -3995,7 +3995,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
@@ -4020,7 +4020,7 @@ window.FACILITIES = [
       "mealsPerDay": null,
       "hospital": {
         "name": "청주성모병원",
-        "distance": "주변(거리 확인 필요)"
+        "distance": "주변(거리 확인 중)"
       },
       "nurse": "",
       "programs": [
@@ -4120,7 +4120,7 @@ window.FACILITIES = [
     "name": "흰돌실버타운",
     "region": "부산",
     "district": "수영구",
-    "address": "부산광역시 수영구 망미동 수영로680번길 일대(상세 주소 확인 필요)",
+    "address": "부산광역시 수영구 망미동 수영로680번길 일대",
     "geo": {
       "lat": 0,
       "lng": 0
@@ -4171,13 +4171,13 @@ window.FACILITIES = [
       },
       "refundTerms": {
         "days": null,
-        "deductions": "기사상 '퇴소 시 보증금 전액 반환' - 계약서 확인 필요",
+        "deductions": "기사상 '퇴소 시 보증금 전액 반환', 계약서 확인 중",
         "deathOrHospital": "",
         "penalty": ""
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
@@ -4291,7 +4291,7 @@ window.FACILITIES = [
     },
     "care": {
       "nursingHome": null,
-      "nursingHomeNote": "단지 내 '요양센터'가 있다고 보도 - 노인요양시설(요양원) 여부 확인 필요",
+      "nursingHomeNote": "단지 내 '요양센터'가 있다고 보도, 노인요양시설(요양원) 여부 확인 중",
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
@@ -4305,7 +4305,7 @@ window.FACILITIES = [
     "name": "라우어 라티브 (LHOUR 시니어타운)",
     "region": "부산",
     "district": "기장군",
-    "address": "부산광역시 기장군 오시리아관광단지 내(상세 주소 확인 필요)",
+    "address": "부산광역시 기장군 오시리아관광단지 내",
     "geo": {
       "lat": 0,
       "lng": 0
@@ -4338,7 +4338,7 @@ window.FACILITIES = [
       "independentLiving": null,
       "couple": null,
       "pet": null,
-      "note": "양로시설 시절 블로그: 부부 중 1인 만 60세 이상(오래된 정보). 노인복지주택 전환 후 기준 확인 필요."
+      "note": "양로시설 시절 블로그: 부부 중 1인 만 60세 이상(오래된 정보). 노인복지주택 전환 후 기준 확인 중."
     },
     "deposit": {
       "guarantee": {
@@ -4362,15 +4362,15 @@ window.FACILITIES = [
         "days": null,
         "deductions": "",
         "deathOrHospital": "",
-        "penalty": "최소 의무 거주기간 2년, 이전 퇴소 시 위약금 발생 가능(언론 보도, 원문 대조 필요)"
+        "penalty": "최소 의무 거주기간 2년, 이전 퇴소 시 위약금 발생 가능"
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
-      "developer": "㈜썬시티(라우어 시니어타운 시행으로 추정 - 확인 필요)",
+      "developer": "㈜썬시티(라우어 시니어타운 시행으로 추정, 확인 중)",
       "builder": "한화건설(현 한화 건설부문)",
       "builtYear": 2025,
       "operator": "확인중(롯데호텔 운영 컨설팅 574세대, ㈜썬시티 관리 408세대로 2022년 보도)",
@@ -4446,7 +4446,7 @@ window.FACILITIES = [
         "url": "https://view.asiae.co.kr/article/2022042008350070349"
       },
       {
-        "label": "이코노미스트 노인복지주택 관련 기사(2023-05) - VL르웨스트·VL라우어 임대형, 최소 의무거주 2년 언급(원문 대조 필요)",
+        "label": "이코노미스트 노인복지주택 관련 기사(2023-05), VL르웨스트·VL라우어 임대형, 최소 의무거주 2년 언급",
         "url": "https://economist.co.kr/article/view/ecn202305080064"
       },
       {
@@ -4470,7 +4470,7 @@ window.FACILITIES = [
         "url": "https://www.caredoc.kr/facility/vl%EB%9D%BC%EC%9A%B0%EC%96%B4%EC%98%A4%EC%8B%9C%EB%A6%AC%EC%95%84-SVT-07976ff9de"
       },
       {
-        "label": "COCONEWS 기장 라티브 라우어 계약·입주 정리(2025-08, 비공식)",
+        "label": "COCONEWS 기장 라티브 라우어 계약·입주 정리",
         "url": "https://coconews.co.kr/2025/08/16/%EA%B8%B0%EC%9E%A5-%EB%9D%BC%ED%8B%B0%EB%B8%8C-%EB%9D%BC%EC%9A%B0%EC%96%B4-%EC%8B%9C%EB%8B%88%EC%96%B4%ED%95%98%EC%9A%B0%EC%8A%A4-%EA%B3%84%EC%95%BD-%EB%B0%8F-%EC%9E%85%EC%A3%BC-%EC%B4%9D%EC%A0%95/"
       },
       {
@@ -4501,7 +4501,7 @@ window.FACILITIES = [
       "천연잔디 골프장(단지, 보도)"
     ],
     "medical": {
-      "inHouse": "라우어 한방병원, 종합 메디컬센터(라우어 르메디 센터) - 단지 내(2022년 보도)",
+      "inHouse": "라우어 한방병원, 종합 메디컬센터(라우어 르메디 센터), 단지 내(2022년 보도)",
       "nurse24": null,
       "generalHospital": {
         "name": "",
@@ -4532,7 +4532,7 @@ window.FACILITIES = [
       "nursingHome": null,
       "nursingHomeNote": "헬스케어 레지던스(라티브)의 시설 종류를 양로시설에서 노인복지주택으로 변경(2026-11 보도). 요양원 여부 미확인",
       "inHouseCare": true,
-      "inHouseCareNote": "건강 상태에 따른 1~2인실 케어 서비스 보도(2021~22). 노인복지주택 전환 후 유지 여부 확인 필요",
+      "inHouseCareNote": "건강 상태에 따른 1~2인실 케어 서비스 보도(2021~22). 노인복지주택 전환 후 유지 여부 확인 중",
       "nearby": []
     },
     "group": "main",
@@ -4567,7 +4567,7 @@ window.FACILITIES = [
         "monthly": 0,
         "meal": 0,
         "includes": [],
-        "note": "보증금·월 생활비 신뢰 가능한 최신 출처 미확인. 분양형 허가 시설로 보도(분양·임대 혼재 여부 확인 필요)."
+        "note": "보증금·월 생활비 신뢰 가능한 최신 출처 미확인. 분양형 허가 시설로 보도(분양·임대 혼재 여부 확인 중)."
       }
     ],
     "eligibility": {
@@ -4603,7 +4603,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도) - 시설 확인 전"
+        "공개 자료(언론 보도), 시설 확인 전"
       ]
     },
     "entities": {
@@ -4665,11 +4665,11 @@ window.FACILITIES = [
         "url": "https://www.jjan.kr/article/20250227580004"
       },
       {
-        "label": "코리아데일리 고창 관련 기사(2025-08) - 체험 입주 모집 언급",
+        "label": "코리아데일리 고창 관련 기사(2025-08), 체험 입주 모집 언급",
         "url": "https://www.koreadaily.com/article/20250805182911880"
       },
       {
-        "label": "헬스케어헤럴드 '전호재의 노인복지주택 이야기 23. 정원속궁전(분양형)' - 서울시니어스타워 지점·분양 관련 언급",
+        "label": "헬스케어헤럴드 '전호재의 노인복지주택 이야기 23. 정원속궁전(분양형)', 서울시니어스타워 지점·분양 관련 언급",
         "url": "https://www.healthcareherald.co.kr/news/articleView.html?idxno=54647"
       },
       {
@@ -4693,7 +4693,7 @@ window.FACILITIES = [
       "households": null,
       "floors": "",
       "builtYear": 2017,
-      "note": "부동산 정보 사이트에 539세대로 표기되나 공식 출처 아님 - 확인 필요"
+      "note": "부동산 정보 사이트에 539세대로 표기되나 공식 출처 아님, 확인 중"
     },
     "community": [
       "(웰파크시티 내) 골프장",
@@ -4732,7 +4732,7 @@ window.FACILITIES = [
     },
     "care": {
       "nursingHome": true,
-      "nursingHomeNote": "요양원과 병원을 단지 내 함께 갖춘 사례로 칼럼에 소개(고령자주택신문, 원문 확인 필요)",
+      "nursingHomeNote": "요양원과 병원을 단지 내 함께 갖춘 사례로 칼럼에 소개",
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []

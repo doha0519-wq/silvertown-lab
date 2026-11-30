@@ -14,7 +14,7 @@
         "<h1>🛡 " + esc(G.title) + "</h1><p>" + esc(G.intro) + "</p></div></div>" +
         '<div class="container section" style="padding-top:1rem;max-width:62rem">' +
         '<div class="box box--point" style="margin:1.5rem 0"><h2 style="font-size:var(--fs-lg);margin-bottom:.75rem">먼저 알아 두면 좋은 말</h2><ul class="check-list">' +
-          ["반환 보증", "전세권", "선순위 담보", "신탁·에스크로", "분양형", "임대형", "등기사항증명서"].map(function (w) { return "<li>" + A.term(w) + " — " + esc(SITE.glossary[w]) + "</li>"; }).join("") +
+          ["반환 보증", "전세권", "선순위 담보", "신탁·에스크로", "분양형", "임대형", "등기사항증명서"].map(function (w) { return "<li><b>" + esc(w) + "</b>: " + esc(SITE.glossary[w]) + "</li>"; }).join("") +
         "</ul></div>" +
         G.steps.map(function (s, i) {
           return '<section class="guide-step" aria-labelledby="gs' + i + '"><h2 id="gs' + i + '">' + (i + 1) + ". " + esc(s.title) + '</h2><ul class="check-list">' +
@@ -28,19 +28,18 @@
     if (pv) {
       var co = SITE.footer.company.join(" / ");
       var PRIVACY = [
-        ["1. 수집하는 개인정보 항목", "이름, 휴대폰 번호, 신청자 구분, 입주 예정자 나이대, 입주 형태, 연락 희망 시간, 신청 내용(희망 시설·일정·문의 내용). 자동 수집: 접속 페이지, 유입 경로, 기기 종류. 건강정보 등 민감정보는 수집하지 않습니다."],
-        ["2. 수집·이용 목적", "실버타운 상담, 방문·체험 입주·식사 체험 예약 안내, 부가 서비스 문의 응대. 마케팅 수신에 동의한 경우에 한해 새 소식 안내."],
-        ["3. 보유·이용 기간", SITE.privacyRetention + ". 기간이 지나면 지체 없이 파기합니다."],
+        ["1. 수집하는 개인정보 항목", "[상담 신청] 이름, 휴대폰 번호, 신청자 구분, 입주 예정자 나이대, 입주 형태, 연락 희망 시간, 신청 내용(희망 시설·일정·문의 내용). [회원가입] 이름, 휴대폰 번호, 입주 인원, 입주하실 분 연령, 현재 거주지, 희망 보증금, 가능한 월 생활비, 희망 지역. 자동 수집: 접속 페이지, 유입 경로, 기기 종류. 건강정보 등 민감정보는 수집하지 않습니다."],
+        ["2. 수집·이용 목적", "실버타운 상담, 방문·체험 입주·식사 체험 예약 안내, 부가 서비스 문의 응대, 회원 서비스(100문 100답·Q&A 도우미) 제공. 소식 수신에 동의한 경우에 한해 새 소식 안내."],
+        ["3. 보유·이용 기간", "상담 신청: " + SITE.privacyRetention + " / 회원 정보: 회원 탈퇴 요청 시까지. 기간이 지나면 지체 없이 파기합니다."],
         ["4. 제3자 제공", "이용자가 따로 동의한 경우에만 신청한 실버타운 및 제휴사(이사·법률·생활 지원)에 신청 폼에 적힌 목적·항목·기간 범위에서 제공합니다."],
-        ["5. 처리 위탁", "{{신청 데이터 저장: Google(구글 시트) 등 위탁 업체와 업무 내용 기재}}"],
-        ["6. 이용자의 권리", "언제든지 개인정보 열람·정정·삭제·처리 정지와 동의 철회를 요청할 수 있습니다. 전화 " + SITE.contact.phone + " 로 요청해 주세요."],
+        ["5. 처리 위탁", "신청·회원가입 정보의 저장과 알림 메일 발송을 위해 Google(구글 스프레드시트·Gmail)을 이용합니다."],
+        ["6. 이용자의 권리", "언제든지 개인정보 열람·정정·삭제·처리 정지와 동의 철회를 요청할 수 있습니다. 전화 " + SITE.contact.phone + "로 요청해 주세요."],
         ["7. 파기 절차와 방법", "보유 기간이 끝난 정보는 복구할 수 없는 방법으로 삭제합니다."],
-        ["8. 개인정보 보호책임자", co],
-        ["9. 시행일", "{{0000년 00월 00일}} (동의 문구 버전 " + SITE.consentVersion + ")"]
+        ["8. 개인정보 보호책임자", (co.indexOf("{{") < 0 ? co : SITE.brand.name + " 대표 " + (SITE.profile && SITE.profile.name || "")) + " · 문의 " + SITE.contact.phone],
+        ["9. 시행일", "이 방침은 홈페이지 게시일부터 시행합니다. (동의 문구 버전 " + SITE.consentVersion + ")"]
       ];
       pv.innerHTML = '<div class="page-head"><div class="container"><h1>개인정보처리방침</h1><p>' + esc(SITE.brand.name) + "은(는) 이용자의 개인정보를 소중히 다룹니다.</p></div></div>" +
-        '<div class="container section prose" style="max-width:62rem">' + PRIVACY.map(function (r) { return "<h2>" + esc(r[0]) + "</h2><p>" + esc(r[1]) + "</p>"; }).join("") +
-        '<p class="d-note">※ 위 내용은 기본 틀입니다. {{ }} 부분을 채우고 실제 운영 방식에 맞게 법률 검토 후 게시하세요.</p></div>';
+        '<div class="container section prose" style="max-width:62rem">' + PRIVACY.map(function (r) { return "<h2>" + esc(r[0]) + "</h2><p>" + esc(r[1]) + "</p>"; }).join("") + "</div>";
     }
   });
 })();
