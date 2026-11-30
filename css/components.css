@@ -24,7 +24,8 @@
 .chip:hover { border-color: var(--c-text); }
 .chip[aria-pressed="true"], .chip.is-on, input:checked + .chip { background: var(--c-point); border-color: var(--c-point); color: #fff; }
 input:focus-visible + .chip { outline: 3px solid var(--c-focus); outline-offset: 3px; }
-.chip-input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chips > span { position: relative; }
+.chip-input { position: absolute; left: 0; top: 0; opacity: 0; width: 1px; height: 1px; }
 .tag { display: inline-flex; align-items: center; padding: .125rem .625rem; border-radius: 999px; background: var(--c-point-soft); color: var(--c-point-dark); font-size: var(--fs-min); font-weight: 600; }
 .badge-sample { display: inline-flex; align-items: center; padding: .125rem .5rem; border-radius: 4px; background: #fff3cd; color: #5c4400; font-size: var(--fs-min); font-weight: 700; border: 1px solid #e0c36a; }
 
