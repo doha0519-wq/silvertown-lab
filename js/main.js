@@ -196,7 +196,7 @@
   var inFrame = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
   function telTargets(root) {
     if (!inFrame || !root || !root.querySelectorAll) return;
-    [].forEach.call(root.querySelectorAll('a[href^="tel:"]'), function (a) { a.setAttribute("target", "_top"); });
+    [].forEach.call(root.querySelectorAll('a[href^="tel:"]'), function (a) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); });
   }
 
   /* ---------- 회원 확인 (100문 100답·Q&A 도우미 이용 전 가입) ---------- */
