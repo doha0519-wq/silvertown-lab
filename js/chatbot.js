@@ -115,24 +115,27 @@
     }
 
     /* ---------- 화면 ---------- */
+    var P = SITE.profile || {};
     var wrap = document.createElement("div");
     wrap.className = "st-app st-chat-wrap";
     wrap.innerHTML =
       '<div class="chat-panel" id="st-chat" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>' +
-        '<div class="chat-head"><div><b id="chat-title">💬 ' + esc(C.title) + "</b><small>" + (C.endpoint ? "AI 상담 도우미" : "자료에서 찾아 답해 드려요") + "</small></div>" +
-        '<button type="button" class="close-btn" data-chat-close aria-label="도우미 닫기">닫기 ✕</button></div>' +
+        '<div class="chat-head chat-banner">' +
+          (P.photo ? '<img class="chat-banner-img" src="' + esc(P.photo) + '" alt="" width="56" height="56">' : '<span class="chat-banner-img" aria-hidden="true">📖</span>') +
+          '<div class="chat-banner-txt"><small>김대한의 실버타운연구소</small><b id="chat-title">실버타운 100문답 도우미</b><span>100문 100답 자료로 바로 답해 드려요</span></div>' +
+          '<button type="button" class="close-btn" data-chat-close aria-label="도우미 닫기">✕</button></div>' +
         '<div class="chat-log" aria-live="polite"></div>' +
         '<form class="chat-form"><label class="sr-only" for="chat-in">질문 입력</label>' +
-          '<textarea id="chat-in" class="input" rows="1" maxlength="500" placeholder="궁금한 것을 적어 주세요"></textarea>' +
+          '<textarea id="chat-in" class="input" rows="1" maxlength="500" placeholder="궁금한 점을 적어 주세요"></textarea>' +
           '<button type="submit" class="btn btn--fill">보내기</button></form>' +
-        '<p class="chat-foot">' + esc(C.disclaimer || "") + ' · 개인정보(이름·전화번호)는 여기 적지 마시고 <a href="apply.html">상담 신청</a>을 이용해 주세요.</p>' +
+        '<p class="chat-foot">참고용 안내이며 비용·조건은 바뀔 수 있어요. 이름·전화번호는 적지 마시고 <a href="apply.html">상담 신청</a>을 이용해 주세요.</p>' +
       "</div>";
     document.body.appendChild(wrap);
     var panel = wrap.querySelector(".chat-panel"), log = wrap.querySelector(".chat-log"), form = wrap.querySelector(".chat-form"), input = wrap.querySelector("#chat-in");
 
     // 고정 상담 바에 "질문하기" 버튼 추가
     var bar = document.querySelector(".float-bar");
-    var openBtn = bar && bar.querySelector(".float-btn--chat");
+    var openBtn = bar && (bar.querySelector(".float-btn--qna") || bar.querySelector(".float-btn--chat"));
     if (!openBtn) {
       openBtn = document.createElement("button");
       openBtn.type = "button"; openBtn.className = "float-btn float-btn--chat chat-solo";
@@ -157,7 +160,6 @@
     }
     var started = false;
     function open() {
-      if (!A.isMember()) { A.goJoin(location.pathname + location.search + "#chat"); return; } // Q&A 도우미는 회원 전용
       panel.hidden = false; openBtn.setAttribute("aria-expanded", "true");
       document.documentElement.classList.add("chat-open");
       if (!started) {
@@ -175,8 +177,19 @@
     form.addEventListener("submit", function (e) { e.preventDefault(); var q = input.value.trim(); if (q) { input.value = ""; ask(q); } });
 
     var busy = false;
+    var PENDING = "st_pending_q";
+    function pend(v) { try { v === undefined ? (v = sessionStorage.getItem(PENDING)) : v === null ? sessionStorage.removeItem(PENDING) : sessionStorage.setItem(PENDING, v); } catch (e) {} return v; }
     function ask(q) {
       if (busy) return;
+      // 도우미 창은 누구나 열 수 있고, 질문을 보내는 순간 회원인지 확인합니다.
+      if (!A.isMember()) {
+        pend(q);
+        add("user", "<p>" + esc(q) + "</p>");
+        add("bot", '<p><b>회원가입 후 답변을 바로 보실 수 있어요.</b><br>간단한 가입 페이지로 이동합니다. 가입하시면 적어 주신 질문의 답이 바로 나옵니다.</p>');
+        busy = true;
+        setTimeout(function () { A.goJoin(location.pathname + location.search + "#chat"); }, 1200);
+        return;
+      }
       busy = true;
       add("user", "<p>" + esc(q) + "</p>");
       var wait = add("bot", '<p class="chat-wait">답을 찾고 있어요…</p>');
@@ -192,8 +205,15 @@
         setTimeout(function () { wait.innerHTML = local.html + cta() + chips(local.related); done(); }, 250);
       }
     }
-    if (location.hash === "#chat" && A.isMember()) setTimeout(open, 300); // 가입 후 돌아오면 바로 열기
-    window.Chatbot = { open: open, ask: function (q) { if (!A.isMember()) { A.goJoin(location.pathname + location.search + "#chat"); return; } open(); ask(q); }, _search: searchKnowledge, _clean: cleanQ };
+    function fromHash() { // #chat 으로 들어오면 열고, 가입 전에 적어 둔 질문이 있으면 바로 답하기
+      if (location.hash !== "#chat") return;
+      open();
+      var q = A.isMember() && pend();
+      if (q) { pend(null); setTimeout(function () { ask(q); }, 200); }
+    }
+    setTimeout(fromHash, 300);
+    addEventListener("hashchange", fromHash);
+    window.Chatbot = { open: open, ask: function (q) { open(); ask(q); }, _search: searchKnowledge, _clean: cleanQ };
     document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-open-chat]"); if (b) { e.preventDefault(); b.dataset.q ? window.Chatbot.ask(b.dataset.q) : open(); } });
   });
 })();

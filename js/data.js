@@ -282,7 +282,7 @@ window.SITE = {
         { label: "부가 서비스", href: "index.html#services" } ] },
       { title: "회원", links: [
         { label: "회원가입", href: "join.html", bold: true },
-        { label: "AI 상담 도우미", href: "qna.html#chat" } ] },
+        { label: "100문답 도우미", href: "index.html#chat" } ] },
       { title: "회사", links: [
         { label: "개인정보처리방침", href: "privacy.html", strong: true },
         { label: "제휴 문의", href: "apply.html?type=service" } ] }

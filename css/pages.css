@@ -606,3 +606,23 @@ html.chat-open .float-bar { display: none; }
 }
 .footer-col a.is-strong { font-weight: 800; }
 @media (max-width: 767px) { .site-footer { padding-bottom: 11rem; } }
+
+/* ---------- 100문답 도우미: 배너형 창 (PC·휴대폰 동일) ---------- */
+.chat-panel { right: 1.25rem; bottom: 1.25rem; left: auto; top: auto; width: min(27rem, calc(100vw - 1.5rem)); height: min(40rem, calc(100vh - 2.5rem)); border-radius: 1.25rem; box-shadow: 0 16px 48px rgba(0,0,0,.28); animation: chatUp .22s ease-out; }
+@keyframes chatUp { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.chat-head.chat-banner { display: flex; align-items: center; gap: .75rem; padding: 1rem 1rem 1rem 1.125rem; background: linear-gradient(135deg, var(--c-point-dark), var(--c-point) 70%, #2f7a63); color: #fff; border: 0; }
+.chat-banner-img { flex: none; width: 3.5rem; height: 3.5rem; border-radius: 50%; object-fit: cover; object-position: top; background: #fff; border: 2px solid #f3d27a; display: grid; place-items: center; font-size: 1.5rem; }
+.chat-banner-txt { flex: 1; min-width: 0; display: grid; gap: .125rem; line-height: 1.3; }
+.chat-banner-txt small { font-size: .8125rem; color: #f3d27a; font-weight: 700; }
+.chat-banner-txt b { font-size: 1.1875rem; font-weight: 900; letter-spacing: -0.025em; color: #fff; }
+.chat-banner-txt span { font-size: .875rem; color: rgba(255,255,255,.88); }
+.chat-banner .close-btn { flex: none; align-self: flex-start; width: 2.5rem; height: 2.5rem; min-height: 0; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.18); color: #fff; font-size: 1.125rem; font-weight: 700; cursor: pointer; }
+.chat-banner .close-btn:hover { background: rgba(255,255,255,.3); }
+.chat-form .btn { white-space: nowrap; }
+@media (max-width: 767px) {
+  .chat-panel { inset: auto .5rem calc(.5rem + env(safe-area-inset-bottom)) .5rem; width: auto; height: min(82vh, calc(100vh - 1rem)); border-radius: 1.25rem; padding-bottom: 0; }
+  .chat-banner-img { width: 3rem; height: 3rem; }
+  .chat-banner-txt b { font-size: 1.0625rem; }
+  .chat-banner-txt span { font-size: .8125rem; }
+}
+.chat-foot { font-size: .8125rem; line-height: 1.5; padding: .5rem 1rem .75rem; }
