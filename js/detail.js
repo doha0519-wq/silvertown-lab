@@ -1,0 +1,267 @@
+/* =========================================================================
+   실버타운 상세 (detail.html?id=시설ID)
+   모든 내용은 js/facilities.js 데이터로 자동 생성됩니다.
+   ========================================================================= */
+(function () {
+  "use strict";
+  document.addEventListener("app:ready", function () {
+    var root = document.getElementById("detail-page"); if (!root) return;
+    var A = window.App, SITE = A.SITE, esc = A.esc, term = A.term, st = A.statusHtml;
+    var id = A.qs("id"), f = id ? A.getFacility(id) : null;
+    if (!f) {
+      root.innerHTML = '<div class="container section"><div class="empty"><h1 style="font-size:var(--fs-h2)">실버타운을 찾을 수 없습니다</h1>' +
+        "<p>주소가 바뀌었거나 정보가 내려갔을 수 있습니다.</p>" +
+        '<div class="btn-row" style="justify-content:center"><a class="btn btn--fill btn--lg" href="list.html">실버타운 목록 보기</a>' +
+        '<a class="btn btn--call btn--lg" href="' + A.telHref(SITE.contact.phone) + '">📞 ' + esc(SITE.contact.phone) + "</a></div></div></div>";
+      return;
+    }
+    document.title = f.name + " | " + SITE.brand.name;
+
+    var phone = f.phone || SITE.contact.phone;
+    var applyBase = "apply.html?id=" + encodeURIComponent(f.id) + "&type=";
+    var applyBtns = [
+      { type: "visit", label: "🏠 방문 상담 신청", show: true },
+      { type: "trial", label: "🛏 체험 입주 신청", show: !(f.trial && f.trial.available === false) },
+      { type: "meal", label: "🍚 식사 체험 신청", show: !(f.mealTrial && f.mealTrial.available === false) },
+      { type: "consult", label: "✍ 상담 신청", show: true }
+    ].filter(function (b) { return b.show; });
+    function applyHtml() {
+      return '<div class="apply4">' + applyBtns.map(function (b, i) {
+        return '<a class="btn ' + (i === applyBtns.length - 1 ? "btn--fill" : "") + '" href="' + applyBase + b.type + '">' + b.label + "</a>";
+      }).join("") + "</div>";
+    }
+    function yn(v, y, n) { return v == null ? st("확인중") : esc(v ? (y || "있음") : (n || "없음")); }
+    function val(v, suffix) { return v == null || v === "" || String(v).indexOf("{{") > -1 ? st("확인중") : esc(v) + (suffix || ""); }
+    function minNum(k) { return A.minOf(f, k); }
+
+    /* ---------- 사진 (실제 사진 + AI 생성 이미지) ---------- */
+    var pics = (f.images || []).map(function (i) { return { src: i.src, alt: i.alt, ai: false }; })
+      .concat((f.aiImages || []).map(function (i) { return { src: i.src, alt: i.alt, ai: true }; }));
+    if (!pics.length) pics = [{ src: "", alt: f.name + " 사진 준비 중", ai: false }];
+
+    /* ---------- 요약 인포그래픽 (데이터로 자동 생성, 이미지 저장 가능) ---------- */
+    function infographic() {
+      var W = 1080, H = 1350, sc = Hex.score(f);
+      function t(x, y, txt, size, weight, color, anchor) {
+        return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="' + (weight || 400) + '" fill="' + (color || "#111") + '"' + (anchor ? ' text-anchor="' + anchor + '"' : "") + ">" + esc(txt) + "</text>";
+      }
+      function cut(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+      function clean(s) { return s && String(s).indexOf("{{") < 0 ? s : ""; }
+      var m = f.meal || {}, med = f.medical || {}, g = med.generalHospital || {}, c = f.care || {}, tr = f.transport || {}, gr = f.green || {};
+      var keys = [
+        ["보증금", minNum("deposit") ? A.money(minNum("deposit")) + "~" : "문의"],
+        ["월 생활비", minNum("monthly") ? "월 " + minNum("monthly") + "만원~" : "문의"],
+        ["의무식", m.mandatory == null ? "확인 중" : m.mandatory === 0 ? "없음" : "월 " + m.mandatory + "식"],
+        ["규모", A.households(f) ? A.households(f) + "세대" : "확인 중"]
+      ];
+      var rows = [
+        ["🏥 입점 병원", clean(med.inHouse) || (med.inHouse === "" ? "없음" : "확인 중")],
+        ["🚑 종합병원", g.distance ? (clean(g.name) ? g.name + " · " : "") + g.distance : "확인 중"],
+        ["🛏 너싱홈·요양", c.nursingHome ? "단지 내 너싱홈" : c.inHouseCare ? "시설 내 요양 서비스" : (c.nearby || []).length ? "근처 요양시설 " + c.nearby.length + "곳" : (c.nursingHome === false ? "단지 내 없음" : "확인 중")],
+        ["🚌 교통", [tr.subway && tr.subway.walkMinutes != null ? "역 도보 " + tr.subway.walkMinutes + "분" : "", tr.shuttle && tr.shuttle.available ? "셔틀 운행" : ""].filter(Boolean).join(" · ") || "확인 중"],
+        ["🌳 녹지", [gr.garden ? "정원" : "", gr.trail ? "산책로" : "", clean(gr.parkNearby)].filter(Boolean).join(" · ") || "확인 중"],
+        ["🏊 커뮤니티", (f.community || []).slice(0, 5).join(" · ") || "확인 중"]
+      ];
+      var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '" font-family="Pretendard, \'Noto Sans KR\', \'Malgun Gothic\', sans-serif" role="img" aria-label="' + esc(f.name + " 요약 카드: " + Hex.summary(f)) + '">';
+      s += '<rect width="100%" height="100%" fill="#fff"/><rect width="100%" height="230" fill="#1d5c4a"/>';
+      s += '<rect x="60" y="52" rx="10" width="' + (f.type.length * 34 + 40) + '" height="56" fill="#fff"/>' + t(80, 92, f.type, 32, 800, "#1d5c4a");
+      if (f.locationType) s += '<rect x="' + (f.type.length * 34 + 116) + '" y="52" rx="10" width="' + (f.locationType.length * 34 + 40) + '" height="56" fill="none" stroke="#fff" stroke-width="3"/>' + t(f.type.length * 34 + 136, 92, f.locationType, 32, 700, "#fff");
+      s += t(60, 175, cut(f.name, 18), 56, 800, "#fff");
+      s += t(1020, 92, cut(f.region + " " + (f.district || ""), 12), 30, 500, "#e4efea", "end");
+      keys.forEach(function (k, i) {
+        var x = 60 + (i % 2) * 490, y = 270 + Math.floor(i / 2) * 130;
+        s += '<rect x="' + x + '" y="' + y + '" width="470" height="110" rx="16" fill="#f5f3ee"/>' + t(x + 28, y + 42, k[0], 28, 600, "#333") + t(x + 28, y + 90, k[1], 40, 800);
+      });
+      // 육각형 (작게)
+      var hex = Hex.svg([f], { compact: true }).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "").replace('<rect width="100%" height="100%" fill="#fff"/>', "");
+      s += '<g transform="translate(40,560) scale(1.15)">' + hex + "</g>";
+      rows.forEach(function (r, i) {
+        var y = 600 + i * 92;
+        s += t(560, y, r[0], 28, 700, "#1d5c4a") + t(560, y + 40, cut(r[1], 20), 28, 500);
+      });
+      s += '<line x1="60" x2="1020" y1="1190" y2="1190" stroke="#e2ddd3" stroke-width="2"/>';
+      s += t(60, 1245, SITE.brand.name + "  ·  상담 " + SITE.contact.phone, 32, 800, "#b4400b");
+      s += t(60, 1295, "확인일 " + (f.updatedAt || "") + " 기준 · 비용과 조건은 바뀔 수 있으니 계약 전 시설에 직접 확인하세요.", 22, 400, "#333");
+      if (f.sample) s += t(1020, 1245, "예시 데이터", 26, 800, "#5c4400", "end");
+      else if (f.verified === false) s += t(1020, 1245, "공개 자료 기준", 26, 700, "#333", "end");
+      return s + "</svg>";
+    }
+
+    /* ---------- 화면 ---------- */
+    var d = f.deposit || {}, en = f.entities || {}, el = f.eligibility || {}, m = f.meal || {}, med = f.medical || {}, care = f.care || {},
+      tr = f.transport || {}, gr = f.green || {}, sv = f.services || {}, scores = Hex.score(f);
+
+    var html = '<div class="page-head"><div class="container"><nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">처음</a> › <a href="list.html">실버타운 찾기</a> › ' + esc(f.name) + "</nav></div></div>" +
+      '<div class="container section" style="padding-top:2rem"><div class="detail-layout"><div>';
+
+    // 1. 요약
+    html += '<section class="d-summary" aria-labelledby="d-name">' +
+      '<div class="gallery" data-gallery><div class="gallery-frame">' + pics.map(function (p, i) {
+        return '<figure data-slide' + (i ? " hidden" : "") + ">" + A.img(p.src, 1200, 800, p.alt || f.name, i === 0) + (p.ai ? '<figcaption class="ai-badge">AI 생성 이미지 · 실제 모습과 다를 수 있습니다</figcaption>' : "") + "</figure>";
+      }).join("") + "</div>" +
+      (pics.length > 1 ? '<div class="gallery-ctrl"><button type="button" class="arrow-btn" data-gprev>← 이전</button><span class="carousel-count" data-gcount aria-live="polite">1 / ' + pics.length + '</span><button type="button" class="arrow-btn" data-gnext>다음 →</button></div>' : "") +
+      "</div>" +
+      '<p class="fcard-meta" style="margin-top:1.25rem"><span class="type-badge type-badge--' + esc(f.type) + '">' + esc(f.type) + "</span>" + term(f.type, "") +
+        (f.locationType ? '<span class="loc-badge">' + esc(f.locationType) + "</span>" : "") +
+        (f.category || []).map(function (c) { return '<span class="tag">' + esc(c) + "</span>"; }).join("") + (f.sample ? '<span class="badge-sample">예시 데이터</span>' : f.verified === false ? '<span class="badge-sample badge-unverified">공개 자료 기준 · 시설 확인 전</span>' : "") + "</p>" +
+      '<h1 id="d-name">' + esc(f.name) + "</h1>" +
+      "<p>" + esc(f.address || f.region) + "</p>" +
+      (f.summary ? '<p style="margin-top:.5rem;font-size:var(--fs-lg)">' + esc(f.summary) + "</p>" : "") +
+      '<dl class="d-keyprices"><div><dt>' + term("보증금") + "</dt><dd>" + A.priceFrom(f, "deposit") + "</dd></div>" +
+        "<div><dt>" + term("월 생활비") + "</dt><dd>" + A.priceFrom(f, "monthly") + "</dd></div>" +
+        "<div><dt>" + term("식비") + "</dt><dd>" + A.priceFrom(f, "meal") + "</dd></div></dl>" +
+      '<div class="btn-row"><a class="btn btn--call btn--lg" href="' + A.telHref(phone) + '">📞 ' + esc(phone) + " 전화 문의</a>" +
+      (f.homepage && f.homepage.url ? '<a class="btn btn--lg" href="' + esc(f.homepage.url) + '" target="_blank" rel="noopener">' + esc(f.homepage.label || "안내 홈페이지") + " ↗</a>" : "") + "</div>" +
+      "</section>";
+
+    // 2. 신청 버튼 (모바일에서 보이도록 본문에도)
+    html += '<section class="d-sec" aria-labelledby="d-apply"><h2 id="d-apply">이 실버타운 신청하기</h2>' + applyHtml() + "</section>";
+
+    // 3. 한눈에 보기: 육각형 + 인포그래픽
+    html += '<section class="d-sec" aria-labelledby="d-hex"><h2 id="d-hex">한눈에 보기</h2>' +
+      '<div class="hex-wrap"><div>' + Hex.svg([f], {}) + "</div>" +
+      '<ul class="hex-reasons">' + Hex.AXES.map(function (a) {
+        var x = scores[a.key];
+        return "<li><b>" + a.label + '</b><span class="sc' + (x.score == null ? " none" : "") + '">' + (x.score == null ? "정보 부족" : x.score + " / 5") + "</span><span>" + esc(x.reasons.join(" · ") || "-") + "</span></li>";
+      }).join("") + "</ul></div>" +
+      '<p class="hint" style="margin-top:1rem">시설 공개 자료로 자동 계산한 선택 참고용 지표입니다. 안전성·품질 평가가 아닙니다. <a href="list.html#hex-rules">점수 기준 보기</a></p>' +
+      '<h3>요약 카드 (가족에게 보내기)</h3><div class="infographic" id="info-card">' + infographic() + "</div>" +
+      '<div class="btn-row" style="margin-top:1rem"><button type="button" class="btn btn--fill" id="save-card">⬇ 요약 카드 이미지로 저장</button>' +
+      (navigator.share ? '<button type="button" class="btn" id="share-page">↗ 이 페이지 공유하기</button>' : "") + "</div>" +
+      "</section>";
+
+    // 4. 비용 상세
+    html += '<section class="d-sec" aria-labelledby="d-price"><h2 id="d-price">비용 상세</h2>' +
+      '<div class="table-wrap"><table class="table"><thead><tr><th scope="col">평형(전용면적)</th><th scope="col">' + term("보증금") + '</th><th scope="col">' + term("월 생활비") + '</th><th scope="col">' + term("식비") + '</th><th scope="col">포함 항목</th><th scope="col">참고</th></tr></thead><tbody>' +
+      (f.prices || []).map(function (p) {
+        return '<tr><th scope="row">' + esc(p.area) + "</th><td>" + A.money(p.deposit) + "</td><td>" + A.moneyMonthly(p.monthly) + "</td><td>" + A.moneyMonthly(p.meal) + "</td><td>" + esc((p.includes || []).join(", ")) + "</td><td>" + esc(p.note || "") + "</td></tr>";
+      }).join("") + "</tbody></table></div>" +
+      "<h3>식사</h3>" +
+      '<dl class="dl-grid"><dt>의무식</dt><dd>' + (m.mandatory == null ? st("확인중") : m.mandatory === 0 ? "없음 (원하는 만큼 이용)" : "월 " + m.mandatory + "식 " + (m.mandatoryUnit ? "" : "")) + "</dd>" +
+        "<dt>1식 가격</dt><dd>" + (m.perMeal ? m.perMeal.toLocaleString("ko-KR") + "원" : m.perMeal === 0 ? "생활비에 포함" : st("확인중")) + "</dd>" +
+        "<dt>객실 주방</dt><dd>" + yn(m.kitchenInUnit) + "</dd>" +
+        "<dt>식사 대체 환경</dt><dd>" + ((m.alternatives || []).length ? esc(m.alternatives.join(", ")) : st("확인중")) + "</dd></dl>" +
+      "</section>";
+
+    // 5. 입주 조건
+    html += '<section class="d-sec" aria-labelledby="d-elig"><h2 id="d-elig">입주 조건</h2><dl class="dl-grid">' +
+      "<dt>나이</dt><dd>" + (el.minAge ? "만 " + el.minAge + "세 이상" : st("확인중")) + "</dd>" +
+      "<dt>건강 상태</dt><dd>" + (el.independentLiving ? "혼자 일상생활이 가능하신 분" : st("확인중")) + "</dd>" +
+      "<dt>부부 입주</dt><dd>" + yn(el.couple, "가능", "불가") + "</dd>" +
+      "<dt>반려동물</dt><dd>" + yn(el.pet, "가능", "불가") + "</dd>" +
+      (el.note ? "<dt>참고</dt><dd>" + esc(el.note) + "</dd>" : "") + "</dl></section>";
+
+    // 6. 보증금 안전 정보
+    var rt = d.refundTerms || {};
+    html += '<section class="d-sec" id="deposit" aria-labelledby="d-dep"><h2 id="d-dep">🛡 보증금 안전 정보</h2>' +
+      '<p style="margin-bottom:1rem">이 사이트는 안전 여부를 판정하지 않습니다. 확인된 사실만 보여 드리고, 확인되지 않은 항목은 "확인 중"으로 표시합니다.</p>' +
+      '<dl class="dl-grid">' +
+      "<dt>" + term("분양형", "계약 유형") + "</dt><dd>" + '<span class="type-badge type-badge--' + esc(f.type) + '">' + esc(f.type) + "</span></dd>" +
+      "<dt>" + term("반환 보증") + "</dt><dd>" + st((d.guarantee || {}).status) + (val((d.guarantee || {}).provider) && (d.guarantee || {}).provider ? " " + esc(d.guarantee.provider) : "") + ((d.guarantee || {}).scope && d.guarantee.scope.indexOf("{{") < 0 ? " · " + esc(d.guarantee.scope) : "") + "</dd>" +
+      "<dt>" + term("전세권", "전세권·근저당 설정") + "</dt><dd>" + st((d.leaseRight || {}).status) + ((d.leaseRight || {}).rank && d.leaseRight.rank.indexOf("{{") < 0 ? " · " + esc(d.leaseRight.rank) : "") + "</dd>" +
+      "<dt>" + term("선순위 담보", "선순위 담보(대출)") + "</dt><dd>" + st((d.seniorLiens || {}).status) + ((d.seniorLiens || {}).note ? " · " + esc(d.seniorLiens.note) : "") + "</dd>" +
+      "<dt>" + term("신탁·에스크로") + "</dt><dd>" + st((d.trust || {}).status) + ((d.trust || {}).agency && d.trust.agency.indexOf("{{") < 0 ? " · " + esc(d.trust.agency) : "") + "</dd>" +
+      "<dt>반환 시기</dt><dd>" + (rt.days ? "퇴거 후 " + rt.days + "일 이내" : st("확인중")) + "</dd>" +
+      "<dt>공제 항목</dt><dd>" + val(rt.deductions) + "</dd>" +
+      "<dt>사망·입원 시 해지</dt><dd>" + val(rt.deathOrHospital) + "</dd>" +
+      "<dt>위약금</dt><dd>" + val(rt.penalty) + "</dd></dl>" +
+      '<p class="src">확인일 ' + esc(d.checkedAt || "-") + " · 출처: " + esc((d.sources || []).join(", ") || "확인 중") + "</p>" +
+      '<p class="d-note">아래 정보는 ' + esc(d.checkedAt || "-") + " 기준이며 변동될 수 있습니다. 계약 전 계약서·" + term("등기사항증명서") + "·보증서 원본을 반드시 직접 확인하세요.</p>" +
+      '<div class="btn-row" style="margin-top:1.25rem"><a class="btn btn--fill btn--lg" href="' + applyBase + 'deposit">이 시설 보증금 안전 상담 신청</a><a class="btn btn--lg" href="guide.html">보증금 안전 가이드</a></div>' +
+      "</section>";
+
+    // 7. 시행·시공·운영 주체
+    html += '<section class="d-sec" aria-labelledby="d-ent"><h2 id="d-ent">시행·시공·운영 주체</h2><dl class="dl-grid">' +
+      "<dt>시행사</dt><dd>" + val(en.developer) + "</dd>" +
+      "<dt>시공사</dt><dd>" + val(en.builder) + (en.builtYear ? " · " + en.builtYear + "년 준공" : "") + "</dd>" +
+      "<dt>운영사</dt><dd>" + val(en.operator) + (en.operatingSince ? " · " + en.operatingSince + "년부터 운영" : "") + (en.otherSites ? " · 다른 시설 " + en.otherSites + "곳" : "") + "</dd>" +
+      "<dt>" + term("노인복지주택", "설치 신고") + "</dt><dd>" + st((en.registered || {}).status) + ((en.registered || {}).authority ? " · 관할 " + esc(en.registered.authority) : "") + "</dd>" +
+      "<dt>재무 정보 공개</dt><dd>" + ((en.auditReport || {}).public ? "감사보고서 공개" + (en.auditReport.url ? ' · <a href="' + esc(en.auditReport.url) + '" target="_blank" rel="noopener">보기 ↗</a>' : "") : st("확인중")) + "</dd>" +
+      "<dt>행정처분·분쟁 이력</dt><dd>" + ((en.history || []).length ? '<ul class="care-list">' + en.history.map(function (h) {
+        return "<li>" + esc(h.text) + (h.url ? ' <a href="' + esc(h.url) + '" target="_blank" rel="noopener">출처 ↗</a>' : h.source ? " (" + esc(h.source) + ")" : "") + "</li>";
+      }).join("") + "</ul>" : "공개 자료상 확인된 내용 없음") + "</dd></dl>" +
+      '<p class="src">확인일 ' + esc(en.checkedAt || "-") + "</p></section>";
+
+    // 8. 의료·요양
+    html += '<section class="d-sec" aria-labelledby="d-care"><h2 id="d-care">의료·요양</h2><dl class="dl-grid">' +
+      "<dt>입점 병원·의원</dt><dd>" + (med.inHouse ? esc(med.inHouse) : med.inHouse === "" ? "없음" : st("확인중")) + "</dd>" +
+      "<dt>간호 인력</dt><dd>" + yn(med.nurse24, "간호사 24시간 상주", "24시간 상주 아님") + "</dd>" +
+      "<dt>가까운 종합병원</dt><dd>" + ((med.generalHospital || {}).distance ? val(med.generalHospital.name) + " · " + esc(med.generalHospital.distance) : st("확인중")) + "</dd>" +
+      "<dt>너싱홈(단지 내)</dt><dd>" + yn(care.nursingHome) + (care.nursingHomeNote ? " · " + esc(care.nursingHomeNote) : "") + "</dd>" +
+      "<dt>시설 내 요양 서비스</dt><dd>" + yn(care.inHouseCare, "가능", "없음") + (care.inHouseCareNote ? " · " + esc(care.inHouseCareNote) : "") + "</dd>" +
+      "<dt>근처 요양시설</dt><dd>" + ((care.nearby || []).length ? '<ul class="care-list">' + care.nearby.map(function (n) {
+        return "<li><b>" + val(n.name) + "</b> (" + esc(n.type) + ") · " + esc(n.distance || "") + (n.source ? ' <a href="' + esc(n.source) + '" target="_blank" rel="noopener">출처 ↗</a>' : "") + "</li>";
+      }).join("") + "</ul>" : st("확인중")) + "</dd></dl>" +
+      '<p class="d-note">건강이 나빠지면 어디로 옮기게 되는지(너싱홈 우선 입소, 요양병원 연계 등)는 상담 때 꼭 확인해 보세요.</p></section>';
+
+    // 9. 시설·서비스
+    html += '<section class="d-sec" aria-labelledby="d-svc"><h2 id="d-svc">시설·서비스</h2><dl class="dl-grid">' +
+      "<dt>규모</dt><dd>" + (A.households(f) ? A.households(f) + "세대" : st("확인중")) + (f.scale && f.scale.floors ? " · " + esc(f.scale.floors) : "") + "</dd>" +
+      "<dt>제공 서비스</dt><dd>" + ((sv.list || []).length ? esc(sv.list.join(", ")) : st("확인중")) + "</dd>" +
+      "<dt>커뮤니티 시설</dt><dd>" + ((f.community || []).length ? esc(f.community.join(", ")) : st("확인중")) + "</dd>" +
+      "<dt>프로그램</dt><dd>" + ((sv.programs || []).length ? esc(sv.programs.join(", ")) : st("확인중")) + "</dd>" +
+      "<dt>녹지</dt><dd>" + [gr.garden ? "정원" : "", gr.trail ? "산책로" : "", gr.farm ? "텃밭" : "", gr.parkNearby ? "인접: " + gr.parkNearby : ""].filter(Boolean).map(esc).join(", ") + (gr.note ? " (" + esc(gr.note) + ")" : "") + "</dd></dl></section>";
+
+    // 10. 위치·교통
+    var sw = tr.subway || {}, sh = tr.shuttle || {};
+    var mapQ = encodeURIComponent((f.address || "").replace(/\{\{.*?\}\}/g, "").trim() || f.name);
+    html += '<section class="d-sec" aria-labelledby="d-loc"><h2 id="d-loc">위치·교통</h2><dl class="dl-grid">' +
+      "<dt>주소</dt><dd>" + esc(f.address || "") + "</dd>" +
+      "<dt>가까운 역</dt><dd>" + (sw.walkMinutes != null ? val(sw.name) + " · 도보 " + sw.walkMinutes + "분" : st("확인중")) + "</dd>" +
+      "<dt>셔틀버스</dt><dd>" + yn(sh.available, "운행" + (sh.route ? " · " + sh.route : "") + (sh.freq ? " · " + sh.freq : ""), "없음") + "</dd>" +
+      "<dt>버스 정류장</dt><dd>" + yn(tr.busStop, "가까움", "멀음") + "</dd>" +
+      (((f.location || {}).nearby || []).length ? "<dt>주변</dt><dd>" + f.location.nearby.map(function (n) { return esc(n.label + " " + n.dist); }).join(", ") + "</dd>" : "") +
+      "</dl>" +
+      '<div class="btn-row" style="margin-top:1rem"><a class="btn" href="https://map.naver.com/p/search/' + mapQ + '" target="_blank" rel="noopener">네이버 지도에서 보기 ↗</a>' +
+      '<a class="btn" href="https://map.kakao.com/?q=' + mapQ + '" target="_blank" rel="noopener">카카오맵에서 보기 ↗</a></div></section>';
+
+    // 11. 체험 안내
+    var tl = f.trial || {}, mt = f.mealTrial || {};
+    html += '<section class="d-sec" aria-labelledby="d-trial"><h2 id="d-trial">체험 안내</h2><dl class="dl-grid">' +
+      "<dt>체험 입주</dt><dd>" + (tl.available == null ? "운영 여부 확인 중 (상담 시 안내)" : tl.available ? "가능 · " + esc((tl.options || []).join(" / ")) + (tl.price ? " · " + esc(tl.price) : "") : "현재 운영하지 않음") + "</dd>" +
+      "<dt>식사 체험</dt><dd>" + (mt.available == null ? "운영 여부 확인 중 (상담 시 안내)" : mt.available ? "가능 · " + [mt.lunch ? "점심" : "", mt.dinner ? "저녁" : ""].filter(Boolean).join("·") + (mt.days ? " · " + esc(mt.days) : "") + (mt.price ? " · " + esc(mt.price) : "") : "현재 운영하지 않음") + "</dd></dl></section>";
+
+    // 12. 후기
+    if ((f.reviews || []).length) {
+      html += '<section class="d-sec" aria-labelledby="d-rev"><h2 id="d-rev">입주 후기</h2><div class="card-grid" style="grid-template-columns:repeat(auto-fill,minmax(18rem,1fr))">' +
+        f.reviews.map(function (r) { return '<blockquote class="review" style="margin:0"><p>"' + esc(r.text) + '"</p><span>' + esc(r.author) + (r.date ? " · " + esc(r.date) : "") + "</span></blockquote>"; }).join("") + "</div></section>";
+    }
+
+    // 13. 하단 CTA
+    html += '<section class="d-sec"><div class="box box--point"><h2 style="font-size:var(--fs-h3);margin-bottom:1rem">이 실버타운이 우리 부모님께 맞는지 상담받아 보세요</h2>' + applyHtml() +
+      '<p style="margin-top:1rem">전화가 편하시면 <a href="' + A.telHref(SITE.contact.phone) + '"><b>' + esc(SITE.contact.phone) + "</b></a></p></div>" +
+      (f.sources && f.sources.length ? '<p class="src" style="margin-top:1rem">자료 출처: ' + f.sources.map(function (s) { return s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + "</a>" : esc(s.label); }).join(", ") + "</p>" : "") +
+      '<p class="src">정보 확인일 ' + esc(f.updatedAt || "-") + "</p></section>";
+
+    html += "</div>" + // 본문 끝
+      '<aside class="detail-aside" aria-label="신청하기"><h2>' + esc(f.name) + '</h2><p class="hint">원하시는 신청을 누르세요</p>' + applyHtml() +
+      '<a class="btn btn--call" href="' + A.telHref(SITE.contact.phone) + '">📞 ' + esc(SITE.contact.phone) + "</a></aside>" +
+      "</div></div>";
+
+    // 모바일 신청 시트
+    html += '<div class="modal" id="apply-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title"><div class="modal-panel"><div class="modal-head"><h2 id="sheet-title">무엇을 신청할까요?</h2><button type="button" class="close-btn" data-close>닫기 ✕</button></div>' + applyHtml() + "</div></div>";
+
+    root.innerHTML = html;
+
+    // 갤러리 (수동 넘김)
+    var slides = root.querySelectorAll("[data-slide]"), cur = 0, gcount = root.querySelector("[data-gcount]");
+    function go(n) { slides[cur].hidden = true; cur = (n + slides.length) % slides.length; slides[cur].hidden = false; if (gcount) gcount.textContent = (cur + 1) + " / " + slides.length; }
+    var gp = root.querySelector("[data-gprev]"), gn = root.querySelector("[data-gnext]");
+    if (gp) gp.addEventListener("click", function () { go(cur - 1); });
+    if (gn) gn.addEventListener("click", function () { go(cur + 1); });
+
+    // 요약 카드 저장 / 공유
+    root.querySelector("#save-card").addEventListener("click", function () { Hex.downloadPng(infographic(), f.name.replace(/[\\/:*?"<>|)( ]/g, "") + "_요약카드.png", 1080, 1350); });
+    var sp = root.querySelector("#share-page");
+    if (sp) sp.addEventListener("click", function () { navigator.share({ title: f.name, text: f.summary || f.name, url: location.href }).catch(function () {}); });
+
+    // 모바일 하단 바의 "상담 신청" → 신청 시트 열기
+    var sheet = root.querySelector("#apply-sheet"), last = null;
+    function openSheet(e) { if (innerWidth > 767) return; e.preventDefault(); last = document.activeElement; sheet.hidden = false; sheet.querySelector("[data-close]").focus(); }
+    function closeSheet() { sheet.hidden = true; if (last) last.focus(); }
+    var fa = document.querySelector(".float-btn--apply");
+    if (fa) { fa.innerHTML = '<span aria-hidden="true">✍</span> 신청하기'; fa.addEventListener("click", openSheet); }
+    sheet.addEventListener("click", function (e) { if (e.target === sheet || e.target.closest("[data-close]")) closeSheet(); });
+    sheet.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+  });
+})();
