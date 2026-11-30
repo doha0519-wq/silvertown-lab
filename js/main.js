@@ -317,7 +317,7 @@
       '<div class="footer-cols">' +
         F.columns.map(function (c) {
           return '<div class="footer-col"><h3>' + esc(c.title) + "</h3><ul>" + c.links.map(function (l) {
-            return '<li><a href="' + esc(l.href) + '"' + (l.bold ? ' style="font-weight:700"' : "") + ">" + esc(l.label) + "</a></li>";
+            return '<li><a href="' + esc(l.href) + '"' + (l.bold ? ' class="is-key"' : l.strong ? ' class="is-strong"' : "") + ">" + esc(l.label) + "</a></li>";
           }).join("") + "</ul></div>";
         }).join("") +
         '<div class="footer-call"><strong>상담 전화</strong><a class="num" href="' + telHref(SITE.contact.phone) + '">' + esc(SITE.contact.phone) + "</a>" +
