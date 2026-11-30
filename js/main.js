@@ -35,6 +35,7 @@
   }
   function fixLinks(root) {
     if (!root || !root.querySelectorAll) return;
+    telTargets(root);
     [].forEach.call(root.querySelectorAll("a[href], form[action]"), function (el) {
       var at = el.tagName === "FORM" ? "action" : "href", v = el.getAttribute(at), r = route(v);
       if (r !== v) el.setAttribute(at, r);
@@ -189,39 +190,14 @@
       }), true);
     }
   })();
-  /* ---------- 전화 연결 보조 ----------
-     미리보기(claude.ai 등) 처럼 다른 페이지 안(iframe)에서 열리면 휴대폰이 tel: 링크를 막는 경우가 많아,
-     전화 버튼을 누르면 번호를 크게 보여 주고 [번호 복사] 버튼을 함께 띄웁니다.
-     실제 홈페이지(아임웹·자체 도메인)에서는 이 상자가 나오지 않고 바로 전화가 연결됩니다. */
+  /* ---------- 전화 연결 ----------
+     미리보기(claude.ai 등)처럼 다른 페이지 안(iframe)에서 열리면 전화 링크를 바깥 창에서 열어
+     휴대폰 전화 앱이 바로 뜨도록 합니다. 실제 홈페이지에서는 원래대로 바로 연결됩니다. */
   var inFrame = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
-    if (!a || !inFrame) return;
-    var num = a.getAttribute("href").replace("tel:", "");
-    var pretty = num.length === 8 ? num.slice(0, 4) + "-" + num.slice(4) : num.length === 11 ? num.slice(0, 3) + "-" + num.slice(3, 7) + "-" + num.slice(7) : num;
-    var old = document.getElementById("call-sheet"); if (old) old.remove();
-    var w = document.createElement("div");
-    w.className = "st-app"; w.id = "call-sheet";
-    w.innerHTML = '<div class="modal call-sheet" role="dialog" aria-modal="true" aria-labelledby="cs-title"><div class="modal-panel">' +
-      '<div class="modal-head"><h2 id="cs-title">📞 전화 상담</h2><button type="button" class="close-btn" data-cs-close>닫기 ✕</button></div>' +
-      '<p>전화가 바로 연결되지 않으면 아래 번호로 직접 걸어 주세요.</p>' +
-      '<p class="cs-num" id="cs-num">' + esc(pretty) + "</p>" +
-      '<div class="btn-row"><a class="btn btn--call btn--lg" href="tel:' + esc(num) + '">📞 전화 걸기</a>' +
-      '<button type="button" class="btn btn--lg" data-cs-copy>번호 복사</button></div>' +
-      '<p class="hint" data-cs-msg aria-live="polite"></p></div></div>';
-    document.body.appendChild(w);
-    w.querySelector("[data-cs-close]").focus();
-    w.addEventListener("click", function (ev) {
-      if (ev.target.closest("[data-cs-close]") || ev.target.classList.contains("modal")) w.remove();
-      if (ev.target.closest("[data-cs-copy]")) {
-        var msg = w.querySelector("[data-cs-msg]");
-        var ok = function () { msg.textContent = "번호를 복사했습니다. 전화 앱에 붙여넣어 걸어 주세요."; };
-        var fail = function () { var r = document.createRange(); r.selectNodeContents(w.querySelector("#cs-num")); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); msg.textContent = "번호를 길게 눌러 복사해 주세요."; };
-        try { navigator.clipboard.writeText(pretty).then(ok, fail); } catch (err) { fail(); }
-      }
-    });
-    w.addEventListener("keydown", function (ev) { if (ev.key === "Escape") w.remove(); });
-  });
+  function telTargets(root) {
+    if (!inFrame || !root || !root.querySelectorAll) return;
+    [].forEach.call(root.querySelectorAll('a[href^="tel:"]'), function (a) { a.setAttribute("target", "_top"); });
+  }
 
   /* ---------- 회원 확인 (100문 100답·Q&A 도우미 이용 전 가입) ---------- */
   var memMem = null;
