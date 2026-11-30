@@ -648,6 +648,58 @@
       ms.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) { fixLinks(n); if (n.matches && n.matches("a[href]")) fixLinks(n.parentNode); } }); });
     }).observe(document.body, { childList: true, subtree: true });
     initReveal();
+    initMotion();
+  }
+
+  /* ---------- 모션 효과 (스크롤 등장·헤더·히어로·버튼 물결) ----------
+     '동작 줄이기'를 켠 기기에서는 모두 꺼집니다. 효과를 끄려면 SITE.motion = false */
+  function initMotion() {
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || SITE.motion === false || !("IntersectionObserver" in window)) return;
+    var root = document.documentElement;
+    root.classList.add("fx-on");
+    var SEL = [".section-head", ".section-title", ".fcard", ".ftile", ".qf-tile", ".qf-btn", ".apply-tile", ".rcard", ".short-card", ".shorts-banner",
+      ".svc-grid > *", ".profile-photo", ".profile-text", ".box", ".qna-item", ".footer-col", ".footer-call", ".finder", ".d-hero", ".d-keyprices > div",
+      ".d-section", ".guide-step", ".join-card", ".card-grid > *", ".notice"].join(",");
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("fx-in"); io.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+    function scan(scope) {
+      var els = (scope || document).querySelectorAll(SEL);
+      [].forEach.call(els, function (el) {
+        if (el.classList.contains("fx") || el.closest(".chat-panel, .m-menu, .modal, .float-bar")) return;
+        var sib = el.parentNode ? [].filter.call(el.parentNode.children, function (c) { return c.classList.contains("fx") && !c.classList.contains("fx-in"); }).length : 0;
+        el.style.setProperty("--fx-i", Math.min(sib, 6));
+        el.classList.add("fx");
+        io.observe(el);
+      });
+    }
+    scan();
+    var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { scan(); }, 60); }).observe(document.body, { childList: true, subtree: true });
+
+    // 헤더: 스크롤하면 반투명 + 그림자
+    var head = document.querySelector(".site-header");
+    var heroImg = document.querySelector(".hero-bg img"), ticking = false;
+    function onScroll() {
+      ticking = false;
+      var y = scrollY;
+      if (head) head.classList.toggle("is-scrolled", y > 8);
+      if (heroImg && y < innerHeight * 1.2) heroImg.style.transform = "translate3d(0," + (y * 0.22).toFixed(1) + "px,0) scale(1.06)";
+    }
+    addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+
+    // 버튼 누를 때 물결
+    document.addEventListener("pointerdown", function (e) {
+      var b = e.target.closest && e.target.closest(".btn, .float-btn, .qf-tile, .apply-tile, .chat-chips .chip, .gnb-link, .m-link, .footer-col a");
+      if (!b) return;
+      var r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
+      var s = document.createElement("span");
+      s.className = "fx-ripple";
+      s.style.cssText = "width:" + d + "px;height:" + d + "px;left:" + (e.clientX - r.left - d / 2) + "px;top:" + (e.clientY - r.top - d / 2) + "px";
+      b.appendChild(s);
+      setTimeout(function () { s.remove(); }, 650);
+    }, { passive: true });
   }
 
   window.App = {
