@@ -293,6 +293,7 @@
     bar.className = "float-bar";
     bar.innerHTML =
       '<button type="button" class="to-top" aria-label="맨 위로">TOP</button>' +
+      '<a class="float-btn float-btn--core" href="qna.html" aria-label="실버타운 핵심질문 100문답 바로가기"><span class="fab-e" aria-hidden="true">📖</span><span class="fab-t">핵심 100문답</span></a>' +
       '<a class="float-btn float-btn--call" href="' + telHref(phone) + '" aria-label="전화 상담 ' + esc(phone) + '"><span class="fab-e" aria-hidden="true">📞</span><span class="fab-t">전화 상담</span></a>' +
       '<button type="button" class="float-btn float-btn--qna" aria-controls="st-chat" aria-expanded="false"><span class="fab-e" aria-hidden="true">💬</span><span class="fab-t">Q&amp;A</span></button>' +
       '<a class="float-btn float-btn--apply" href="apply.html"><span class="fab-e" aria-hidden="true">✍️</span><span class="fab-t">상담 신청</span></a>';

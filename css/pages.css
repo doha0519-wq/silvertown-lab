@@ -762,3 +762,15 @@ html.yt-open .float-bar { display: none; }
   .short-thumb .sp-yt { width: 3.25rem; height: 2.3rem; }
   .sl-btn { min-height: 3.5rem; font-size: 1rem; padding: .5rem 1rem; gap: .625rem; }
 }
+
+/* ---------- 오른쪽 상담 버튼 맨 위: 핵심 100문답 ---------- */
+.float-bar .float-btn--core { background: linear-gradient(135deg, #f3d27a, #c8a24a); color: #1f1a0e; border: 0; }
+.float-bar .float-btn--core::before { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); pointer-events: none; }
+.fx-on .float-bar .float-btn--core::before { animation: fxSweep 5s ease-in-out 2.5s infinite; }
+.fx-on .float-bar .float-btn:nth-child(5) { animation-delay: 1.26s; }
+@media (max-width: 767px) {
+  .float-bar .float-btn, .float-bar.has-chat .float-btn { min-width: 8.25rem; }
+  .float-bar .float-btn--core { font-size: .875rem; }
+  .compare-bar { right: 9.25rem; }
+}
+@media (min-width: 768px) { .float-bar .float-btn, .float-bar.has-chat .float-btn { min-width: 12.75rem; } }
