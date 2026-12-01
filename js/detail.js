@@ -17,7 +17,7 @@
     }
     if (!document.body.getAttribute("data-fid")) document.title = f.name + " 실버타운 | 보증금·월 생활비·입주 조건 - " + SITE.brand.name; // 정적 페이지는 검색용 제목 유지
 
-    var phone = f.phone || SITE.contact.phone;
+    var phone = SITE.contact.phone; // 문의 전화는 항상 대표번호 (시설 자체 번호는 쓰지 않음)
     var applyBase = "apply.html?id=" + encodeURIComponent(f.id) + "&type=";
     var applyBtns = [
       { type: "visit", label: "🏠 방문 상담 신청", show: true },
