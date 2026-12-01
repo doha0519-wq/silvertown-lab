@@ -156,11 +156,11 @@ window.SITE = {
 
   /* 메인: 배너 + 카드 묶음 (입지 유형 또는 지역별로 반복. filter에 locationType / regionGroup / category 사용) */
   sections: [
-    { kv: { img: "images/ai-kv-urban.jpg", theme: "dark", title: "도심형 실버타운", desc: "지하철·대학병원이 가깝고 가족과 자주 만날 수 있어요.", note: "AI 생성 이미지" },
+    { kv: { img: "images/ai-kv-urban.jpg", theme: "dark", title: "도심형 실버타운", desc: "지하철·대학병원이 가깝고 가족과 자주 만날 수 있어요." },
       filter: { locationType: "도심형" }, more: { label: "도심형 모두 보기", href: "list.html?loc=도심형" } },
-    { kv: { img: "images/ai-kv-suburb.jpg", theme: "dark", title: "도심근교형 실버타운", desc: "도시와 가까우면서 넓은 정원과 산책로가 있어요.", note: "AI 생성 이미지" },
+    { kv: { img: "images/ai-kv-suburb.jpg", theme: "dark", title: "도심근교형 실버타운", desc: "도시와 가까우면서 넓은 정원과 산책로가 있어요." },
       filter: { locationType: "도심근교형" }, more: { label: "도심근교형 모두 보기", href: "list.html?loc=도심근교형" } },
-    { kv: { img: "images/ai-kv-rural.jpg", theme: "dark", title: "공기 좋은\n전원형 실버타운", desc: "수도권 가까운 숲·호수 곁에서 여유로운 노후를 보내세요.", note: "AI 생성 이미지" },
+    { kv: { img: "images/ai-kv-rural.jpg", theme: "dark", title: "공기 좋은\n전원형 실버타운", desc: "수도권 가까운 숲·호수 곁에서 여유로운 노후를 보내세요." },
       filter: { locationType: "전원형" }, more: { label: "전원형 모두 보기", href: "list.html?loc=전원형" } }
   ],
 
@@ -268,8 +268,7 @@ window.SITE = {
 
   notice: [
     "* 이 사이트의 실버타운 정보는 각 시설 제공 자료와 공개 자료를 바탕으로 정리했으며, 시설별로 표시된 확인일 기준입니다. 비용·조건은 바뀔 수 있으니 계약 전 반드시 시설에 직접 확인하세요.",
-    "* 이 사이트는 실버타운의 안전성을 판정하거나 보증하지 않습니다. 보증금 관련 항목은 확인된 사실만 표시하며, 확인되지 않은 항목은 '확인 중'으로 표시합니다.",
-    "* 메인 화면의 사진(배너·후기 이미지)은 이해를 돕기 위한 AI 생성 이미지이며, 실제 시설이나 실제 입주자가 아닙니다."
+    "* 이 사이트는 실버타운의 안전성을 판정하거나 보증하지 않습니다. 보증금 관련 항목은 확인된 사실만 표시하며, 확인되지 않은 항목은 '확인 중'으로 표시합니다."
   ],
 
   footer: {

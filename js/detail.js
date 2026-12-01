@@ -103,7 +103,7 @@
     // 1. 요약
     html += '<section class="d-summary" aria-labelledby="d-name">' +
       '<div class="gallery" data-gallery><div class="gallery-frame">' + pics.map(function (p, i) {
-        return '<figure data-slide' + (i ? " hidden" : "") + ">" + A.img(p.src, 1200, 800, p.alt || f.name, i === 0) + (p.ai ? '<figcaption class="ai-badge">AI 생성 이미지 · 실제 모습과 다를 수 있습니다</figcaption>' : "") + "</figure>";
+        return '<figure data-slide' + (i ? " hidden" : "") + ">" + A.img(p.src, 1200, 800, p.alt || f.name, i === 0) + "" + "</figure>";
       }).join("") + "</div>" +
       (pics.length > 1 ? '<div class="gallery-ctrl"><button type="button" class="arrow-btn" data-gprev>← 이전</button><span class="carousel-count" data-gcount aria-live="polite">1 / ' + pics.length + '</span><button type="button" class="arrow-btn" data-gnext>다음 →</button></div>' : "") +
       "</div>" +
