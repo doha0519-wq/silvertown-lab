@@ -31,10 +31,10 @@ function sendLead(payload) {
       { v: "trial",   label: "체험 입주 신청", desc: "며칠 살아 보고 싶어요" },
       { v: "meal",    label: "식사 체험 신청", desc: "점심·저녁을 먼저 먹어 보고 싶어요" },
       { v: "deposit", label: "보증금 안전 상담", desc: "계약 전 보증금이 걱정돼요" },
-      { v: "service", label: "부가 서비스 문의", desc: "이사·상속증여·생활 지원" }
+      { v: "service", label: "부가 서비스 문의", desc: "이사·상속증여·일일 기사·차량 대여" }
     ];
     var NEED_FAC = ["visit", "trial", "meal", "deposit"];
-    var SERVICE_MAP = { move: "이사", legal: "상속·증여 상담 연계", life: "입주 후 생활 지원" };
+    var SERVICE_MAP = { move: "이사", legal: "상속·증여 상담 연계", life: "생활 지원 서비스(일일 기사·차량 대여)" };
 
     // 주소창 값으로 미리 선택
     var p = new URLSearchParams(location.search);
@@ -118,7 +118,7 @@ function sendLead(payload) {
             input("d_q", "궁금한 점", "textarea", false, ' rows="4" placeholder="예: 보증보험 가입 여부, 반환 조건이 궁금해요"') +
           "</div>" +
           '<div class="type-block" data-for="service"><h3>부가 서비스</h3>' +
-            chips("s_kind", ["이사", "상속·증여 상담 연계", "입주 후 생활 지원"], "checkbox", pre.service, "필요한 서비스", true) +
+            chips("s_kind", ["이사", "상속·증여 상담 연계", "생활 지원 서비스(일일 기사·차량 대여)"], "checkbox", pre.service, "필요한 서비스", true) +
             input("s_body", "내용", "textarea", false, ' rows="4"') +
           "</div>" +
         "</section>" +

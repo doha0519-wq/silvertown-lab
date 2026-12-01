@@ -655,8 +655,14 @@
       '<h2 class="section-title" id="svc-title">입주 준비부터 입주 후까지</h2>' +
       '<p class="section-desc">실버타운을 정한 뒤에도 할 일이 많습니다. 필요한 서비스를 함께 연결해 드립니다.</p>' +
       '<div class="svc-grid">' + SITE.services.map(function (s) {
-        return '<div class="box svc"><span class="ico" aria-hidden="true">' + s.icon + "</span><h3>" + esc(s.title) + "</h3><p>" + esc(s.desc) + "</p>" +
-          '<a class="btn btn--fill" href="apply.html?type=service&service=' + s.key + '">' + esc(s.title) + " 문의하기</a></div>";
+        return '<div class="box svc svc--' + esc(s.color || "green") + '">' +
+          '<div class="svc-top">' +
+            (s.img ? '<div class="svc-art svc-art--' + esc(s.fx || "float") + '" aria-hidden="true"><img src="' + esc(s.img) + '" alt="" width="640" height="640" loading="lazy"><i class="svc-spark"></i></div>' : '<span class="ico" aria-hidden="true">' + s.icon + "</span>") +
+            '<div class="svc-txt">' + (s.badge ? '<span class="svc-badge">' + esc(s.badge) + "</span>" : "") + "<h3>" + esc(s.title) + "</h3>" +
+              (s.points ? '<ul class="svc-points">' + s.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" : "") + "</div>" +
+          "</div>" +
+          "<p>" + esc(s.desc) + "</p>" +
+          '<a class="btn btn--fill" href="apply.html?type=service&service=' + s.key + '">' + esc(s.cta || s.title + " 문의하기") + "</a></div>";
       }).join("") + "</div></div></section>";
 
     main.innerHTML = html;
