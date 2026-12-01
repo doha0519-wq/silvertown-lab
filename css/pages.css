@@ -823,3 +823,8 @@ html.yt-open .float-bar { display: none; }
   .svc h3 { font-size: 1.25rem; }
   .svc-points li { font-size: .8125rem; padding: .1875rem .5rem; }
 }
+
+/* ---------- 앱 설치 버튼 ---------- */
+.btn--app { background: linear-gradient(135deg, #f3d27a, #c8a24a); border-color: #c8a24a; color: #1f1a0e; font-weight: 900; }
+.footer-call .btn--app { margin-top: .75rem; width: 100%; }
+.m-menu-foot .btn--app { margin-bottom: .5rem; }

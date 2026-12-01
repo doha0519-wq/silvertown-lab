@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.silvertownlab.app",
+    "sha256_cert_fingerprints": [
+      "0F:50:BF:05:56:4D:EB:C1:33:49:AD:14:39:FE:AA:BE:00:64:7C:16:FE:61:C5:75:AD:EA:67:59:2A:72:35:11"
+    ]
+  }
+}]

@@ -259,7 +259,7 @@
           if (g.dropdown === "regions") s += '<div class="m-sub">' + (SITE.regions || []).map(function (r) { return '<a href="list.html?region=' + encodeURIComponent(r.key) + '">' + esc(r.key) + "</a>"; }).join("") + '<a href="list.html?x=planned">오픈 예정지</a><a href="local.html">지방 (별도)</a></div>';
           return s;
         }).join("") +
-        '<div class="m-menu-foot"><button type="button" class="btn btn--block" data-fs-toggle></button>' +
+        '<div class="m-menu-foot"><button type="button" class="btn btn--block btn--app" data-app-install hidden>📲 실버타운연구소 앱 설치</button><button type="button" class="btn btn--block" data-fs-toggle></button>' +
         '<a class="btn btn--call btn--lg btn--block" href="' + telHref(phone) + '">📞 ' + esc(phone) + " 전화 상담</a>" +
         '<p class="hint">' + esc(SITE.contact.hours) + "</p></div>" +
       "</div>";
@@ -324,7 +324,8 @@
           }).join("") + "</ul></div>";
         }).join("") +
         '<div class="footer-call"><strong>상담 전화</strong><a class="num" href="' + telHref(SITE.contact.phone) + '">' + esc(SITE.contact.phone) + "</a>" +
-        "<span>" + esc(SITE.contact.hours) + "</span></div>" +
+        "<span>" + esc(SITE.contact.hours) + "</span>" +
+        '<button type="button" class="btn btn--app" data-app-install hidden>📲 앱 설치하기</button></div>' +
       "</div>" +
       '<div class="footer-company">' + F.company.filter(function (c) { return c.indexOf("{{") < 0; }).map(function (c) { return "<p>" + esc(c) + "</p>"; }).join("") +
         '<p class="footer-copy">' + esc(F.copyright.indexOf("{{") < 0 ? F.copyright : "© " + SITE.brand.name) + "</p></div>" +
@@ -686,6 +687,30 @@
     }).observe(document.body, { childList: true, subtree: true });
     initReveal();
     initMotion();
+    initApp();
+  }
+
+  /* ---------- 앱(PWA·안드로이드) ----------
+     - sw.js 등록: 인터넷이 약해도 첫 화면이 열리게
+     - 휴대폰 크롬에서 설치 가능하면 "앱 설치" 버튼을 하단 메뉴·전체 메뉴에 보여 줌
+     - 앱에서 열렸을 때(?source=app 또는 standalone) html 에 is-app 표시 */
+  function initApp() {
+    var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || /[?&]source=app/.test(location.search) || document.referrer.indexOf("android-app://") === 0;
+    if (standalone) { document.documentElement.classList.add("is-app"); try { sessionStorage.setItem("st_app", "1"); } catch (e) {} }
+    try { if (sessionStorage.getItem("st_app")) document.documentElement.classList.add("is-app"); } catch (e) {}
+    if (location.hash === "#call" && SITE.contact.phone) { location.href = telHref(SITE.contact.phone); }
+    if ("serviceWorker" in navigator && !inFrame && (location.protocol === "https:" || location.hostname === "localhost")) {
+      addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+    }
+    var deferred = null;
+    addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault(); deferred = e;
+      [].forEach.call(document.querySelectorAll("[data-app-install]"), function (b) { b.hidden = false; });
+    });
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-app-install]"); if (!b || !deferred) return;
+      deferred.prompt(); deferred.userChoice.then(function () { deferred = null; [].forEach.call(document.querySelectorAll("[data-app-install]"), function (x) { x.hidden = true; }); });
+    });
   }
 
   /* ---------- 모션 효과 (스크롤 등장·헤더·히어로·버튼 물결) ----------
