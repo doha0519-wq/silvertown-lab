@@ -318,6 +318,16 @@
     var top = bar.querySelector(".to-top");
     top.addEventListener("click", function () { scrollTo({ top: 0, behavior: "smooth" }); });
     addEventListener("scroll", function () { top.classList.toggle("show", scrollY > 300); }, { passive: true });
+    // 휴대폰·태블릿: 아래로 스크롤하는 동안 버튼을 옆으로 숨기고, 멈추거나 위로 올리면 다시 보임
+    var lastY = scrollY, idle = 0;
+    addEventListener("scroll", function () {
+      if (innerWidth > 1024) { bar.classList.remove("fb-hide"); return; }
+      var y = scrollY, d = y - lastY; lastY = y;
+      if (document.documentElement.classList.contains("chat-open")) return;
+      if (d > 3 && y > 120) bar.classList.add("fb-hide");
+      else if (d < -3) bar.classList.remove("fb-hide");
+      clearTimeout(idle); idle = setTimeout(function () { bar.classList.remove("fb-hide"); }, 650);
+    }, { passive: true });
   }
   function renderNotice() {
     var el = document.getElementById("site-notice"); if (!el) return;

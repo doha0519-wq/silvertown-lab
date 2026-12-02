@@ -977,3 +977,11 @@ html.yt-open .float-bar { display: none; }
 }
 /* 슬라이드 안 사진은 확대 효과 없이 고정 */
 .slide-page .fx img, .fx-on .slide-page .fx:not(.fx-in) img { transform: none !important; }
+
+/* 스크롤 중 오른쪽 버튼 숨김 (멈추면 다시 나타남) */
+.float-bar .float-btn, .float-bar .to-top { transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .3s ease; }
+.float-bar.fb-hide .float-btn, .float-bar.fb-hide .to-top { transform: translateX(130%); opacity: 0; pointer-events: none; }
+.float-bar.fb-hide .float-btn:nth-of-type(2) { transition-delay: .03s; }
+.float-bar.fb-hide .float-btn:nth-of-type(3) { transition-delay: .06s; }
+.float-bar.fb-hide .float-btn:nth-of-type(4) { transition-delay: .09s; }
+@media (prefers-reduced-motion: reduce) { .float-bar .float-btn, .float-bar .to-top { transition: opacity .2s; } .float-bar.fb-hide .float-btn, .float-bar.fb-hide .to-top { transform: none; } }
