@@ -94,6 +94,13 @@
     if (m.mandatory === 0) return "자율";
     return "";
   }
+  /* 대표 사진 위 추천·신규 표시 */
+  function imgBadges(f) {
+    var C = SITE.contact || {}, recL = C.recommendIds || SITE.recommendIds || [], newL = C.newIds || SITE.newIds || [];
+    var rec = recL.indexOf(f.id) > -1, isNew = newL.indexOf(f.id) > -1 || isPlanned(f);
+    if (!rec && !isNew) return "";
+    return '<span class="ib-wrap">' + (rec ? '<span class="ib ib--rec"><i aria-hidden="true">★</i>추천</span>' : "") + (isNew ? '<span class="ib ib--new">NEW</span>' : "") + "</span>";
+  }
   function isPlanned(f) { return f.status && f.status !== "운영중"; }
   function statusBadge(f) {
     if (!isPlanned(f)) return "";
@@ -553,7 +560,7 @@
     var url = detailUrl(f);
     // PC: 기존 상세 카드 / 휴대폰: 축약 타일 (화면 너비에 따라 하나만 보임)
     var pc = '<article class="fcard pc-only" data-id="' + esc(f.id) + '">' +
-      '<div class="fcard-img">' + img(im.src, 640, 480, im.alt || f.name + " 사진") + (f.sample ? '<span class="badge-sample">예시</span>' : f.verified === false ? '<span class="badge-sample badge-unverified">공개 자료 기준 · 시설 확인 전</span>' : "") + "</div>" +
+      '<div class="fcard-img">' + img(im.src, 640, 480, im.alt || f.name + " 사진") + imgBadges(f) + (f.sample ? '<span class="badge-sample">예시</span>' : f.verified === false ? '<span class="badge-sample badge-unverified">공개 자료 기준 · 시설 확인 전</span>' : "") + "</div>" +
       '<div class="fcard-body">' +
         '<p class="fcard-meta">' + statusBadge(f) + '<span class="type-badge type-badge--' + esc(f.type) + '">' + esc(typeLabel(f)) + "</span>" +
           (f.locationType ? '<span class="loc-badge">' + esc(f.locationType) + "</span>" : "") + "</p>" +
@@ -573,7 +580,7 @@
       "</div></article>";
     return pc + '<article class="ftile mo-only" data-id="' + esc(f.id) + '">' +
       '<a class="ftile-link" href="' + url + '">' +
-        '<span class="ftile-img">' + img(im.src, 480, 360, im.alt || f.name + " 사진") +
+        '<span class="ftile-img">' + img(im.src, 480, 360, im.alt || f.name + " 사진") + imgBadges(f) +
           (isPlanned(f) ? '<span class="ftile-flag">' + statusBadge(f) + "</span>" : "") + "</span>" +
         '<span class="ftile-body">' +
           '<b class="ftile-name">' + esc(f.name) + "</b>" +
@@ -737,7 +744,7 @@
         '<div class="section-head"><h2 class="section-title" id="rec-title">' + esc(SITE.recommendTitle) + '</h2><a class="link-u" href="list.html">전체 보기 →</a></div>' +
         carousel("rec", rec.map(function (f) {
           var im = (f.images && f.images[0]) || {};
-          return '<a class="rcard" href="' + detailUrl(f) + '"><div class="rcard-img">' + img(im.src, 680, 680, f.name) + "</div>" +
+          return '<a class="rcard" href="' + detailUrl(f) + '"><div class="rcard-img">' + img(im.src, 680, 680, f.name) + imgBadges(f) + "</div>" +
             '<h3 class="rcard-title">' + esc(f.name) + "</h3>" + '<p class="rcard-desc">' + esc(f.summary || "") + "</p>" +
             '<p class="rcard-price"><span>보증금</span><b>' + priceFrom(f, "deposit") + "</b><span>월 생활비</span><b>" + priceFrom(f, "monthly").replace(/^월 /, "") + "</b></p></a>";
         }).join(""), SITE.recommendTitle, { auto: 2000, delay: 300 }) +
@@ -894,7 +901,7 @@
     money: money, moneyMonthly: moneyMonthly, nw: nw, typeLabel: typeLabel, img: img, imgSrc: imgSrc,
     getFacility: getFacility, regionGroup: regionGroup, minOf: minOf, priceFrom: priceFrom,
     hasProtectInfo: hasProtectInfo, moneyShort: moneyShort, matches: matches, filterGroups: filterGroups, bandOf: bandOf, households: households, initTabs: initTabs, statusHtml: statusHtml, term: term,
-    facilityCard: facilityCard, ytId: ytId, YT_LOGO: YT_LOGO, mealPer: mealPer, mealLabel: mealLabel, mealWon: mealWon, carousel: carousel, initCarousels: initCarousels, initReveal: initReveal,
+    facilityCard: facilityCard, imgBadges: imgBadges, ytId: ytId, YT_LOGO: YT_LOGO, mealPer: mealPer, mealLabel: mealLabel, mealWon: mealWon, carousel: carousel, initCarousels: initCarousels, initReveal: initReveal,
     detailUrl: detailUrl, getUtm: getUtm, currentFs: currentFs, isMember: isMember, setMember: setMember, goJoin: goJoin, route: route, fixLinks: fixLinks
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

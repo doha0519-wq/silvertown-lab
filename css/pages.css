@@ -1105,3 +1105,17 @@ html.yt-open .float-bar { display: none; }
 /* 4) 카드 사진 틀 크기를 사진과 무관하게 고정 (사진이 늦게 떠도 크기·위치가 바뀌지 않게) */
 .ftile-img, .fcard-img { position: relative; overflow: hidden; }
 .ftile-img > img, .fcard-img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ===== 대표 사진 위 추천·신규 표시 ===== */
+.fcard-img, .ftile-img, .rcard-img, .gallery-frame { position: relative; }
+.ib-wrap { position: absolute; top: .5rem; right: .5rem; z-index: 3; display: flex; gap: .3rem; pointer-events: none; }
+.ib { display: inline-flex; align-items: center; gap: .2rem; padding: .22rem .55rem; border-radius: 999px; font-size: .8125rem; font-weight: 900; letter-spacing: -0.01em; line-height: 1.2; box-shadow: 0 4px 12px rgba(0,0,0,.22); }
+.ib i { font-style: normal; font-size: .9em; }
+.ib--rec { background: linear-gradient(135deg, #f6d77a, #c89b2c); color: #3a2a05; }
+.ib--new { background: #e8442f; color: #fff; position: relative; overflow: hidden; }
+.ib--new::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%); transform: translateX(-120%); animation: ibShine 2.6s ease-in-out infinite; }
+@keyframes ibShine { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+.gallery-frame .ib-wrap { top: .75rem; right: .75rem; }
+.gallery-frame .ib { font-size: .9375rem; padding: .3rem .7rem; }
+@media (max-width: 767px) { .ib { font-size: .6875rem; padding: .16rem .42rem; } .ib-wrap { top: .35rem; right: .35rem; gap: .2rem; } }
+@media (prefers-reduced-motion: reduce) { .ib--new::after { animation: none; display: none; } }

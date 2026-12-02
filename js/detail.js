@@ -185,7 +185,7 @@
         '<a class="d-yt-more" href="' + esc(search) + '" target="_blank" rel="noopener">' + A.YT_LOGO + '<span><b>' + (vids.length ? "더 많은 영상 보기" : "유튜브에서 " + esc(f.name) + " 영상 찾기") + '</b><small>' + esc(P.channel || "김대한의 실버타운 이야기") + ' 채널</small></span><em>↗</em></a></section>';
     }
     function initMap() {
-      var key = SITE.kakaoMapKey, box = document.getElementById("d-map-canvas");
+      var key = (SITE.contact || {}).kakaoMapKey || SITE.kakaoMapKey, box = document.getElementById("d-map-canvas");
       if (!key || !box) return;
       var ck = "st_kgeo_" + f.id, cached = null;
       try { cached = JSON.parse(localStorage.getItem(ck) || "null"); } catch (e) {}
@@ -228,7 +228,7 @@
 
     // 1. 요약
     html += '<section class="d-summary" aria-labelledby="d-name">' +
-      '<div class="gallery" data-gallery><div class="gallery-frame">' + pics.map(function (p, i) {
+      '<div class="gallery" data-gallery><div class="gallery-frame">' + A.imgBadges(f) + pics.map(function (p, i) {
         return '<figure data-slide' + (i ? " hidden" : "") + ">" + A.img(p.src, 1200, 800, p.alt || f.name, i === 0) + "" + "</figure>";
       }).join("") + "</div>" +
       (pics.length > 1 ? '<div class="gallery-ctrl"><button type="button" class="arrow-btn" data-gprev>← 이전</button><span class="carousel-count" data-gcount aria-live="polite">1 / ' + pics.length + '</span><button type="button" class="arrow-btn" data-gnext>다음 →</button></div>' : "") +

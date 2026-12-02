@@ -53,6 +53,8 @@ window.SITE = {
   contact: {
     phone: "1666-9389",                     // ★ 대표 상담 전화번호
     applyUrl: "https://naver.me/GB3C3xUA",   // ★ 모든 "상담 신청" 버튼이 이 주소로 연결됩니다. 비우면 홈페이지의 신청 폼(apply)으로 연결
+    recommendIds: ["seoul-005", "seoul-001", "gyeonggi-001", "seoul-004", "incheon-001", "seoul-102"],   // ★ 대표 사진에 '추천' 표시 (VL르웨스트·더 클래식 500·노블카운티·시그넘하우스 강남·청라·파크로쉬)
+    newIds: ["seoul-005", "seoul-101"],   // ★ 대표 사진에 'NEW' 표시 (오픈 예정 시설은 자동으로 NEW)
     kakaoMapKey: "",   // ★ 카카오 개발자 사이트의 JavaScript 키. 넣으면 상세 페이지에 실제 카카오 지도(주소로 위치 자동 표시)가 보입니다.
     hours: "평일 09:00~18:00 · 토요일 10:00~15:00",
     replyPromise: "영업일 기준 1일"         // 완료 화면 "○○ 안에 전화드리겠습니다"
