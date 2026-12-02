@@ -763,7 +763,9 @@
     }
 
     // 추천 캐러셀
-    var rec = FACILITIES.filter(function (f) { return f.featured || badgeRank(f) < 2; }).sort(function (a, b) { return badgeRank(a) - badgeRank(b); });
+    var pick = SITE.recommendPick || [];
+    var rec = pick.length ? pick.map(function (id) { return FACILITIES.filter(function (f) { return f.id === id; })[0]; }).filter(Boolean)
+      : FACILITIES.filter(function (f) { return f.featured || badgeRank(f) < 2; }).sort(function (a, b) { return badgeRank(a) - badgeRank(b); });
     if (rec.length) {
       html += '<section class="section section--surface" aria-labelledby="rec-title"><div class="container">' +
         '<div class="section-head"><h2 class="section-title" id="rec-title">' + esc(SITE.recommendTitle) + '</h2><a class="link-u" href="list.html">전체 보기 →</a></div>' +

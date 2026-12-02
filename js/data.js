@@ -167,7 +167,8 @@ window.SITE = {
       filter: { locationType: "전원형" }, more: { label: "전원형 모두 보기", href: "list.html?loc=전원형" } }
   ],
 
-  recommendTitle: "많이 찾는 실버타운",
+  recommendTitle: "실버타운연구소 추천",
+  recommendPick: ["seoul-005", "seoul-102", "gyeonggi-006", "seoul-001"],   // ★ '실버타운연구소 추천' 줄에 이 순서대로 표시 (VL르웨스트·파크로쉬 서울원·백운호수 푸르지오·더 클래식 500)
 
   /* 신청 유형 4칸 */
   applyTypes: [
