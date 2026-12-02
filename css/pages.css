@@ -985,3 +985,26 @@ html.yt-open .float-bar { display: none; }
 .float-bar.fb-hide .float-btn:nth-of-type(3) { transition-delay: .06s; }
 .float-bar.fb-hide .float-btn:nth-of-type(4) { transition-delay: .09s; }
 @media (prefers-reduced-motion: reduce) { .float-bar .float-btn, .float-bar .to-top { transition: opacity .2s; } .float-bar.fb-hide .float-btn, .float-bar.fb-hide .to-top { transform: none; } }
+
+/* ===== 오른쪽 버튼 2개 + 하단 고정 상담 막대 ===== */
+.float-bar .float-btn, .float-bar .to-top { transition: opacity .25s ease, transform .15s ease; }
+.float-bar.fb-fade .float-btn, .float-bar.fb-fade .to-top { opacity: .1; transform: none; }
+.bottom-cta { display: none; }
+@media (max-width: 1024px) {
+  .float-bar .float-btn--call, .float-bar .float-btn--apply { display: none !important; }
+  .bottom-cta { display: grid; grid-template-columns: 1fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 95;
+    padding: .5rem .625rem calc(.5rem + env(safe-area-inset-bottom)); gap: .5rem; background: rgba(255,255,255,.97);
+    border-top: 1px solid var(--c-line-light, #e6e1d6); box-shadow: 0 -6px 18px rgba(0,0,0,.08); }
+  .bcta { display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: 3.25rem; border-radius: 999px;
+    font-size: 1.125rem; font-weight: 900; letter-spacing: -0.02em; color: #fff; text-decoration: none; }
+  .bcta span { font-size: 1.25rem; }
+  .bcta--call { background: var(--c-call, #b5410f); }
+  .bcta--apply { background: var(--c-point, #1d4d3c); }
+  .bcta:active { transform: scale(.97); }
+  html.has-bcta body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  .float-bar, .float-bar.has-chat { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  html.chat-open .bottom-cta { display: none; }
+}
+.float-bar.fb-ready .float-btn { animation: none !important; opacity: 1; transition: opacity .25s ease, transform .15s ease; }
+.fx-on .float-bar.fb-ready .float-btn--call { animation: fxPulse 2.8s ease-out infinite !important; }
+.float-bar.fb-ready.fb-fade .float-btn, .float-bar.fb-ready.fb-fade .to-top { opacity: .1; }

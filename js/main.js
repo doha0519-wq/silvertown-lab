@@ -315,29 +315,26 @@
     wrap.className = "st-app st-float-wrap"; // 아임웹용 스타일 범위
     wrap.appendChild(bar);
     document.body.appendChild(wrap);
+    // 휴대폰·태블릿: 전화 상담·상담 신청은 화면 맨 아래 고정 막대로
+    var cta = document.createElement("nav");
+    cta.className = "bottom-cta"; cta.setAttribute("aria-label", "빠른 상담");
+    cta.innerHTML = '<a class="bcta bcta--call" href="' + telHref(phone) + '" aria-label="전화 상담 ' + esc(phone) + '"><span aria-hidden="true">📞</span>전화 상담</a>' +
+      '<a class="bcta bcta--apply" href="apply.html"><span aria-hidden="true">✍️</span>상담 신청</a>';
+    wrap.appendChild(cta);
+    document.documentElement.classList.add("has-bcta");
     var top = bar.querySelector(".to-top");
     top.addEventListener("click", function () { scrollTo({ top: 0, behavior: "smooth" }); });
     addEventListener("scroll", function () { top.classList.toggle("show", scrollY > 300); }, { passive: true });
-    // 휴대폰·태블릿: 아래로 스크롤하는 동안 버튼을 옆으로 숨기고, 멈추거나 위로 올리면 다시 보임
+    // 스크롤하는 동안 오른쪽 버튼을 투명도 90%로 흐리게, 멈추면 다시 선명하게
     var lastY = scrollY, idle = 0;
-    addEventListener("scroll", function () {
-      if (innerWidth > 1024) { bar.classList.remove("fb-hide"); return; }
-      var y = scrollY, d = y - lastY; lastY = y;
-      if (document.documentElement.classList.contains("chat-open")) return;
-      if (d > 3 && y > 120) bar.classList.add("fb-hide");
-      else if (d < -3) bar.classList.remove("fb-hide");
-      clearTimeout(idle); idle = setTimeout(function () { bar.classList.remove("fb-hide"); }, 650);
-    }, { passive: true });
-    // 카카오톡 등 인앱 브라우저는 스크롤 신호가 늦게 와서, 손가락이 움직이는 순간에도 숨김
-    var ty = 0;
-    addEventListener("touchstart", function (e) { ty = e.touches[0].clientY; }, { passive: true });
-    addEventListener("touchmove", function (e) {
-      if (innerWidth > 1024 || document.documentElement.classList.contains("chat-open") || bar.contains(e.target)) return;
-      var dy = e.touches[0].clientY - ty;
-      if (dy < -6 && scrollY > 60) bar.classList.add("fb-hide"); else if (dy > 6) bar.classList.remove("fb-hide");
-      clearTimeout(idle); idle = setTimeout(function () { bar.classList.remove("fb-hide"); }, 900);
-    }, { passive: true });
-    addEventListener("touchend", function () { clearTimeout(idle); idle = setTimeout(function () { bar.classList.remove("fb-hide"); }, 900); }, { passive: true });
+    setTimeout(function () { bar.classList.add("fb-ready"); }, 2200); // 처음 등장 효과가 끝난 뒤부터
+    function fade() {
+      if (!bar.classList.contains("fb-ready") || document.documentElement.classList.contains("chat-open")) return;
+      bar.classList.add("fb-fade");
+      clearTimeout(idle); idle = setTimeout(function () { bar.classList.remove("fb-fade"); }, 450);
+    }
+    addEventListener("scroll", function () { var y = scrollY; if (Math.abs(y - lastY) > 2) fade(); lastY = y; }, { passive: true });
+    addEventListener("touchmove", function (e) { if (!bar.contains(e.target)) fade(); }, { passive: true });
   }
   function renderNotice() {
     var el = document.getElementById("site-notice"); if (!el) return;
@@ -419,7 +416,8 @@
     // 하단 도구 막대가 보일 때(가장 작은 화면)에 맞춤: 작아질 때만 줄이고, 막대가 숨어 커질 때는 그대로
     function set(force) {
       var w = innerWidth, hd = document.querySelector(".site-header, header"), hh = hd ? hd.offsetHeight : 61;
-      var h = Math.round(Math.min(innerHeight, (window.visualViewport && visualViewport.height) || innerHeight) - hh - 15);
+      var bc = document.querySelector(".bottom-cta"), bh = bc && bc.offsetHeight ? bc.offsetHeight : 0;
+      var h = Math.round(Math.min(innerHeight, (window.visualViewport && visualViewport.height) || innerHeight) - hh - bh - 15);
       if (force || w !== lastW || !cur || h < cur) { cur = h; lastW = w; root.style.setProperty("--slide-h", h + "px"); }
     }
     set(true);
