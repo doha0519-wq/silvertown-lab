@@ -177,8 +177,10 @@
     }
     if (window.visualViewport) visualViewport.addEventListener("resize", function () { if (!panel.hidden) sizePanel(); }); // 키보드가 올라오면 입력칸이 보이게
     function open() {
+      if (!panel.hidden) return;
       panel.hidden = false; openBtn.setAttribute("aria-expanded", "true");
       document.documentElement.classList.add("chat-open");
+      if (A.pushLayer) A.pushLayer(close);   // 뒤로가기를 누르면 창만 닫힘
       sizePanel(); lock();
       if (!started) {
         started = true;
@@ -186,7 +188,11 @@
       }
       if (!mobile()) setTimeout(function () { input.focus(); }, 50); // 휴대폰은 키보드가 창을 가리지 않게 자동 입력 대기 안 함
     }
-    function close() { panel.hidden = true; openBtn.setAttribute("aria-expanded", "false"); document.documentElement.classList.remove("chat-open"); unlock(); openBtn.focus({ preventScroll: true }); }
+    function close(fromBack) {
+      if (panel.hidden) return;
+      if (fromBack !== true && A.popLayer) A.popLayer(close);   // 닫기 버튼: 열 때 만든 기록 되돌리기
+      panel.hidden = true; openBtn.setAttribute("aria-expanded", "false"); document.documentElement.classList.remove("chat-open"); unlock(); openBtn.focus({ preventScroll: true });
+    }
     openBtn.addEventListener("click", function () { panel.hidden ? open() : close(); });
     wrap.querySelector("[data-chat-close]").addEventListener("click", close);
     panel.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });

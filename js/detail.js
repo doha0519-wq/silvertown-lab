@@ -391,8 +391,8 @@
 
     // 모바일 하단 바의 "상담 신청" → 신청 시트 열기
     var sheet = root.querySelector("#apply-sheet"), last = null;
-    function openSheet(e) { if (innerWidth > 767) return; e.preventDefault(); last = document.activeElement; sheet.hidden = false; sheet.querySelector("[data-close]").focus(); }
-    function closeSheet() { sheet.hidden = true; if (last) last.focus(); }
+    function openSheet(e) { if (innerWidth > 767) return; e.preventDefault(); last = document.activeElement; sheet.hidden = false; if (A.pushLayer) A.pushLayer(closeSheet); sheet.querySelector("[data-close]").focus(); }
+    function closeSheet(fromBack) { if (sheet.hidden) return; if (fromBack !== true && A.popLayer) A.popLayer(closeSheet); sheet.hidden = true; if (last) last.focus(); }
     var fa = document.querySelector(".float-btn--apply");
     if (fa) fa.addEventListener("click", openSheet);
     sheet.addEventListener("click", function (e) { if (e.target === sheet || e.target.closest("[data-close]")) closeSheet(); });

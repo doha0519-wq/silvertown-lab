@@ -94,6 +94,23 @@
     if (m.mandatory === 0) return "자율";
     return "";
   }
+  /* 뒤로가기로 창만 닫기: 창을 열 때 기록을 한 칸 만들고, 뒤로가기를 누르면 그 창만 닫음
+     (카카오톡 등에서 뒤로가기로 홈페이지 자체가 닫히는 문제 방지) */
+  var layers = [], skipPop = 0;
+  function pushLayer(closeFn) {
+    layers.push(closeFn);
+    try { history.pushState({ stLayer: layers.length }, "", location.href); } catch (e) {}
+  }
+  function popLayer(closeFn) {   // 닫기 버튼으로 닫을 때: 만들어 둔 기록 한 칸을 되돌림
+    var i = layers.lastIndexOf(closeFn); if (i < 0) return;
+    layers.splice(i, 1); skipPop++;
+    try { history.back(); } catch (e) { skipPop--; }
+  }
+  addEventListener("popstate", function () {
+    if (skipPop > 0) { skipPop--; return; }
+    var c = layers.pop(); if (c) c(true);
+  });
+
   /* 테마 제목용 굵은 글꼴 (Google Fonts) — 실패해도 기존 글꼴로 표시 */
   (function () {
     if (document.getElementById("st-title-font")) return;
@@ -327,7 +344,10 @@
     });
     // 모바일 메뉴
     var menu = el.querySelector(".m-menu"), mbtn = el.querySelector(".menu-btn");
-    function menuSet(open) {
+    function menuBack() { menuSet(false, true); }
+    function menuSet(open, fromBack) {
+      var was = menu.classList.contains("open"); if (was === open) return;
+      if (open) pushLayer(menuBack); else if (!fromBack) popLayer(menuBack);
       menu.classList.toggle("open", open); mbtn.setAttribute("aria-expanded", open ? "true" : "false");
       document.body.style.overflow = open ? "hidden" : "";
       if (open) menu.querySelector("[data-close-menu]").focus(); else mbtn.focus();
@@ -410,11 +430,12 @@
       '<div class="yt-frame"><iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="유튜브 쇼츠" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
       '<a class="yt-out" href="' + esc(href || "https://www.youtube.com/shorts/" + id) + '" target="_blank" rel="noopener">' + YT_LOGO + ' 유튜브 앱에서 보기 ↗</a></div>';
     var last = document.activeElement;
-    function close() { w.remove(); document.documentElement.classList.remove("yt-open"); removeEventListener("keydown", esc_); if (last) last.focus(); }
+    var closed = false;
+    function close(fromBack) { if (closed) return; closed = true; if (fromBack !== true) popLayer(close); w.remove(); document.documentElement.classList.remove("yt-open"); removeEventListener("keydown", esc_); if (last) last.focus(); }
     function esc_(e) { if (e.key === "Escape") close(); }
     w.addEventListener("click", function (e) { if (e.target === w || e.target.closest(".yt-close")) close(); });
     addEventListener("keydown", esc_);
-    document.body.appendChild(w); document.documentElement.classList.add("yt-open");
+    document.body.appendChild(w); document.documentElement.classList.add("yt-open"); pushLayer(close);
     w.querySelector(".yt-close").focus();
   }
   document.addEventListener("click", function (e) {
@@ -947,7 +968,7 @@
     money: money, moneyMonthly: moneyMonthly, nw: nw, typeLabel: typeLabel, img: img, imgSrc: imgSrc,
     getFacility: getFacility, regionGroup: regionGroup, minOf: minOf, priceFrom: priceFrom,
     hasProtectInfo: hasProtectInfo, moneyShort: moneyShort, matches: matches, filterGroups: filterGroups, bandOf: bandOf, households: households, initTabs: initTabs, statusHtml: statusHtml, term: term,
-    facilityCard: facilityCard, imgBadges: imgBadges, badgeRank: badgeRank, ytId: ytId, YT_LOGO: YT_LOGO, mealPer: mealPer, mealLabel: mealLabel, mealWon: mealWon, carousel: carousel, initCarousels: initCarousels, initReveal: initReveal,
+    facilityCard: facilityCard, pushLayer: pushLayer, popLayer: popLayer, imgBadges: imgBadges, badgeRank: badgeRank, ytId: ytId, YT_LOGO: YT_LOGO, mealPer: mealPer, mealLabel: mealLabel, mealWon: mealWon, carousel: carousel, initCarousels: initCarousels, initReveal: initReveal,
     detailUrl: detailUrl, getUtm: getUtm, currentFs: currentFs, isMember: isMember, setMember: setMember, goJoin: goJoin, route: route, fixLinks: fixLinks
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
