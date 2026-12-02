@@ -77,12 +77,7 @@
     if (!pics.length) pics = [{ src: "", alt: f.name + " 사진 준비 중", ai: false }];
 
     /* ---------- 요약 인포그래픽 (데이터로 자동 생성, 이미지 저장 가능) ---------- */
-    function infographic() {
-      var W = 1080, H = 1350, sc = Hex.score(f);
-      function t(x, y, txt, size, weight, color, anchor) {
-        return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="' + (weight || 400) + '" fill="' + (color || "#111") + '"' + (anchor ? ' text-anchor="' + anchor + '"' : "") + ">" + esc(txt) + "</text>";
-      }
-      function cut(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+    function cardData() { // 요약 카드에 들어갈 값 (화면용·이미지용 공통)
       function clean(s) { return s && String(s).indexOf("{{") < 0 ? s : ""; }
       var m = f.meal || {}, med = f.medical || {}, g = med.generalHospital || {}, c = f.care || {}, tr = f.transport || {}, gr = f.green || {};
       var keys = [
@@ -93,21 +88,40 @@
       ];
       var rows = [
         ["🏥 입점 병원", clean(med.inHouse) || (med.inHouse === "" ? "없음" : "확인 중")],
-        ["🚑 종합병원", g.distance ? (clean(g.name) ? g.name + " · " : "") + g.distance : "확인 중"],
+        ["🚑 종합병원", clean(g.name) ? g.name + (g.distance ? " · " + g.distance : "") : g.distance || "확인 중"],
         ["🛏 너싱홈·요양", c.nursingHome ? "단지 내 너싱홈" : c.inHouseCare ? "시설 내 요양 서비스" : (c.nearby || []).length ? "근처 요양시설 " + c.nearby.length + "곳" : (c.nursingHome === false ? "단지 내 없음" : "확인 중")],
         ["🚌 교통", [tr.subway && tr.subway.walkMinutes != null ? "역 도보 " + tr.subway.walkMinutes + "분" : "", tr.shuttle && tr.shuttle.available ? "셔틀 운행" : ""].filter(Boolean).join(" · ") || "확인 중"],
         ["🌳 녹지", [gr.garden ? "정원" : "", gr.trail ? "산책로" : "", clean(gr.parkNearby)].filter(Boolean).join(" · ") || "확인 중"],
         ["🏊 커뮤니티", (f.community || []).slice(0, 5).join(" · ") || "확인 중"]
       ];
+      return { keys: keys, rows: rows };
+    }
+    function infoHtml() { // 화면용 요약 카드: 실제 글자로 크게 (휴대폰에서도 잘 보이게)
+      var cd = cardData();
+      return '<div class="icard"><div class="icard-head"><div class="icard-tags"><span>' + esc(A.typeLabel(f)) + "</span>" + (f.locationType ? "<span>" + esc(f.locationType) + "</span>" : "") +
+        '</div><b class="icard-name">' + esc(f.name) + '</b><span class="icard-loc">' + esc(f.region + " " + (f.district || "")) + "</span></div>" +
+        '<dl class="icard-keys">' + cd.keys.map(function (k) { return "<div><dt>" + esc(k[0]) + "</dt><dd>" + A.nw(esc(k[1])) + "</dd></div>"; }).join("") + "</dl>" +
+        '<dl class="icard-rows">' + cd.rows.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("") + "</dl>" +
+        '<p class="icard-foot"><b>' + esc(SITE.brand.name) + " · 상담 " + esc(SITE.contact.phone) + "</b><span>확인일 " + esc(f.updatedAt || "") + " 기준 · 비용과 조건은 바뀔 수 있으니 계약 전 꼭 확인하세요.</span></p></div>";
+    }
+    function infographic() {
+      var W = 1080, H = 1350, sc = Hex.score(f);
+      function t(x, y, txt, size, weight, color, anchor) {
+        return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="' + (weight || 400) + '" fill="' + (color || "#111") + '"' + (anchor ? ' text-anchor="' + anchor + '"' : "") + ">" + esc(txt) + "</text>";
+      }
+      function cut(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+      function clean(s) { return s && String(s).indexOf("{{") < 0 ? s : ""; }
+      var cd = cardData(), keys = cd.keys, rows = cd.rows;
       var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '" font-family="Pretendard, \'Noto Sans KR\', \'Malgun Gothic\', sans-serif" role="img" aria-label="' + esc(f.name + " 요약 카드: " + Hex.summary(f)) + '">';
       s += '<rect width="100%" height="100%" fill="#fff"/><rect width="100%" height="230" fill="#1d5c4a"/>';
       s += '<rect x="60" y="52" rx="10" width="' + (f.type.length * 34 + 40) + '" height="56" fill="#fff"/>' + t(80, 92, f.type, 32, 800, "#1d5c4a");
       if (f.locationType) s += '<rect x="' + (f.type.length * 34 + 116) + '" y="52" rx="10" width="' + (f.locationType.length * 34 + 40) + '" height="56" fill="none" stroke="#fff" stroke-width="3"/>' + t(f.type.length * 34 + 136, 92, f.locationType, 32, 700, "#fff");
-      s += t(60, 175, cut(f.name, 18), 56, 800, "#fff");
+      s += f.name.length > 14 ? t(60, 178, cut(f.name, 22), 48, 900, "#fff") : t(60, 182, f.name, 62, 900, "#fff");
       s += t(1020, 92, cut(f.region + " " + (f.district || ""), 12), 30, 500, "#e4efea", "end");
       keys.forEach(function (k, i) {
         var x = 60 + (i % 2) * 490, y = 270 + Math.floor(i / 2) * 130;
-        s += '<rect x="' + x + '" y="' + y + '" width="470" height="110" rx="16" fill="#f5f3ee"/>' + t(x + 28, y + 42, k[0], 28, 600, "#333") + t(x + 28, y + 90, k[1], 40, 800);
+        y = 262 + Math.floor(i / 2) * 158;
+        s += '<rect x="' + x + '" y="' + y + '" width="470" height="140" rx="18" fill="#f5f3ee"/>' + t(x + 30, y + 50, k[0], 34, 700, "#333") + t(x + 30, y + 112, cut(k[1], 13), 52, 900, "#123d31");
       });
       var showHex = SITE.showHexagon !== false;
       if (showHex) { // 육각형 (작게)
@@ -116,15 +130,15 @@
       }
       rows.forEach(function (r, i) {
         if (showHex) { var y = 600 + i * 92; s += t(560, y, r[0], 28, 700, "#1d5c4a") + t(560, y + 40, cut(r[1], 20), 28, 500); return; }
-        var x2 = 60 + (i % 2) * 490, y2 = 580 + Math.floor(i / 2) * 190; // 육각형 없이 2칸 × 3줄
-        s += '<rect x="' + x2 + '" y="' + (y2 - 40) + '" width="470" height="165" rx="16" fill="#fbfaf7" stroke="#e2ddd3" stroke-width="2"/>' +
-          t(x2 + 28, y2 + 10, r[0], 30, 800, "#1d5c4a") + t(x2 + 28, y2 + 58, String(r[1]).slice(0, 17), 28, 500) + (String(r[1]).length > 17 ? t(x2 + 28, y2 + 98, cut(String(r[1]).slice(17), 17), 28, 500) : "");
+        var y3 = 610 + i * 94; // 육각형 없이 한 줄씩 크게
+        s += '<rect x="60" y="' + y3 + '" width="960" height="82" rx="14" fill="' + (i % 2 ? "#fbfaf7" : "#eef7f2") + '"/>' +
+          t(88, y3 + 54, r[0], 34, 800, "#1d5c4a") + t(400, y3 + 54, cut(r[1], 19), 34, 600);
       });
       s += '<line x1="60" x2="1020" y1="1190" y2="1190" stroke="#e2ddd3" stroke-width="2"/>';
-      s += t(60, 1245, SITE.brand.name + "  ·  상담 " + SITE.contact.phone, 32, 800, "#b4400b");
-      s += t(60, 1295, "확인일 " + (f.updatedAt || "") + " 기준 · 비용과 조건은 바뀔 수 있으니 계약 전 시설에 직접 확인하세요.", 22, 400, "#333");
-      if (f.sample) s += t(1020, 1245, "예시 데이터", 26, 800, "#5c4400", "end");
-      else if (f.verified === false) s += t(1020, 1245, "공개 자료 기준", 26, 700, "#333", "end");
+      s += t(60, 1250, SITE.brand.name + "  ·  상담 " + SITE.contact.phone, 38, 900, "#b4400b");
+      s += t(60, 1305, "확인일 " + (f.updatedAt || "") + " 기준 · 비용·조건은 바뀔 수 있으니 계약 전 꼭 확인하세요.", 26, 500, "#333");
+      if (f.sample) s += t(1020, 132, "예시 데이터", 26, 800, "#f3d27a", "end");
+      else if (f.verified === false) s += t(1020, 132, "공개 자료 기준", 26, 700, "#e4efea", "end");
       return s + "</svg>";
     }
 
@@ -170,7 +184,7 @@
         return "<li><b>" + a.label + '</b><span class="sc' + (x.score == null ? " none" : "") + '">' + (x.score == null ? "정보 부족" : x.score + " / 5") + "</span><span>" + esc(x.reasons.join(" · ") || "-") + "</span></li>";
       }).join("") + "</ul></div>" +
       '<p class="hint" style="margin-top:1rem">시설 공개 자료로 자동 계산한 선택 참고용 지표입니다. 안전성·품질 평가가 아닙니다. <a href="list.html#hex-rules">점수 기준 보기</a></p>' : "") +
-      '<h3>요약 카드 (가족에게 보내기)</h3><div class="infographic" id="info-card">' + infographic() + "</div>" +
+      '<h3>요약 카드 (가족에게 보내기)</h3><div class="infographic" id="info-card">' + infoHtml() + "</div>" +
       '<div class="btn-row" style="margin-top:1rem"><button type="button" class="btn btn--fill" id="save-card">⬇ 요약 카드 이미지로 저장</button>' +
       (navigator.share ? '<button type="button" class="btn" id="share-page">↗ 이 페이지 공유하기</button>' : "") + "</div>" +
       "</section>";

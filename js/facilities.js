@@ -38,28 +38,56 @@ window.FACILITIES = [
       "의료특화형"
     ],
     "phone": "02-2218-5526",
-    "images": [],
-    "summary": "건대입구역 인근 도심형 시니어 레지던스. 건국대병원 인접(약 300m로 소개).",
+    "images": [
+      {
+        "src": "images/fac/seoul-001-1.jpg",
+        "alt": "세대 거실 (커튼월 조망)"
+      },
+      {
+        "src": "images/fac/seoul-001-2.jpg",
+        "alt": "세대 주방"
+      },
+      {
+        "src": "images/fac/seoul-001-3.jpg",
+        "alt": "피트니스 클럽"
+      },
+      {
+        "src": "images/fac/seoul-001-4.jpg",
+        "alt": "도서실 북앤트리"
+      },
+      {
+        "src": "images/fac/seoul-001-5.jpg",
+        "alt": "세대에서 본 한강 야경"
+      }
+    ],
+    "summary": "건국대학교가 운영하는 프라이빗 시니어 레지던스(2009년 개원). 건대입구역과 바로 연결되고 건국대학교병원이 2~3분 거리, 같은 건물에 펜타즈 호텔이 있습니다.",
     "tags": [
-      "임대형",
-      "대학병원 인접"
+      "건국대학교 운영",
+      "건국대병원 2~3분",
+      "건대입구역 바로 연결",
+      "호텔식 서비스",
+      "24시간 간호사"
     ],
     "prices": [
       {
-        "area": "확인중",
+        "area": "A·A-1·B·B-1 타입 (공급 183.76㎡)",
         "deposit": 90000,
         "monthly": 400,
         "meal": 0,
-        "includes": [],
-        "note": "머니투데이 2024-01 보도 기준: 보증금 9억원, 월 관리비 400만~500만원. 평형·인원별 구분 및 식비 포함 여부 확인 중. 2021-01 한경머니 인터뷰에서는 5년 계약상품 보증금 8억원으로 소개됨."
+        "includes": [
+          "하우스키핑",
+          "컨시어지",
+          "발렛(지정 세대)"
+        ],
+        "note": "보증금 9억원, 월 관리비 400만~500만원 (2024-01 보도). 최신 금액은 상담 시 안내"
       }
     ],
     "eligibility": {
-      "minAge": null,
-      "independentLiving": null,
-      "couple": null,
+      "minAge": 60,
+      "independentLiving": true,
+      "couple": true,
       "pet": null,
-      "note": "입주 연령·건강 조건은 공개 자료로 확인 못함"
+      "note": "입주 예정일 기준 독립생활이 가능한 60세 이상 (부부는 한 분만 60세 이상이면 가능). 상담 → 시설 투어 → 청약(입주 대기) → 건강평가 → 계약 → 입주"
     },
     "deposit": {
       "guarantee": {
@@ -85,7 +113,7 @@ window.FACILITIES = [
         "deathOrHospital": "",
         "penalty": "자료마다 다름: 계약기간 3년·의무거주 없음(브라보마이라이프, 시점 확인 중) / 5년 계약 입주 방식(2021 인터뷰)"
       },
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sources": [
         "공개 자료(언론 보도), 시설 확인 전"
       ]
@@ -115,16 +143,30 @@ window.FACILITIES = [
         "distance": "약 300m(언론 보도)"
       },
       "nurse": "",
-      "programs": [],
+      "programs": [
+        "생신 이벤트",
+        "패밀리파티(연 2회)",
+        "정기 클래식 연주회",
+        "문화데이 명사 강연",
+        "계절별 여행"
+      ],
       "list": [
-        "전담 간호사 배정(투약 교육·외래진료 연계, 보도)"
+        "ONE-STOP 콜센터",
+        "프론트 데스크",
+        "하우스키핑(딥클리닝)",
+        "도어·발렛(지정 세대)",
+        "택배·우편 보관",
+        "건국대병원 연계 연 1회 종합검진",
+        "건국대병원 전용 차량·전용 창구",
+        "응급케어 (건국대병원 연계)"
       ],
       "shuttle": null
     },
     "trial": {
       "available": null,
       "options": [],
-      "price": ""
+      "price": "",
+      "note": "같은 건물에 펜타즈 호텔이 있어 숙박은 가능. 체험 입주 조건은 상담 시 확인"
     },
     "mealTrial": {
       "available": null,
@@ -135,7 +177,7 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": true,
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2026-12-02",
     "location": {
       "nearby": [
         {
@@ -151,45 +193,25 @@ window.FACILITIES = [
     },
     "sources": [
       {
-        "label": "서울시 복지분야 누리집, 노인주거복지시설 현황",
-        "url": "https://news.seoul.go.kr/welfare/archives/436"
-      },
-      {
-        "label": "머니투데이 '보증금 9억·월 500만원 그래도 빈방 없다'(2024-01-13)",
-        "url": "https://www.mt.co.kr/estate/2024/01/13/2024011114311450535"
-      },
-      {
-        "label": "한경머니 '신개념의 시니어타운 이끄는 강병직 더 클래식 500 대표'(2021-01)",
-        "url": "https://magazine.hankyung.com/money/article/202101213566c"
-      },
-      {
-        "label": "스포츠경향 '더 클래식 500, 현대건설과 업무협약'(2026-05)",
-        "url": "https://sports.khan.co.kr/article/202605150955018"
-      },
-      {
-        "label": "브라보마이라이프 더클래식500 관련 기사(의료·커뮤니티)",
-        "url": "https://bravo.etoday.co.kr/view/atc_view/18506"
-      },
-      {
-        "label": "브라보마이라이프 더클래식500 관련 기사",
-        "url": "https://bravo.etoday.co.kr/view/atc_view/18509"
-      },
-      {
-        "label": "뉴스와이어 더클래식500 보도자료(총 380세대 입주회원 유치)",
-        "url": "https://www.newswire.co.kr/newsRead.php?no=704271"
+        "label": "더 클래식 500 공식 홈페이지 (theclassic500.com, 2026-12-01 확인)",
+        "url": "https://www.theclassic500.com/"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2026-12-02",
     "locationType": "도심형",
     "meal": {
       "mandatory": null,
       "mandatoryUnit": "식/월",
       "perMeal": null,
-      "kitchenInUnit": null,
-      "alternatives": [],
-      "note": ""
+      "kitchenInUnit": true,
+      "alternatives": [
+        "뷔페 라구뜨",
+        "회원 전용 식당",
+        "단지 내 롯데백화점·식당가"
+      ],
+      "note": "B동 3층 뷔페 라구뜨·회원 전용 식당 · 의무식 여부는 상담 시 확인"
     },
     "scale": {
       "households": null,
@@ -198,50 +220,94 @@ window.FACILITIES = [
       "note": "전 세대 단일 평형(184㎡/38평형으로 보도). 세대수는 '380세대'(보도자료)와 '400여 가구'(언론)로 엇갈려 미기재, 확인 중"
     },
     "community": [
-      "야외 수영장(지상 5층)",
-      "피트니스",
-      "스파",
-      "실내 골프연습장",
-      "도서관"
+      "스파(지하 830m 천연 암반수)",
+      "피트니스 1,800㎡ (Technogym ARTIS)",
+      "GX·필라테스·요가룸",
+      "골프 18타석·퍼팅장",
+      "야외 스카이풀(여름)",
+      "테니스클럽",
+      "AV룸 엔포에버",
+      "도서실 1만여 권",
+      "게임룸",
+      "연회장 3곳",
+      "펜타즈 호텔(같은 건물)"
     ],
     "medical": {
-      "inHouse": "더클래식500 전용 병원(24시간 운영으로 보도), 건국대병원 교수진 메디컬팀",
-      "nurse24": null,
+      "inHouse": "3층 메디컬 센터 · 전담 간호사 1:1 관리 · 건국대병원 교수진 자문",
+      "nurse24": true,
       "generalHospital": {
-        "name": "건국대학교병원",
-        "distance": "약 300m(보도)",
-        "minutes": null
+        "name": "건국대학교병원 (입소회원 전용 창구·전용 차량)",
+        "distance": "2~3분",
+        "minutes": 3
       }
     },
     "transport": {
       "subway": {
-        "name": "건대입구역",
-        "walkMinutes": null
+        "name": "건대입구역 2·7호선 (롯데백화점 연결통로)",
+        "walkMinutes": 3
       },
-      "busStop": null,
+      "busStop": "간선 102·240·721, 지선 2222·2224·2016 등, 공항버스 6013",
       "shuttle": {
-        "available": null,
-        "route": "",
+        "available": true,
+        "route": "건국대병원 전용 차량",
         "freq": ""
       }
     },
     "green": {
       "garden": null,
-      "trail": null,
-      "parkNearby": "",
+      "trail": true,
+      "parkNearby": "한강, 아차산, 어린이대공원, 건국대 캠퍼스, 뚝섬유원지",
       "farm": null,
       "note": ""
     },
     "care": {
       "nursingHome": null,
       "nursingHomeNote": "",
-      "inHouseCare": null,
-      "inHouseCareNote": "",
+      "inHouseCare": true,
+      "inHouseCareNote": "입소회원 전용 시니어 건강생활센터(SALC)에서 특별 케어(간호) 서비스",
       "nearby": []
     },
     "group": "main",
     "status": "운영중",
-    "openPlanned": ""
+    "openPlanned": "",
+    "priceTables": [
+      {
+        "title": "주거 공간 (같은 면적 4가지 타입)",
+        "head": [
+          "타입",
+          "공급면적",
+          "실사용 면적"
+        ],
+        "rows": [
+          [
+            "A",
+            "183.76㎡",
+            "123.56 ~ 130.85㎡"
+          ],
+          [
+            "A-1",
+            "183.76㎡",
+            "123.56 ~ 130.85㎡"
+          ],
+          [
+            "B",
+            "183.76㎡",
+            "123.56 ~ 130.85㎡"
+          ],
+          [
+            "B-1",
+            "183.76㎡",
+            "123.56 ~ 130.85㎡"
+          ]
+        ],
+        "notes": [
+          "공식 홈페이지에는 금액이 공개되어 있지 않아 상담으로 안내드립니다 (보도 기준 보증금 9억원·월 관리비 400만~500만원)",
+          "A동 21~50층 · B동 5~40층 주거, 커튼월 구조로 한강·아차산 조망",
+          "홈네트워크, 24시간 응급콜, 생활리듬 적응형 공조(특허), 현관 턱 없음"
+        ]
+      }
+    ],
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
   },
   {
     "id": "seoul-002",
@@ -1412,10 +1478,10 @@ window.FACILITIES = [
   },
   {
     "id": "seoul-006",
-    "name": "KB골든라이프케어 평창카운티",
+    "name": "KB골든라이프케어 종로평창카운티",
     "region": "서울",
     "district": "종로구",
-    "address": "서울특별시 종로구 평창동",
+    "address": "서울특별시 종로구 평창문화로 87",
     "geo": {
       "lat": 0,
       "lng": 0
@@ -1424,27 +1490,46 @@ window.FACILITIES = [
     "category": [],
     "phone": "",
     "images": [],
-    "summary": "KB라이프 자회사 KB골든라이프케어가 운영. 평형 8개 타입, 반려동물 동반 입주 가능(언론 보도).",
+    "summary": "KB골든라이프케어가 운영하는 평창동 시니어 주거. 입주보증금 3,000만원부터 고를 수 있고 의무거주 기간·연령 상한이 없으며 즉시 입주가 가능합니다.",
     "tags": [
-      "보증금 3천만원부터(보도)",
-      "반려동물 가능(보도)"
+      "보증금 3,000만원부터",
+      "의무거주 없음",
+      "연령 상한 없음",
+      "즉시 입주",
+      "방문요양 연계"
     ],
     "prices": [
       {
-        "area": "확인중",
+        "area": "보증금 선택형 ①",
         "deposit": 3000,
         "monthly": 0,
         "meal": 0,
         "includes": [],
-        "note": "KB Think 2024-04 기준: 최소 입주보증금 3,000만원, 보증금·월 비용 탄력 조정 가능. 월 비용 미확인."
+        "note": "월 이용료는 보증금 선택에 따라 다름 (상담 시 안내)"
+      },
+      {
+        "area": "보증금 선택형 ②",
+        "deposit": 23000,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": ""
+      },
+      {
+        "area": "보증금 선택형 ③",
+        "deposit": 33000,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": ""
       }
     ],
     "eligibility": {
       "minAge": 60,
-      "independentLiving": true,
-      "couple": null,
-      "pet": true,
-      "note": "독립생활 가능한 60세 이상, 연령 상한 없음(보도)"
+      "independentLiving": null,
+      "couple": true,
+      "pet": null,
+      "note": "연령 상한 없음 · 의무거주 기간 없음 · 즉시 입주 가능 (공식 홈페이지)"
     },
     "deposit": {
       "guarantee": {
@@ -1470,7 +1555,7 @@ window.FACILITIES = [
         "deathOrHospital": "",
         "penalty": ""
       },
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sources": [
         "공개 자료(언론 보도), 시설 확인 전"
       ]
@@ -1500,17 +1585,26 @@ window.FACILITIES = [
         "distance": ""
       },
       "nurse": "",
-      "programs": [],
+      "programs": [
+        "문화여가 프로그램",
+        "지역사회 연계 사회활동"
+      ],
       "list": [
-        "간호사 2명 상주(08:00~19:00, 보도)",
-        "보안팀 24시간 대기(보도)"
+        "24시간 컨시어지 (전담 사회복지사)",
+        "24시간 응급 대응",
+        "디지털 헬스케어 건강 모니터링",
+        "운동 코칭",
+        "건강검진",
+        "주 1회 하우스키핑",
+        "이불 세탁"
       ],
       "shuttle": null
     },
     "trial": {
       "available": null,
       "options": [],
-      "price": ""
+      "price": "",
+      "note": "공식 홈페이지에 '살아보고 결정하세요' 안내 — 체험 조건은 상담 시 확인"
     },
     "mealTrial": {
       "available": null,
@@ -1521,36 +1615,20 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2026-12-02",
     "location": {
       "nearby": [],
       "note": "입지 유형 판단 근거: 서울 종로구 평창동(서울 시내). 역 접근성 미확인, 도심형/도심근교형 경계"
     },
     "sources": [
       {
-        "label": "KB Think '서울 부촌 평창동 실버타운 입주 비용은 얼마일까요?'(2024-04)",
-        "url": "https://kbthink.com/main/real-estate/basic-information/first-time-real-estate/2024/first-time-real-estate-240430.html"
-      },
-      {
-        "label": "아시아경제(영문) KB평창카운티 입주자 모집 보도(2023-11)",
-        "url": "https://www.asiae.co.kr/en/article/2023110811015339424"
-      },
-      {
-        "label": "고령자주택신문 '대한민국 노인복지주택을 말하다 11. KB골든라이프케어 평창카운티'",
-        "url": "https://www.elderlypress.co.kr/news/articleView.html?idxno=52922"
-      },
-      {
-        "label": "브라보마이라이프 평창카운티 관련 기사(요양 연계·간호사 상주)",
-        "url": "https://bravo.etoday.co.kr/view/atc_view/18531"
-      },
-      {
-        "label": "시사저널e 평창카운티 르포(2025-03)",
-        "url": "https://www.sidae.com/article/2025032413431314629"
+        "label": "KB골든라이프케어 종로평창카운티 공식 홈페이지 (pyeongchang-county.com, 2026-12-02 확인)",
+        "url": "https://pyeongchang-county.com/"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2026-12-02",
     "locationType": "도심형",
     "meal": {
       "mandatory": null,
@@ -1558,7 +1636,7 @@ window.FACILITIES = [
       "perMeal": null,
       "kitchenInUnit": null,
       "alternatives": [],
-      "note": ""
+      "note": "KB골든라이프케어 직영 KB 레스토랑 (2,000여 가지 메뉴) · 의무식 여부는 상담 시 확인"
     },
     "scale": {
       "households": null,
@@ -1566,10 +1644,20 @@ window.FACILITIES = [
       "builtYear": null,
       "note": "평형 8개 타입(보도), 세대수 미확인"
     },
-    "community": [],
+    "community": [
+      "고급 스파",
+      "피트니스",
+      "GX룸",
+      "마사지실(힐링룸)",
+      "영화관",
+      "KB 레스토랑",
+      "프로그램실",
+      "헬스케어실",
+      "옥상정원 (북악산 조망)"
+    ],
     "medical": {
-      "inHouse": "",
-      "nurse24": false,
+      "inHouse": "헬스케어실 · 가정의학과 전문의 주 1회 건강 상담 · 전문간호사 방문 복약·간호",
+      "nurse24": null,
       "generalHospital": {
         "name": "",
         "distance": "",
@@ -1589,22 +1677,60 @@ window.FACILITIES = [
       }
     },
     "green": {
-      "garden": null,
-      "trail": null,
-      "parkNearby": "",
+      "garden": true,
+      "trail": true,
+      "parkNearby": "북악산 조망, 평창동 문화예술 거리",
       "farm": null,
-      "note": ""
+      "note": "산책 가능한 옥상정원"
     },
     "care": {
       "nursingHome": null,
-      "nursingHomeNote": "단지 내 요양원 여부 미확인. 운영사 KB골든라이프케어의 요양시설(위례·서초빌리지 등)과 주야간보호센터로 이어서 서비스를 받을 수 있다고 설명(보도), 다른 부지",
-      "inHouseCare": null,
-      "inHouseCareNote": "",
-      "nearby": []
+      "nursingHomeNote": "",
+      "inHouseCare": true,
+      "inHouseCareNote": "평창마루 생활지원센터: 병원 동행, 요양등급 신청 안내·돌봄 상담, 방문요양 연계. 더 전문적인 케어가 필요하면 KB골든라이프케어 운영 시설 이용 가능",
+      "nearby": [
+        {
+          "name": "KB골든라이프케어 운영 요양시설",
+          "type": "요양원",
+          "distance": "상담 시 안내"
+        }
+      ]
     },
     "group": "main",
     "status": "운영중",
-    "openPlanned": ""
+    "openPlanned": "",
+    "priceTables": [
+      {
+        "title": "입주보증금 선택 (월 이용료는 상담 안내)",
+        "head": [
+          "선택",
+          "입주보증금",
+          "참고"
+        ],
+        "rows": [
+          [
+            "①",
+            "3,000만원",
+            "보증금을 낮추고 월 이용료를 높이는 방식"
+          ],
+          [
+            "②",
+            "2억 3,000만원",
+            "-"
+          ],
+          [
+            "③",
+            "3억 3,000만원",
+            "보증금을 높이고 월 이용료를 낮추는 방식"
+          ]
+        ],
+        "notes": [
+          "공식 홈페이지 비용표가 이미지로만 공개되어 있어 월 이용료는 상담으로 안내드립니다",
+          "주거 타입: 34·38·39A·39B·43·44·57·66 (2~5층)",
+          "서비스는 운영에 따라 유료로 제공될 수 있음"
+        ]
+      }
+    ]
   },
   {
     "id": "gyeonggi-001",
@@ -2944,10 +3070,10 @@ window.FACILITIES = [
   },
   {
     "id": "gyeonggi-006",
-    "name": "백운호수 푸르지오 숲속의아침 (시니어주택)",
+    "name": "백운호수 푸르지오 숲속의 아침 (스위트)",
     "region": "경기",
     "district": "의왕시",
-    "address": "경기도 의왕시 학의동 661번지 일대(의왕백운밸리 업무복합시설용지 2-2블록)",
+    "address": "경기도 의왕시 백운중앙로1길 10",
     "geo": {
       "lat": 0,
       "lng": 0
@@ -2955,37 +3081,68 @@ window.FACILITIES = [
     "type": "임대형",
     "category": [],
     "phone": "",
-    "images": [],
-    "summary": "만 60세 이상 임대형 시니어주택 536가구(전용 61·84㎡). 2025년 11월 입주 시작(언론 보도).",
+    "images": [
+      {
+        "src": "images/fac/gyeonggi-006-1.jpg",
+        "alt": "실내수영장 (25m)"
+      },
+      {
+        "src": "images/fac/gyeonggi-006-2.jpg",
+        "alt": "아워홈 수라간 식당"
+      },
+      {
+        "src": "images/fac/gyeonggi-006-3.jpg",
+        "alt": "스위트 세대 거실"
+      },
+      {
+        "src": "images/fac/gyeonggi-006-4.jpg",
+        "alt": "달빛서가 (도서관)"
+      },
+      {
+        "src": "images/fac/gyeonggi-006-5.jpg",
+        "alt": "골프클럽 (스크린 타석)"
+      }
+    ],
+    "summary": "백운호수 서쪽, 청계IC 가까운 노인복지주택(스위트 536세대). 3,500평 커뮤니티와 아워홈 식사, 24시간 간호사가 생활비에 포함됩니다.",
     "tags": [
-      "임대형",
-      "2025년 입주",
-      "간호사 24시간(보도)"
+      "임대형(2년)",
+      "생활비에 월 30식 포함",
+      "가계약 시 무료 체험숙박",
+      "전세권 설정",
+      "3,500평 커뮤니티·실내수영장"
     ],
     "prices": [
       {
-        "area": "전용 61㎡",
-        "deposit": 57000,
+        "area": "61타입 (공급 25평)",
+        "deposit": 54500,
         "monthly": 190,
         "meal": 0,
-        "includes": [],
-        "note": "아시아경제 2026-05 보도: 보증금 5억7,000만~7억5,000만원, 월 190만원(1인)·260만원(2인). 식비 포함 여부 확인 중."
+        "includes": [
+          "식사 월 30식",
+          "하우스키핑·런드리",
+          "컨시어지",
+          "셔틀버스",
+          "24시간 간호사",
+          "연 1회 대학병원 검진",
+          "커뮤니티 이용"
+        ],
+        "note": "2인 월 260만원"
       },
       {
-        "area": "전용 84㎡",
-        "deposit": 75000,
+        "area": "84타입 (공급 34평)",
+        "deposit": 68300,
         "monthly": 250,
         "meal": 0,
         "includes": [],
-        "note": "아시아경제 2026-05 보도: 보증금 7억5,000만~9억원, 월 250만원(1인)·320만원(2인). 식비 포함 여부 확인 중."
+        "note": "2인 월 320만원"
       }
     ],
     "eligibility": {
       "minAge": 60,
-      "independentLiving": null,
-      "couple": null,
+      "independentLiving": true,
+      "couple": true,
       "pet": null,
-      "note": "만 60세 이상(보도)"
+      "note": "계약자 만 60세 이상 (부부는 한 분만 60세 이상이면 가능), 24세 미만 부양 가족(자녀·손주) 동반 가능. 건강 평가 후 입주"
     },
     "deposit": {
       "guarantee": {
@@ -2994,7 +3151,7 @@ window.FACILITIES = [
         "scope": ""
       },
       "leaseRight": {
-        "status": "확인중",
+        "status": "설정가능",
         "rank": ""
       },
       "seniorLiens": {
@@ -3009,9 +3166,9 @@ window.FACILITIES = [
         "days": null,
         "deductions": "",
         "deathOrHospital": "",
-        "penalty": ""
+        "penalty": "계약기간 2년 · 의무거주 2년"
       },
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sources": [
         "공개 자료(언론 보도), 시설 확인 전"
       ]
@@ -3042,18 +3199,27 @@ window.FACILITIES = [
       },
       "nurse": "단지 내 간호사 24시간 배치(언론 보도)",
       "programs": [
-        "실내 수영장",
-        "골프연습장",
-        "피트니스",
-        "사우나"
+        "50여 개 문화 프로그램",
+        "동호회 활동 지원",
+        "시즌별 행사"
       ],
-      "list": [],
+      "list": [
+        "컨시어지 (택배·택시 호출·시설 안내)",
+        "하우스키핑 주 2회 (요일 선택)",
+        "런드리 (화·금 수거·배송)",
+        "입주민 전용 셔틀",
+        "24시간 응급 대응",
+        "연 1회 대학병원 연계 건강검진"
+      ],
       "shuttle": null
     },
     "trial": {
-      "available": null,
-      "options": [],
-      "price": ""
+      "available": true,
+      "options": [
+        "가계약 시 무료 체험숙박"
+      ],
+      "price": "무료 (가계약 시)",
+      "note": "가계약 시 무료로 체험 숙박 가능 (공식 Q&A). 예약·일정은 상담으로 안내"
     },
     "mealTrial": {
       "available": null,
@@ -3064,87 +3230,178 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": true,
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2026-12-02",
     "location": {
       "nearby": [],
       "note": "입지 유형 판단 근거: 경기 의왕 백운호수변, 외곽순환도로·지하철 4호선 등 이용(보도)"
     },
     "sources": [
       {
-        "label": "아시아경제 '경기 의왕시 백운호수 푸르지오 숲속의아침 가보니'(2026-05)",
-        "url": "https://view.asiae.co.kr/article/2026052513155415624"
-      },
-      {
-        "label": "헤럴드경제 '실버타운 새 지평 백운호수 푸르지오 숲속의 아침 이달 입주'(2025-11)",
-        "url": "https://www.heraldk.com/article/2025111222532241330"
-      },
-      {
-        "label": "한국경제 '의왕 백운호수 인근 고급 시니어주택 입주'(2025-11)",
-        "url": "https://www.hankyung.com/article/2025111938361"
+        "label": "백운호수 푸르지오 숲속의 아침 공식 홈페이지 (baekwoonlakeprugio.co.kr, 2026-12-02 확인)",
+        "url": "https://baekwoonlakeprugio.co.kr/"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2026-12-02",
     "locationType": "도심근교형",
     "meal": {
-      "mandatory": null,
+      "mandatory": 30,
       "mandatoryUnit": "식/월",
-      "perMeal": null,
-      "kitchenInUnit": null,
-      "alternatives": [],
-      "note": ""
+      "perMeal": 13000,
+      "kitchenInUnit": true,
+      "alternatives": [
+        "247 OURFIT 저속노화 식단",
+        "인더박스 간편식",
+        "폴바셋 카페",
+        "프라이빗 파티룸"
+      ],
+      "note": "아워홈 운영 수라간(1·2단지) · 월 30식이 생활비에 포함 · 2단지는 저당·저염 맞춤 건강식"
     },
     "scale": {
       "households": 536,
       "floors": "",
-      "builtYear": 2025,
-      "note": "임대형 시니어주택 536가구(전용 61·84㎡). 같은 단지에 분양형 오피스텔 842실 별도"
+      "builtYear": null,
+      "note": "스위트(노인복지주택) 1단지 325세대 + 2단지 211세대 (같은 단지 오피스텔 842실 별도)"
     },
     "community": [
-      "실내 수영장(25m 3레인)",
-      "골프연습장",
-      "피트니스",
-      "사우나"
+      "실내수영장(25m)",
+      "아쿠아 키즈존",
+      "스파·사우나",
+      "피트니스·GX·스피닝·기구 필라테스",
+      "골프클럽(스크린·파크골프룸)",
+      "당구·탁구·바둑",
+      "시네마룸",
+      "달빛서가(도서관)",
+      "쿠킹룸",
+      "아카데미룸·올데이클래스",
+      "누리마당(체육관)",
+      "폴바셋 카페",
+      "바디케어센터",
+      "게스트룸"
     ],
     "medical": {
-      "inHouse": "",
+      "inHouse": "단지 내 건강관리센터 (건강 상담·생활습관질환 관리·보건 강좌)",
       "nurse24": true,
       "generalHospital": {
-        "name": "",
+        "name": "한림대성심병원 (셔틀 정차) · 해밀리 250병상 종합병원(예정)",
         "distance": "",
         "minutes": null
       }
     },
     "transport": {
       "subway": {
-        "name": "",
+        "name": "4호선 인덕원역 · 신분당선 판교역 (입주민 셔틀)",
         "walkMinutes": null
       },
-      "busStop": null,
+      "busStop": "과천·판교·분당·안양 10분대, 강남 20분대",
       "shuttle": {
-        "available": null,
-        "route": "",
-        "freq": ""
+        "available": true,
+        "route": "인덕원역 노선 (롯데아울렛·청계동 주민센터·한림대병원 정차) · 판교역 노선",
+        "freq": "평일 운행 (주말·공휴일 휴무)"
       }
     },
     "green": {
-      "garden": null,
-      "trail": null,
-      "parkNearby": "백운호수",
+      "garden": true,
+      "trail": true,
+      "parkNearby": "백운호수 공원·3km 둘레길, 바라산 자연휴양림, 의왕무민공원",
       "farm": null,
-      "note": "백운호수변 입지(보도)"
+      "note": "배산임수 명당 (바라산·모락산·백운산·청계산)"
     },
     "care": {
-      "nursingHome": null,
-      "nursingHomeNote": "",
+      "nursingHome": false,
+      "nursingHomeNote": "노인복지주택으로 상시 간호·간병을 하는 요양시설은 아님",
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
     },
     "group": "main",
     "status": "운영중",
-    "openPlanned": ""
+    "openPlanned": "",
+    "priceTables": [
+      {
+        "title": "보증금·월 생활비 (식사 월 30식 포함)",
+        "head": [
+          "타입",
+          "보증금",
+          "생활비 1인",
+          "생활비 2인"
+        ],
+        "rows": [
+          [
+            "61타입 (25평)",
+            "5억 4,500만원부터",
+            "190만원",
+            "260만원"
+          ],
+          [
+            "84타입 (34평)",
+            "6억 8,300만원부터",
+            "250만원",
+            "320만원"
+          ]
+        ],
+        "notes": [
+          "생활비 포함: 365 건강식단(1인 월 30식)·저속노화식·셰프 식단, 하우스키핑(주 2회)·런드리(화·금), 컨시어지, 전용 셔틀버스, 전문간호사 24시간 상주·응급 대응, 대학병원 건강검진 연 1회, 커뮤니티 시설, 50여 개 프로그램",
+          "계약기간 2년 · 의무거주 2년 · 보증금은 전세권 설정으로 보호",
+          "14일 넘게 집을 비우면 초과일부터 식사비(1식 1만 3,000원) 감면(연 최대 60일)",
+          "생활비는 매월 1일 자동이체 선납(카드 결제 불가)",
+          "게스트룸: 1단지 평일 12만원·주말 15만원 / 2단지 평일 15만원·주말 18만원 (1박)"
+        ]
+      },
+      {
+        "title": "주거 타입 (스위트)",
+        "head": [
+          "타입",
+          "전용면적",
+          "1단지",
+          "2단지"
+        ],
+        "rows": [
+          [
+            "61A",
+            "61.30㎡",
+            "79세대",
+            "45세대"
+          ],
+          [
+            "61B",
+            "61.99㎡",
+            "15세대",
+            "15세대"
+          ],
+          [
+            "61C",
+            "61.98㎡",
+            "15세대",
+            "-"
+          ],
+          [
+            "84A",
+            "84.92㎡",
+            "154세대",
+            "121세대"
+          ],
+          [
+            "84B",
+            "84.84㎡",
+            "31세대",
+            "15세대"
+          ],
+          [
+            "84C",
+            "84.42㎡",
+            "31세대",
+            "15세대"
+          ]
+        ],
+        "notes": [
+          "기본 제공: 붙박이장, 전기오븐, 인덕션 3구, 세탁기·건조기, 김치냉장고·냉장고, 천장형 에어컨",
+          "안전 설계: 무단차, 안전유도등, 비상콜버튼, 욕실 안전바, 논슬립 타일"
+        ]
+      }
+    ],
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
   },
   {
     "id": "incheon-001",
@@ -4073,7 +4330,24 @@ window.FACILITIES = [
       "lng": 0
     },
     "phone": "",
-    "images": [],
+    "images": [
+      {
+        "src": "images/fac/seoul-102-1.jpg",
+        "alt": "파크로쉬 서울원 투시도 (CG)"
+      },
+      {
+        "src": "images/fac/seoul-102-2.jpg",
+        "alt": "조경 투시도 (CG)"
+      },
+      {
+        "src": "images/fac/seoul-102-3.jpg",
+        "alt": "커뮤니티 라운지 투시도 (CG)"
+      },
+      {
+        "src": "images/fac/seoul-102-4.jpg",
+        "alt": "피트니스 투시도 (CG)"
+      }
+    ],
     "trial": {
       "available": null,
       "options": [],
@@ -4088,15 +4362,15 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2026-12-02",
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2026-12-02",
     "id": "seoul-102",
     "name": "파크로쉬 서울원",
     "region": "서울",
     "district": "노원구",
-    "address": "서울특별시 노원구 화랑로45길 145 일대(월계동 서울원 아이파크 내, 보도)",
+    "address": "서울특별시 노원구 화랑로45길 145 일원 (서울원 아이파크 내)",
     "status": "공사중",
     "openPlanned": "2028-07",
     "type": "임대형",
@@ -4105,14 +4379,13 @@ window.FACILITIES = [
       "웰니스형",
       "민간임대"
     ],
-    "summary": "HDC현대산업개발이 광운대역세권 복합개발 '서울원' 내에 공급하는 웰니스 민간임대주택(768세대, 전용 70~80㎡). 웰니스 리조트 브랜드 '파크로쉬'를 주거에 처음 적용. 호텔식 식사(고메드갤러리아)·컨시어지·서울아산병원/노원을지대병원 연계. 2026-06 청약 평균 5.8대1, 입주 2028년 7월 예정. 연령 제한 없는 민간임대로 보도되어 엄밀한 의미의 노인복지주택은 아님.",
+    "summary": "HDC현대산업개발이 짓는 768세대 시니어 레지던스(지하 3층·지상 49층 2개동). 서울아산병원 헬스케어, 호텔식 식단·컨시어지를 갖춘 서울원 복합타운 안에 들어섭니다.",
     "tags": [
-      "연령 제한 없음",
-      "민간임대",
-      "웰니스",
-      "역세권",
-      "연령제한 없음",
-      "2028 입주 예정"
+      "오픈 예정 (2028년 7월)",
+      "서울아산병원 헬스케어",
+      "24시 열린의원",
+      "호텔IPARK 식단 컨설팅",
+      "49층 2개동"
     ],
     "prices": [
       {
@@ -4171,7 +4444,7 @@ window.FACILITIES = [
         "deathOrHospital": "",
         "penalty": "최대 10년 거주 가능(보도). 중도해지 조건 미확인."
       },
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sources": [
         "공개 자료(언론 보도), 시설 확인 전"
       ]
@@ -4210,27 +4483,32 @@ window.FACILITIES = [
         "자산관리 컨설팅"
       ],
       "list": [
-        "호텔식 식사(고메드갤러리아)",
-        "하우스키핑",
-        "호텔식 컨시어지",
-        "서울아산병원·노원을지대병원 진료 연계·응급 대응(보도)"
+        "하우스키핑 (전담 매니저, 매주)",
+        "호텔식 컨시어지 (항공·호텔·골프 예약, 택배, 방문객 안내)",
+        "맞춤형 자산관리·상속·증여 컨설팅",
+        "HDC 계열사 라이프 멤버십",
+        "스마트 서비스 (24시간)"
       ],
       "shuttle": null
     },
     "community": [
-      "카페테리아",
-      "프라이빗 다이닝룸",
       "루프테라스",
-      "웰니스 요가존",
-      "스포츠라운지",
-      "다목적실",
-      "오픈 라이브러리"
+      "로비라운지",
+      "카페테리아",
+      "로쉬라운지",
+      "요가룸",
+      "스크린 골프",
+      "건강관리실",
+      "사우나",
+      "피트니스",
+      "프로그램실",
+      "AV룸"
     ],
     "scale": {
       "households": 768,
-      "floors": "지하3~4층(자료마다 다름)~지상 최고 49층, 2개동",
+      "floors": "지하 3층 ~ 지상 49층 (2개동)",
       "builtYear": null,
-      "note": "전용 70㎡ 192·73㎡ 192·80㎡ 384세대."
+      "note": "전용 70·73·80㎡"
     },
     "meal": {
       "mandatory": null,
@@ -4238,13 +4516,13 @@ window.FACILITIES = [
       "perMeal": null,
       "kitchenInUnit": null,
       "alternatives": [],
-      "note": "호텔식 식사 서비스 제공 예정. 의무식 여부 미확인(식사비 별도 생활비 발생 보도)."
+      "note": "호텔IPARK 건강식단 컨설팅 · 고메드갤러리아 프리미엄 영양 식단 · 카페테리아"
     },
     "medical": {
-      "inHouse": "",
-      "nurse24": null,
+      "inHouse": "단지 내 서울아산병원 헬스케어 프로그램 · 24시 열린의원 · 전문간호사 상주",
+      "nurse24": true,
       "generalHospital": {
-        "name": "노원을지대학교병원 / 서울아산병원(협약)",
+        "name": "노원을지대학교병원 등 2차 병원 연계",
         "distance": "",
         "minutes": null
       }
@@ -4269,11 +4547,11 @@ window.FACILITIES = [
       }
     },
     "green": {
-      "garden": null,
-      "trail": null,
-      "parkNearby": "",
+      "garden": true,
+      "trail": true,
+      "parkNearby": "중랑천, 우이천, 경춘선 숲길, 북서울 꿈의숲, 불암산",
       "farm": null,
-      "note": "루프테라스 계획. 주변 녹지 미확인."
+      "note": ""
     },
     "location": {
       "nearby": [
@@ -4328,10 +4606,15 @@ window.FACILITIES = [
       {
         "label": "뉴시스 지하철 1·6호선 역세권 단지(2026-07)",
         "url": "https://mobile.newsis.com/view/NISX20260724_0003722080"
+      },
+      {
+        "label": "파크로쉬 서울원 공식 홈페이지 (parkroche-seoulone.com, 2026-12-02 확인)",
+        "url": "https://parkroche-seoulone.com/"
       }
     ],
     "group": "main",
-    "notice": "연령 제한이 없는 웰니스 민간임대주택입니다(법적 실버타운은 아님)."
+    "notice": "연령 제한이 없는 웰니스 민간임대주택입니다(법적 실버타운은 아님).",
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
   },
   {
     "id": "seoul-007",
