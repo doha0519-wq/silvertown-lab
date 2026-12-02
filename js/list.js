@@ -108,7 +108,7 @@
       });
       var key = state.sort === "dep" ? "deposit" : state.sort === "mon" ? "monthly" : null;
       list.sort(function (a, b) {
-        if (!key) return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+        if (!key) { var r = A.badgeRank(a) - A.badgeRank(b); return r || (b.featured ? 1 : 0) - (a.featured ? 1 : 0); }   // 추천순: 추천+신규 → 추천 → 신규
         var x = A.minOf(a, key) || Infinity, y = A.minOf(b, key) || Infinity; return x - y;
       });
       return list;

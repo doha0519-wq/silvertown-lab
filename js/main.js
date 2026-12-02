@@ -112,6 +112,12 @@
     var now = new Date(), diff = (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - mo);
     return diff >= 0 && diff < months;
   }
+  /* 정렬 순위: 0 추천+신규 → 1 추천 → 2 신규 → 3 나머지 */
+  function badgeRank(f) {
+    var C = SITE.contact || {}, rec = (C.recommendIds || SITE.recommendIds || []).indexOf(f.id) > -1;
+    var nw = (C.newIds || SITE.newIds || []).indexOf(f.id) > -1 || isPlanned(f) || openedWithin(f, 24);
+    return rec && nw ? 0 : rec ? 1 : nw ? 2 : 3;
+  }
   /* 대표 사진 위 추천·신규 표시 */
   function imgBadges(f) {
     var C = SITE.contact || {}, recL = C.recommendIds || SITE.recommendIds || [], newL = C.newIds || SITE.newIds || [];
@@ -730,6 +736,7 @@
         return true;
       }).filter(function (f) { return !isPlanned(f); });
       list.sort(function (a, b) {
+        var r = badgeRank(a) - badgeRank(b); if (r) return r;   // 추천+신규 → 추천 → 신규 → 나머지
         var pa = pin.indexOf(a.id), pb = pin.indexOf(b.id);
         return (pa < 0 ? 99 : pa) - (pb < 0 ? 99 : pb);
       });
@@ -756,7 +763,7 @@
     }
 
     // 추천 캐러셀
-    var rec = FACILITIES.filter(function (f) { return f.featured; });
+    var rec = FACILITIES.filter(function (f) { return f.featured || badgeRank(f) < 2; }).sort(function (a, b) { return badgeRank(a) - badgeRank(b); });
     if (rec.length) {
       html += '<section class="section section--surface" aria-labelledby="rec-title"><div class="container">' +
         '<div class="section-head"><h2 class="section-title" id="rec-title">' + esc(SITE.recommendTitle) + '</h2><a class="link-u" href="list.html">전체 보기 →</a></div>' +
@@ -919,7 +926,7 @@
     money: money, moneyMonthly: moneyMonthly, nw: nw, typeLabel: typeLabel, img: img, imgSrc: imgSrc,
     getFacility: getFacility, regionGroup: regionGroup, minOf: minOf, priceFrom: priceFrom,
     hasProtectInfo: hasProtectInfo, moneyShort: moneyShort, matches: matches, filterGroups: filterGroups, bandOf: bandOf, households: households, initTabs: initTabs, statusHtml: statusHtml, term: term,
-    facilityCard: facilityCard, imgBadges: imgBadges, ytId: ytId, YT_LOGO: YT_LOGO, mealPer: mealPer, mealLabel: mealLabel, mealWon: mealWon, carousel: carousel, initCarousels: initCarousels, initReveal: initReveal,
+    facilityCard: facilityCard, imgBadges: imgBadges, badgeRank: badgeRank, ytId: ytId, YT_LOGO: YT_LOGO, mealPer: mealPer, mealLabel: mealLabel, mealWon: mealWon, carousel: carousel, initCarousels: initCarousels, initReveal: initReveal,
     detailUrl: detailUrl, getUtm: getUtm, currentFs: currentFs, isMember: isMember, setMember: setMember, goJoin: goJoin, route: route, fixLinks: fixLinks
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
