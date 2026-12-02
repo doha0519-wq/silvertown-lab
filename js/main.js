@@ -581,7 +581,13 @@
       });
     }
     tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { select(t); });
+      t.addEventListener("click", function () {
+        var list = t.closest('[role="tablist"]');
+        if (list && list.hasAttribute("data-collapsible") && t.getAttribute("aria-selected") === "true") {   // 열린 칸을 다시 누르면 닫기
+          t.setAttribute("aria-selected", "false"); document.getElementById(t.getAttribute("aria-controls")).hidden = true; return;
+        }
+        select(t);
+      });
       t.addEventListener("keydown", function (e) {
         var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
         if (!d) return; e.preventDefault(); var n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus();
@@ -757,11 +763,11 @@
     html += '<section class="section" aria-labelledby="qf-title"><div class="container">' +
       '<h2 class="section-title" id="qf-title">조건별로 찾아보세요</h2>' +
       '<p class="section-desc">기준을 고른 뒤 원하는 항목을 누르면 해당 실버타운만 모아 보여 드립니다.</p>' +
-      '<div class="qf-tabs" role="tablist" aria-label="찾기 기준">' + groups.map(function (g, i) {
-        return '<button type="button" role="tab" class="qf-tab" id="qf-tab-' + i + '" aria-controls="qf-panel-' + i + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '">' + esc(g.title) + "</button>";
+      '<div class="qf-tabs" role="tablist" aria-label="찾기 기준" data-collapsible>' + groups.map(function (g, i) {
+        return '<button type="button" role="tab" class="qf-tab" id="qf-tab-' + i + '" aria-controls="qf-panel-' + i + '" aria-selected="false" tabindex="' + (i === 0 ? 0 : -1) + '">' + esc(g.title) + "</button>";
       }).join("") + "</div>" +
       groups.map(function (g, i) {
-        return '<div class="qf-panel" role="tabpanel" id="qf-panel-' + i + '" aria-labelledby="qf-tab-' + i + '"' + (i ? " hidden" : "") + ">" +
+        return '<div class="qf-panel" role="tabpanel" id="qf-panel-' + i + '" aria-labelledby="qf-tab-' + i + '" hidden>' +   // 처음엔 모두 닫힘
           (g.term ? '<p class="qf-help">' + term(g.term, g.term + "이란?") + "</p>" : "") +
           '<div class="qf-grid">' + g.options.map(function (o) {
             var n = countFor(g.param, o.value);
