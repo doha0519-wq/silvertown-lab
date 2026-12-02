@@ -94,6 +94,14 @@
     if (m.mandatory === 0) return "자율";
     return "";
   }
+  /* 테마 제목용 굵은 글꼴 (Google Fonts) — 실패해도 기존 글꼴로 표시 */
+  (function () {
+    if (document.getElementById("st-title-font")) return;
+    var l = document.createElement("link"); l.id = "st-title-font"; l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap";
+    document.head.appendChild(l);
+  })();
+
   /* 대표 사진 위 추천·신규 표시 */
   function imgBadges(f) {
     var C = SITE.contact || {}, recL = C.recommendIds || SITE.recommendIds || [], newL = C.newIds || SITE.newIds || [];

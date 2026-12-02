@@ -1119,3 +1119,29 @@ html.yt-open .float-bar { display: none; }
 .gallery-frame .ib { font-size: .9375rem; padding: .3rem .7rem; }
 @media (max-width: 767px) { .ib { font-size: .6875rem; padding: .16rem .42rem; } .ib-wrap { top: .35rem; right: .35rem; gap: .2rem; } }
 @media (prefers-reduced-motion: reduce) { .ib--new::after { animation: none; display: none; } }
+
+/* ===== 테마 제목 강조: 글꼴·색·형광펜·반짝임 ===== */
+:root { --font-title: "Black Han Sans", "Noto Sans KR", "Pretendard", sans-serif; }
+/* 섹션 제목 */
+.section-title { font-family: var(--font-title); font-weight: 400; color: #123d31; font-size: clamp(1.6rem, 1.15rem + 1.5vw, 2.35rem); line-height: 1.25; letter-spacing: -0.01em; position: relative; display: inline-block; padding-left: .9rem; }
+.section-title::before { content: ""; position: absolute; left: 0; top: .18em; bottom: .18em; width: .32rem; border-radius: 4px; background: linear-gradient(180deg, #f3d27a, #c8962a); }
+.section-title { background-image: linear-gradient(transparent 64%, rgba(243, 210, 122, .55) 64%, rgba(243, 210, 122, .55) 92%, transparent 92%); background-repeat: no-repeat; background-size: 100% 100%; background-position: .9rem 0; }
+.fx-on .section-title.fx, .fx-on .section-head.fx .section-title { background-size: 0% 100%; transition: background-size 1s cubic-bezier(.2,.7,.2,1) .25s; }
+.fx-on .section-title.fx-in, .fx-on .section-head.fx-in .section-title { background-size: calc(100% - .9rem) 100%; }
+.fx-on .section-title.fx::after, .fx-on .section-head.fx .section-title::after { display: none; }
+.section-head .section-title { margin-bottom: 0; }
+/* 어두운 배경 위 제목 */
+.profile .section-title, .section--dark .section-title { color: #fff; }
+/* 큰 사진 배너 제목 (도심형·도심근교형·전원형) */
+.kv-title { font-family: var(--font-title); font-weight: 400; font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.6rem); line-height: 1.15; letter-spacing: 0;
+  background: linear-gradient(100deg, #fff 0%, #fff 38%, #ffe39a 48%, #fff 58%, #fff 100%); background-size: 260% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 3px 10px rgba(0,0,0,.45));
+  animation: kvShine 5s ease-in-out 1s infinite; }
+@keyframes kvShine { 0%, 55% { background-position: 100% 0; } 100% { background-position: 0% 0; } }
+.kv-desc { font-size: clamp(1.0625rem, .95rem + .4vw, 1.25rem); font-weight: 700; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.45); }
+.kv-text::before { content: "THEME"; display: inline-block; margin-bottom: .6rem; padding: .2rem .65rem; border-radius: 999px; background: rgba(243, 210, 122, .95); color: #3a2a05; font-weight: 900; font-size: .75rem; letter-spacing: .12em; }
+/* 대표 소개 제목 */
+.profile-headline { font-family: var(--font-title); font-weight: 400; font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.6rem); line-height: 1.25; letter-spacing: 0; }
+.shorts-head b { font-family: var(--font-title); font-weight: 400; font-size: 1.375rem; }
+@media (max-width: 767px) { .section-title { font-size: 1.6rem; } .kv-title { font-size: 2.25rem; } }
+@media (prefers-reduced-motion: reduce) { .kv-title { animation: none; } .fx-on .section-title.fx { background-size: calc(100% - .9rem) 100%; transition: none; } }
