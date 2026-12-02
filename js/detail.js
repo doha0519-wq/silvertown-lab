@@ -31,6 +31,41 @@
       }).join("") + "</div>";
     }
     function joinNote(main, extra) { if (!extra) return main; return main.indexOf("status--pending") > -1 ? main + note(extra) : main + " · " + extra; }
+    function cell(c) { // " · " 로 나눈 덩어리 단위로 줄바꿈 (점이 줄 맨 앞에 오지 않게)
+      return String(c).split(" · ").map(function (seg) { return seg.length <= 16 ? '<span class="nw">' + esc(seg) + "</span>" : A.nw(esc(seg)); }).join('<span class="sep"> · </span>');
+    }
+    function tables(list) { // [{title, head[], rows[][], notes[], groupFirst}] → 보기 쉬운 표 (긴 표는 접기)
+      return (list || []).map(function (t, ti) {
+        var g = !!t.groupFirst, head = g ? (t.head || []).slice(1) : (t.head || []), LIM = 8, n = 0;
+        var body = (t.rows || []).map(function (r) {
+          var cells = g ? r.slice(1) : r, out = "";
+          if (g && r[0]) out += '<tr class="ptable-grp"><th colspan="' + cells.length + '" scope="rowgroup">' + esc(r[0]) + "</th></tr>";
+          n++;
+          return out + '<tr' + (!g && n > LIM ? ' class="ptable-more"' : "") + ">" + cells.map(function (c, i) { return i ? "<td>" + cell(c) + "</td>" : '<th scope="row">' + esc(c) + "</th>"; }).join("") + "</tr>";
+        }).join("");
+        var more = !g && n > LIM;
+        return '<div class="ptable' + (more ? " is-folded" : "") + '"><h3 class="ptable-title">' + esc(t.title || "") + '</h3><div class="table-wrap"><table class="table table--price"><thead><tr>' +
+          head.map(function (h) { return '<th scope="col">' + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" + body + "</tbody></table></div>" +
+          (more ? '<button type="button" class="btn ptable-toggle" data-ptoggle aria-expanded="false">▼ 전체 ' + n + "개 타입 보기</button>" : "") +
+          ((t.notes || []).length ? '<ul class="ptable-notes">' + t.notes.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") + "</div>";
+      }).join("");
+    }
+    function quickChips() { // 핵심 체크: 의무식 · 체험숙박 · 너싱홈 · 계약
+      var m = f.meal || {}, tl = f.trial || {}, c = f.care || {};
+      var items = [
+        ["🍚", "의무식", m.mandatory == null ? ["확인 중", "q-na"] : m.mandatory === 0 ? ["자율 선택식", "q-yes"] : ["월 " + m.mandatory + "식", "q-info"]],
+        ["🛏", "체험숙박", tl.available ? ["가능", "q-yes"] : tl.available === false ? ["운영 안 함", "q-no"] : ["상담 시 확인", "q-na"]],
+        ["🏥", "너싱홈·요양", c.nursingHome ? ["단지 내 운영", "q-yes"] : c.inHouseCare ? ["시설 내 요양 연계", "q-info"] : (c.nearby || []).length ? ["인근 연계", "q-info"] : c.nursingHome === false ? ["단지 내 없음", "q-no"] : ["확인 중", "q-na"]],
+        ["📄", "계약", [A.typeLabel(f), "q-info"]]
+      ];
+      return '<ul class="qchips" aria-label="핵심 체크">' + items.map(function (it) { return '<li class="qchip ' + it[2][1] + '"><span class="qc-ico" aria-hidden="true">' + it[0] + '</span><span class="qc-k">' + it[1] + '</span><b class="qc-v">' + esc(it[2][0]) + "</b></li>"; }).join("") + "</ul>";
+    }
+    if (!window.__ptoggle) { window.__ptoggle = 1; document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-ptoggle]"); if (!b) return;
+      var box = b.closest(".ptable"), open = box.classList.toggle("is-open");
+      b.setAttribute("aria-expanded", open ? "true" : "false"); b.textContent = open ? "▲ 접기" : b.textContent.replace("▲ 접기", "").replace(/^▼ /, "▼ ");
+      if (!open) b.textContent = "▼ 전체 " + box.querySelectorAll("tbody tr").length + "개 타입 보기";
+    }); }
     function note(h) { return h ? '<span class="dd-note">' + h + "</span>" : ""; }  // 상태 표시 아래 줄에 붙는 설명
     function yn(v, y, n) { return v == null ? st("확인중") : esc(v ? (y || "있음") : (n || "없음")); }
     function val(v, suffix) { return v == null || v === "" || String(v).indexOf("{{") > -1 ? st("확인중") : esc(v) + (suffix || ""); }
@@ -118,7 +153,7 @@
       (f.summary ? '<p style="margin-top:.5rem;font-size:var(--fs-lg)">' + esc(f.summary) + "</p>" : "") +
       '<dl class="d-keyprices"><div><dt>' + term("보증금") + "</dt><dd>" + A.priceFrom(f, "deposit") + "</dd></div>" +
         "<div><dt>" + term("월 생활비") + "</dt><dd>" + A.nw(A.priceFrom(f, "monthly")) + "</dd></div>" +
-        "<div><dt>" + term("식비") + "</dt><dd>" + A.nw(A.priceFrom(f, "meal")) + "</dd></div></dl>" +
+        "<div><dt>" + term("식비") + "</dt><dd>" + A.nw(A.priceFrom(f, "meal")) + "</dd></div></dl>" + quickChips() +
       '<div class="btn-row"><a class="btn btn--call btn--lg" href="' + A.telHref(phone) + '">📞 ' + esc(phone) + " 전화 문의</a>" +
       (f.homepage && f.homepage.url ? '<a class="btn btn--lg" href="' + esc(f.homepage.url) + '" target="_blank" rel="noopener">' + esc(f.homepage.label || "안내 홈페이지") + " ↗</a>" : "") + "</div>" +
       "</section>";
@@ -142,15 +177,17 @@
 
     // 4. 비용 상세
     html += '<section class="d-sec" aria-labelledby="d-price"><h2 id="d-price">비용 상세</h2>' +
+      ((f.priceTables || []).length ? tables(f.priceTables) + '<p class="d-note">출처: ' + esc(((f.sources || [])[0] || {}).label || "공개 자료") + ". 금액은 바뀔 수 있으니 상담으로 꼭 확인해 주세요.</p>" : (
       '<div class="table-wrap"><table class="table"><thead><tr><th scope="col">평형(전용면적)</th><th scope="col">' + term("보증금") + '</th><th scope="col">' + term("월 생활비") + '</th><th scope="col">' + term("식비") + '</th><th scope="col">포함 항목</th><th scope="col">참고</th></tr></thead><tbody>' +
       (f.prices || []).map(function (p) {
         return '<tr><th scope="row">' + esc(p.area) + "</th><td>" + A.money(p.deposit) + "</td><td>" + A.moneyMonthly(p.monthly) + "</td><td>" + A.moneyMonthly(p.meal) + "</td><td>" + esc((p.includes || []).join(", ")) + "</td><td>" + esc(p.note || "") + "</td></tr>";
-      }).join("") + "</tbody></table></div>" +
+      }).join("") + "</tbody></table></div>")) +
       "<h3>식사</h3>" +
       '<dl class="dl-grid"><dt>의무식</dt><dd>' + (m.mandatory == null ? st("확인중") : m.mandatory === 0 ? "없음 (원하는 만큼 이용)" : "월 " + m.mandatory + "식 " + (m.mandatoryUnit ? "" : "")) + "</dd>" +
         "<dt>1식 가격</dt><dd>" + (m.perMeal ? m.perMeal.toLocaleString("ko-KR") + "원" : m.perMeal === 0 ? "생활비에 포함" : st("확인중")) + "</dd>" +
         "<dt>객실 주방</dt><dd>" + yn(m.kitchenInUnit) + "</dd>" +
-        "<dt>식사 대체 환경</dt><dd>" + ((m.alternatives || []).length ? esc(m.alternatives.join(", ")) : st("확인중")) + "</dd></dl>" +
+        "<dt>식사 대체 환경</dt><dd>" + ((m.alternatives || []).length ? esc(m.alternatives.join(", ")) : st("확인중")) + "</dd>" +
+        (m.note ? "<dt>식사 안내</dt><dd>" + esc(m.note) + "</dd>" : "") + "</dl>" +
       "</section>";
 
     // 5. 입주 조건
@@ -229,7 +266,8 @@
     var tl = f.trial || {}, mt = f.mealTrial || {};
     html += '<section class="d-sec" aria-labelledby="d-trial"><h2 id="d-trial">체험 안내</h2><dl class="dl-grid">' +
       "<dt>체험 입주</dt><dd>" + (tl.available == null ? "운영 여부 확인 중 (상담 시 안내)" : tl.available ? ["가능", esc((tl.options || []).join(" / ")), esc(tl.price || "")].filter(Boolean).join(" · ") : "현재 운영하지 않음") + "</dd>" +
-      "<dt>식사 체험</dt><dd>" + (mt.available == null ? "운영 여부 확인 중 (상담 시 안내)" : mt.available ? ["가능", [mt.lunch ? "점심" : "", mt.dinner ? "저녁" : ""].filter(Boolean).join("·"), esc(mt.days || ""), esc(mt.price || "")].filter(Boolean).join(" · ") : "현재 운영하지 않음") + "</dd></dl></section>";
+      "<dt>식사 체험</dt><dd>" + (mt.available == null ? "운영 여부 확인 중 (상담 시 안내)" : mt.available ? ["가능", [mt.lunch ? "점심" : "", mt.dinner ? "저녁" : ""].filter(Boolean).join("·"), esc(mt.days || ""), esc(mt.price || "")].filter(Boolean).join(" · ") : "현재 운영하지 않음") + "</dd></dl>" +
+      (tl.note ? '<p class="d-note">' + esc(tl.note) + "</p>" : "") + tables(f.trialTables) + "</section>";
 
     // 12. 후기
     if ((f.reviews || []).length) {

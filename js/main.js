@@ -421,6 +421,16 @@
     var e = Math.floor(v / 10000), r = v % 10000;
     return (e ? e + "억" : "") + (r ? (e ? " " : "") + r.toLocaleString("ko-KR") + "만" : "");
   }
+  /* 카드용 핵심 배지: 체험숙박 · 너싱홈 · 의무식 */
+  function quickBadges(f, max) {
+    var out = [], m = f.meal || {}, c = f.care || {};
+    if (f.trial && f.trial.available) out.push(['<span class="qb qb--trial">🛏 체험숙박</span>']);
+    if (c.nursingHome) out.push(['<span class="qb qb--care">🏥 너싱홈</span>']);
+    else if (c.inHouseCare) out.push(['<span class="qb qb--care2">🤝 요양 연계</span>']);
+    if (m.mandatory) out.push(['<span class="qb qb--meal">🍚 월 ' + m.mandatory + "식</span>"]);
+    else if (m.mandatory === 0) out.push(['<span class="qb qb--meal">🍚 자율식</span>']);
+    return out.length ? '<span class="qbs">' + out.slice(0, max || 3).join("") + "</span>" : "";
+  }
   function facilityCard(f, opts) {
     opts = opts || {};
     var im = (f.images && f.images[0]) || {};
@@ -438,7 +448,7 @@
         (f.notice ? '<p class="fcard-notice">' + esc(f.notice) + "</p>" : "") +
         '<dl class="fcard-prices"><dt>보증금</dt><dd>' + nw(priceFrom(f, "deposit")) + "</dd><dt>월 생활비</dt><dd>" + nw(priceFrom(f, "monthly")) + "</dd></dl>" +
         (window.Hex && SITE.showHexagon !== false ? '<div class="fcard-hexrow"><figure class="fcard-hex" aria-label="' + esc(f.name + " 6개 항목: " + Hex.summary(f)) + '">' + Hex.svg([f], { compact: true }).replace('role="img"', 'aria-hidden="true"') + "</figure></div>" : "") +
-        '<div class="fcard-tags">' + (f.tags || []).slice(0, 3).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
+        quickBadges(f, 3) + '<div class="fcard-tags">' + (f.tags || []).slice(0, 3).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
         '<p class="fcard-protect">' + (hasProtectInfo(f) ? "🛡 보증금 보호 정보 공개" : '<span class="status status--pending">보증금 보호 정보 확인 중</span>') + "</p>" +
       "</div>" +
       (opts.compare ? '<label class="fcard-compare"><input type="checkbox" data-compare value="' + esc(f.id) + '"> 비교하기에 담기</label>' : "") +
@@ -453,6 +463,7 @@
         '<span class="ftile-body">' +
           '<b class="ftile-name">' + esc(f.name) + "</b>" +
           '<span class="ftile-meta">' + [esc(f.region + " " + (f.district || "")), esc(typeLabel(f)), esc(f.locationType || "")].filter(Boolean).map(function (x, i) { return '<span class="nw">' + (i ? "· " : "") + x + "</span>"; }).join(" ") + "</span>" +
+          quickBadges(f, 2) +
           '<span class="ftile-price"><span>보증금</span><b>' + (dep ? nw(moneyShort(dep) + "원~") : "문의") + "</b></span>" +
           '<span class="ftile-price"><span>월 생활비</span><b>' + (mon ? nw(moneyShort(mon) + "원~") : "문의") + "</b></span>" +
           '<span class="ftile-go">자세히 보기 →</span>' +
@@ -616,7 +627,7 @@
           var im = (f.images && f.images[0]) || {};
           return '<a class="rcard" href="' + detailUrl(f) + '"><div class="rcard-img">' + img(im.src, 680, 680, f.name) + "</div>" +
             '<h3 class="rcard-title">' + esc(f.name) + "</h3>" + '<p class="rcard-desc">' + esc(f.summary || "") + "</p>" +
-            '<p class="rcard-price"><span>보증금</span><b>' + priceFrom(f, "deposit") + "</b><span>월 생활비</span><b>" + priceFrom(f, "monthly") + "</b></p></a>";
+            '<p class="rcard-price"><span>보증금</span><b>' + priceFrom(f, "deposit") + "</b><span>월 생활비</span><b>" + priceFrom(f, "monthly").replace(/^월 /, "") + "</b></p></a>";
         }).join(""), SITE.recommendTitle) +
       "</div></section>";
     }

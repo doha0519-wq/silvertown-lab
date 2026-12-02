@@ -19,7 +19,7 @@
      모르는 값은 null 로 두면 "정보 부족"으로 표시됩니다.
    ▶ sample: true 인 시설은 "예시" 표시가 붙습니다. 실제 운영 전 삭제하거나 실제 정보로 바꾸세요.
    ========================================================================= */
-/* 아래 데이터는 공개 자료(언론 보도·공식 누리집 등)를 바탕으로 2026-11-30에 정리했습니다.
+/* 아래 데이터는 공개 자료(언론 보도·공식 누리집 등)를 바탕으로 2026-11-30에 정리했고, 2026-12-02에 공식 홈페이지 자료로 일부 시설을 갱신했습니다.
    verified: false = 시설에 사실확인 전입니다. 시설 확인을 마치면 verified: true 로 바꾸세요.
    각 시설의 sources 에 출처가 있습니다. 예시 데이터는 research/facilities.sample.js 에 있습니다. */
 window.FACILITIES = [
@@ -258,21 +258,48 @@ window.FACILITIES = [
       "의료특화형"
     ],
     "phone": "",
-    "images": [],
-    "summary": "1998년 개관한 도심형 실버타운. 서울송도병원과 연결통로로 이어져 있음(언론 보도).",
+    "images": [
+      {
+        "src": "images/fac/seoul-002-1.jpg",
+        "alt": "서울시니어스 서울타워 외관"
+      }
+    ],
+    "summary": "1998년 문을 연 국내 첫 도심형 실버타운(144세대). 모기업 서울송도병원과 붙어 있고 약수역·버티고개역 사이에 있습니다.",
     "tags": [
-      "임대형",
+      "임대형(전 세대)",
       "약수역 도보 5분",
-      "병원 연결통로"
+      "서울송도병원 연결",
+      "의무식 월 90식"
     ],
     "prices": [
       {
-        "area": "확인중",
-        "deposit": 0,
-        "monthly": 0,
-        "meal": 0,
+        "area": "49.60㎡",
+        "deposit": 23000,
+        "monthly": 156,
+        "meal": 72,
+        "includes": [
+          "주 2회 청소",
+          "난방비",
+          "수도세",
+          "부대시설 이용료"
+        ],
+        "note": "1인만 입주 가능"
+      },
+      {
+        "area": "76.03㎡ A·B",
+        "deposit": 32000,
+        "monthly": 210,
+        "meal": 72,
         "includes": [],
-        "note": "입소보증금 방식, 월 생활비=관리비+식비+시설이용료, 서울시 생활물가지수에 따라 매년 변동 가능(2025-08 기사). 금액 미확인."
+        "note": "2인 월 생활비 242만 7,030원 (식비 별도 144만원)"
+      },
+      {
+        "area": "99.20㎡",
+        "deposit": 39000,
+        "monthly": 255,
+        "meal": 72,
+        "includes": [],
+        "note": "2인 월 생활비 282만 3,930원 (식비 별도 144만원)"
       }
     ],
     "eligibility": {
@@ -280,7 +307,7 @@ window.FACILITIES = [
       "independentLiving": true,
       "couple": true,
       "pet": null,
-      "note": "60세 이상(배우자는 60세 미만 가능), 건강진단상 독립생활 가능해야 함(2025-08 기사)"
+      "note": "만 60세 이상, 건강 진단상 독립생활 가능(부부 중 1명이 60세 이상이면 배우자는 60세 미만도 가능). 계약 전 문진으로 확인"
     },
     "deposit": {
       "guarantee": {
@@ -304,9 +331,9 @@ window.FACILITIES = [
         "days": null,
         "deductions": "",
         "deathOrHospital": "",
-        "penalty": ""
+        "penalty": "최소 의무 거주 3년 · 3년 안에 개인 사유로 해지하면 총 보증금의 5% 위약금"
       },
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sources": [
         "공개 자료(언론 보도), 시설 확인 전"
       ]
@@ -340,13 +367,23 @@ window.FACILITIES = [
         "건강요가",
         "국선도"
       ],
-      "list": [],
+      "list": [
+        "24시간 의료팀 상주·방문 건강체크",
+        "서울송도병원 연계 진료·응급처치·입원",
+        "3차 병원 전문의 연계·예약",
+        "운동처방(연 4회 운동부하검사)",
+        "영양사 식단·치료식(개인 처방)",
+        "프론트 컨시어지(방문자 안내·우편물)",
+        "비상호출·너스콜 시스템",
+        "시간제 가사도우미(유료)"
+      ],
       "shuttle": null
     },
     "trial": {
       "available": null,
       "options": [],
-      "price": ""
+      "price": "",
+      "note": "한 달 살기 체험 문의가 접수되고 있음(상담 게시판). 운영 여부·비용은 상담 시 확인"
     },
     "mealTrial": {
       "available": null,
@@ -357,7 +394,7 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2026-12-02",
     "location": {
       "nearby": [
         {
@@ -373,25 +410,21 @@ window.FACILITIES = [
     },
     "sources": [
       {
-        "label": "헬스케어헤럴드 '전호재의 노인복지주택 이야기 1. 서울시니어스 서울타워'(2025-08-13)",
-        "url": "https://www.healthcareherald.co.kr/news/articleView.html?idxno=54596"
-      },
-      {
-        "label": "헬스케어헤럴드 '전호재의 노인복지주택 이야기 23. 정원속궁전(분양형)', 서울시니어스타워 지점·분양 관련 언급",
-        "url": "https://www.healthcareherald.co.kr/news/articleView.html?idxno=54647"
+        "label": "서울시니어스타워 공식 홈페이지 (m.sst.co.kr, 2026-12-02 확인)",
+        "url": "https://m.sst.co.kr"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2026-12-02",
     "locationType": "도심형",
     "meal": {
-      "mandatory": null,
+      "mandatory": 90,
       "mandatoryUnit": "식/월",
-      "perMeal": null,
+      "perMeal": 8000,
       "kitchenInUnit": null,
       "alternatives": [],
-      "note": ""
+      "note": "월 90식 의무식 · 1식 8,000원 (1인 월 72만원, 2인 월 144만원) 별도 부과"
     },
     "scale": {
       "households": 144,
@@ -405,12 +438,12 @@ window.FACILITIES = [
       "사우나"
     ],
     "medical": {
-      "inHouse": "",
+      "inHouse": "타워 내 24시간 의료팀 상주",
       "nurse24": true,
       "generalHospital": {
-        "name": "서울송도병원(연결통로로 연결, 정형외과·재활의학과 없음으로 보도)",
-        "distance": "연결통로",
-        "minutes": null
+        "name": "서울송도병원 (모기업, 바로 옆)",
+        "distance": "약 3분",
+        "minutes": 3
       }
     },
     "transport": {
@@ -436,12 +469,63 @@ window.FACILITIES = [
       "nursingHome": null,
       "nursingHomeNote": "",
       "inHouseCare": null,
-      "inHouseCareNote": "",
-      "nearby": []
+      "inHouseCareNote": "장기요양이 필요해지면 같은 회사가 운영하는 서울시니어스 너싱홈 이용 가능",
+      "nearby": [
+        {
+          "name": "서울시니어스 너싱홈 (같은 회사 운영 노인장기요양시설)",
+          "type": "요양원",
+          "distance": "위치·입소는 상담 시 안내"
+        }
+      ]
     },
     "group": "main",
     "status": "운영중",
-    "openPlanned": ""
+    "openPlanned": "",
+    "priceTables": [
+      {
+        "title": "입주 보증금·월 생활비 (식비 별도)",
+        "head": [
+          "면적",
+          "입주 보증금",
+          "월 생활비 1인",
+          "월 생활비 2인"
+        ],
+        "rows": [
+          [
+            "49.60㎡",
+            "2억 3,000만원",
+            "155만 9,630원",
+            "1인만 가능"
+          ],
+          [
+            "76.03㎡ A",
+            "3억 2,000만원",
+            "209만 9,580원",
+            "242만 7,030원"
+          ],
+          [
+            "76.03㎡ B",
+            "3억 2,000만원",
+            "209만 9,580원",
+            "242만 7,030원"
+          ],
+          [
+            "99.20㎡",
+            "3억 9,000만원",
+            "255만 2,380원",
+            "282만 3,930원"
+          ]
+        ],
+        "notes": [
+          "전 세대 임대 보증금 방식",
+          "월 생활비 포함: 주 2회 청소, 난방비, 수도세, 부대시설 이용료",
+          "별도: 월 식비, 전기세, TV 수신료·케이블, 소모품 교체",
+          "유료: 세탁 서비스 주 2회 월 10만원",
+          "월 생활비는 서울시 생활물가지수·인건비에 따라 매년 바뀔 수 있음"
+        ]
+      }
+    ],
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
   },
   {
     "id": "seoul-003",
@@ -632,7 +716,7 @@ window.FACILITIES = [
     "name": "더 시그넘하우스 강남",
     "region": "서울",
     "district": "강남구",
-    "address": "서울특별시 강남구 자곡동",
+    "address": "서울특별시 강남구 자곡로 204-25",
     "geo": {
       "lat": 0,
       "lng": 0
@@ -640,20 +724,50 @@ window.FACILITIES = [
     "type": "임대형",
     "category": [],
     "phone": "",
-    "images": [],
-    "summary": "2017년 자곡동에 문을 연 시니어타운(약 170세대)과 너싱홈(60세대) 복합 시설(언론 보도).",
+    "images": [
+      {
+        "src": "images/fac/seoul-004-1.jpg",
+        "alt": "더 시그넘하우스 강남 외관"
+      },
+      {
+        "src": "images/fac/seoul-004-2.jpg",
+        "alt": "옥상정원과 단지 전경"
+      },
+      {
+        "src": "images/fac/seoul-004-3.jpg",
+        "alt": "150석 레스토랑"
+      },
+      {
+        "src": "images/fac/seoul-004-4.jpg",
+        "alt": "북카페·라운지"
+      },
+      {
+        "src": "images/fac/seoul-004-5.jpg",
+        "alt": "피트니스"
+      }
+    ],
+    "summary": "2017년 문을 연 강남 도심형 실버타운. 독립생활 웰빙동 170세대와 24시간 돌봄 너싱홈 64세대가 한 단지에 있고 대모산 숲과 붙어 있습니다.",
     "tags": [
-      "임대형",
-      "너싱홈 병설"
+      "임대형(4년 재계약)",
+      "1순위 전세권 설정",
+      "너싱홈 64세대(단지 내)",
+      "24시간 간호사",
+      "의무식 월 60식"
     ],
     "prices": [
       {
-        "area": "확인중",
+        "area": "B·C·D~L 11개 타입 (전용 11.79~25.57평)",
         "deposit": 0,
         "monthly": 0,
         "meal": 0,
-        "includes": [],
-        "note": "보증금·월 생활비 공개 자료 미확인"
+        "includes": [
+          "직원 인건비",
+          "공용시설 유지비",
+          "소모품비",
+          "화재보험료",
+          "세대 청소비"
+        ],
+        "note": "보증금·월 생활비 표는 상담 시 안내(공식 홈페이지 2026년 8월 기준표는 이미지로만 공개). 저 보증금 방식 선택 가능"
       }
     ],
     "eligibility": {
@@ -661,7 +775,7 @@ window.FACILITIES = [
       "independentLiving": true,
       "couple": true,
       "pet": null,
-      "note": "단독 취사 가능한 만 60세 이상, 배우자는 60세 미만 가능. 계약 4년 단위 갱신(2025-08 기사)"
+      "note": "단독취사 등 독립생활이 가능한 만 60세 이상(배우자는 60세 미만 가능). 상담 → 시설투어 → 청약(입주대기) → 건강심사 → 계약 → 입주"
     },
     "deposit": {
       "guarantee": {
@@ -670,8 +784,8 @@ window.FACILITIES = [
         "scope": ""
       },
       "leaseRight": {
-        "status": "확인중",
-        "rank": ""
+        "status": "설정가능",
+        "rank": "1순위"
       },
       "seniorLiens": {
         "status": "확인중",
@@ -685,9 +799,9 @@ window.FACILITIES = [
         "days": null,
         "deductions": "",
         "deathOrHospital": "",
-        "penalty": ""
+        "penalty": "최소 거주 2년 · 2년 이후 이주 시 보증금 전액 반환"
       },
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sources": [
         "공개 자료(언론 보도), 시설 확인 전"
       ]
@@ -718,13 +832,21 @@ window.FACILITIES = [
       },
       "nurse": "간호사 24시간 상주(언론 보도)",
       "programs": [],
-      "list": [],
+      "list": [
+        "주 2회 세대 청소",
+        "택배·우편·심부름·세탁 대행",
+        "24시간 보안경비",
+        "셔틀버스 운행",
+        "게스트룸 대여",
+        "하나로의료재단 연계 프리미엄 건강검진·진료비 할인"
+      ],
       "shuttle": null
     },
     "trial": {
       "available": null,
       "options": [],
-      "price": ""
+      "price": "",
+      "note": "체험입소 안내 공지 이력 있음(2018). 현재 운영 여부는 상담 시 확인"
     },
     "mealTrial": {
       "available": null,
@@ -735,7 +857,7 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2026-12-02",
     "location": {
       "nearby": [
         {
@@ -747,86 +869,196 @@ window.FACILITIES = [
     },
     "sources": [
       {
-        "label": "헬스케어헤럴드 '전호재의 노인복지주택 이야기 7. 더 시그넘하우스 강남'(2025-08-13)",
-        "url": "https://www.healthcareherald.co.kr/news/articleView.html?idxno=54630"
-      },
-      {
-        "label": "아시아경제 박세훈 LTS그룹 회장 인터뷰(2024-05)",
-        "url": "https://view.asiae.co.kr/article/2024052914414120252"
+        "label": "더 시그넘하우스 공식 홈페이지 (signumhaus.com, 2026-12-02 확인)",
+        "url": "https://www.signumhaus.com/"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2026-12-02",
     "locationType": "도심형",
     "meal": {
-      "mandatory": null,
+      "mandatory": 60,
       "mandatoryUnit": "식/월",
       "perMeal": null,
       "kitchenInUnit": null,
       "alternatives": [],
-      "note": ""
+      "note": "1인 월 60식 의무식 · 150석 레스토랑(카페테리아식·일부 뷔페), 조식 7:10·중식 11:50·석식 16:50"
     },
     "scale": {
       "households": 170,
       "floors": "",
       "builtYear": 2017,
-      "note": "시니어타운 약 170세대(다른 기사 169세대) + 너싱홈 60세대 = 230세대(2025-08 기사)"
+      "note": "웰빙동 170세대 + 너싱홈 64세대"
     },
     "community": [
-      "헬스장",
-      "골프연습장",
-      "당구장",
-      "탁구장",
+      "150석 레스토랑·연회실·선큰가든",
+      "휘트니스",
       "사우나",
-      "지하 문화공간",
-      "옥상 텃밭(약 40평)"
+      "골프연습장",
+      "당구·탁구",
+      "아트홀",
+      "음악실",
+      "노래방",
+      "아뜰리에",
+      "옥상정원"
     ],
     "medical": {
-      "inHouse": "",
+      "inHouse": "클리닉 존(진료실·간호사실·물리치료실·재활센터) · 간호사 24시간 상주",
       "nurse24": true,
       "generalHospital": {
-        "name": "삼성서울병원",
-        "distance": "차로 약 10분(보도)",
-        "minutes": 10
+        "name": "삼성서울병원·강남세브란스·서울아산병원 (인근 대형병원 연계 후송)",
+        "distance": "",
+        "minutes": null
       }
     },
     "transport": {
       "subway": {
-        "name": "",
+        "name": "수서역(3호선·분당선·SRT)",
         "walkMinutes": null
       },
       "busStop": null,
       "shuttle": {
-        "available": null,
+        "available": true,
         "route": "",
         "freq": ""
       }
     },
     "green": {
-      "garden": null,
-      "trail": null,
-      "parkNearby": "",
-      "farm": true,
-      "note": "옥상 텃밭 약 40평(보도). 수영장 없음(보도)"
+      "garden": true,
+      "trail": true,
+      "parkNearby": "대모산, 세곡근린공원, 탄천수변공원",
+      "farm": null,
+      "note": "단지 옆 상수리나무 숲"
     },
     "care": {
       "nursingHome": true,
-      "nursingHomeNote": "같은 건물 내 너싱홈 60세대(치매·중풍 등 돌봄 필요자 대상, 2025-08 기사)",
-      "inHouseCare": null,
-      "inHouseCareNote": "",
+      "nursingHomeNote": "같은 단지 병설 너싱홈 64세대 (1·2인실, 간호·간병·재활) · 데이케어센터 운영",
+      "inHouseCare": true,
+      "inHouseCareNote": "건강 악화 시 단지 내 너싱홈으로 이동 가능",
       "nearby": []
     },
     "group": "main",
     "status": "운영중",
-    "openPlanned": ""
+    "openPlanned": "",
+    "priceTables": [
+      {
+        "title": "주거형 유닛 (웰빙동)",
+        "head": [
+          "타입",
+          "전용면적",
+          "계약면적",
+          "세대"
+        ],
+        "rows": [
+          [
+            "B (원룸·스튜디오)",
+            "11.79평",
+            "22.88평",
+            "25"
+          ],
+          [
+            "C (가변형 1~2인)",
+            "15.86평",
+            "30.73평",
+            "75"
+          ],
+          [
+            "D (방1+거실)",
+            "17.07평",
+            "33.07평",
+            "5"
+          ],
+          [
+            "E (방1+거실)",
+            "18.38평",
+            "35.61평",
+            "15"
+          ],
+          [
+            "F (방1+거실)",
+            "18.63평",
+            "36.10평",
+            "5"
+          ],
+          [
+            "G (방2+거실)",
+            "21.88평",
+            "42.38평",
+            "10"
+          ],
+          [
+            "H (아파트형)",
+            "24.88평",
+            "48.20평",
+            "10"
+          ],
+          [
+            "I (아파트형)",
+            "24.84평",
+            "48.13평",
+            "5"
+          ],
+          [
+            "J (아파트형)",
+            "24.85평",
+            "48.14평",
+            "10"
+          ],
+          [
+            "K (아파트형)",
+            "25.26평",
+            "48.93평",
+            "5"
+          ],
+          [
+            "L (아파트형)",
+            "25.57평",
+            "49.54평",
+            "4"
+          ]
+        ],
+        "notes": [
+          "입주 방식: 4년 단위 재계약 (전세 보증금 + 월 생활비), 전 세대 임대",
+          "보증금은 최소 거주 2년 후 이주 시 전액 반환 · 세대별 1순위 전세권 설정",
+          "월 생활비 = 일반관리비 + 식비 (1인 월 60식 의무식)",
+          "별도: 세대 난방비, 상하수도비, 전기세, 전화료, TV 수신료, 룸서비스",
+          "저 보증금 방식: 당사 전환율(한국은행 기준금리 + 연 1.0%p) 적용"
+        ]
+      },
+      {
+        "title": "너싱홈 (병설 요양센터) 입소 비용",
+        "head": [
+          "구분",
+          "금액",
+          "포함 내역"
+        ],
+        "rows": [
+          [
+            "보증금",
+            "5,000만원 (퇴소 시 전액 반환)",
+            "-"
+          ],
+          [
+            "월 입소비 (1인실)",
+            "740만원",
+            "병실·시설 이용, 간호처치, 프로그램, 물리치료, 생필품, 의료소모품, 종합검진, 이미용, 목욕, 차량, 요양서비스"
+          ]
+        ],
+        "notes": [
+          "실비 별도: 경관식이, 기저귀, 진료·치료·전문재활치료비, 케어등급에 따른 추가비용",
+          "개인간병 이용 시 비용 별도"
+        ]
+      }
+    ],
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
   },
   {
     "id": "seoul-005",
     "name": "VL르웨스트",
     "region": "서울",
     "district": "강서구",
-    "address": "서울특별시 강서구 마곡동(마곡중앙3로 일대)",
+    "address": "서울특별시 강서구 마곡중앙3로 16",
     "geo": {
       "lat": 0,
       "lng": 0
@@ -856,11 +1088,13 @@ window.FACILITIES = [
         "alt": "VL르웨스트 지하 1층 노래방"
       }
     ],
-    "summary": "롯데건설 시공, 롯데호텔이 운영하는 시니어 레지던스. 총 810실 규모(언론 보도).",
+    "summary": "롯데건설이 짓고 롯데호텔이 운영을 지원하는 810세대 어반 시니어 레지던스. 마곡역·마곡나루역과 지하로 바로 연결되고 서울식물원이 앞마당입니다.",
     "tags": [
-      "임대형",
-      "방문·입주요양 가능",
-      "반려견 동반 가능(언론 보도)"
+      "임대형(전환형 보증금)",
+      "마곡역·마곡나루역 지하 연결",
+      "롯데호텔 운영 지원",
+      "체험숙박 운영",
+      "방문·입주요양 가능"
     ],
     "prices": [
       {
@@ -869,7 +1103,47 @@ window.FACILITIES = [
         "monthly": 170,
         "meal": 45,
         "includes": [],
-        "note": "이코노미스트 2026-11 보도, 2026년 기준: 보증금 7억5,800만~7억8,300만원, 1인 월 이용료 170만원+식비 45만원. 2인 가구는 이용료+식비 합계 290만원."
+        "note": "보증금 7억 5,800만원 ~ 7억 8,300만원 · 1인 월 이용료 170만원+식비 45만원(2026-11 보도)"
+      },
+      {
+        "area": "전용 79 (A·B·C)㎡",
+        "deposit": 117200,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "보증금 11억 7,200만원 ~ 11억 9,900만원"
+      },
+      {
+        "area": "전용 81㎡",
+        "deposit": 121000,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "보증금 12억 1,000만원 ~ 12억 2,200만원"
+      },
+      {
+        "area": "전용 97 (A·B·C)㎡",
+        "deposit": 145100,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "보증금 14억 5,100만원 ~ 14억 9,500만원"
+      },
+      {
+        "area": "전용 103㎡",
+        "deposit": 155500,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "보증금 15억 5,500만원 ~ 15억 7,200만원"
+      },
+      {
+        "area": "전용 149㎡",
+        "deposit": 225300,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "보증금 22억 5,300만원 ~ 22억 8,700만원"
       }
     ],
     "eligibility": {
@@ -903,7 +1177,7 @@ window.FACILITIES = [
         "deathOrHospital": "",
         "penalty": "최소 의무 거주기간 2년, 이전 퇴소 시 위약금 발생 가능(언론 보도)"
       },
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sources": [
         "공개 자료(언론 보도), 시설 확인 전"
       ]
@@ -943,13 +1217,23 @@ window.FACILITIES = [
         "노래교실",
         "라인댄스"
       ],
-      "list": [],
+      "list": [
+        "컨시어지(생활정보·물품보관·각종 예약)",
+        "하우스키핑(침실·거실·주방 청소, 쓰레기 수거)",
+        "장기부재 시 안전관리",
+        "24시간 응급대응·의료기관 이송 지원",
+        "게스트룸·공유창고·방문주차",
+        "24시간 보안관리"
+      ],
       "shuttle": null
     },
     "trial": {
-      "available": null,
-      "options": [],
-      "price": ""
+      "available": true,
+      "options": [
+        "프리미엄 객실 체험숙박"
+      ],
+      "price": "상담 시 안내",
+      "note": "2026년 6월부터 프리미엄 객실 체험숙박 진행 중(공식 공지)"
     },
     "mealTrial": {
       "available": null,
@@ -960,7 +1244,7 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": true,
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2026-12-02",
     "location": {
       "nearby": [],
       "note": "입지 유형 판단 근거: 서울 강서구 마곡. 마곡역·마곡나루역 도보권, 지하 보행통로로 역과 연결(보도)"
@@ -993,11 +1277,19 @@ window.FACILITIES = [
       {
         "label": "김대한의 실버타운연구소 김대한 대표 현장 확인(사진 사용 허락·요양 서비스, 2026-11)",
         "url": ""
+      },
+      {
+        "label": "VL르웨스트 공식 홈페이지 (vllewest.com, 2026-12-01 확인)",
+        "url": "https://vllewest.com/"
+      },
+      {
+        "label": "VL르웨스트 공식 홈페이지 (vllewest.com, 2026-12-01 확인)",
+        "url": "https://vllewest.com/"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2026-12-02",
     "locationType": "도심형",
     "meal": {
       "mandatory": null,
@@ -1005,39 +1297,41 @@ window.FACILITIES = [
       "perMeal": null,
       "kitchenInUnit": null,
       "alternatives": [],
-      "note": "지하 1층 레스토랑 사전 예약제·현장 주문제(보도). 의무식 횟수 미확인. 월 식비 45만원(이코노미스트 2026-11)"
+      "note": "지하 1층 VL 레스토랑, 영양사 설계 식단. 월 식비 1인 45만원(2026-11 보도). 의무식 횟수는 상담 시 확인"
     },
     "scale": {
       "households": 810,
-      "floors": "지하6층~지상15층(4개동)",
+      "floors": "지하 6층~지상 15층 (4개동)",
       "builtYear": 2025,
-      "note": "810실. 2025년 10월 준공으로 보도(2026-01 기사 '지난 10월 준공')"
+      "note": "2025년 10월 입소 개시"
     },
     "community": [
-      "살롱 드 VL(지하 1·2층 커뮤니티)",
-      "VL웰니스클럽 피트니스",
-      "사우나",
-      "골프연습장",
-      "필라테스",
-      "로비 라운지",
+      "VL 레스토랑(B1)",
+      "취향서원·북라운지",
+      "시네마",
+      "노래연습실",
+      "VL 다목적홀",
+      "아뜰리에·IT스튜디오",
+      "VL 웰니스클럽(피트니스·GX·사우나·골프연습장·퍼팅라운지·스트레칭·필라테스·스파, B2)",
+      "살롱 드 VL",
+      "그린하우스·오픈가든(2F)",
       "당구장",
-      "영화관",
-      "다목적실",
-      "노래방"
+      "피톤치드룸·프라이빗 라운지",
+      "게스트룸·키친라운지·오픈테라스"
     ],
     "medical": {
-      "inHouse": "B동 1층 24시간 건강관리센터(보도)",
+      "inHouse": "1층 건강관리센터(건강·영양·운동 상담, 검진·외래 예약 관리) · 지하 2층 멀티케어센터(신체기능평가·두뇌훈련)",
       "nurse24": true,
       "generalHospital": {
-        "name": "이대서울병원(협약, 보도)",
+        "name": "이대서울병원 (협약, 보도)",
         "distance": "",
         "minutes": null
       }
     },
     "transport": {
       "subway": {
-        "name": "마곡역(5호선)·마곡나루역(9호선·공항철도)",
-        "walkMinutes": null
+        "name": "마곡역(5호선)·마곡나루역(9호선·공항철도) 지하 연결 통로",
+        "walkMinutes": 1
       },
       "busStop": null,
       "shuttle": {
@@ -1047,11 +1341,11 @@ window.FACILITIES = [
       }
     },
     "green": {
-      "garden": null,
-      "trail": null,
-      "parkNearby": "",
+      "garden": true,
+      "trail": true,
+      "parkNearby": "서울식물원(50만㎡, 단지와 연결)",
       "farm": null,
-      "note": ""
+      "note": "2층 그린하우스·오픈가든"
     },
     "care": {
       "nursingHome": null,
@@ -1067,7 +1361,54 @@ window.FACILITIES = [
     "imagesNote": "사진 5장: 사용 허락 확인 (2026-11-30)",
     "group": "main",
     "status": "운영중",
-    "openPlanned": ""
+    "openPlanned": "",
+    "priceTables": [
+      {
+        "title": "입소 보증금 (2026년 1월 1일 신규 계약부터)",
+        "head": [
+          "타입",
+          "최저",
+          "최고"
+        ],
+        "rows": [
+          [
+            "51㎡",
+            "7억 5,800만원",
+            "7억 8,300만원"
+          ],
+          [
+            "79 (A·B·C)㎡",
+            "11억 7,200만원",
+            "11억 9,900만원"
+          ],
+          [
+            "81㎡",
+            "12억 1,000만원",
+            "12억 2,200만원"
+          ],
+          [
+            "97 (A·B·C)㎡",
+            "14억 5,100만원",
+            "14억 9,500만원"
+          ],
+          [
+            "103㎡",
+            "15억 5,500만원",
+            "15억 7,200만원"
+          ],
+          [
+            "149㎡",
+            "22억 5,300만원",
+            "22억 8,700만원"
+          ]
+        ],
+        "notes": [
+          "전환형 보증금 기준 (2026년 신규 계약부터 전환형으로 단일화)",
+          "2023년 3월 최초 모집, 2025년 10월 입소 시작",
+          "월 이용료: 1인 170만원 + 식비 45만원, 2인 이용료+식비 290만원 (2026-11 이코노미스트 보도, 51타입 기준)"
+        ]
+      }
+    ]
   },
   {
     "id": "seoul-006",
@@ -1463,7 +1804,7 @@ window.FACILITIES = [
     "name": "서울시니어스 분당타워",
     "region": "경기",
     "district": "성남시 분당구",
-    "address": "경기도 성남시 분당구 구미동 297-2",
+    "address": "경기도 성남시 분당구 구미로173번길 47",
     "geo": {
       "lat": 0,
       "lng": 0
@@ -1471,29 +1812,99 @@ window.FACILITIES = [
     "type": "분양형",
     "category": [],
     "phone": "",
-    "images": [],
-    "summary": "2003년 개소, 254세대 중 약 180세대 분양(분양·임대 혼재). 분당서울대병원 도보권(언론 보도).",
+    "images": [
+      {
+        "src": "images/fac/gyeonggi-002-1.jpg",
+        "alt": "서울시니어스 분당타워 외관"
+      }
+    ],
+    "summary": "2003년 문을 연 254세대 실버타운. 분당서울대병원 바로 앞, 불곡산이 가까워 도시 속 자연을 누립니다.",
     "tags": [
-      "분양·임대 혼재",
-      "분당서울대병원 인접",
-      "셔틀 운행"
+      "분당서울대병원 앞",
+      "자율선택식(월 최소 47만원)",
+      "수영장·골프연습장",
+      "주간보호센터(건물 내)"
     ],
     "prices": [
       {
-        "area": "확인중",
-        "deposit": 0,
-        "monthly": 0,
-        "meal": 44,
+        "area": "83.06㎡",
+        "deposit": 32500,
+        "monthly": 161,
+        "meal": 47,
         "includes": [],
-        "note": "헬스케어헤럴드 2025-08 기사: 월 식비 자율선택식 기준 최소 44만원, 관리비 별도. 보증금·관리비 금액 미확인."
+        "note": "2인 210만 6,440원"
+      },
+      {
+        "area": "141.78㎡",
+        "deposit": 54600,
+        "monthly": 196,
+        "meal": 47,
+        "includes": [],
+        "note": "2인 246만 4,090원"
+      },
+      {
+        "area": "150.16㎡",
+        "deposit": 53500,
+        "monthly": 206,
+        "meal": 47,
+        "includes": [],
+        "note": "2인 256만 2,920원"
+      },
+      {
+        "area": "150.88㎡",
+        "deposit": 58500,
+        "monthly": 202,
+        "meal": 47,
+        "includes": [],
+        "note": "2인 252만 3,500원"
+      },
+      {
+        "area": "159.98㎡",
+        "deposit": 64300,
+        "monthly": 208,
+        "meal": 47,
+        "includes": [],
+        "note": "2인 258만 940원"
+      },
+      {
+        "area": "164.82㎡",
+        "deposit": 63700,
+        "monthly": 211,
+        "meal": 47,
+        "includes": [],
+        "note": "2인 260만 5,840원"
+      },
+      {
+        "area": "218.22㎡",
+        "deposit": 99000,
+        "monthly": 245,
+        "meal": 47,
+        "includes": [],
+        "note": "2인 294만 5,320원"
+      },
+      {
+        "area": "264.36㎡",
+        "deposit": 118500,
+        "monthly": 273,
+        "meal": 47,
+        "includes": [],
+        "note": "2인 322만 7,880원"
+      },
+      {
+        "area": "311.40㎡",
+        "deposit": 141000,
+        "monthly": 303,
+        "meal": 47,
+        "includes": [],
+        "note": "2인 352만 6,300원"
       }
     ],
     "eligibility": {
       "minAge": 60,
       "independentLiving": true,
-      "couple": null,
+      "couple": true,
       "pet": null,
-      "note": "60세 이상, 독립생활 가능(2025-08 기사)"
+      "note": "노인복지주택으로 단독생활이 가능해야 입주 가능. 보행이 어렵거나 인지기능 저하 시 입주 제한(계약 전 문진)"
     },
     "deposit": {
       "guarantee": {
@@ -1519,7 +1930,7 @@ window.FACILITIES = [
         "deathOrHospital": "",
         "penalty": ""
       },
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sources": [
         "공개 자료(언론 보도), 시설 확인 전"
       ]
@@ -1550,13 +1961,23 @@ window.FACILITIES = [
       },
       "nurse": "",
       "programs": [],
-      "list": [],
+      "list": [
+        "24시간 의료팀 상주·방문 건강체크",
+        "서울송도병원 연계 진료·응급처치·입원",
+        "3차 병원 전문의 연계·예약",
+        "운동처방(연 4회 운동부하검사)",
+        "영양사 식단·치료식(개인 처방)",
+        "프론트 컨시어지(방문자 안내·우편물)",
+        "비상호출·너스콜 시스템",
+        "시간제 가사도우미(유료)"
+      ],
       "shuttle": true
     },
     "trial": {
       "available": null,
       "options": [],
-      "price": ""
+      "price": "",
+      "note": "운영 여부는 상담 시 확인"
     },
     "mealTrial": {
       "available": null,
@@ -1567,7 +1988,7 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2026-12-02",
     "location": {
       "nearby": [
         {
@@ -1583,21 +2004,21 @@ window.FACILITIES = [
     },
     "sources": [
       {
-        "label": "헬스케어헤럴드 '전호재의 노인복지주택 이야기 5. 서울시니어스 분당타워'(2025-08-13)",
-        "url": "https://www.healthcareherald.co.kr/news/articleView.html?idxno=54600"
+        "label": "서울시니어스타워 공식 홈페이지 (m.sst.co.kr, 2026-12-02 확인)",
+        "url": "https://m.sst.co.kr"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2026-12-02",
     "locationType": "도심근교형",
     "meal": {
-      "mandatory": null,
+      "mandatory": 0,
       "mandatoryUnit": "식/월",
       "perMeal": null,
       "kitchenInUnit": null,
       "alternatives": [],
-      "note": "자율선택식, 월 식비 최소 44만원(2025-08 기사)"
+      "note": "자율선택식(월 최소 47만원) 기준. 월 60식(64만 8,000원) 또는 월 90식(86만 6,880원)으로 바꿀 수 있음"
     },
     "scale": {
       "households": 254,
@@ -1605,22 +2026,33 @@ window.FACILITIES = [
       "builtYear": 2003,
       "note": "254세대 중 약 180세대 분양(2025-08 기사)"
     },
-    "community": [],
+    "community": [
+      "헬스장",
+      "사우나",
+      "수영장",
+      "탁구장",
+      "의원",
+      "물리치료실",
+      "골프연습장",
+      "게이트볼장",
+      "포켓볼장",
+      "바둑실"
+    ],
     "medical": {
-      "inHouse": "",
-      "nurse24": null,
+      "inHouse": "단지 내 의원·물리치료실",
+      "nurse24": true,
       "generalHospital": {
-        "name": "분당서울대학교병원",
-        "distance": "도보 5분 이내(보도)",
+        "name": "분당서울대학교병원 (바로 앞)",
+        "distance": "도보 5분 이내",
         "minutes": 5
       }
     },
     "transport": {
       "subway": {
-        "name": "미금역(버스 약 5분)",
-        "walkMinutes": null
+        "name": "미금역(분당선) 3번 출구 → 마을버스 2번",
+        "walkMinutes": 15
       },
-      "busStop": null,
+      "busStop": "직행 9607",
       "shuttle": {
         "available": true,
         "route": "",
@@ -1628,29 +2060,108 @@ window.FACILITIES = [
       }
     },
     "green": {
-      "garden": true,
-      "trail": null,
-      "parkNearby": "",
+      "garden": null,
+      "trail": true,
+      "parkNearby": "불곡산",
       "farm": null,
-      "note": "건물 안팎 녹지 공간(보도). 편의시설 접근성은 상대적으로 불편하다고 보도"
+      "note": ""
     },
     "care": {
       "nursingHome": null,
       "nursingHomeNote": "",
-      "inHouseCare": null,
-      "inHouseCareNote": "",
-      "nearby": []
+      "inHouseCare": true,
+      "inHouseCareNote": "건물 내 서울시니어스 주간보호센터 분당(장기요양 주야간보호) 운영",
+      "nearby": [
+        {
+          "name": "서울시니어스 너싱홈 (같은 회사 운영 노인장기요양시설)",
+          "type": "요양원",
+          "distance": "위치·입소는 상담 시 안내"
+        }
+      ]
     },
     "group": "main",
     "status": "운영중",
-    "openPlanned": ""
+    "openPlanned": "",
+    "priceTables": [
+      {
+        "title": "입주 보증금·월 생활비 (식비 별도)",
+        "head": [
+          "면적",
+          "입주 보증금",
+          "월 생활비 1인",
+          "월 생활비 2인"
+        ],
+        "rows": [
+          [
+            "83.06㎡",
+            "3억 2,500만원",
+            "160만 6,440원",
+            "210만 6,440원"
+          ],
+          [
+            "141.78㎡",
+            "5억 4,600만원",
+            "196만 4,090원",
+            "246만 4,090원"
+          ],
+          [
+            "150.16㎡",
+            "5억 3,500만원",
+            "206만 2,920원",
+            "256만 2,920원"
+          ],
+          [
+            "150.88㎡",
+            "5억 8,500만원",
+            "202만 3,500원",
+            "252만 3,500원"
+          ],
+          [
+            "159.98㎡",
+            "6억 4,300만원",
+            "208만 940원",
+            "258만 940원"
+          ],
+          [
+            "164.82㎡",
+            "6억 3,700만원",
+            "210만 5,840원",
+            "260만 5,840원"
+          ],
+          [
+            "218.22㎡",
+            "9억 9,000만원",
+            "244만 5,320원",
+            "294만 5,320원"
+          ],
+          [
+            "264.36㎡",
+            "11억 8,500만원",
+            "272만 7,880원",
+            "322만 7,880원"
+          ],
+          [
+            "311.40㎡",
+            "14억 1,000만원",
+            "302만 6,300원",
+            "352만 6,300원"
+          ]
+        ],
+        "notes": [
+          "월 생활비 포함: 세대 난방비, 주 2회 세대 청소, 부대시설 이용비",
+          "별도: 식비, 전기료, 케이블 TV, 인터넷, 상하수도비, 급탕비, 세대 소모품 교체",
+          "월 생활비는 매년 물가지수·인건비에 따라 바뀔 수 있음"
+        ]
+      }
+    ],
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
   },
   {
     "id": "gyeonggi-003",
     "name": "유당마을",
     "region": "경기",
     "district": "수원시",
-    "address": "경기도 수원시",
+    "address": "경기도 수원시 장안구 수일로191번길 26",
     "geo": {
       "lat": 0,
       "lng": 0
@@ -1658,27 +2169,134 @@ window.FACILITIES = [
     "type": "임대형",
     "category": [],
     "phone": "031-242-0079",
-    "images": [],
-    "summary": "수원시 안내상 유료(임대) 노인복지주택. 공급 평형 20~42평.",
+    "images": [
+      {
+        "src": "images/fac/gyeonggi-003-1.jpg",
+        "alt": "유당마을 전경 (광교산 기슭)"
+      },
+      {
+        "src": "images/fac/gyeonggi-003-2.jpg",
+        "alt": "유당마을 본관 입구"
+      },
+      {
+        "src": "images/fac/gyeonggi-003-3.jpg",
+        "alt": "라운지"
+      },
+      {
+        "src": "images/fac/gyeonggi-003-4.jpg",
+        "alt": "유당부속의원"
+      },
+      {
+        "src": "images/fac/gyeonggi-003-5.jpg",
+        "alt": "유당케어홈"
+      }
+    ],
+    "summary": "1988년 사회복지법인이 세운 국내 첫 실버타운. 광교산 기슭에 신관 157세대·본관 72세대·케어홈 49세대가 함께 있습니다.",
     "tags": [
-      "임대형"
+      "사회복지법인 운영",
+      "월 생활비에 식사 90식 포함",
+      "케어홈(24시간 돌봄) 운영",
+      "부속의원·한의원",
+      "셔틀 평일 6회"
     ],
     "prices": [
       {
-        "area": "20~42평",
-        "deposit": 0,
-        "monthly": 0,
+        "area": "신관 20평",
+        "deposit": 22000,
+        "monthly": 244,
         "meal": 0,
-        "includes": [],
-        "note": "수원시 누리집: 입주보증금·월 생활비는 시설에 문의하도록 안내. 금액 미확인."
+        "includes": [
+          "식사 90식"
+        ],
+        "note": "보증금 2억 2,000만원 ~ 2억 4,800만원 · 2인 378만원"
+      },
+      {
+        "area": "신관 25평",
+        "deposit": 26000,
+        "monthly": 250,
+        "meal": 0,
+        "includes": [
+          "식사 90식"
+        ],
+        "note": "보증금 2억 6,000만원 · 2인 387만원"
+      },
+      {
+        "area": "신관 27평",
+        "deposit": 31800,
+        "monthly": 252,
+        "meal": 0,
+        "includes": [
+          "식사 90식"
+        ],
+        "note": "보증금 3억 1,800만원 ~ 3억 3,000만원 · 2인 391만원"
+      },
+      {
+        "area": "신관 30평",
+        "deposit": 35500,
+        "monthly": 405,
+        "meal": 0,
+        "includes": [
+          "식사 90식"
+        ],
+        "note": "보증금 3억 5,500만원 ~ 3억 6,500만원 · 2인 기준"
+      },
+      {
+        "area": "신관 42평",
+        "deposit": 43000,
+        "monthly": 424,
+        "meal": 0,
+        "includes": [
+          "식사 90식"
+        ],
+        "note": "보증금 4억 3,000만원 ~ 4억 8,300만원 · 2인 기준"
+      },
+      {
+        "area": "본관 15평",
+        "deposit": 16500,
+        "monthly": 235,
+        "meal": 0,
+        "includes": [
+          "식사 90식"
+        ],
+        "note": "보증금 1억 6,500만원 ~ 1억 7,500만원"
+      },
+      {
+        "area": "본관 24평",
+        "deposit": 25000,
+        "monthly": 249,
+        "meal": 0,
+        "includes": [
+          "식사 90식"
+        ],
+        "note": "보증금 2억 5,000만원 ~ 2억 8,000만원 · 2인 385만원"
+      },
+      {
+        "area": "본관 30평",
+        "deposit": 33000,
+        "monthly": 403,
+        "meal": 0,
+        "includes": [
+          "식사 90식"
+        ],
+        "note": "보증금 3억 3,000만원 · 2인 기준"
+      },
+      {
+        "area": "본관 35평",
+        "deposit": 37000,
+        "monthly": 411,
+        "meal": 0,
+        "includes": [
+          "식사 90식"
+        ],
+        "note": "보증금 3억 7,000만원 · 2인 기준"
       }
     ],
     "eligibility": {
       "minAge": 60,
-      "independentLiving": null,
+      "independentLiving": true,
       "couple": true,
       "pet": null,
-      "note": "만 60세 이상 노인 및 부부(수원시 안내)"
+      "note": "만 60세 이상, 신체·정신적으로 독립생활 가능한 분. 상담·건강 상태에 따라 입주 승인"
     },
     "deposit": {
       "guarantee": {
@@ -1702,9 +2320,9 @@ window.FACILITIES = [
         "days": null,
         "deductions": "",
         "deathOrHospital": "",
-        "penalty": ""
+        "penalty": "1년 안에 퇴소 시 보증금의 2%, 1~3년 안에 5%"
       },
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sources": [
         "공개 자료(언론 보도), 시설 확인 전"
       ]
@@ -1734,14 +2352,33 @@ window.FACILITIES = [
         "distance": ""
       },
       "nurse": "",
-      "programs": [],
-      "list": [],
+      "programs": [
+        "서예",
+        "당구",
+        "바둑",
+        "골프",
+        "도예",
+        "노래",
+        "난타",
+        "쿠킹클래스",
+        "절기행사",
+        "외부 공연 관람"
+      ],
+      "list": [
+        "청소·가사대행",
+        "은행·공공기관 행정대행",
+        "셔틀버스 평일 6회·주말 2회",
+        "프런트(방문자 안내·우편물)",
+        "정서지원·민원·세무·법률 상담",
+        "안면인식 출입·응급호출·무동작 감지"
+      ],
       "shuttle": null
     },
     "trial": {
       "available": null,
       "options": [],
-      "price": ""
+      "price": "",
+      "note": "운영 여부는 상담 시 확인"
     },
     "mealTrial": {
       "available": null,
@@ -1752,43 +2389,45 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2026-12-02",
     "location": {
       "nearby": [],
       "note": "입지 유형 판단 근거: 경기 수원시(광역시 아님), 상세 주소 미확인"
     },
     "sources": [
       {
-        "label": "수원시 누리집 노인주거복지시설 안내",
-        "url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare08/welfare08-03.jsp"
-      },
-      {
-        "label": "이코노미스트 실버타운 관련 기사(2023-05), 유당마을 1988년 설립 언급",
-        "url": "https://economist.co.kr/article/view/ecn202305100043"
+        "label": "유당마을 공식 홈페이지 (yudang.co.kr, 2026-12-02 확인)",
+        "url": "https://www.yudang.co.kr/"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2026-12-02",
     "locationType": "도심근교형",
     "meal": {
-      "mandatory": null,
+      "mandatory": 90,
       "mandatoryUnit": "식/월",
       "perMeal": null,
-      "kitchenInUnit": null,
+      "kitchenInUnit": true,
       "alternatives": [],
-      "note": ""
+      "note": "월 90식이 월 생활비에 포함 · 영양사 웰빙 식단, 서빙로봇 도입"
     },
     "scale": {
-      "households": null,
+      "households": 278,
       "floors": "",
-      "builtYear": null,
-      "note": ""
+      "builtYear": 1988,
+      "note": "신관 157세대 + 본관 72세대 + 케어홈 49세대"
     },
-    "community": [],
+    "community": [
+      "스크린골프연습장",
+      "스마트체험실(VR·인지훈련)",
+      "코인셀프빨래방",
+      "빛과소금교회",
+      "단지 내 산책로"
+    ],
     "medical": {
-      "inHouse": "",
-      "nurse24": null,
+      "inHouse": "유당부속의원 · 유당한의원 · 24시간 간호사 상주",
+      "nurse24": true,
       "generalHospital": {
         "name": "",
         "distance": "",
@@ -1800,30 +2439,133 @@ window.FACILITIES = [
         "name": "",
         "walkMinutes": null
       },
-      "busStop": null,
+      "busStop": "홈플러스·구청·은행·병원 1km 이내",
       "shuttle": {
-        "available": null,
-        "route": "",
-        "freq": ""
+        "available": true,
+        "route": "주요 생활 거점",
+        "freq": "평일 6회 · 주말 2회"
       }
     },
     "green": {
-      "garden": null,
-      "trail": null,
-      "parkNearby": "",
+      "garden": true,
+      "trail": true,
+      "parkNearby": "광교산 등산로·약수터, 만석공원, 조원공원",
       "farm": null,
       "note": ""
     },
     "care": {
-      "nursingHome": null,
-      "nursingHomeNote": "",
-      "inHouseCare": null,
-      "inHouseCareNote": "",
+      "nursingHome": true,
+      "nursingHomeNote": "단지 내 유당케어홈 49세대(24시간 케어, 장기요양등급이 없어도 입주 가능)",
+      "inHouseCare": true,
+      "inHouseCareNote": "2026년 유당케어홈 신축·주간보호센터 설치 예정(연혁)",
       "nearby": []
     },
     "group": "main",
     "status": "운영중",
-    "openPlanned": ""
+    "openPlanned": "",
+    "priceTables": [
+      {
+        "title": "입주 보증금·월 생활비 (식사 90식 포함)",
+        "head": [
+          "구분",
+          "입주 보증금",
+          "월 생활비 1인",
+          "월 생활비 2인"
+        ],
+        "rows": [
+          [
+            "신관 20평",
+            "2억 2,000만원 ~ 2억 4,800만원",
+            "244만원",
+            "378만원"
+          ],
+          [
+            "신관 25평",
+            "2억 6,000만원",
+            "249만 5,000원",
+            "387만원"
+          ],
+          [
+            "신관 27평",
+            "3억 1,800만원 ~ 3억 3,000만원",
+            "252만원",
+            "391만원"
+          ],
+          [
+            "신관 30평",
+            "3억 5,500만원 ~ 3억 6,500만원",
+            "-",
+            "405만원"
+          ],
+          [
+            "신관 42평",
+            "4억 3,000만원 ~ 4억 8,300만원",
+            "-",
+            "424만원"
+          ],
+          [
+            "본관 15평",
+            "1억 6,500만원 ~ 1억 7,500만원",
+            "235만원",
+            "-"
+          ],
+          [
+            "본관 24평",
+            "2억 5,000만원 ~ 2억 8,000만원",
+            "249만원",
+            "385만원"
+          ],
+          [
+            "본관 30평",
+            "3억 3,000만원",
+            "-",
+            "403만원"
+          ],
+          [
+            "본관 35평",
+            "3억 7,000만원",
+            "-",
+            "411만원"
+          ]
+        ],
+        "notes": [
+          "월 생활비에 식사비용(월 90식)이 포함되어 있습니다",
+          "계약기간 3년(이후 자동 연장) · 계약 후 2개월 안에 잔금 납부·입주",
+          "위약금: 1년 안에 퇴소 시 보증금의 2%, 1~3년 안에 퇴소 시 5%"
+        ]
+      },
+      {
+        "title": "유당케어홈 (24시간 돌봄)",
+        "head": [
+          "구분",
+          "입주 보증금",
+          "월 생활비"
+        ],
+        "rows": [
+          [
+            "1인실",
+            "6,000만원",
+            "441만 ~ 471만원"
+          ],
+          [
+            "2인실",
+            "5,000만원",
+            "388만 ~ 418만원"
+          ],
+          [
+            "3인실",
+            "4,000만원",
+            "367만 ~ 397만원"
+          ]
+        ],
+        "notes": [
+          "월 생활비에 식사(90식)·세탁·목욕·케어비 포함, 의료비·이미용비 별도",
+          "계약기간 2년(위약금 없음)",
+          "휠체어로만 이동·와상·투석·비위관 영양 어르신은 입주가 제한될 수 있음"
+        ]
+      }
+    ],
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
   },
   {
     "id": "gyeonggi-004",
@@ -2409,7 +3151,7 @@ window.FACILITIES = [
     "name": "더 시그넘하우스 청라",
     "region": "인천",
     "district": "서구",
-    "address": "인천광역시 서구 청라동 137-4",
+    "address": "인천광역시 서해구 담지로 60",
     "geo": {
       "lat": 0,
       "lng": 0
@@ -2417,28 +3159,148 @@ window.FACILITIES = [
     "type": "임대형",
     "category": [],
     "phone": "",
-    "images": [],
-    "summary": "2024년 1월 개원, 131세대 노인복지주택(언론·미래에셋 자료). 더 시그넘하우스 강남과 같은 운영 계열.",
+    "images": [
+      {
+        "src": "images/fac/incheon-001-1.jpg",
+        "alt": "더 시그넘하우스 청라 외관"
+      },
+      {
+        "src": "images/fac/incheon-001-2.jpg",
+        "alt": "로비 라운지"
+      },
+      {
+        "src": "images/fac/incheon-001-3.jpg",
+        "alt": "식당"
+      },
+      {
+        "src": "images/fac/incheon-001-4.jpg",
+        "alt": "피트니스"
+      },
+      {
+        "src": "images/fac/incheon-001-5.jpg",
+        "alt": "실내 골프연습장"
+      }
+    ],
+    "summary": "2024년 1월 문을 연 청라 프리미엄 시니어 주거. 건강 상태에 따라 일반세대와 프리미엄 케어 세대(요양원 입소 전 단계)를 고를 수 있습니다.",
     "tags": [
-      "임대형",
-      "2024년 개원"
+      "임대형(4년 계약)",
+      "한 달 살이 체험숙박",
+      "프리미엄 케어 세대",
+      "청라한의원·건강센터",
+      "단차 없는 바닥"
     ],
     "prices": [
       {
-        "area": "확인중",
-        "deposit": 32900,
-        "monthly": 213,
+        "area": "A1타입 (전용 11.5평)",
+        "deposit": 33500,
+        "monthly": 141,
         "meal": 0,
         "includes": [],
-        "note": "브라보마이라이프 기사: 입주보증금 3억2,900만~17억7,000만원, 1인 생활비(일반관리비+식비) 213만~750만원, 2인 315만~822만원. monthly에 식비 포함."
+        "note": "2인 일반관리비 171만 1,000원"
+      },
+      {
+        "area": "AA타입 (전용 23.2평)",
+        "deposit": 67000,
+        "monthly": 282,
+        "meal": 0,
+        "includes": [],
+        "note": ""
+      },
+      {
+        "area": "B1타입 (전용 14.2평)",
+        "deposit": 43400,
+        "monthly": 174,
+        "meal": 0,
+        "includes": [],
+        "note": "2인 일반관리비 203만 5,000원"
+      },
+      {
+        "area": "B2타입 (전용 15.5평)",
+        "deposit": 48200,
+        "monthly": 190,
+        "meal": 0,
+        "includes": [],
+        "note": "2인 일반관리비 219만 7,000원"
+      },
+      {
+        "area": "C타입 (전용 16.1평)",
+        "deposit": 49100,
+        "monthly": 197,
+        "meal": 0,
+        "includes": [],
+        "note": "2인 일반관리비 226만 5,000원"
+      },
+      {
+        "area": "D타입 (전용 23.2평)",
+        "deposit": 73200,
+        "monthly": 315,
+        "meal": 0,
+        "includes": [],
+        "note": ""
+      },
+      {
+        "area": "E타입 (전용 24평)",
+        "deposit": 73200,
+        "monthly": 325,
+        "meal": 0,
+        "includes": [],
+        "note": ""
+      },
+      {
+        "area": "F타입 (전용 31평)",
+        "deposit": 90000,
+        "monthly": 411,
+        "meal": 0,
+        "includes": [],
+        "note": ""
+      },
+      {
+        "area": "G타입 (전용 16평)",
+        "deposit": 46400,
+        "monthly": 195,
+        "meal": 0,
+        "includes": [],
+        "note": "2인 일반관리비 225만 2,000원"
+      },
+      {
+        "area": "H타입 (전용 18.7평)",
+        "deposit": 54300,
+        "monthly": 228,
+        "meal": 0,
+        "includes": [],
+        "note": "2인 일반관리비 258만 4,000원"
+      },
+      {
+        "area": "I타입 (전용 17.3평)",
+        "deposit": 51000,
+        "monthly": 211,
+        "meal": 0,
+        "includes": [],
+        "note": "2인 일반관리비 240만 8,000원"
+      },
+      {
+        "area": "J타입 (전용 34.4평)",
+        "deposit": 99000,
+        "monthly": 452,
+        "meal": 0,
+        "includes": [],
+        "note": ""
+      },
+      {
+        "area": "PH타입 (전용 46.5평)",
+        "deposit": 177000,
+        "monthly": 679,
+        "meal": 0,
+        "includes": [],
+        "note": ""
       }
     ],
     "eligibility": {
       "minAge": 60,
-      "independentLiving": null,
-      "couple": null,
+      "independentLiving": true,
+      "couple": true,
       "pet": null,
-      "note": "60세 이상(보도)"
+      "note": "만 60세 이상(부부는 한 분만 60세 이상이면 가능). 건강 평가 후 일반세대 또는 프리미엄 세대로 입주"
     },
     "deposit": {
       "guarantee": {
@@ -2462,9 +3324,9 @@ window.FACILITIES = [
         "days": null,
         "deductions": "",
         "deathOrHospital": "",
-        "penalty": ""
+        "penalty": "계약기간 4년 · 의무거주 2년"
       },
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sources": [
         "공개 자료(언론 보도), 시설 확인 전"
       ]
@@ -2494,16 +3356,37 @@ window.FACILITIES = [
         "distance": ""
       },
       "nurse": "",
-      "programs": [],
+      "programs": [
+        "탁구",
+        "요가",
+        "파크골프",
+        "낙상방지",
+        "슬로우조깅",
+        "미술",
+        "서예·캘리그라피",
+        "난타",
+        "합창단",
+        "노래교실",
+        "라인댄스",
+        "스마트폰 활용",
+        "세대통합 프로그램"
+      ],
       "list": [
-        "매일 아침 안부 확인 '안녕 서비스'(보도)"
+        "의료기관 연계·건강검진 송영",
+        "장기요양등급 신청·의사소견서 지원",
+        "식사 룸서비스",
+        "게스트룸",
+        "외출·외박 자유(10일 이상 부재 시 식비 공제)",
+        "가전 기본 제공(붙박이장·냉장고·세탁기·인덕션·비데)"
       ],
       "shuttle": null
     },
     "trial": {
-      "available": null,
-      "options": [],
-      "price": ""
+      "available": true,
+      "options": [
+        "한 달 살이 체험숙박"
+      ],
+      "price": "상담 시 안내"
     },
     "mealTrial": {
       "available": null,
@@ -2514,40 +3397,30 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": true,
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2026-12-02",
     "location": {
       "nearby": [],
       "note": "입지 유형 판단 근거: 인천 서구 청라국제도시(신도시). 청라역 거리 미확인"
     },
     "sources": [
       {
-        "label": "브라보마이라이프 더시그넘하우스 청라 관련 기사",
-        "url": "https://bravo.etoday.co.kr/view/atc_view/18513"
-      },
-      {
-        "label": "미래에셋투자와연금센터 '2026년 시니어 주거 시장 변화가 기대되는 3가지 이유'",
-        "url": "https://investpension.miraeasset.com/contents/keyView.do?idx=25452"
-      },
-      {
-        "label": "헬스케어헤럴드 '전호재의 노인복지주택 이야기 7. 더 시그넘하우스 강남'(2025-08-13)",
-        "url": "https://www.healthcareherald.co.kr/news/articleView.html?idxno=54630"
-      },
-      {
-        "label": "브라보마이라이프 더시그넘하우스 청라 식사 관련 기사",
-        "url": "https://bravo.etoday.co.kr/view/atc_view/18520"
+        "label": "더 시그넘하우스 청라 공식 홈페이지 (cheongna.signumhaus.com, 2026-12-01 확인)",
+        "url": "https://cheongna.signumhaus.com/"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2026-12-02",
     "locationType": "도심근교형",
     "meal": {
       "mandatory": 60,
       "mandatoryUnit": "식/월",
       "perMeal": null,
-      "kitchenInUnit": null,
-      "alternatives": [],
-      "note": "의무식 1인 월 60식, 저염식 기본(브라보마이라이프)"
+      "kitchenInUnit": true,
+      "alternatives": [
+        "룸서비스(세대 내 식사 배달·픽업)"
+      ],
+      "note": "1인 월 60식 의무식(보도) · 직영 식당, 화학조미료 없는 저염 웰빙식단 · 10일 이상 부재 시 식비 공제"
     },
     "scale": {
       "households": 131,
@@ -2555,9 +3428,22 @@ window.FACILITIES = [
       "builtYear": 2024,
       "note": "일반 104세대(독립생활형) + 프리미엄 27세대(생활보조 일부 제공)"
     },
-    "community": [],
+    "community": [
+      "사우나",
+      "당구장",
+      "탁구장",
+      "실내 골프연습장",
+      "라운지",
+      "식당",
+      "세미나실",
+      "피트니스",
+      "강당",
+      "명상실",
+      "건강센터",
+      "청라한의원"
+    ],
     "medical": {
-      "inHouse": "한의원, 건강관리센터(보도)",
+      "inHouse": "1층 건강센터 · 청라한의원",
       "nurse24": null,
       "generalHospital": {
         "name": "",
@@ -2567,10 +3453,10 @@ window.FACILITIES = [
     },
     "transport": {
       "subway": {
-        "name": "",
+        "name": "공항철도 청라국제도시역·7호선 석남역 (버스 환승)",
         "walkMinutes": null
       },
-      "busStop": null,
+      "busStop": "43번(청라고등학교), 702번, 간선 70번, 17번",
       "shuttle": {
         "available": null,
         "route": "",
@@ -2585,15 +3471,126 @@ window.FACILITIES = [
       "note": "도보권 마트(보도)"
     },
     "care": {
-      "nursingHome": null,
+      "nursingHome": false,
       "nursingHomeNote": "",
-      "inHouseCare": null,
-      "inHouseCareNote": "프리미엄 27세대에 생활보조 일부 제공(보도), 장기요양 재가급여 여부 미확인. 너싱홈 여부 미확인",
+      "inHouseCare": true,
+      "inHouseCareNote": "프리미엄 케어 세대(1인 월 100만원 추가): 투약·복약지도, 활력징후 모니터링, 병원 진료 연계·송영, 장기요양등급 신청 지원, 요양보호사·주간보호센터 연계, 주 3회 청소, 치매 예방 프로그램",
       "nearby": []
     },
     "group": "main",
     "status": "운영중",
-    "openPlanned": ""
+    "openPlanned": "",
+    "priceTables": [
+      {
+        "title": "일반세대 보증금·일반관리비",
+        "head": [
+          "타입",
+          "계약/전용(평)",
+          "보증금",
+          "관리비 1인",
+          "관리비 2인"
+        ],
+        "rows": [
+          [
+            "A1",
+            "21.6 / 11.5",
+            "3억 3,500만원",
+            "141만 1,000원",
+            "171만 1,000원"
+          ],
+          [
+            "AA",
+            "43.6 / 23.2",
+            "6억 7,000만원",
+            "282만 2,000원",
+            "-"
+          ],
+          [
+            "B1",
+            "26.7 / 14.2",
+            "4억 3,400만원",
+            "173만 5,000원",
+            "203만 5,000원"
+          ],
+          [
+            "B2",
+            "29.3 / 15.5",
+            "4억 8,200만원",
+            "189만 7,000원",
+            "219만 7,000원"
+          ],
+          [
+            "C",
+            "30.3 / 16.1",
+            "4억 9,100만원",
+            "196만 5,000원",
+            "226만 5,000원"
+          ],
+          [
+            "D",
+            "43.7 / 23.2",
+            "7억 3,200만원",
+            "315만 1,000원",
+            "-"
+          ],
+          [
+            "E",
+            "45.2 / 24",
+            "7억 3,200만원",
+            "324만 7,000원",
+            "-"
+          ],
+          [
+            "F",
+            "58.4 / 31",
+            "9억원",
+            "410만 5,000원",
+            "-"
+          ],
+          [
+            "G",
+            "30.1 / 16",
+            "4억 6,400만원",
+            "195만 2,000원",
+            "225만 2,000원"
+          ],
+          [
+            "H",
+            "35.2 / 18.7",
+            "5억 4,300만원",
+            "228만 4,000원",
+            "258만 4,000원"
+          ],
+          [
+            "I",
+            "32.5 / 17.3",
+            "5억 1,000만원",
+            "210만 8,000원",
+            "240만 8,000원"
+          ],
+          [
+            "J",
+            "64.8 / 34.4",
+            "9억 9,000만원",
+            "451만 7,000원",
+            "-"
+          ],
+          [
+            "PH",
+            "87.6 / 46.5",
+            "17억 7,000만원",
+            "678만 5,000원",
+            "-"
+          ]
+        ],
+        "notes": [
+          "D·E·F·J·PH·AA 타입은 공식 표에 관리비가 한 칸만 표기됨",
+          "계약기간 4년 · 의무거주 2년",
+          "프리미엄 세대: 일반 세대 비용 + 프리미엄 케어 1인 100만원 / 2인 150만원"
+        ]
+      }
+    ],
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
   },
   {
     "geo": {
@@ -3337,6 +4334,1149 @@ window.FACILITIES = [
     "notice": "연령 제한이 없는 웰니스 민간임대주택입니다(법적 실버타운은 아님)."
   },
   {
+    "id": "seoul-007",
+    "name": "서울시니어스 강서타워",
+    "region": "서울",
+    "district": "강서구",
+    "address": "서울특별시 강서구 공항대로 315",
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "type": "임대형",
+    "category": [],
+    "phone": "",
+    "images": [
+      {
+        "src": "images/fac/seoul-007-1.jpg",
+        "alt": "서울시니어스 강서타워 외관"
+      }
+    ],
+    "summary": "2003년 문을 연 도심형 실버타운(142세대). 발산역 도보 350m, 강서송도병원과 연결되어 있습니다.",
+    "tags": [
+      "임대형",
+      "발산역 도보 5분",
+      "강서송도병원 연결",
+      "의무식 월 60식",
+      "주간보호센터(건물 내)"
+    ],
+    "prices": [
+      {
+        "area": "83㎡",
+        "deposit": 16000,
+        "monthly": 203,
+        "meal": 56,
+        "includes": [
+          "헬스·수영·사우나",
+          "각종 프로그램",
+          "난방비"
+        ],
+        "note": "2인 252만 7,150원"
+      },
+      {
+        "area": "119㎡",
+        "deposit": 29000,
+        "monthly": 224,
+        "meal": 56,
+        "includes": [],
+        "note": "2인 273만 7,870원"
+      },
+      {
+        "area": "164㎡",
+        "deposit": 38000,
+        "monthly": 249,
+        "meal": 56,
+        "includes": [],
+        "note": "2인 299만 1,450원"
+      },
+      {
+        "area": "190㎡",
+        "deposit": 46000,
+        "monthly": 264,
+        "meal": 56,
+        "includes": [],
+        "note": "2인 314만 1,970원"
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": true,
+      "couple": true,
+      "pet": null,
+      "note": "만 60세 이상, 건강 진단상 독립생활 가능(부부 중 1명이 60세 이상이면 배우자는 60세 미만도 가능). 계약 전 문진으로 확인"
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": "의무 거주 3년 · 3년 안에 임의 해지·퇴소 시 총 보증금의 5% 위약금"
+      },
+      "checkedAt": "2026-12-02",
+      "sources": [
+        "공개 자료(언론 보도), 시설 확인 전"
+      ]
+    },
+    "entities": {
+      "developer": "",
+      "builder": "",
+      "builtYear": null,
+      "operator": "",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": ""
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [],
+      "checkedAt": "2026-12-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [
+        "24시간 의료팀 상주·방문 건강체크",
+        "서울송도병원 연계 진료·응급처치·입원",
+        "3차 병원 전문의 연계·예약",
+        "운동처방(연 4회 운동부하검사)",
+        "영양사 식단·치료식(개인 처방)",
+        "프론트 컨시어지(방문자 안내·우편물)",
+        "비상호출·너스콜 시스템",
+        "시간제 가사도우미(유료)"
+      ],
+      "shuttle": null
+    },
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": "",
+      "note": "단기 입주체험 문의가 접수되고 있음. 운영 여부·비용은 상담 시 확인"
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2026-12-02",
+    "location": {
+      "nearby": [
+        {
+          "label": "약수역(3·6호선)",
+          "dist": "도보 5분 이내(언론 보도)"
+        },
+        {
+          "label": "서울송도병원",
+          "dist": "연결통로"
+        }
+      ],
+      "note": "입지 유형 판단 근거: 서울 중구 다산로, 약수역 도보 5분 이내(보도)"
+    },
+    "sources": [
+      {
+        "label": "서울시니어스타워 공식 홈페이지 (m.sst.co.kr, 2026-12-02 확인)",
+        "url": "https://m.sst.co.kr"
+      }
+    ],
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2026-12-02",
+    "locationType": "도심형",
+    "meal": {
+      "mandatory": 60,
+      "mandatoryUnit": "식/월",
+      "perMeal": 9300,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": "월 60식 의무식 · 1끼 9,300원 (1인 월 55만 8,000원) 별도 부과"
+    },
+    "scale": {
+      "households": 142,
+      "floors": "",
+      "builtYear": 2003,
+      "note": "2003년 3월 29일 개원"
+    },
+    "community": [
+      "헬스장",
+      "수영장",
+      "사우나",
+      "각종 프로그램실"
+    ],
+    "medical": {
+      "inHouse": "24시간 의료팀 상주",
+      "nurse24": true,
+      "generalHospital": {
+        "name": "강서송도병원 (건물 연결)",
+        "distance": "연결통로",
+        "minutes": 1
+      }
+    },
+    "transport": {
+      "subway": {
+        "name": "발산역(5호선) 4번 출구",
+        "walkMinutes": 5
+      },
+      "busStop": "간선 601·605·654·661, 지선 60·60-3·88, 공항버스 6003",
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": true,
+      "inHouseCareNote": "건물 내 서울시니어스 주간보호센터 강서(장기요양 주야간보호) 운영",
+      "nearby": [
+        {
+          "name": "서울시니어스 너싱홈 (같은 회사 운영 노인장기요양시설)",
+          "type": "요양원",
+          "distance": "위치·입소는 상담 시 안내"
+        }
+      ]
+    },
+    "group": "main",
+    "status": "운영중",
+    "openPlanned": "",
+    "priceTables": [
+      {
+        "title": "입주 보증금·월 생활비 (식비 별도)",
+        "head": [
+          "면적",
+          "입주 보증금",
+          "월 생활비 1인",
+          "월 생활비 2인"
+        ],
+        "rows": [
+          [
+            "83㎡",
+            "1억 6,000만원",
+            "202만 7,150원",
+            "252만 7,150원"
+          ],
+          [
+            "119㎡ (A·B·C)",
+            "2억 9,000만원",
+            "223만 7,870원",
+            "273만 7,870원"
+          ],
+          [
+            "164㎡ (A·B)",
+            "3억 8,000만원",
+            "249만 1,450원",
+            "299만 1,450원"
+          ],
+          [
+            "190㎡",
+            "4억 6,000만원",
+            "264만 1,970원",
+            "314만 1,970원"
+          ]
+        ],
+        "notes": [
+          "관리비 포함: 헬스·수영·사우나 등 부대시설, 각종 프로그램, 난방비",
+          "별도: 세대 전기료, TV 수신료, 상·하수도비, 급탕비",
+          "식비 별도: 월 60식 의무식 (1끼 9,300원 · 1인 월 55만 8,000원)"
+        ]
+      }
+    ],
+    "notice": "",
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+  },
+  {
+    "id": "seoul-008",
+    "name": "서울시니어스 가양타워",
+    "region": "서울",
+    "district": "강서구",
+    "address": "서울특별시 강서구 화곡로68길 102",
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "type": "임대형",
+    "category": [],
+    "phone": "",
+    "images": [
+      {
+        "src": "images/fac/seoul-008-1.jpg",
+        "alt": "서울시니어스 가양타워 정문과 외관"
+      }
+    ],
+    "summary": "2007년 문을 연 350세대 도심형 실버타운. 9호선 증미역 인근, 전용률 70% 이상으로 아파트처럼 넓습니다.",
+    "tags": [
+      "350세대 대단지",
+      "증미역 인근",
+      "전용률 70% 이상",
+      "의무식 월 60식",
+      "주간보호센터(건물 내)"
+    ],
+    "prices": [
+      {
+        "area": "39.06㎡ (최소형)",
+        "deposit": 0,
+        "monthly": 99,
+        "meal": 57,
+        "includes": [],
+        "note": "보증금 상담 문의 · 1인 관리비+식비 156만 3,970원"
+      },
+      {
+        "area": "70.52㎡",
+        "deposit": 0,
+        "monthly": 132,
+        "meal": 57,
+        "includes": [],
+        "note": "2인 관리비 179만 420원 + 식비 114만원"
+      },
+      {
+        "area": "164.10㎡ (최대형)",
+        "deposit": 0,
+        "monthly": 230,
+        "meal": 57,
+        "includes": [],
+        "note": "2인 관리비 277만 5,930원 + 식비 114만원"
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": true,
+      "couple": true,
+      "pet": null,
+      "note": "만 60세 이상, 건강 진단상 독립생활 가능(부부 중 1명이 60세 이상이면 배우자는 60세 미만도 가능). 계약 전 문진으로 확인"
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2026-12-02",
+      "sources": [
+        "공개 자료(언론 보도), 시설 확인 전"
+      ]
+    },
+    "entities": {
+      "developer": "",
+      "builder": "",
+      "builtYear": null,
+      "operator": "",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": ""
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [],
+      "checkedAt": "2026-12-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [
+        "24시간 의료팀 상주·방문 건강체크",
+        "서울송도병원 연계 진료·응급처치·입원",
+        "3차 병원 전문의 연계·예약",
+        "운동처방(연 4회 운동부하검사)",
+        "영양사 식단·치료식(개인 처방)",
+        "프론트 컨시어지(방문자 안내·우편물)",
+        "비상호출·너스콜 시스템",
+        "시간제 가사도우미(유료)"
+      ],
+      "shuttle": null
+    },
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": "",
+      "note": "운영 여부·비용은 상담 시 확인"
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2026-12-02",
+    "location": {
+      "nearby": [
+        {
+          "label": "약수역(3·6호선)",
+          "dist": "도보 5분 이내(언론 보도)"
+        },
+        {
+          "label": "서울송도병원",
+          "dist": "연결통로"
+        }
+      ],
+      "note": "입지 유형 판단 근거: 서울 중구 다산로, 약수역 도보 5분 이내(보도)"
+    },
+    "sources": [
+      {
+        "label": "서울시니어스타워 공식 홈페이지 (m.sst.co.kr, 2026-12-02 확인)",
+        "url": "https://m.sst.co.kr"
+      }
+    ],
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2026-12-02",
+    "locationType": "도심형",
+    "meal": {
+      "mandatory": 60,
+      "mandatoryUnit": "식/월",
+      "perMeal": 9500,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": "1인 월 60식 의무식 · 월 57만원 (1식 9,500원꼴)"
+    },
+    "scale": {
+      "households": 350,
+      "floors": "",
+      "builtYear": 2007,
+      "note": "2007년 12월 27일 개원"
+    },
+    "community": [
+      "클리닉",
+      "헬스센터",
+      "사우나",
+      "수영장",
+      "노래방",
+      "바둑실",
+      "식당",
+      "서예실",
+      "동호인실",
+      "당구장",
+      "골프 퍼팅장"
+    ],
+    "medical": {
+      "inHouse": "단지 내 클리닉",
+      "nurse24": true,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "transport": {
+      "subway": {
+        "name": "증미역(9호선)",
+        "walkMinutes": null
+      },
+      "busStop": "가양대교·올림픽대로·공항대로 인접",
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": true,
+      "inHouseCareNote": "건물 내 서울시니어스 주간보호센터 가양(장기요양 주야간보호) 운영",
+      "nearby": [
+        {
+          "name": "서울시니어스 너싱홈 (같은 회사 운영 노인장기요양시설)",
+          "type": "요양원",
+          "distance": "위치·입소는 상담 시 안내"
+        }
+      ]
+    },
+    "group": "main",
+    "status": "운영중",
+    "openPlanned": "",
+    "priceTables": [
+      {
+        "title": "1인 기준 관리비·식비 (월)",
+        "head": [
+          "면적",
+          "관리비",
+          "식비",
+          "합계"
+        ],
+        "rows": [
+          [
+            "39.06㎡",
+            "99만 3,970원",
+            "57만원",
+            "156만 3,970원"
+          ],
+          [
+            "40.26㎡",
+            "100만 6,150원",
+            "57만원",
+            "157만 6,150원"
+          ],
+          [
+            "40.39㎡",
+            "100만 7,520원",
+            "57만원",
+            "157만 7,520원"
+          ],
+          [
+            "41.42㎡",
+            "101만 7,990원",
+            "57만원",
+            "158만 7,990원"
+          ],
+          [
+            "45.49㎡",
+            "105만 9,480원",
+            "57만원",
+            "162만 9,480원"
+          ],
+          [
+            "45.58㎡",
+            "106만 510원",
+            "57만원",
+            "163만 510원"
+          ],
+          [
+            "45.99㎡",
+            "106만 4,580원",
+            "57만원",
+            "163만 4,580원"
+          ],
+          [
+            "52.91㎡",
+            "113만 5,460원",
+            "57만원",
+            "170만 5,460원"
+          ],
+          [
+            "65.23㎡",
+            "126만 1,040원",
+            "57만원",
+            "183만 1,040원"
+          ],
+          [
+            "70.52㎡",
+            "131만 5,420원",
+            "57만원",
+            "188만 5,420원"
+          ],
+          [
+            "74.83㎡",
+            "135만 9,310원",
+            "57만원",
+            "192만 9,310원"
+          ],
+          [
+            "84.12㎡",
+            "145만 4,190원",
+            "57만원",
+            "202만 4,190원"
+          ],
+          [
+            "87.11㎡",
+            "148만 4,590원",
+            "57만원",
+            "205만 4,590원"
+          ],
+          [
+            "103.30㎡",
+            "168만 20원",
+            "57만원",
+            "225만 20원"
+          ],
+          [
+            "108.43㎡",
+            "173만 2,390원",
+            "57만원",
+            "230만 2,390원"
+          ],
+          [
+            "108.47㎡",
+            "173만 2,670원",
+            "57만원",
+            "230만 2,670원"
+          ],
+          [
+            "113.42㎡",
+            "178만 3,340원",
+            "57만원",
+            "235만 3,340원"
+          ],
+          [
+            "114.69㎡",
+            "179만 6,160원",
+            "57만원",
+            "236만 6,160원"
+          ],
+          [
+            "115.28㎡",
+            "180만 2,230원",
+            "57만원",
+            "237만 2,230원"
+          ],
+          [
+            "118.19㎡",
+            "183만 1,940원",
+            "57만원",
+            "240만 1,940원"
+          ],
+          [
+            "118.24㎡",
+            "183만 2,640원",
+            "57만원",
+            "240만 2,640원"
+          ],
+          [
+            "161.86㎡",
+            "227만 7,980원",
+            "57만원",
+            "284만 7,980원"
+          ],
+          [
+            "162.55㎡",
+            "228만 5,070원",
+            "57만원",
+            "285만 5,070원"
+          ],
+          [
+            "163.42㎡",
+            "229만 4,210원",
+            "57만원",
+            "286만 4,210원"
+          ],
+          [
+            "164.10㎡",
+            "230만 930원",
+            "57만원",
+            "287만 930원"
+          ]
+        ],
+        "notes": [
+          "입주 보증금은 공식 홈페이지에 표기되어 있지 않아 상담으로 안내드립니다"
+        ]
+      },
+      {
+        "title": "2인 기준 관리비·식비 (월)",
+        "head": [
+          "면적",
+          "관리비",
+          "식비",
+          "합계"
+        ],
+        "rows": [
+          [
+            "70.52㎡",
+            "179만 420원",
+            "114만원",
+            "293만 420원"
+          ],
+          [
+            "74.83㎡",
+            "183만 4,310원",
+            "114만원",
+            "297만 4,310원"
+          ],
+          [
+            "84.12㎡",
+            "192만 9,190원",
+            "114만원",
+            "306만 9,190원"
+          ],
+          [
+            "87.11㎡",
+            "195만 9,590원",
+            "114만원",
+            "309만 9,590원"
+          ],
+          [
+            "103.30㎡",
+            "215만 5,020원",
+            "114만원",
+            "329만 5,020원"
+          ],
+          [
+            "108.43㎡",
+            "220만 7,390원",
+            "114만원",
+            "334만 7,390원"
+          ],
+          [
+            "108.47㎡",
+            "220만 7,670원",
+            "114만원",
+            "334만 7,670원"
+          ],
+          [
+            "113.42㎡",
+            "225만 8,340원",
+            "114만원",
+            "339만 8,340원"
+          ],
+          [
+            "114.69㎡",
+            "227만 1,160원",
+            "114만원",
+            "341만 1,160원"
+          ],
+          [
+            "115.28㎡",
+            "227만 7,230원",
+            "114만원",
+            "341만 7,230원"
+          ],
+          [
+            "118.19㎡",
+            "230만 6,940원",
+            "114만원",
+            "344만 6,940원"
+          ],
+          [
+            "118.24㎡",
+            "230만 7,640원",
+            "114만원",
+            "344만 7,640원"
+          ],
+          [
+            "161.86㎡",
+            "275만 2,980원",
+            "114만원",
+            "389만 2,980원"
+          ],
+          [
+            "162.55㎡",
+            "276만 70원",
+            "114만원",
+            "390만 70원"
+          ],
+          [
+            "163.42㎡",
+            "276만 9,210원",
+            "114만원",
+            "390만 9,210원"
+          ],
+          [
+            "164.10㎡",
+            "277만 5,930원",
+            "114만원",
+            "391만 5,930원"
+          ]
+        ],
+        "notes": [
+          "2인 입주는 70.52㎡ 이상",
+          "별도 부과: 세대 난방비, 급탕비, 전기료, TV 수신료 등",
+          "생활비는 물가지수·인건비에 따라 매년 바뀔 수 있음"
+        ]
+      }
+    ],
+    "notice": "",
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+  },
+  {
+    "id": "seoul-009",
+    "name": "서울시니어스 강남타워",
+    "region": "서울",
+    "district": "강남구",
+    "address": "서울특별시 강남구 자곡로 100-2",
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "type": "분양형",
+    "category": [],
+    "phone": "",
+    "images": [
+      {
+        "src": "images/fac/seoul-009-1.jpg",
+        "alt": "서울시니어스 강남타워 외관"
+      },
+      {
+        "src": "images/fac/seoul-009-2.jpg",
+        "alt": "강남타워 53㎡ 평면 (원룸형)"
+      },
+      {
+        "src": "images/fac/seoul-009-3.jpg",
+        "alt": "강남타워 81㎡ 평면"
+      },
+      {
+        "src": "images/fac/seoul-009-4.jpg",
+        "alt": "강남타워 103㎡ 평면"
+      }
+    ],
+    "summary": "2015년 문을 연 95세대 도심형 실버타운. 대모산·세곡공원이 가깝고 SRT 수서역·3·8호선·분당선이 인접합니다.",
+    "tags": [
+      "분양·개인 전세",
+      "대모산 산책로",
+      "수서역(SRT) 인접",
+      "의무식 월 60식",
+      "주간보호센터(건물 내)"
+    ],
+    "prices": [
+      {
+        "area": "53.45㎡",
+        "deposit": 0,
+        "monthly": 126,
+        "meal": 57,
+        "includes": [
+          "공용시설 유지비",
+          "화재보험료",
+          "인건비",
+          "세대 청소비"
+        ],
+        "note": "매매·전세 시세 문의 · 1인 관리비+식비 182만 5,140원"
+      },
+      {
+        "area": "81.79㎡",
+        "deposit": 0,
+        "monthly": 180,
+        "meal": 57,
+        "includes": [],
+        "note": "2인 관리비 189만 5,800원 + 식비 114만원"
+      },
+      {
+        "area": "103.14㎡",
+        "deposit": 0,
+        "monthly": 220,
+        "meal": 57,
+        "includes": [],
+        "note": "2인 관리비 229만 7,260원"
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": true,
+      "couple": true,
+      "pet": null,
+      "note": "독립생활이 가능한 분만 입주 가능(문진으로 확인). 직접 방문해 문진·상담 후 대기자 등록"
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2026-12-02",
+      "sources": [
+        "공개 자료(언론 보도), 시설 확인 전"
+      ]
+    },
+    "entities": {
+      "developer": "",
+      "builder": "",
+      "builtYear": null,
+      "operator": "",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": ""
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [],
+      "checkedAt": "2026-12-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [
+        "24시간 의료팀 상주·방문 건강체크",
+        "서울송도병원 연계 진료·응급처치·입원",
+        "3차 병원 전문의 연계·예약",
+        "운동처방(연 4회 운동부하검사)",
+        "영양사 식단·치료식(개인 처방)",
+        "프론트 컨시어지(방문자 안내·우편물)",
+        "비상호출·너스콜 시스템",
+        "시간제 가사도우미(유료)"
+      ],
+      "shuttle": null
+    },
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": "",
+      "note": "운영 여부는 상담 시 확인"
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2026-12-02",
+    "location": {
+      "nearby": [
+        {
+          "label": "약수역(3·6호선)",
+          "dist": "도보 5분 이내(언론 보도)"
+        },
+        {
+          "label": "서울송도병원",
+          "dist": "연결통로"
+        }
+      ],
+      "note": "입지 유형 판단 근거: 서울 중구 다산로, 약수역 도보 5분 이내(보도)"
+    },
+    "sources": [
+      {
+        "label": "서울시니어스타워 공식 홈페이지 (m.sst.co.kr, 2026-12-02 확인)",
+        "url": "https://m.sst.co.kr"
+      }
+    ],
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2026-12-02",
+    "locationType": "도심형",
+    "meal": {
+      "mandatory": 60,
+      "mandatoryUnit": "식/월",
+      "perMeal": 9500,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": "1인 월 60식 의무식 · 월 57만원"
+    },
+    "scale": {
+      "households": 95,
+      "floors": "",
+      "builtYear": 2015,
+      "note": "2015년 4월 3일 개원"
+    },
+    "community": [
+      "자곡동 복합문화센터(수영장·문화센터, 바로 옆)",
+      "못골 도서관(인근)"
+    ],
+    "medical": {
+      "inHouse": "",
+      "nurse24": true,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "transport": {
+      "subway": {
+        "name": "수서역(SRT·3호선·분당선)·8호선 인접",
+        "walkMinutes": null
+      },
+      "busStop": "동부간선도로 인접",
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": true,
+      "parkNearby": "대모산 등산로, 세곡공원, 못골아래공원, 해찬솔공원",
+      "farm": null,
+      "note": "바로 옆 자곡동 복합문화센터(수영장·문화센터·세곡보건지소)"
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": true,
+      "inHouseCareNote": "건물 내 서울시니어스 주간보호센터 강남(장기요양 주야간보호) 운영",
+      "nearby": [
+        {
+          "name": "서울시니어스 너싱홈 (같은 회사 운영 노인장기요양시설)",
+          "type": "요양원",
+          "distance": "위치·입소는 상담 시 안내"
+        }
+      ]
+    },
+    "group": "main",
+    "status": "운영중",
+    "openPlanned": "",
+    "priceTables": [
+      {
+        "title": "1인 기준 관리비·식비 (월)",
+        "head": [
+          "면적",
+          "관리비",
+          "식비",
+          "합계"
+        ],
+        "rows": [
+          [
+            "53.45㎡",
+            "125만 5,140원",
+            "57만원",
+            "182만 5,140원"
+          ],
+          [
+            "57.39㎡",
+            "133만 200원",
+            "57만원",
+            "190만 200원"
+          ],
+          [
+            "81.79㎡",
+            "179만 5,800원",
+            "57만원",
+            "236만 5,800원"
+          ],
+          [
+            "87.26㎡",
+            "190만 760원",
+            "57만원",
+            "247만 760원"
+          ],
+          [
+            "103.14㎡",
+            "219만 7,260원",
+            "57만원",
+            "276만 7,260원"
+          ]
+        ],
+        "notes": []
+      },
+      {
+        "title": "2인 기준 관리비·식비 (월)",
+        "head": [
+          "면적",
+          "관리비",
+          "식비",
+          "합계"
+        ],
+        "rows": [
+          [
+            "53.45㎡",
+            "135만 5,140원",
+            "114만원",
+            "249만 5,140원"
+          ],
+          [
+            "57.39㎡",
+            "143만 200원",
+            "114만원",
+            "257만 200원"
+          ],
+          [
+            "81.79㎡",
+            "189만 5,800원",
+            "114만원",
+            "303만 5,800원"
+          ],
+          [
+            "87.26㎡",
+            "200만 760원",
+            "114만원",
+            "314만 760원"
+          ],
+          [
+            "103.14㎡",
+            "229만 7,260원",
+            "57만원",
+            "286만 7,260원"
+          ]
+        ],
+        "notes": [
+          "103.14㎡ 2인 식비는 공식 표에 57만원으로 적혀 있어 그대로 옮겼습니다(상담 시 확인)",
+          "일반관리비 포함: 공용시설 유지비, 화재보험료, 직원 인건비, 세대 청소비",
+          "별도 부과: 세대 난방비, 상하수도비, 급탕비, 전기세, 전화료, TV 수신료, 룸서빙비, 세대 수리비"
+        ]
+      }
+    ],
+    "notice": "2025년 기준 즉시 계약 가능한 매물: 소유권 이전 16평(원룸), 26평·31평(방 2·화장실 2). 26평·31평은 개인 전세 계약도 가능. 문진·상담 후 대기자 등록",
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+  },
+  {
     "geo": {
       "lat": 0,
       "lng": 0
@@ -3553,6 +5693,597 @@ window.FACILITIES = [
     ],
     "group": "main",
     "notice": "사업명·일정이 확정되지 않은 계획 단계 사업입니다."
+  },
+  {
+    "id": "gyeonggi-007",
+    "name": "블루밍 더 클래식",
+    "region": "경기",
+    "district": "하남시",
+    "address": "경기도 하남시 하남대로 770",
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "type": "분양형",
+    "category": [],
+    "phone": "031-242-0079",
+    "images": [
+      {
+        "src": "images/fac/gyeonggi-007-1.jpg",
+        "alt": "블루밍 더 클래식 외관"
+      },
+      {
+        "src": "images/fac/gyeonggi-007-2.jpg",
+        "alt": "로비 라운지"
+      },
+      {
+        "src": "images/fac/gyeonggi-007-3.jpg",
+        "alt": "38평형 거실"
+      },
+      {
+        "src": "images/fac/gyeonggi-007-4.jpg",
+        "alt": "헬스장"
+      },
+      {
+        "src": "images/fac/gyeonggi-007-5.jpg",
+        "alt": "로비"
+      }
+    ],
+    "summary": "하남 1호 시니어타운(노인복지주택). 입주자대표회가 운영하는 분양형으로 관리비가 저렴하고 하남시청역이 가깝습니다.",
+    "tags": [
+      "분양형(매매 시세)",
+      "의무식 1인 월 35식",
+      "하남시청역 도보 10분",
+      "입주자 자치 운영"
+    ],
+    "prices": [
+      {
+        "area": "34·35평형 (전용 82.75㎡, 방 2)",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 32,
+        "includes": [],
+        "note": "매매 시세 (한국부동산원·주변 부동산 시세 참고)"
+      },
+      {
+        "area": "38평형 (전용 92.14㎡, 방 3)",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 32,
+        "includes": [],
+        "note": "매매 시세"
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": true,
+      "couple": true,
+      "pet": null,
+      "note": "노인복지주택 기준(만 60세 이상, 독립생활 가능)"
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2026-12-02",
+      "sources": [
+        "공개 자료(언론 보도), 시설 확인 전"
+      ]
+    },
+    "entities": {
+      "developer": "",
+      "builder": "",
+      "builtYear": null,
+      "operator": "",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": ""
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [],
+      "checkedAt": "2026-12-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [
+        "골프 모임",
+        "등산회",
+        "노래 모임",
+        "바둑·장기",
+        "미사리 습지 걷기",
+        "헬스동호회",
+        "기독교·천주교 신자 모임"
+      ],
+      "list": [
+        "입주자대표회 자치 운영",
+        "우리관리㈜ 관리사무소(관리소장·건강관리사·경비·미화)",
+        "지하주차장(지하 1~3층)"
+      ],
+      "shuttle": null
+    },
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": "",
+      "note": "운영 여부는 상담 시 확인"
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2026-12-02",
+    "location": {
+      "nearby": [],
+      "note": "입지 유형 판단 근거: 경기 수원시(광역시 아님), 상세 주소 미확인"
+    },
+    "sources": [
+      {
+        "label": "블루밍 더 클래식 홈페이지 (bloomingtheclassic.kr, 2026-12-01 확인)",
+        "url": "http://www.bloomingtheclassic.kr/"
+      }
+    ],
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2026-12-02",
+    "locationType": "도심근교형",
+    "meal": {
+      "mandatory": 35,
+      "mandatoryUnit": "식/월",
+      "perMeal": 9000,
+      "kitchenInUnit": true,
+      "alternatives": [
+        "개별식 9,500원",
+        "세대 배달"
+      ],
+      "note": "1인 월 35식 · 2인 월 55식 의무식 (1식 9,000원), 365일 뷔페식"
+    },
+    "scale": {
+      "households": null,
+      "floors": "지하주차장 지하 1~3층",
+      "builtYear": null,
+      "note": ""
+    },
+    "community": [
+      "노래방(5실)",
+      "영화관",
+      "당구장",
+      "탁구장",
+      "서예실",
+      "오락실",
+      "헬스장",
+      "목욕탕",
+      "골프연습장",
+      "대강당",
+      "북카페",
+      "2층 공원"
+    ],
+    "medical": {
+      "inHouse": "물리치료실 · 건강관리사 상주",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "하남시 햇살병원 (협약)",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "transport": {
+      "subway": {
+        "name": "하남시청역(5호선) 3번 출구",
+        "walkMinutes": 10
+      },
+      "busStop": "30-3·30-5·341·112·9301·9302 → 하남시청앞",
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": true,
+      "trail": true,
+      "parkNearby": "검단산, 팔당댐, 남한산성, 한강 미사리",
+      "farm": null,
+      "note": "2층 공원"
+    },
+    "care": {
+      "nursingHome": false,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "group": "main",
+    "status": "운영중",
+    "openPlanned": "",
+    "priceTables": [
+      {
+        "title": "평형·식비·이용료",
+        "head": [
+          "항목",
+          "내용"
+        ],
+        "rows": [
+          [
+            "34·35평형",
+            "전용 82.753㎡ · 공급 113.437㎡ · 방 2"
+          ],
+          [
+            "38평형",
+            "전용 92.141㎡ · 공급 126.405㎡ · 방 3"
+          ],
+          [
+            "의무식",
+            "1인 월 35식 · 2인 월 55식 (1식 9,000원)"
+          ],
+          [
+            "개별식",
+            "1식 9,500원"
+          ],
+          [
+            "세대 식사 배달",
+            "1회 1,000원"
+          ],
+          [
+            "헬스장·목욕탕·물리치료실",
+            "월 3만원"
+          ],
+          [
+            "골프연습장",
+            "월 2만 5,000원"
+          ],
+          [
+            "위 시설 통합 이용",
+            "월 5만원"
+          ],
+          [
+            "가스료(관리비 외)",
+            "여름 1~3만원 · 겨울 10~15만원"
+          ]
+        ],
+        "notes": [
+          "분양형: 가격은 현재 거래 시세 (한국부동산원·주변 부동산 시세 참고)",
+          "식비는 1개월 단위로 계산해 관리비에 합산 부과 (2023년 3월 기준)",
+          "뷔페식 식당 연중 운영 (설·추석 각 2일 휴무)"
+        ]
+      }
+    ],
+    "notice": "",
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+  },
+  {
+    "id": "gyeonggi-008",
+    "name": "수동시니어타운",
+    "region": "경기",
+    "district": "남양주시",
+    "address": "경기도 남양주시 수동면 비룡로 801-88",
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "type": "임대형",
+    "category": [],
+    "phone": "031-242-0079",
+    "images": [
+      {
+        "src": "images/fac/gyeonggi-008-1.jpg",
+        "alt": "수동시니어타운 외관 (봄 철쭉)"
+      },
+      {
+        "src": "images/fac/gyeonggi-008-2.jpg",
+        "alt": "소나무 정원과 팔각정"
+      },
+      {
+        "src": "images/fac/gyeonggi-008-3.jpg",
+        "alt": "수동계곡 옆 산책로"
+      },
+      {
+        "src": "images/fac/gyeonggi-008-4.jpg",
+        "alt": "식당"
+      },
+      {
+        "src": "images/fac/gyeonggi-008-5.jpg",
+        "alt": "헬스장·휴게실"
+      }
+    ],
+    "summary": "축령산 자락·수동계곡 앞 전원형 실버타운. 같은 건물 7~10층에 수동연세요양병원이 있고 남양주시 동부노인복지관과 붙어 있어 비용이 저렴합니다.",
+    "tags": [
+      "보증금 1,000만원~",
+      "같은 건물 요양병원",
+      "노인복지관 바로 옆",
+      "식사 자율(월납형은 의무식)",
+      "마석역 셔틀"
+    ],
+    "prices": [
+      {
+        "area": "16평형 (원룸, 1~5층)",
+        "deposit": 1000,
+        "monthly": 70,
+        "meal": 0,
+        "includes": [
+          "시설관리비",
+          "시설이용료"
+        ],
+        "note": "보증금 1,000만~5,000만원 · 2인 80만원/월 · 5년 선납 시 1인 3,600만원"
+      },
+      {
+        "area": "32평형 (방 2+거실, 6층)",
+        "deposit": 10000,
+        "monthly": 110,
+        "meal": 0,
+        "includes": [],
+        "note": "2인 120만원/월 · 5년 선납 시 1인 6,000만원"
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": true,
+      "couple": true,
+      "pet": null,
+      "note": "일상생활에 지장 없는 60세 이상(배우자는 60세 미만도 함께 입주), 건강진단상 독립생활 가능"
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": "계약기간 안에 퇴거 시 16평 200만원 · 32평 400만원 위약금"
+      },
+      "checkedAt": "2026-12-02",
+      "sources": [
+        "공개 자료(언론 보도), 시설 확인 전"
+      ]
+    },
+    "entities": {
+      "developer": "",
+      "builder": "",
+      "builtYear": null,
+      "operator": "",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": ""
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [],
+      "checkedAt": "2026-12-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [
+        "정기 음악회",
+        "여행·전시회 동호회",
+        "식도락 동호회"
+      ],
+      "list": [
+        "남양주시 동부노인복지관 프로그램(여가·기능회복·노인대학)",
+        "프론트(우편물·관공서 안내)",
+        "상담복지사 상주",
+        "셔틀버스(마석역)",
+        "1층 은행 CD기"
+      ],
+      "shuttle": null
+    },
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": "",
+      "note": "운영 여부는 상담 시 확인"
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2026-12-02",
+    "location": {
+      "nearby": [],
+      "note": "입지 유형 판단 근거: 경기 수원시(광역시 아님), 상세 주소 미확인"
+    },
+    "sources": [
+      {
+        "label": "수동시니어타운 홈페이지 (sudong.org, 2026-12-02 확인)",
+        "url": "http://sudong.org/main/"
+      }
+    ],
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2026-12-02",
+    "locationType": "전원형",
+    "meal": {
+      "mandatory": 0,
+      "mandatoryUnit": "식/월",
+      "perMeal": 7000,
+      "kitchenInUnit": true,
+      "alternatives": [
+        "세대 내 취사 가능",
+        "동부노인복지관 저가 중식"
+      ],
+      "note": "가형 계약은 원할 때만 식사(1식 7,000원) · 나형 계약은 의무식 월 50만원"
+    },
+    "scale": {
+      "households": null,
+      "floors": "1~6층 주거 · 7~10층 요양병원",
+      "builtYear": null,
+      "note": ""
+    },
+    "community": [
+      "헬스장·휴게실",
+      "당구대·탁구대",
+      "세탁·건조실",
+      "예배실",
+      "프로그램실",
+      "팔각정",
+      "소나무 정원"
+    ],
+    "medical": {
+      "inHouse": "같은 건물 수동연세요양병원(24시간 의사·간호사, 입원 가능) · 한방치료실(월~금) · 물리·도수·온열치료실",
+      "nurse24": true,
+      "generalHospital": {
+        "name": "수동연세요양병원 (같은 건물 7~10층)",
+        "distance": "같은 건물",
+        "minutes": 1
+      }
+    },
+    "transport": {
+      "subway": {
+        "name": "마석역(경춘선) 셔틀·버스 15분",
+        "walkMinutes": null
+      },
+      "busStop": "잠실역 8002·M2316 → 마석역, 330-1번 수동중학교 하차",
+      "shuttle": {
+        "available": true,
+        "route": "마석역·마트·은행",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": true,
+      "trail": true,
+      "parkNearby": "축령산 자연휴양림, 수동계곡, 아침고요수목원",
+      "farm": null,
+      "note": "소나무 정원·팔각정·산책로"
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": true,
+      "inHouseCareNote": "같은 건물 요양병원에서 바로 입원·치료 가능(요양원 아님)",
+      "nearby": [
+        {
+          "name": "수동연세요양병원",
+          "type": "요양병원",
+          "distance": "같은 건물 7~10층"
+        }
+      ]
+    },
+    "group": "main",
+    "status": "운영중",
+    "openPlanned": "",
+    "priceTables": [
+      {
+        "title": "가. 5년 계약 (생활유지비 5년 선납 또는 월납)",
+        "head": [
+          "평형",
+          "보증금",
+          "1인 (5년 선납 / 월납)",
+          "2인 (5년 선납 / 월납)"
+        ],
+        "rows": [
+          [
+            "16평형 (1~5층)",
+            "1,000만 ~ 5,000만원",
+            "3,600만원 / 월 70만원",
+            "4,200만원 / 월 80만원"
+          ],
+          [
+            "32평형 (6층)",
+            "1억원",
+            "6,000만원 / 월 110만원",
+            "6,600만원 / 월 120만원"
+          ]
+        ],
+        "notes": [
+          "생활유지비: 5년간 균등 차감(시설관리비·시설이용료 포함). 5년 전 퇴거 시 남은 금액 반환",
+          "식사는 원할 때만 이용(1식 7,000원)"
+        ]
+      },
+      {
+        "title": "나. 5년 계약 (생활유지비 + 의무식대 월납)",
+        "head": [
+          "평형",
+          "보증금",
+          "1인 / 월",
+          "2인 / 월"
+        ],
+        "rows": [
+          [
+            "16평형",
+            "1,000만 ~ 5,000만원",
+            "120만원 (70 + 식대 50)",
+            "180만원 (80 + 식대 100)"
+          ],
+          [
+            "32평형",
+            "1억원",
+            "160만원 (110 + 식대 50)",
+            "220만원 (120 + 식대 100)"
+          ]
+        ],
+        "notes": [
+          "의무식: 1인 월 50만원 (1식 7,000원)",
+          "방향·층수에 따라 보증금 차이",
+          "계약기간 안에 퇴거 시 위약금 16평 200만원 · 32평 400만원",
+          "도시가스·전기·수도는 별도, 실내청소·개인세탁·목욕 서비스는 추가 비용"
+        ]
+      }
+    ],
+    "notice": "",
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
   },
   {
     "id": "gangwon-001",
@@ -4544,7 +7275,7 @@ window.FACILITIES = [
     "name": "서울시니어스 고창타워",
     "region": "전북",
     "district": "고창군",
-    "address": "전북특별자치도 고창군 고창읍 석정2로 140",
+    "address": "전북특별자치도 고창군 고창읍 석정2로 153",
     "geo": {
       "lat": 0,
       "lng": 0
@@ -4554,28 +7285,92 @@ window.FACILITIES = [
       "의료특화형"
     ],
     "phone": "",
-    "images": [],
-    "summary": "서울시니어스타워㈜가 지방에 처음 세운 리조트형 실버타운(2017년). 웰파크시티 내 석정웰파크병원 인접(언론 보도).",
+    "images": [
+      {
+        "src": "images/fac/jeonbuk-001-1.jpg",
+        "alt": "서울시니어스 고창타워 외관"
+      },
+      {
+        "src": "images/fac/jeonbuk-001-2.jpg",
+        "alt": "웰파크시티 단지 전경"
+      },
+      {
+        "src": "images/fac/jeonbuk-001-3.jpg",
+        "alt": "체험입주 객실 (F타입)"
+      },
+      {
+        "src": "images/fac/jeonbuk-001-4.jpg",
+        "alt": "객실 주방 (빌트인 세탁기·냉장고)"
+      },
+      {
+        "src": "images/fac/jeonbuk-001-5.jpg",
+        "alt": "석정온천 휴스파"
+      }
+    ],
+    "summary": "2017년 문을 연 539세대 리조트형 실버타운. 웰파크시티 안에 게르마늄 온천·골프장·방장산 산책길·병원이 함께 있습니다.",
     "tags": [
-      "리조트형 단지",
-      "체험 입주(2025년 보도)"
+      "체험입주 운영(2박~30일)",
+      "장기숙박(힐링카운티)",
+      "게르마늄 온천",
+      "의무식 월 30식",
+      "월 관리비+식비 47만원~"
     ],
     "prices": [
       {
-        "area": "확인중",
+        "area": "47.09㎡",
         "deposit": 0,
-        "monthly": 0,
-        "meal": 0,
+        "monthly": 17,
+        "meal": 30,
         "includes": [],
-        "note": "보증금·월 생활비 신뢰 가능한 최신 출처 미확인. 분양형 허가 시설로 보도(분양·임대 혼재 여부 확인 중)."
+        "note": "1인 관리비+식비 47만 1,690원 · 2인 77만 1,690원"
+      },
+      {
+        "area": "66.84㎡",
+        "deposit": 0,
+        "monthly": 24,
+        "meal": 30,
+        "includes": [],
+        "note": "1인 관리비+식비 54만 3,810원 · 2인 84만 3,810원"
+      },
+      {
+        "area": "72.47㎡",
+        "deposit": 0,
+        "monthly": 26,
+        "meal": 30,
+        "includes": [],
+        "note": "1인 관리비+식비 56만 3,720원 · 2인 86만 3,720원"
+      },
+      {
+        "area": "92.04㎡",
+        "deposit": 0,
+        "monthly": 36,
+        "meal": 30,
+        "includes": [],
+        "note": "1인 관리비+식비 65만 5,930원 · 2인 95만 5,930원"
+      },
+      {
+        "area": "94.56㎡",
+        "deposit": 0,
+        "monthly": 34,
+        "meal": 30,
+        "includes": [],
+        "note": "1인 관리비+식비 64만 4,720원 · 2인 94만 4,720원"
+      },
+      {
+        "area": "109.07㎡",
+        "deposit": 0,
+        "monthly": 40,
+        "meal": 30,
+        "includes": [],
+        "note": "1인 관리비+식비 69만 8,480원 · 2인 99만 8,480원"
       }
     ],
     "eligibility": {
-      "minAge": null,
-      "independentLiving": null,
-      "couple": null,
+      "minAge": 60,
+      "independentLiving": true,
+      "couple": true,
       "pet": null,
-      "note": ""
+      "note": "만 60세 이상, 건강 진단상 독립생활 가능(부부 중 1명이 60세 이상이면 배우자는 60세 미만도 가능). 계약 전 문진으로 확인"
     },
     "deposit": {
       "guarantee": {
@@ -4601,7 +7396,7 @@ window.FACILITIES = [
         "deathOrHospital": "",
         "penalty": ""
       },
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sources": [
         "공개 자료(언론 보도), 시설 확인 전"
       ]
@@ -4637,8 +7432,14 @@ window.FACILITIES = [
     },
     "trial": {
       "available": true,
-      "options": [],
-      "price": ""
+      "options": [
+        "2박 3일",
+        "7일",
+        "15일",
+        "30일",
+        "장기숙박(힐링카운티)"
+      ],
+      "price": "2박 3일 1인 30만원~"
     },
     "mealTrial": {
       "available": null,
@@ -4649,7 +7450,7 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2026-12-02",
     "location": {
       "nearby": [
         {
@@ -4661,53 +7462,46 @@ window.FACILITIES = [
     },
     "sources": [
       {
-        "label": "전북일보 '[고창 웰파크시티] 100세 시대, 대한민국 최대 최초 은퇴자 마을'(2025-02)",
-        "url": "https://www.jjan.kr/article/20250227580004"
-      },
-      {
-        "label": "코리아데일리 고창 관련 기사(2025-08), 체험 입주 모집 언급",
-        "url": "https://www.koreadaily.com/article/20250805182911880"
-      },
-      {
-        "label": "헬스케어헤럴드 '전호재의 노인복지주택 이야기 23. 정원속궁전(분양형)', 서울시니어스타워 지점·분양 관련 언급",
-        "url": "https://www.healthcareherald.co.kr/news/articleView.html?idxno=54647"
-      },
-      {
-        "label": "고령자주택신문 '김덕기 박사의 실버이야기 76'(동해 온천·고창타워 요양원·병원 언급)",
-        "url": "https://www.elderlypress.co.kr/news/articleView.html?idxno=53083"
+        "label": "서울시니어스타워 공식 홈페이지 (m.sst.co.kr, 2026-12-02 확인)",
+        "url": "https://m.sst.co.kr"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2026-12-02",
     "locationType": "전원형",
     "meal": {
-      "mandatory": null,
+      "mandatory": 30,
       "mandatoryUnit": "식/월",
-      "perMeal": null,
-      "kitchenInUnit": null,
-      "alternatives": [],
-      "note": ""
+      "perMeal": 10000,
+      "kitchenInUnit": true,
+      "alternatives": [
+        "그린스토리(면역식당)",
+        "더라운지카페"
+      ],
+      "note": "1인 월 30식 의무식 · 월 30만원 (2인 60만원)"
     },
     "scale": {
-      "households": null,
-      "floors": "",
+      "households": 539,
+      "floors": "지하 1층~지상 10층",
       "builtYear": 2017,
-      "note": "부동산 정보 사이트에 539세대로 표기되나 공식 출처 아님, 확인 중"
+      "note": "2017년 10월 20일 개원"
     },
     "community": [
-      "(웰파크시티 내) 골프장",
-      "파크골프장",
-      "탁구장",
-      "당구장",
-      "요가명상센터"
+      "게르마늄 온천(석정온천휴스파)",
+      "홀론스파·면역파동욕장",
+      "골프장(석정힐CC)",
+      "MTB장",
+      "피트니스센터",
+      "웰파크몰",
+      "마트·은행"
     ],
     "medical": {
       "inHouse": "",
       "nurse24": null,
       "generalHospital": {
-        "name": "석정웰파크병원",
-        "distance": "인접(보도)",
+        "name": "석정웰파크병원 (웰파크시티 안)",
+        "distance": "단지 인접",
         "minutes": null
       }
     },
@@ -4724,21 +7518,267 @@ window.FACILITIES = [
       }
     },
     "green": {
-      "garden": null,
-      "trail": null,
-      "parkNearby": "",
+      "garden": true,
+      "trail": true,
+      "parkNearby": "방장산 자연휴양림, 황톳길",
       "farm": null,
-      "note": ""
+      "note": "단지 내 게르마늄 온천·골프장·방장산 산책 코스"
     },
     "care": {
       "nursingHome": true,
-      "nursingHomeNote": "요양원과 병원을 단지 내 함께 갖춘 사례로 칼럼에 소개",
+      "nursingHomeNote": "웰파크시티 안 석정웰파크요양병원·석정웰파크병원 운영",
       "inHouseCare": null,
       "inHouseCareNote": "",
-      "nearby": []
+      "nearby": [
+        {
+          "name": "석정웰파크요양병원",
+          "type": "요양병원",
+          "distance": "웰파크시티 안"
+        }
+      ]
     },
     "group": "local",
     "status": "운영중",
-    "openPlanned": ""
+    "openPlanned": "",
+    "priceTables": [
+      {
+        "title": "1인 기준 관리비·식비 (월)",
+        "head": [
+          "면적",
+          "관리비",
+          "식비",
+          "합계"
+        ],
+        "rows": [
+          [
+            "47.09㎡",
+            "17만 1,690원",
+            "30만원",
+            "47만 1,690원"
+          ],
+          [
+            "66.84㎡",
+            "24만 3,810원",
+            "30만원",
+            "54만 3,810원"
+          ],
+          [
+            "72.47㎡",
+            "26만 3,720원",
+            "30만원",
+            "56만 3,720원"
+          ],
+          [
+            "92.04㎡",
+            "35만 5,930원",
+            "30만원",
+            "65만 5,930원"
+          ],
+          [
+            "94.56㎡",
+            "34만 4,720원",
+            "30만원",
+            "64만 4,720원"
+          ],
+          [
+            "109.07㎡",
+            "39만 8,480원",
+            "30만원",
+            "69만 8,480원"
+          ]
+        ],
+        "notes": []
+      },
+      {
+        "title": "2인 기준 관리비·식비 (월)",
+        "head": [
+          "면적",
+          "관리비",
+          "식비",
+          "합계"
+        ],
+        "rows": [
+          [
+            "47.09㎡",
+            "17만 1,690원",
+            "60만원",
+            "77만 1,690원"
+          ],
+          [
+            "66.84㎡",
+            "24만 3,810원",
+            "60만원",
+            "84만 3,810원"
+          ],
+          [
+            "72.47㎡",
+            "26만 3,720원",
+            "60만원",
+            "86만 3,720원"
+          ],
+          [
+            "92.04㎡",
+            "35만 5,930원",
+            "60만원",
+            "95만 5,930원"
+          ],
+          [
+            "94.56㎡",
+            "34만 4,720원",
+            "60만원",
+            "94만 4,720원"
+          ],
+          [
+            "109.07㎡",
+            "39만 8,480원",
+            "60만원",
+            "99만 8,480원"
+          ]
+        ],
+        "notes": [
+          "분양형 시설로 보증금(분양가)은 상담 시 안내",
+          "별도 부과: 세대 내 난방비, 급탕비, 전기료, TV 수신료 등"
+        ]
+      },
+      {
+        "title": "장기숙박 (힐링카운티)",
+        "head": [
+          "타입",
+          "임대 보증금",
+          "월 관리비"
+        ],
+        "rows": [
+          [
+            "A타입 62㎡",
+            "2억 600만 ~ 2억 4,300만원",
+            "12만원"
+          ],
+          [
+            "B타입 98㎡",
+            "3억 2,600만 ~ 3억 8,500만원",
+            "18만원"
+          ]
+        ],
+        "notes": [
+          "수도·전기·난방·인터넷·TV 수신료 별도",
+          "지정 2인 혜택: 석정온천휴스파 50% 할인, 홀론 온천 무료, 홀론휘트니스 무료, 그린스토리 식당 할인, 석정웰파크병원 종합검진 40% 할인(연 1회)"
+        ]
+      }
+    ],
+    "trialTables": [
+      {
+        "groupFirst": true,
+        "title": "체험입주 비용 (식비·사우나·피트니스·공과금 포함)",
+        "head": [
+          "타입",
+          "기간 (식사)",
+          "1인",
+          "2인"
+        ],
+        "rows": [
+          [
+            "F 47.09㎡ (원룸)",
+            "2박 3일 (5식)",
+            "30만원",
+            "35만원"
+          ],
+          [
+            "",
+            "7일 (10식)",
+            "80만원",
+            "90만원"
+          ],
+          [
+            "",
+            "15일 (20식)",
+            "150만원",
+            "180만원"
+          ],
+          [
+            "",
+            "30일 (45식)",
+            "280만원",
+            "300만원"
+          ],
+          [
+            "D 72.47㎡ (방 1·거실)",
+            "2박 3일 (5식)",
+            "35만원",
+            "40만원"
+          ],
+          [
+            "",
+            "7일 (10식)",
+            "100만원",
+            "110만원"
+          ],
+          [
+            "",
+            "15일 (20식)",
+            "170만원",
+            "200만원"
+          ],
+          [
+            "",
+            "30일 (45식)",
+            "300만원",
+            "340만원"
+          ],
+          [
+            "C 92.04㎡ (방 2·욕실 2)",
+            "2박 3일 (5식)",
+            "40만원",
+            "50만원"
+          ],
+          [
+            "",
+            "7일 (10식)",
+            "120만원",
+            "130만원"
+          ],
+          [
+            "",
+            "15일 (20식)",
+            "200만원",
+            "230만원"
+          ],
+          [
+            "",
+            "30일 (45식)",
+            "350만원",
+            "380만원"
+          ],
+          [
+            "B 94.56㎡ (방 2·욕실 2)",
+            "2박 3일 (5식)",
+            "40만원",
+            "50만원"
+          ],
+          [
+            "",
+            "7일 (10식)",
+            "120만원",
+            "130만원"
+          ],
+          [
+            "",
+            "15일 (20식)",
+            "200만원",
+            "230만원"
+          ],
+          [
+            "",
+            "30일 (45식)",
+            "350만원",
+            "380만원"
+          ]
+        ],
+        "notes": [
+          "풀옵션(TV·에어컨·냉장고·쿡탑·세탁기·전자레인지·침대·소파 등)",
+          "영양사 설계 식단, 헬스장·온천·문화 프로그램 이용"
+        ]
+      }
+    ],
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
   }
 ];
