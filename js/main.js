@@ -736,6 +736,22 @@
       "</div></section>";
     }
 
+    // 추천 캐러셀
+    var pick = SITE.recommendPick || [];
+    var rec = pick.length ? pick.map(function (id) { return FACILITIES.filter(function (f) { return f.id === id; })[0]; }).filter(Boolean)
+      : FACILITIES.filter(function (f) { return f.featured || badgeRank(f) < 2; }).sort(function (a, b) { return badgeRank(a) - badgeRank(b); });
+    if (rec.length) {
+      html += '<section class="section section--surface" aria-labelledby="rec-title"><div class="container">' +
+        '<div class="section-head"><h2 class="section-title" id="rec-title">' + esc(SITE.recommendTitle) + '</h2><a class="link-u" href="list.html">전체 보기 →</a></div>' +
+        carousel("rec", rec.map(function (f) {
+          var im = (f.images && f.images[0]) || {};
+          return '<a class="rcard" href="' + detailUrl(f) + '"><div class="rcard-img">' + img(im.src, 680, 680, f.name) + imgBadges(f) + "</div>" +
+            '<h3 class="rcard-title">' + esc(f.name) + "</h3>" + '<p class="rcard-desc">' + esc(f.summary || "") + "</p>" +
+            '<p class="rcard-price"><span>보증금</span><b>' + priceFrom(f, "deposit") + "</b><span>월 생활비</span><b>" + priceFrom(f, "monthly").replace(/^월 /, "") + "</b></p></a>";
+        }).join(""), SITE.recommendTitle, { auto: 2000, delay: 300 }) +
+      "</div></section>";
+    }
+
     // 조건별 찾기 (지역 / 보증금 / 월 생활비 / 입지 유형 / 규모 / 분양·임대)
     var groups = filterGroups();
     html += '<section class="section" aria-labelledby="qf-title"><div class="container">' +
@@ -799,22 +815,6 @@
         '<div class="section-head"><h2 class="section-title" id="plan-title">곧 문 여는 수도권 실버타운</h2><a class="link-u" href="list.html?x=planned">오픈 예정지 모두 보기 →</a></div>' +
         '<p class="section-desc">분양·입주자 모집 전부터 미리 상담받으면 원하는 평형과 층을 고르기 쉽습니다. 일정과 조건은 바뀔 수 있습니다.</p>' +
         '<div class="card-grid">' + planned.map(function (f) { return facilityCard(f); }).join("") + "</div></div></section>";
-    }
-
-    // 추천 캐러셀
-    var pick = SITE.recommendPick || [];
-    var rec = pick.length ? pick.map(function (id) { return FACILITIES.filter(function (f) { return f.id === id; })[0]; }).filter(Boolean)
-      : FACILITIES.filter(function (f) { return f.featured || badgeRank(f) < 2; }).sort(function (a, b) { return badgeRank(a) - badgeRank(b); });
-    if (rec.length) {
-      html += '<section class="section section--surface" aria-labelledby="rec-title"><div class="container">' +
-        '<div class="section-head"><h2 class="section-title" id="rec-title">' + esc(SITE.recommendTitle) + '</h2><a class="link-u" href="list.html">전체 보기 →</a></div>' +
-        carousel("rec", rec.map(function (f) {
-          var im = (f.images && f.images[0]) || {};
-          return '<a class="rcard" href="' + detailUrl(f) + '"><div class="rcard-img">' + img(im.src, 680, 680, f.name) + imgBadges(f) + "</div>" +
-            '<h3 class="rcard-title">' + esc(f.name) + "</h3>" + '<p class="rcard-desc">' + esc(f.summary || "") + "</p>" +
-            '<p class="rcard-price"><span>보증금</span><b>' + priceFrom(f, "deposit") + "</b><span>월 생활비</span><b>" + priceFrom(f, "monthly").replace(/^월 /, "") + "</b></p></a>";
-        }).join(""), SITE.recommendTitle, { auto: 2000, delay: 300 }) +
-      "</div></section>";
     }
 
     // 100문 100답 + Q&A 도우미
