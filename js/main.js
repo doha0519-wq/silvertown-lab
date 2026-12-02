@@ -395,14 +395,16 @@
 
   /* 휴대폰 슬라이드 높이: 처음 화면 높이로 한 번만 정함 (스크롤로 주소창이 숨어도 커지지 않게) */
   function fixSlideHeight() {
-    var root = document.documentElement, lastW = 0;
+    var root = document.documentElement, lastW = 0, cur = 0;
+    // 하단 도구 막대가 보일 때(가장 작은 화면)에 맞춤: 작아질 때만 줄이고, 막대가 숨어 커질 때는 그대로
     function set(force) {
-      var w = innerWidth; if (!force && w === lastW) return; lastW = w;
-      var hd = document.querySelector(".site-header, header"), hh = hd ? hd.offsetHeight : 61;
-      root.style.setProperty("--slide-h", Math.round(innerHeight - hh - 15) + "px");
+      var w = innerWidth, hd = document.querySelector(".site-header, header"), hh = hd ? hd.offsetHeight : 61;
+      var h = Math.round(Math.min(innerHeight, (window.visualViewport && visualViewport.height) || innerHeight) - hh - 15);
+      if (force || w !== lastW || !cur || h < cur) { cur = h; lastW = w; root.style.setProperty("--slide-h", h + "px"); }
     }
     set(true);
     addEventListener("resize", function () { set(false); });
+    if (window.visualViewport) visualViewport.addEventListener("resize", function () { set(false); });
     addEventListener("orientationchange", function () { setTimeout(function () { set(true); }, 300); });
   }
 
