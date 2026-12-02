@@ -176,9 +176,7 @@
         ["요양 서비스", function (f) { return yn((f.care || {}).inHouseCare, "시설 내 가능", "시설 내 없음"); }],
         ["셔틀버스", function (f) { var s = ((f.transport || {}).shuttle) || {}; return yn(s.available, "운행 " + esc([s.route, s.freq].filter(Boolean).join(" · ")), "없음"); }],
         ["입주 조건", function (f) { var e = f.eligibility || {}; return esc((e.minAge ? "만 " + e.minAge + "세 이상" : "") + (e.couple ? " · 부부 가능" : "") + (e.pet ? " · 반려동물 가능" : "")); }],
-        [A.term("반환 보증"), function (f) { return A.statusHtml(((f.deposit || {}).guarantee || {}).status); }],
-        [A.term("전세권"), function (f) { return A.statusHtml(((f.deposit || {}).leaseRight || {}).status); }],
-        [A.term("신탁·에스크로"), function (f) { return A.statusHtml(((f.deposit || {}).trust || {}).status); }],
+        [A.term("전세권", "전세권 설정등기"), function (f) { return A.statusHtml(((f.deposit || {}).leaseRight || {}).status); }],
         ["운영사", function (f) { var o = (f.entities || {}).operator; return o ? esc(o) : A.statusHtml("확인중"); }]
       ];
       var legend = '<div class="hex-legend">' + list.map(function (f, i) { var c = Hex.COLORS[i]; return '<span><i style="border-color:' + c.stroke + ";border-top-style:" + (c.dash ? (i === 1 ? "dashed" : "dotted") : "solid") + '"></i>' + esc(f.name) + "</span>"; }).join("") + "</div>";

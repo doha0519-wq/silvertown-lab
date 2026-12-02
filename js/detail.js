@@ -36,10 +36,11 @@
     }
     function tables(list) { // [{title, head[], rows[][], notes[], groupFirst}] → 보기 쉬운 표 (긴 표는 접기)
       return (list || []).map(function (t, ti) {
-        var g = !!t.groupFirst, head = g ? (t.head || []).slice(1) : (t.head || []), LIM = 8, n = 0;
+        var g = !!t.groupFirst, head = g ? (t.head || []).slice(1) : (t.head || []), LIM = 8, n = 0, prev = null;
         var body = (t.rows || []).map(function (r) {
           var cells = g ? r.slice(1) : r, out = "";
-          if (g && r[0]) out += '<tr class="ptable-grp"><th colspan="' + cells.length + '" scope="rowgroup">' + esc(r[0]) + "</th></tr>";
+          if (g && r[0] && r[0] !== prev) out += '<tr class="ptable-grp"><th colspan="' + cells.length + '" scope="rowgroup">' + esc(r[0]) + "</th></tr>";
+          if (g) prev = r[0];
           n++;
           return out + '<tr' + (!g && n > LIM ? ' class="ptable-more"' : "") + ">" + cells.map(function (c, i) { return i ? "<td>" + cell(c) + "</td>" : '<th scope="row">' + esc(c) + "</th>"; }).join("") + "</tr>";
         }).join("");
@@ -218,14 +219,7 @@
       '<p style="margin-bottom:1rem">이 사이트는 안전 여부를 판정하지 않습니다. 확인된 사실만 보여 드리고, 확인되지 않은 항목은 "확인 중"으로 표시합니다.</p>' +
       '<dl class="dl-grid">' +
       "<dt>" + term("분양형", "계약 유형") + "</dt><dd>" + '<span class="type-badge type-badge--' + esc(f.type) + '">' + esc(A.typeLabel(f)) + "</span></dd>" +
-      "<dt>" + term("반환 보증") + "</dt><dd>" + st((d.guarantee || {}).status) + (val((d.guarantee || {}).provider) && (d.guarantee || {}).provider ? note(esc(d.guarantee.provider)) : "") + ((d.guarantee || {}).scope && d.guarantee.scope.indexOf("{{") < 0 ? note(esc(d.guarantee.scope)) : "") + "</dd>" +
-      "<dt>" + term("전세권", "전세권·근저당 설정") + "</dt><dd>" + st((d.leaseRight || {}).status) + ((d.leaseRight || {}).rank && d.leaseRight.rank.indexOf("{{") < 0 ? note(esc(d.leaseRight.rank)) : "") + "</dd>" +
-      "<dt>" + term("선순위 담보", "선순위 담보(대출)") + "</dt><dd>" + st((d.seniorLiens || {}).status) + ((d.seniorLiens || {}).note ? note(esc(d.seniorLiens.note)) : "") + "</dd>" +
-      "<dt>" + term("신탁·에스크로") + "</dt><dd>" + st((d.trust || {}).status) + ((d.trust || {}).agency && d.trust.agency.indexOf("{{") < 0 ? note(esc(d.trust.agency)) : "") + "</dd>" +
-      "<dt>반환 시기</dt><dd>" + (rt.days ? "퇴거 후 " + rt.days + "일 이내" : st("확인중")) + "</dd>" +
-      "<dt>공제 항목</dt><dd>" + val(rt.deductions) + "</dd>" +
-      "<dt>사망·입원 시 해지</dt><dd>" + val(rt.deathOrHospital) + "</dd>" +
-      "<dt>위약금</dt><dd>" + val(rt.penalty) + "</dd></dl>" +
+      "<dt>" + term("전세권", "전세권 설정등기") + "</dt><dd>" + st((d.leaseRight || {}).status) + ((d.leaseRight || {}).rank && d.leaseRight.rank.indexOf("{{") < 0 ? note(esc(d.leaseRight.rank)) : "") + "</dd></dl>" +
       '<p class="src">확인일 ' + esc(d.checkedAt || "-") + " · 출처: " + esc((d.sources || []).join(", ") || "확인 중") + "</p>" +
       '<p class="d-note">아래 정보는 ' + esc(d.checkedAt || "-") + " 기준이며 변동될 수 있습니다. 계약 전 계약서·등기사항증명서·보증서 원본을 반드시 직접 확인하세요.</p>" +
       '<div class="btn-row" style="margin-top:1.25rem"><a class="btn btn--fill btn--lg" href="' + applyBase + 'deposit">이 시설 보증금 안전 상담 신청</a><a class="btn btn--lg" href="guide.html">보증금 안전 가이드</a></div>' +
