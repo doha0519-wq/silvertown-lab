@@ -1042,3 +1042,12 @@ html.yt-open .float-bar { display: none; }
 .d-map-attr { position: absolute; right: 6px; bottom: 4px; font-size: 10px; color: #555; background: rgba(255,255,255,.75); padding: 0 4px; border-radius: 3px; }
 .d-map-addr small { color: var(--c-sub); font-size: .8125rem; }
 @media (prefers-reduced-motion: reduce) { .nm-pin--static, .nm-dot { animation: none; } }
+/* 카카오맵 버튼 */
+.d-map-btns { display: flex; gap: .4rem; flex: none; }
+.d-map-btn { background: #fee500; color: #191919; }
+.d-map-btn i { background: #191919; color: #fee500; }
+.d-map-btn--to { background: #fff; color: #191919; border: 1.5px solid #191919; }
+.d-map-fallback em { background: #fee500; color: #191919; }
+.d-map-canvas.is-map .nm-pin { transform: translateX(-50%); }
+.d-map-canvas.is-map .nm-pin::after { left: 50%; margin-left: -8px; }
+@media (max-width: 767px) { .d-map-btns { width: 100%; } .d-map-btns .d-map-btn { flex: 1; justify-content: center; } }

@@ -147,48 +147,66 @@
     var d = f.deposit || {}, en = f.entities || {}, el = f.eligibility || {}, m = f.meal || {}, med = f.medical || {}, care = f.care || {},
       tr = f.transport || {}, gr = f.green || {}, sv = f.services || {}, scores = Hex.score(f);
 
-    /* 네이버 지도 위치 (SITE.naverMapKey 가 있으면 실제 지도, 없으면 위치 카드) */
-    var mapQuery = f.name + " " + (f.address || "").replace(/\s*\(.*?\)\s*/g, " ").trim();
-    var naverUrl = "https://map.naver.com/p/search/" + encodeURIComponent(f.name);
+    /* 카카오맵 위치 (SITE.kakaoMapKey 가 있으면 카카오 지도, 없으면 미리 만든 지도 이미지·위치 카드) */
+    var addrQ = (f.address || "").replace(/\s*\(.*?\)\s*/g, " ").trim();
+    var hasGeo = f.geo && f.geo.lat;
+    function kakaoLinks(lat, lng) {
+      var nm = encodeURIComponent(f.name);
+      return {
+        map: lat ? "https://map.kakao.com/link/map/" + nm + "," + lat + "," + lng : "https://map.kakao.com/link/search/" + encodeURIComponent(f.name),
+        to: lat ? "https://map.kakao.com/link/to/" + nm + "," + lat + "," + lng : "https://map.kakao.com/link/search/" + encodeURIComponent(f.name)
+      };
+    }
+    var KL = kakaoLinks(hasGeo && f.geo.lat, hasGeo && f.geo.lng);
     function mapHtml() {
       return '<figure class="d-map" data-map>' +
         '<div class="d-map-canvas' + (f.map && f.map.img ? " has-img" : "") + '" id="d-map-canvas" role="img" aria-label="' + esc(f.name + " 위치 지도") + '">' +
-          (f.map && f.map.img ? '<a class="d-map-static" href="' + naverUrl + '" target="_blank" rel="noopener"><img src="' + esc(f.map.img) + '" alt="" width="960" height="540" loading="lazy">' +
+          (f.map && f.map.img ? '<a class="d-map-static" href="' + KL.map + '" target="_blank" rel="noopener"><img src="' + esc(f.map.img) + '" alt="" width="960" height="540" loading="lazy">' +
             '<span class="nm-pin nm-pin--static"><span>' + esc(f.name) + '</span></span><i class="nm-dot" aria-hidden="true"></i>' +
             '<small class="d-map-attr">© OpenStreetMap</small></a>' : "") +
-          '<a class="d-map-fallback" href="' + naverUrl + '" target="_blank" rel="noopener">' +
+          '<a class="d-map-fallback" href="' + KL.map + '" target="_blank" rel="noopener">' +
             '<span class="d-map-pin" aria-hidden="true">📍</span><b>' + esc(f.name) + '</b><span>' + esc(f.address || f.region) + '</span>' +
-            '<em>네이버 지도에서 위치 보기 ↗</em></a></div>' +
+            '<em>카카오맵에서 위치 보기 ↗</em></a></div>' +
         '<figcaption><span class="d-map-addr">📍 ' + esc(f.address || f.region) + (f.map && f.map.note ? ' <small>(지도 위치: ' + esc(f.map.note) + ')</small>' : "") + '</span>' +
-          '<a class="d-map-btn" href="' + naverUrl + '" target="_blank" rel="noopener"><i aria-hidden="true">N</i> 네이버 지도</a></figcaption></figure>';
+          '<span class="d-map-btns"><a class="d-map-btn" data-kmap href="' + KL.map + '" target="_blank" rel="noopener"><i aria-hidden="true">K</i> 카카오맵</a>' +
+          '<a class="d-map-btn d-map-btn--to" data-kto href="' + KL.to + '" target="_blank" rel="noopener">🧭 길찾기</a></span></figcaption></figure>';
     }
     function initMap() {
-      var key = SITE.naverMapKey, box = document.getElementById("d-map-canvas");
-      if (!key || !box || !f.address) return;
-      var ck = "st_geo_" + f.id, cached = null;
+      var key = SITE.kakaoMapKey, box = document.getElementById("d-map-canvas");
+      if (!key || !box) return;
+      var ck = "st_kgeo_" + f.id, cached = null;
       try { cached = JSON.parse(localStorage.getItem(ck) || "null"); } catch (e) {}
       function draw(lat, lng) {
-        var N = window.naver.maps, pos = new N.LatLng(lat, lng);
-        box.innerHTML = ""; box.classList.add("is-map");
-        var map = new N.Map(box, { center: pos, zoom: 16, scrollWheel: false, draggable: true, pinchZoom: true, zoomControl: true, zoomControlOptions: { position: N.Position.TOP_RIGHT }, mapDataControl: false, scaleControl: false });
-        new N.Marker({ position: pos, map: map, icon: { content: '<div class="nm-pin"><span>' + esc(f.name) + "</span></div>", anchor: new N.Point(16, 44) } });
+        var K = window.kakao.maps, pos = new K.LatLng(lat, lng);
+        box.innerHTML = ""; box.classList.remove("has-img"); box.classList.add("is-map");
+        var map = new K.Map(box, { center: pos, level: 3 });
+        map.addControl(new K.ZoomControl(), K.ControlPosition.RIGHT);
+        map.setZoomable(false); // 페이지 스크롤과 겹치지 않게 (확대·축소는 버튼으로)
+        new K.Marker({ position: pos, map: map });
+        new K.CustomOverlay({ position: pos, map: map, yAnchor: 2.3, content: '<div class="nm-pin"><span>' + esc(f.name) + "</span></div>" });
+        var L = kakaoLinks(lat, lng), a = document.querySelector("[data-kmap]"), t = document.querySelector("[data-kto]");
+        if (a) a.href = L.map; if (t) t.href = L.to;
       }
-      function geocode() {
-        var N = window.naver.maps;
+      function locate() {
+        var K = window.kakao.maps;
         if (cached && cached.lat) return draw(cached.lat, cached.lng);
-        if (f.geo && f.geo.lat) return draw(f.geo.lat, f.geo.lng);
-        if (!N.Service) return;
-        N.Service.geocode({ query: (f.address || "").replace(/\s*\(.*?\)\s*/g, " ").trim() }, function (st, res) {
-          var a = st === N.Service.Status.OK && res.v2 && res.v2.addresses && res.v2.addresses[0];
-          if (!a) return;
-          try { localStorage.setItem(ck, JSON.stringify({ lat: +a.y, lng: +a.x })); } catch (e) {}
-          draw(+a.y, +a.x);
+        function save(lat, lng) { try { localStorage.setItem(ck, JSON.stringify({ lat: lat, lng: lng })); } catch (e) {} draw(lat, lng); }
+        function byName() {
+          new K.services.Places().keywordSearch(f.name, function (r, st) {
+            if (st === K.services.Status.OK && r[0]) save(+r[0].y, +r[0].x);
+            else if (hasGeo) draw(f.geo.lat, f.geo.lng);
+          });
+        }
+        if (!addrQ) return byName();
+        new K.services.Geocoder().addressSearch(addrQ, function (r, st) {
+          if (st === K.services.Status.OK && r[0]) save(+r[0].y, +r[0].x); else byName();
         });
       }
-      if (window.naver && window.naver.maps) return geocode();
+      function go() { window.kakao.maps.load(locate); }
+      if (window.kakao && window.kakao.maps) return go();
       var sc = document.createElement("script");
-      sc.src = "https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=" + encodeURIComponent(key) + "&submodules=geocoder";
-      sc.async = true; sc.onload = function () { if (window.naver && window.naver.maps) geocode(); };
+      sc.src = "https://dapi.kakao.com/v2/maps/sdk.js?appkey=" + encodeURIComponent(key) + "&libraries=services&autoload=false";
+      sc.async = true; sc.onload = function () { if (window.kakao && window.kakao.maps) go(); };
       document.head.appendChild(sc);
     }
 

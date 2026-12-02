@@ -53,7 +53,7 @@ window.SITE = {
   contact: {
     phone: "1666-9389",                     // ★ 대표 상담 전화번호
     applyUrl: "https://naver.me/GB3C3xUA",   // ★ 모든 "상담 신청" 버튼이 이 주소로 연결됩니다. 비우면 홈페이지의 신청 폼(apply)으로 연결
-    naverMapKey: "",   // ★ 네이버 클라우드 플랫폼 Maps 의 Client ID(ncpKeyId). 넣으면 상세 페이지에 실제 네이버 지도가 보입니다.
+    kakaoMapKey: "",   // ★ 카카오 개발자 사이트의 JavaScript 키. 넣으면 상세 페이지에 실제 카카오 지도(주소로 위치 자동 표시)가 보입니다.
     hours: "평일 09:00~18:00 · 토요일 10:00~15:00",
     replyPromise: "영업일 기준 1일"         // 완료 화면 "○○ 안에 전화드리겠습니다"
   },
