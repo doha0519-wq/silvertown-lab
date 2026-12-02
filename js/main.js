@@ -86,6 +86,14 @@
     return /생활비에 포함/.test(m.note || "") ? "생활비에 포함" : "";
   }
 
+  /* 의무식 표기: 횟수가 있으면 "월 30식", 금액만 있으면 "월 50만원", 없으면 자율 */
+  function mealLabel(f) {
+    var m = (f && f.meal) || {};
+    if (m.mandatory) return "월 " + m.mandatory + "식";
+    if (m.mandatoryWon) return "월 " + mealWon(m.mandatoryWon);
+    if (m.mandatory === 0) return "자율";
+    return "";
+  }
   function isPlanned(f) { return f.status && f.status !== "운영중"; }
   function statusBadge(f) {
     if (!isPlanned(f)) return "";
@@ -513,7 +521,7 @@
     if (f.trial && f.trial.available) out.push(['<span class="qb qb--trial">🛏 체험숙박</span>']);
     if (c.nursingHome) out.push(['<span class="qb qb--care">🏥 너싱홈</span>']);
     else if (c.inHouseCare) out.push(['<span class="qb qb--care2">🤝 요양 연계</span>']);
-    if (m.mandatory) out.push(['<span class="qb qb--meal">🍚 월 ' + m.mandatory + "식" + (mealPer(f) ? '<em class="qb-per">' + mealPer(f) + "</em>" : "") + "</span>"]);
+    if (m.mandatory || m.mandatoryWon) out.push(['<span class="qb qb--meal">🍚 ' + mealLabel(f) + (mealPer(f) ? '<em class="qb-per">' + mealPer(f) + "</em>" : "") + "</span>"]);
     else if (m.mandatory === 0) out.push(['<span class="qb qb--meal">🍚 자율식</span>']);
     return out.length ? '<span class="qbs">' + out.slice(0, max || 3).join("") + "</span>" : "";
   }
@@ -874,7 +882,7 @@
     money: money, moneyMonthly: moneyMonthly, nw: nw, typeLabel: typeLabel, img: img, imgSrc: imgSrc,
     getFacility: getFacility, regionGroup: regionGroup, minOf: minOf, priceFrom: priceFrom,
     hasProtectInfo: hasProtectInfo, moneyShort: moneyShort, matches: matches, filterGroups: filterGroups, bandOf: bandOf, households: households, initTabs: initTabs, statusHtml: statusHtml, term: term,
-    facilityCard: facilityCard, mealPer: mealPer, mealWon: mealWon, carousel: carousel, initCarousels: initCarousels, initReveal: initReveal,
+    facilityCard: facilityCard, mealPer: mealPer, mealLabel: mealLabel, mealWon: mealWon, carousel: carousel, initCarousels: initCarousels, initReveal: initReveal,
     detailUrl: detailUrl, getUtm: getUtm, currentFs: currentFs, isMember: isMember, setMember: setMember, goJoin: goJoin, route: route, fixLinks: fixLinks
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

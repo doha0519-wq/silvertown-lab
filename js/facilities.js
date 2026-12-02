@@ -30,8 +30,8 @@ window.FACILITIES = [
     "district": "광진구",
     "address": "서울특별시 광진구 능동로 90",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.538387,
+      "lng": 127.070933
     },
     "type": "임대형",
     "category": [
@@ -307,7 +307,11 @@ window.FACILITIES = [
         ]
       }
     ],
-    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
+    "map": {
+      "img": "images/map/seoul-001.jpg",
+      "note": ""
+    }
   },
   {
     "id": "seoul-002",
@@ -316,8 +320,8 @@ window.FACILITIES = [
     "district": "중구",
     "address": "서울특별시 중구 다산로 72",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.551309,
+      "lng": 127.008287
     },
     "type": "임대형",
     "category": [
@@ -591,7 +595,11 @@ window.FACILITIES = [
         ]
       }
     ],
-    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
+    "map": {
+      "img": "images/map/seoul-002.jpg",
+      "note": "서울송도병원 옆"
+    }
   },
   {
     "id": "seoul-003",
@@ -1051,8 +1059,8 @@ window.FACILITIES = [
     "district": "강남구",
     "address": "서울특별시 강남구 자곡로 204-25",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.472679,
+      "lng": 127.10376
     },
     "type": "임대형",
     "category": [],
@@ -1384,7 +1392,11 @@ window.FACILITIES = [
         ]
       }
     ],
-    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
+    "map": {
+      "img": "images/map/seoul-004.jpg",
+      "note": "단지 앞 기준"
+    }
   },
   {
     "id": "seoul-005",
@@ -1393,8 +1405,8 @@ window.FACILITIES = [
     "district": "강서구",
     "address": "서울특별시 강서구 마곡중앙3로 16",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.562971,
+      "lng": 126.824553
     },
     "type": "임대형",
     "category": [],
@@ -1625,12 +1637,15 @@ window.FACILITIES = [
     "checkedAt": "2026-12-02",
     "locationType": "도심형",
     "meal": {
-      "mandatory": null,
+      "mandatory": 30,
       "mandatoryUnit": "식/월",
-      "perMeal": null,
+      "perMeal": 15000,
       "kitchenInUnit": null,
-      "alternatives": [],
-      "note": "지하 1층 VL 레스토랑, 영양사 설계 식단. 월 식비 1인 45만원(2026-11 보도). 의무식 횟수는 상담 시 확인"
+      "alternatives": [
+        "샐러드바 운영",
+        "1인 한상식"
+      ],
+      "note": "지하 1층 VL 레스토랑 · 의무식 월 30식 (끼니당 1만 5,000원, 1인 월 45만원) · 샐러드바 운영 · 1인 한상식 제공"
     },
     "scale": {
       "households": 810,
@@ -1741,7 +1756,11 @@ window.FACILITIES = [
           "월 이용료: 1인 170만원 + 식비 45만원, 2인 이용료+식비 290만원 (2026-11 이코노미스트 보도, 51타입 기준)"
         ]
       }
-    ]
+    ],
+    "map": {
+      "img": "images/map/seoul-005.jpg",
+      "note": ""
+    }
   },
   {
     "id": "seoul-006",
@@ -2006,8 +2025,8 @@ window.FACILITIES = [
     "district": "용인시 기흥구",
     "address": "경기도 용인시 기흥구 덕영대로 1751",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.249144,
+      "lng": 127.083393
     },
     "type": "임대형",
     "category": [
@@ -2500,7 +2519,11 @@ window.FACILITIES = [
         ]
       }
     ],
-    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
+    "map": {
+      "img": "images/map/gyeonggi-001.jpg",
+      "note": "노블카운티 정류장 기준"
+    }
   },
   {
     "id": "gyeonggi-002",
@@ -2866,8 +2889,8 @@ window.FACILITIES = [
     "district": "수원시",
     "address": "경기도 수원시 장안구 수일로191번길 26",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.307497,
+      "lng": 127.011404
     },
     "type": "임대형",
     "category": [],
@@ -3268,7 +3291,11 @@ window.FACILITIES = [
         ]
       }
     ],
-    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
+    "map": {
+      "img": "images/map/gyeonggi-003.jpg",
+      "note": "유당마을 정류장 기준"
+    }
   },
   {
     "id": "gyeonggi-004",
@@ -3277,8 +3304,8 @@ window.FACILITIES = [
     "district": "용인시 기흥구",
     "address": "경기도 용인시 기흥구 동백죽전대로 333 (중동 1147)",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.269676,
+      "lng": 127.149444
     },
     "type": "분양형",
     "category": [],
@@ -3563,7 +3590,11 @@ window.FACILITIES = [
           "식대·관리비 공식 금액은 공개 페이지에 없음 (2023 보도: 식대 월 27만원)"
         ]
       }
-    ]
+    ],
+    "map": {
+      "img": "images/map/gyeonggi-004.jpg",
+      "note": ""
+    }
   },
   {
     "id": "gyeonggi-005",
@@ -3572,8 +3603,8 @@ window.FACILITIES = [
     "district": "가평군",
     "address": "경기도 가평군 설악면 미사리로 191-16",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.687946,
+      "lng": 127.514072
     },
     "type": "임대형",
     "category": [],
@@ -3915,7 +3946,11 @@ window.FACILITIES = [
         ]
       }
     ],
-    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
+    "map": {
+      "img": "images/map/gyeonggi-005.jpg",
+      "note": "청심빌리지 정류장 기준"
+    }
   },
   {
     "id": "gyeonggi-006",
@@ -4705,8 +4740,8 @@ window.FACILITIES = [
     "district": "서해구 (옛 서구)",
     "address": "인천광역시 서해구 심곡로100번길 31",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.542265,
+      "lng": 126.685173
     },
     "type": "임대형",
     "category": [
@@ -5074,12 +5109,16 @@ window.FACILITIES = [
       }
     ],
     "notice": "",
-    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
+    "map": {
+      "img": "images/map/incheon-002.jpg",
+      "note": ""
+    }
   },
   {
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.4795,
+      "lng": 127.14429
     },
     "phone": "",
     "images": [
@@ -5482,7 +5521,11 @@ window.FACILITIES = [
         ]
       }
     ],
-    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
+    "map": {
+      "img": "images/map/seoul-101.jpg",
+      "note": "위례별초등학교 맞은편"
+    }
   },
   {
     "geo": {
@@ -6014,8 +6057,8 @@ window.FACILITIES = [
     "district": "강서구",
     "address": "서울특별시 강서구 공항대로 315",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.558552,
+      "lng": 126.84284
     },
     "type": "임대형",
     "category": [],
@@ -6292,7 +6335,11 @@ window.FACILITIES = [
       }
     ],
     "notice": "",
-    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
+    "map": {
+      "img": "images/map/seoul-007.jpg",
+      "note": ""
+    }
   },
   {
     "id": "seoul-008",
@@ -6301,8 +6348,8 @@ window.FACILITIES = [
     "district": "강서구",
     "address": "서울특별시 강서구 화곡로68길 102",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.556911,
+      "lng": 126.859323
     },
     "type": "임대형",
     "category": [],
@@ -6810,7 +6857,11 @@ window.FACILITIES = [
       }
     ],
     "notice": "",
-    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
+    "map": {
+      "img": "images/map/seoul-008.jpg",
+      "note": ""
+    }
   },
   {
     "id": "seoul-009",
@@ -7699,7 +7750,7 @@ window.FACILITIES = [
       "보증금 1,000만원~",
       "같은 건물 요양병원",
       "노인복지관 바로 옆",
-      "식사 자율(월납형은 의무식)",
+      "의무식 월 50만원 (1식 7,000원)",
       "마석역 셔틀"
     ],
     "prices": [
@@ -7707,7 +7758,7 @@ window.FACILITIES = [
         "area": "16평형 (원룸, 1~5층)",
         "deposit": 1000,
         "monthly": 70,
-        "meal": 0,
+        "meal": 50,
         "includes": [
           "시설관리비",
           "시설이용료"
@@ -7718,7 +7769,7 @@ window.FACILITIES = [
         "area": "32평형 (방 2+거실, 6층)",
         "deposit": 10000,
         "monthly": 110,
-        "meal": 0,
+        "meal": 50,
         "includes": [],
         "note": "2인 120만원/월 · 5년 선납 시 1인 6,000만원"
       }
@@ -7829,7 +7880,7 @@ window.FACILITIES = [
     "checkedAt": "2026-12-02",
     "locationType": "전원형",
     "meal": {
-      "mandatory": 0,
+      "mandatory": null,
       "mandatoryUnit": "식/월",
       "perMeal": 7000,
       "kitchenInUnit": true,
@@ -7837,7 +7888,8 @@ window.FACILITIES = [
         "세대 내 취사 가능",
         "동부노인복지관 저가 중식"
       ],
-      "note": "가형 계약은 원할 때만 식사(1식 7,000원) · 나형 계약은 의무식 월 50만원"
+      "note": "의무식 1인 월 50만원 (1식 7,000원) · 가형(선납) 계약은 원할 때만 식사",
+      "mandatoryWon": 500000
     },
     "scale": {
       "households": null,
@@ -8154,8 +8206,8 @@ window.FACILITIES = [
     "district": "유성구",
     "address": "대전광역시 유성구 대덕대로 522",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 36.379325,
+      "lng": 127.379639
     },
     "type": "임대형",
     "category": [],
@@ -8335,7 +8387,11 @@ window.FACILITIES = [
     },
     "group": "local",
     "status": "운영중",
-    "openPlanned": ""
+    "openPlanned": "",
+    "map": {
+      "img": "images/map/daejeon-001.jpg",
+      "note": ""
+    }
   },
   {
     "id": "chungbuk-001",
@@ -8527,8 +8583,8 @@ window.FACILITIES = [
     "district": "수영구",
     "address": "부산광역시 수영구 망미동 수영로680번길 일대",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 35.170341,
+      "lng": 129.099109
     },
     "type": "임대형",
     "category": [],
@@ -8703,7 +8759,11 @@ window.FACILITIES = [
     },
     "group": "local",
     "status": "운영중",
-    "openPlanned": ""
+    "openPlanned": "",
+    "map": {
+      "img": "images/map/busan-001.jpg",
+      "note": ""
+    }
   },
   {
     "id": "busan-002",
