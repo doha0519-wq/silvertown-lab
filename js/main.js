@@ -328,6 +328,16 @@
       else if (d < -3) bar.classList.remove("fb-hide");
       clearTimeout(idle); idle = setTimeout(function () { bar.classList.remove("fb-hide"); }, 650);
     }, { passive: true });
+    // 카카오톡 등 인앱 브라우저는 스크롤 신호가 늦게 와서, 손가락이 움직이는 순간에도 숨김
+    var ty = 0;
+    addEventListener("touchstart", function (e) { ty = e.touches[0].clientY; }, { passive: true });
+    addEventListener("touchmove", function (e) {
+      if (innerWidth > 1024 || document.documentElement.classList.contains("chat-open") || bar.contains(e.target)) return;
+      var dy = e.touches[0].clientY - ty;
+      if (dy < -6 && scrollY > 60) bar.classList.add("fb-hide"); else if (dy > 6) bar.classList.remove("fb-hide");
+      clearTimeout(idle); idle = setTimeout(function () { bar.classList.remove("fb-hide"); }, 900);
+    }, { passive: true });
+    addEventListener("touchend", function () { clearTimeout(idle); idle = setTimeout(function () { bar.classList.remove("fb-hide"); }, 900); }, { passive: true });
   }
   function renderNotice() {
     var el = document.getElementById("site-notice"); if (!el) return;
