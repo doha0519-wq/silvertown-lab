@@ -1170,13 +1170,9 @@ html.yt-open .float-bar { display: none; }
 .shorts-head b { font-family: var(--font-title); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; }
 @media (max-width: 767px) { .section-title { font-size: 1.45rem; } .kv-title { font-size: 2rem; } }
 
-/* ===== 조건별 찾기 기준 버튼: 색이 비치는 바(약 30%) ===== */
-.qf-tab { --qc: 29, 92, 74; border: 2px solid rgba(var(--qc), .45) !important; background: rgba(var(--qc), .30) !important; color: #10241d; font-weight: 900; box-shadow: 0 3px 10px rgba(var(--qc), .18); transition: background .2s ease, transform .15s ease, box-shadow .2s ease; }
-.qf-tab:nth-child(1) { --qc: 29, 120, 90; }     /* 지역별: 초록 */
-.qf-tab:nth-child(2) { --qc: 200, 150, 42; }    /* 보증금별: 금색 */
-.qf-tab:nth-child(3) { --qc: 196, 84, 40; }     /* 월 생활비별: 주황 */
-.qf-tab:nth-child(4) { --qc: 40, 110, 190; }    /* 입지 유형별: 파랑 */
-.qf-tab:nth-child(5) { --qc: 120, 80, 180; }    /* 규모별: 보라 */
-.qf-tab:nth-child(6) { --qc: 30, 140, 150; }    /* 분양·임대: 청록 */
-.qf-tab:hover { background: rgba(var(--qc), .42) !important; transform: translateY(-1px); }
-.qf-tab[aria-selected="true"] { background: rgb(var(--qc)) !important; border-color: rgb(var(--qc)) !important; color: #fff !important; box-shadow: 0 6px 16px rgba(var(--qc), .35); }
+/* ===== 조건별 찾기 기준 버튼: 브랜드 초록 바(약 30%) + 금색 포인트 ===== */
+.qf-tab { position: relative; border: 2px solid rgba(29, 92, 74, .38) !important; background: rgba(29, 92, 74, .16) !important; color: #123d31; font-weight: 900; box-shadow: 0 3px 10px rgba(18, 61, 49, .10); transition: background .2s ease, transform .15s ease, box-shadow .2s ease; }
+.qf-tab::after { content: ""; position: absolute; left: 50%; bottom: .45rem; width: 0; height: 3px; border-radius: 2px; background: #f3d27a; transform: translateX(-50%); transition: width .25s ease; }
+.qf-tab:hover { background: rgba(29, 92, 74, .26) !important; transform: translateY(-1px); }
+.qf-tab[aria-selected="true"] { background: #1d5c4a !important; border-color: #1d5c4a !important; color: #fff !important; box-shadow: 0 6px 16px rgba(18, 61, 49, .30); }
+.qf-tab[aria-selected="true"]::after { width: 2.25rem; }
