@@ -904,7 +904,7 @@
     money: money, moneyMonthly: moneyMonthly, nw: nw, typeLabel: typeLabel, img: img, imgSrc: imgSrc,
     getFacility: getFacility, regionGroup: regionGroup, minOf: minOf, priceFrom: priceFrom,
     hasProtectInfo: hasProtectInfo, moneyShort: moneyShort, matches: matches, filterGroups: filterGroups, bandOf: bandOf, households: households, initTabs: initTabs, statusHtml: statusHtml, term: term,
-    facilityCard: facilityCard, mealPer: mealPer, mealLabel: mealLabel, mealWon: mealWon, carousel: carousel, initCarousels: initCarousels, initReveal: initReveal,
+    facilityCard: facilityCard, ytId: ytId, YT_LOGO: YT_LOGO, mealPer: mealPer, mealLabel: mealLabel, mealWon: mealWon, carousel: carousel, initCarousels: initCarousels, initReveal: initReveal,
     detailUrl: detailUrl, getUtm: getUtm, currentFs: currentFs, isMember: isMember, setMember: setMember, goJoin: goJoin, route: route, fixLinks: fixLinks
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

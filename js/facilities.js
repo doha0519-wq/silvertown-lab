@@ -1762,7 +1762,24 @@ window.FACILITIES = [
     "map": {
       "img": "images/map/seoul-005.jpg",
       "note": ""
-    }
+    },
+    "videos": [
+      {
+        "url": "https://youtube.com/shorts/Vz25jbHCsdo",
+        "title": "VL르웨스트 평형대와 보증금 총정리",
+        "img": "images/shorts-vl-lewest.jpg"
+      },
+      {
+        "url": "https://youtube.com/shorts/MyfG4CNzn6w",
+        "title": "VL르웨스트 계약금과 잔금 준비 방법",
+        "img": "images/short-MyfG4CNzn6w.jpg"
+      },
+      {
+        "url": "https://youtube.com/shorts/eqBZkxAp3Q0",
+        "title": "VL르웨스트 부부 입주 비용은?",
+        "img": "images/short-eqBZkxAp3Q0.jpg"
+      }
+    ]
   },
   {
     "id": "seoul-006",

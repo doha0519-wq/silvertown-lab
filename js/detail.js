@@ -171,6 +171,19 @@
           '<span class="d-map-btns"><a class="d-map-btn" data-kmap href="' + KL.map + '" target="_blank" rel="noopener"><i aria-hidden="true">K</i> 카카오맵</a>' +
           '<a class="d-map-btn d-map-btn--to" data-kto href="' + KL.to + '" target="_blank" rel="noopener">🧭 길찾기</a></span></figcaption></figure>';
     }
+    /* 유튜브 영상 (f.videos 가 있으면 바로 재생 카드, 없으면 채널에서 이 시설 영상 찾기) */
+    function videoHtml() {
+      var P = SITE.profile || {}, ch = (P.youtube || "").replace(/\/$/, "");
+      var vids = (f.videos || []).map(function (v) { var id = A.ytId(v.url); return id ? { id: id, url: v.url, title: v.title || f.name + " 영상", img: v.img } : null; }).filter(Boolean);
+      var search = ch ? ch + "/search?query=" + encodeURIComponent(f.name.replace(/\s*\(.*?\)\s*/g, " ").trim()) : "https://www.youtube.com/results?search_query=" + encodeURIComponent(f.name + " 실버타운");
+      return '<section class="d-yt" aria-labelledby="d-yt-title"><h2 class="d-yt-title" id="d-yt-title">' + A.YT_LOGO + ' ' + esc(f.name) + ' 영상</h2>' +
+        (vids.length ? '<div class="d-yt-list">' + vids.map(function (v) {
+          return '<a class="d-yt-card" href="' + esc(v.url) + '" target="_blank" rel="noopener" data-yt="' + v.id + '">' +
+            '<span class="d-yt-thumb"><img src="' + esc(v.img || "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg") + '" alt="" loading="lazy" width="480" height="360"><span class="d-yt-play" aria-hidden="true">' + A.YT_LOGO + "</span></span>" +
+            '<span class="d-yt-name">' + esc(v.title) + '</span><span class="d-yt-go">바로 보기 ▶</span></a>';
+        }).join("") + "</div>" : "") +
+        '<a class="d-yt-more" href="' + esc(search) + '" target="_blank" rel="noopener">' + A.YT_LOGO + '<span><b>' + (vids.length ? "더 많은 영상 보기" : "유튜브에서 " + esc(f.name) + " 영상 찾기") + '</b><small>' + esc(P.channel || "김대한의 실버타운 이야기") + ' 채널</small></span><em>↗</em></a></section>';
+    }
     function initMap() {
       var key = SITE.kakaoMapKey, box = document.getElementById("d-map-canvas");
       if (!key || !box) return;
@@ -229,7 +242,7 @@
       (f.group === "local" ? '<p class="d-note" style="margin:.5rem 0">지방 실버타운은 참고 정보로 따로 안내합니다. <a href="local.html">지방 실버타운 목록</a></p>' : "") +
       "<p>" + esc(f.address || f.region) + "</p>" +
       (f.summary ? '<p style="margin-top:.5rem;font-size:var(--fs-lg)">' + esc(f.summary) + "</p>" : "") +
-      mapHtml() +
+      mapHtml() + videoHtml() +
       '<dl class="d-keyprices"><div><dt>' + term("보증금") + "</dt><dd>" + A.priceFrom(f, "deposit") + "</dd></div>" +
         "<div><dt>" + term("월 생활비") + "</dt><dd>" + A.nw(A.priceFrom(f, "monthly")) + "</dd></div>" +
         "<div><dt>" + term("식비") + "</dt><dd>" + A.nw(A.priceFrom(f, "meal")) + "</dd></div></dl>" + quickChips() +
