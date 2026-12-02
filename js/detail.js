@@ -147,6 +147,48 @@
     var d = f.deposit || {}, en = f.entities || {}, el = f.eligibility || {}, m = f.meal || {}, med = f.medical || {}, care = f.care || {},
       tr = f.transport || {}, gr = f.green || {}, sv = f.services || {}, scores = Hex.score(f);
 
+    /* 네이버 지도 위치 (SITE.naverMapKey 가 있으면 실제 지도, 없으면 위치 카드) */
+    var mapQuery = f.name + " " + (f.address || "").replace(/\s*\(.*?\)\s*/g, " ").trim();
+    var naverUrl = "https://map.naver.com/p/search/" + encodeURIComponent(f.name);
+    function mapHtml() {
+      return '<figure class="d-map" data-map>' +
+        '<div class="d-map-canvas" id="d-map-canvas" role="img" aria-label="' + esc(f.name + " 위치 지도") + '">' +
+          '<a class="d-map-fallback" href="' + naverUrl + '" target="_blank" rel="noopener">' +
+            '<span class="d-map-pin" aria-hidden="true">📍</span><b>' + esc(f.name) + '</b><span>' + esc(f.address || f.region) + '</span>' +
+            '<em>네이버 지도에서 위치 보기 ↗</em></a></div>' +
+        '<figcaption><span class="d-map-addr">📍 ' + esc(f.address || f.region) + '</span>' +
+          '<a class="d-map-btn" href="' + naverUrl + '" target="_blank" rel="noopener"><i aria-hidden="true">N</i> 네이버 지도</a></figcaption></figure>';
+    }
+    function initMap() {
+      var key = SITE.naverMapKey, box = document.getElementById("d-map-canvas");
+      if (!key || !box || !f.address) return;
+      var ck = "st_geo_" + f.id, cached = null;
+      try { cached = JSON.parse(localStorage.getItem(ck) || "null"); } catch (e) {}
+      function draw(lat, lng) {
+        var N = window.naver.maps, pos = new N.LatLng(lat, lng);
+        box.innerHTML = ""; box.classList.add("is-map");
+        var map = new N.Map(box, { center: pos, zoom: 16, scrollWheel: false, draggable: true, pinchZoom: true, zoomControl: true, zoomControlOptions: { position: N.Position.TOP_RIGHT }, mapDataControl: false, scaleControl: false });
+        new N.Marker({ position: pos, map: map, icon: { content: '<div class="nm-pin"><span>' + esc(f.name) + "</span></div>", anchor: new N.Point(16, 44) } });
+      }
+      function geocode() {
+        var N = window.naver.maps;
+        if (cached && cached.lat) return draw(cached.lat, cached.lng);
+        if (f.geo && f.geo.lat) return draw(f.geo.lat, f.geo.lng);
+        if (!N.Service) return;
+        N.Service.geocode({ query: (f.address || "").replace(/\s*\(.*?\)\s*/g, " ").trim() }, function (st, res) {
+          var a = st === N.Service.Status.OK && res.v2 && res.v2.addresses && res.v2.addresses[0];
+          if (!a) return;
+          try { localStorage.setItem(ck, JSON.stringify({ lat: +a.y, lng: +a.x })); } catch (e) {}
+          draw(+a.y, +a.x);
+        });
+      }
+      if (window.naver && window.naver.maps) return geocode();
+      var sc = document.createElement("script");
+      sc.src = "https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=" + encodeURIComponent(key) + "&submodules=geocoder";
+      sc.async = true; sc.onload = function () { if (window.naver && window.naver.maps) geocode(); };
+      document.head.appendChild(sc);
+    }
+
     var html = '<div class="page-head"><div class="container"><nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">처음</a> › <a href="list.html">실버타운 찾기</a> › ' + esc(f.name) + "</nav></div></div>" +
       '<div class="container section" style="padding-top:2rem"><div class="detail-layout"><div>';
 
@@ -166,6 +208,7 @@
       (f.group === "local" ? '<p class="d-note" style="margin:.5rem 0">지방 실버타운은 참고 정보로 따로 안내합니다. <a href="local.html">지방 실버타운 목록</a></p>' : "") +
       "<p>" + esc(f.address || f.region) + "</p>" +
       (f.summary ? '<p style="margin-top:.5rem;font-size:var(--fs-lg)">' + esc(f.summary) + "</p>" : "") +
+      mapHtml() +
       '<dl class="d-keyprices"><div><dt>' + term("보증금") + "</dt><dd>" + A.priceFrom(f, "deposit") + "</dd></div>" +
         "<div><dt>" + term("월 생활비") + "</dt><dd>" + A.nw(A.priceFrom(f, "monthly")) + "</dd></div>" +
         "<div><dt>" + term("식비") + "</dt><dd>" + A.nw(A.priceFrom(f, "meal")) + "</dd></div></dl>" + quickChips() +
@@ -298,6 +341,7 @@
     html += '<div class="modal" id="apply-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title"><div class="modal-panel"><div class="modal-head"><h2 id="sheet-title">무엇을 신청할까요?</h2><button type="button" class="close-btn" data-close>닫기 ✕</button></div>' + applyHtml() + "</div></div>";
 
     root.innerHTML = html;
+    initMap();
 
     // 갤러리 (수동 넘김)
     var slides = root.querySelectorAll("[data-slide]"), cur = 0, gcount = root.querySelector("[data-gcount]");

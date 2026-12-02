@@ -1008,3 +1008,25 @@ html.yt-open .float-bar { display: none; }
 .float-bar.fb-ready .float-btn { animation: none !important; opacity: 1; transition: opacity .25s ease, transform .15s ease; }
 .fx-on .float-bar.fb-ready .float-btn--call { animation: fxPulse 2.8s ease-out infinite !important; }
 .float-bar.fb-ready.fb-fade .float-btn, .float-bar.fb-ready.fb-fade .to-top { opacity: .1; }
+
+/* ===== 상세: 네이버 지도 위치 ===== */
+.d-map { margin: 1.25rem 0 1rem; border: 1px solid var(--c-line-light); border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 6px 18px rgba(20,50,40,.06); }
+.d-map-canvas { position: relative; height: 15rem; background:
+  linear-gradient(90deg, rgba(255,255,255,.55) 1px, transparent 1px) 0 0 / 34px 34px,
+  linear-gradient(rgba(255,255,255,.55) 1px, transparent 1px) 0 0 / 34px 34px,
+  radial-gradient(circle at 30% 30%, #dff0e3 0, transparent 45%), radial-gradient(circle at 75% 70%, #e8eef8 0, transparent 50%), #eef3ec; }
+.d-map-canvas.is-map { background: #eef3ec; }
+.d-map-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; text-align: center; color: var(--c-ink); text-decoration: none; padding: 1rem; }
+.d-map-fallback b { font-size: 1.125rem; font-weight: 900; }
+.d-map-fallback span { font-size: .9375rem; color: var(--c-sub); }
+.d-map-fallback em { font-style: normal; margin-top: .5rem; padding: .45rem 1rem; border-radius: 999px; background: #03c75a; color: #fff; font-weight: 800; font-size: .9375rem; }
+.d-map-pin { font-size: 2.25rem; line-height: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); animation: mapPin 1.8s ease-in-out infinite; }
+@keyframes mapPin { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.d-map figcaption { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 1rem; border-top: 1px solid var(--c-line-light); font-size: .9375rem; }
+.d-map-addr { color: var(--c-text); min-width: 0; }
+.d-map-btn { flex: none; display: inline-flex; align-items: center; gap: .35rem; padding: .45rem .9rem; border-radius: 999px; background: #03c75a; color: #fff; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.d-map-btn i { font-style: normal; font-weight: 900; display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 4px; background: #fff; color: #03c75a; font-size: .8rem; }
+.nm-pin { position: relative; display: inline-block; padding: .35rem .7rem; border-radius: 999px; background: #e8442f; color: #fff; font: 800 13px/1.2 Pretendard, sans-serif; white-space: nowrap; box-shadow: 0 4px 10px rgba(0,0,0,.25); }
+.nm-pin::after { content: ""; position: absolute; left: 12px; bottom: -8px; border: 8px solid transparent; border-top-color: #e8442f; border-bottom: 0; }
+@media (max-width: 767px) { .d-map-canvas { height: 12.5rem; } .d-map figcaption { flex-direction: column; align-items: stretch; } .d-map-btn { justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .d-map-pin { animation: none; } }
