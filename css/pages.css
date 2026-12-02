@@ -904,3 +904,19 @@ html.yt-open .float-bar { display: none; }
   .icard-rows > div { grid-template-columns: 1fr; gap: .125rem; }
   .icard-rows dt, .icard-rows dd { font-size: 1rem; }
 }
+
+/* ===== 실버타운 가로 자동 슬라이드 ===== */
+.carousel--auto { position: relative; }
+.carousel--auto .carousel-track { scroll-behavior: smooth; scroll-padding-left: 0; padding-top: .35rem; }
+.carousel--auto .carousel-track > * { transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s ease; }
+.carousel--auto .carousel-track > *:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(20, 50, 40, .16); }
+.carousel--auto::after { content: ""; position: absolute; top: 0; right: 0; bottom: 4.2rem; width: 3.5rem; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255,255,255,0), var(--c-bg, #fff) 85%); opacity: .9; }
+.carousel-prog { height: 4px; border-radius: 4px; background: rgba(30, 90, 70, .12); overflow: hidden; margin: 0 0 .9rem; max-width: 12rem; }
+.carousel-prog i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #1f6b52, #c9a24a); }
+.carousel--auto.is-playing.is-tick .carousel-prog i { animation: carProg var(--auto, 4000ms) linear forwards; }
+.carousel--auto:not(.is-playing) .carousel-prog i { width: 100%; opacity: .35; transition: opacity .3s; }
+@keyframes carProg { from { width: 0; } to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .carousel--auto .carousel-track > * { transition: none; } .carousel-prog { display: none; } }
+@media (max-width: 600px) { .carousel--auto::after { width: 2rem; } }
+.section--surface .carousel--auto::after { display: none; }

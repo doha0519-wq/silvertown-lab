@@ -361,12 +361,13 @@
       if (c.dataset.ready) return; c.dataset.ready = "1";
       var track = c.querySelector(".carousel-track");
       var prev = c.querySelector("[data-prev]"), next = c.querySelector("[data-next]"), count = c.querySelector(".carousel-count");
-      var items = track.children;
-      function step() { var it = items[0]; if (!it) return 0; var gap = parseFloat(getComputedStyle(track).columnGap) || 0; return it.getBoundingClientRect().width + gap; }
+      function vis() { return [].filter.call(track.children, function (x) { return x.offsetWidth > 0; }); }
+      function step() { var it = vis()[0]; if (!it) return 0; var gap = parseFloat(getComputedStyle(track).columnGap) || 0; return it.getBoundingClientRect().width + gap; }
       function update() {
         var s = step(); if (!s) return;
         var idx = Math.round(track.scrollLeft / s);
         var max = track.scrollWidth - track.clientWidth - 2;
+        var items = vis();
         if (count) count.textContent = Math.min(idx + 1, items.length) + " / " + items.length;
         if (prev) prev.disabled = track.scrollLeft <= 2;
         if (next) next.disabled = track.scrollLeft >= max;
@@ -376,10 +377,43 @@
       track.addEventListener("scroll", function () { clearTimeout(track._t); track._t = setTimeout(update, 60); }, { passive: true });
       addEventListener("resize", update);
       update();
+      autoPlay(c, track, step);
     });
   }
-  function carousel(id, itemsHtml, label) {
-    return '<div class="carousel" data-carousel id="' + id + '" role="region" aria-label="' + esc(label) + '">' +
+
+  /* 자동 넘김: 화면에 보일 때만, 손을 대면 잠시 멈춤, 끝에 닿으면 처음으로 */
+  function autoPlay(c, track, step) {
+    var ms = +c.dataset.auto; if (!ms) return;
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var timer = null, visible = false, hold = 0, started = false;
+    function tick() {
+      if (!visible || document.hidden || Date.now() < hold) return;
+      var max = track.scrollWidth - track.clientWidth - 2;
+      if (max <= 0) return;
+      if (track.scrollLeft >= max) track.scrollTo({ left: 0, behavior: "smooth" });
+      else track.scrollBy({ left: step(), behavior: "smooth" });
+      c.classList.remove("is-tick"); void c.offsetWidth; c.classList.add("is-tick");
+    }
+    function run() { if (timer) return; c.classList.add("is-playing", "is-tick"); timer = setInterval(tick, ms); }
+    function stop() { clearInterval(timer); timer = null; c.classList.remove("is-playing"); }
+    function pause() { hold = Date.now() + ms * 2; stop(); clearTimeout(c._r); c._r = setTimeout(function () { if (visible) run(); }, ms * 2); }
+    ["pointerdown", "touchstart", "wheel", "focusin"].forEach(function (ev) { c.addEventListener(ev, pause, { passive: true }); });
+    c.addEventListener("mouseenter", function () { stop(); hold = Infinity; });
+    c.addEventListener("mouseleave", function () { hold = 0; if (visible) run(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting;
+        if (visible && !started) { started = true; setTimeout(function () { if (visible && hold !== Infinity) run(); }, +c.dataset.delay || 0); }
+        else if (visible && started && hold !== Infinity) run();
+        else if (!visible) stop();
+      }, { threshold: 0.35 }).observe(c);
+    } else { visible = true; setTimeout(run, +c.dataset.delay || 0); }
+  }
+  function carousel(id, itemsHtml, label, opt) {
+    opt = opt || {};
+    return '<div class="carousel' + (opt.auto ? " carousel--auto" : "") + '" data-carousel id="' + id + '" role="region" aria-label="' + esc(label) + '"' +
+      (opt.auto ? ' data-auto="' + opt.auto + '" data-delay="' + (opt.delay || 0) + '" style="--auto:' + opt.auto + 'ms"' : "") + ">" +
+      (opt.auto ? '<div class="carousel-prog" aria-hidden="true"><i></i></div>' : "") +
       '<div class="carousel-track" tabindex="0">' + itemsHtml + "</div>" +
       '<div class="carousel-ctrl"><button type="button" class="arrow-btn" data-prev aria-label="이전 보기">← 이전</button>' +
       '<span class="carousel-count" aria-live="polite"></span>' +
@@ -591,11 +625,17 @@
 
     // 지역·유형 묶음 (배너 + 카드)
     (SITE.sections || []).forEach(function (s, i) {
+      var pin = s.pin || [];
       var list = FACILITIES.filter(function (f) {
+        if (pin.indexOf(f.id) > -1) return true;
         if (s.filter.locationType) return f.locationType === s.filter.locationType;
         if (s.filter.regionGroup) return regionGroup(f) === s.filter.regionGroup;
         if (s.filter.category) return (f.category || []).indexOf(s.filter.category) > -1;
         return true;
+      }).filter(function (f) { return !isPlanned(f); });
+      list.sort(function (a, b) {
+        var pa = pin.indexOf(a.id), pb = pin.indexOf(b.id);
+        return (pa < 0 ? 99 : pa) - (pb < 0 ? 99 : pb);
       });
       if (!list.length) return;
       html += '<section aria-labelledby="kv-' + i + '">' +
@@ -605,8 +645,9 @@
           '<div class="kv-cta"><a class="btn ' + (s.kv.theme === "light" ? "" : "btn--white") + '" href="' + esc(s.more.href) + '">' + esc(s.more.label) + " →</a></div></div>" +
           (s.kv.note ? '<p class="kv-note">' + esc(s.kv.note) + "</p>" : "") +
         "</div>" +
-        '<div class="container section" style="padding-top:var(--gap-lg)"><div class="card-grid">' + list.slice(0, 4).map(function (f) { return facilityCard(f); }).join("") + "</div></div>" +
-      "</section>";
+        '<div class="container section" style="padding-top:var(--gap-lg)">' +
+          carousel("sec-" + i, list.slice(0, 10).map(function (f) { return facilityCard(f); }).join(""), s.kv.title.replace(/\n/g, " "), { auto: 4200, delay: 1400 + i * 1100 }) +
+        "</div></section>";
     });
 
     // 오픈 예정 실버타운
@@ -628,7 +669,7 @@
           return '<a class="rcard" href="' + detailUrl(f) + '"><div class="rcard-img">' + img(im.src, 680, 680, f.name) + "</div>" +
             '<h3 class="rcard-title">' + esc(f.name) + "</h3>" + '<p class="rcard-desc">' + esc(f.summary || "") + "</p>" +
             '<p class="rcard-price"><span>보증금</span><b>' + priceFrom(f, "deposit") + "</b><span>월 생활비</span><b>" + priceFrom(f, "monthly").replace(/^월 /, "") + "</b></p></a>";
-        }).join(""), SITE.recommendTitle) +
+        }).join(""), SITE.recommendTitle, { auto: 3800, delay: 900 }) +
       "</div></section>";
     }
 

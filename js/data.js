@@ -157,7 +157,7 @@ window.SITE = {
   /* 메인: 배너 + 카드 묶음 (입지 유형 또는 지역별로 반복. filter에 locationType / regionGroup / category 사용) */
   sections: [
     { kv: { img: "images/ai-kv-urban.jpg", theme: "dark", title: "도심형 실버타운", desc: "지하철·대학병원이 가깝고 가족과 자주 만날 수 있어요." },
-      filter: { locationType: "도심형" }, more: { label: "도심형 모두 보기", href: "list.html?loc=도심형" } },
+      filter: { locationType: "도심형" }, pin: ["seoul-005", "seoul-001", "gyeonggi-001", "seoul-004"], more: { label: "도심형 모두 보기", href: "list.html?loc=도심형" } },
     { kv: { img: "images/ai-kv-suburb.jpg", theme: "dark", title: "도심근교형 실버타운", desc: "도시와 가까우면서 넓은 정원과 산책로가 있어요." },
       filter: { locationType: "도심근교형" }, more: { label: "도심근교형 모두 보기", href: "list.html?loc=도심근교형" } },
     { kv: { img: "images/ai-kv-rural.jpg", theme: "dark", title: "공기 좋은\n전원형 실버타운", desc: "수도권 가까운 숲·호수 곁에서 여유로운 노후를 보내세요." },
