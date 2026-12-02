@@ -421,9 +421,15 @@
       }, { threshold: 0.35 }).observe(c);
     } else { visible = true; setTimeout(run, +c.dataset.delay || 0); }
   }
+  /* 카드 4장씩 한 장면으로 묶기 (기존 4칸 배치 그대로) */
+  function pages(list, per) {
+    var out = "";
+    for (var k = 0; k < list.length; k += per) out += '<div class="card-grid slide-page">' + list.slice(k, k + per).map(function (f) { return facilityCard(f); }).join("") + "</div>";
+    return out;
+  }
   function carousel(id, itemsHtml, label, opt) {
     opt = opt || {};
-    return '<div class="carousel' + (opt.auto ? " carousel--auto" : "") + '" data-carousel id="' + id + '" role="region" aria-label="' + esc(label) + '"' +
+    return '<div class="carousel' + (opt.auto ? " carousel--auto" : "") + (opt.pages ? " carousel--pages" : "") + '" data-carousel id="' + id + '" role="region" aria-label="' + esc(label) + '"' +
       (opt.auto ? ' data-auto="' + opt.auto + '" data-delay="' + (opt.delay || 0) + '" style="--auto:' + opt.auto + 'ms"' : "") + ">" +
       (opt.auto ? '<div class="carousel-prog" aria-hidden="true"><i></i></div>' : "") +
       '<div class="carousel-track" tabindex="0">' + itemsHtml + "</div>" +
@@ -658,7 +664,7 @@
           (s.kv.note ? '<p class="kv-note">' + esc(s.kv.note) + "</p>" : "") +
         "</div>" +
         '<div class="container section" style="padding-top:var(--gap-lg)">' +
-          carousel("sec-" + i, list.slice(0, 10).map(function (f) { return facilityCard(f); }).join(""), s.kv.title.replace(/\n/g, " "), { auto: 4200, delay: 1400 + i * 1100 }) +
+          carousel("sec-" + i, pages(list.slice(0, 12), 4), s.kv.title.replace(/\n/g, " "), { auto: 5200, delay: 1600 + i * 1300, pages: true }) +
         "</div></section>";
     });
 

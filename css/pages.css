@@ -921,3 +921,25 @@ html.yt-open .float-bar { display: none; }
 @media (max-width: 600px) { .carousel--auto::after { width: 2rem; } }
 .section--surface .carousel--auto::after { display: none; }
 .qb-per { font-style: normal; font-weight: 700; margin-left: .3em; padding-left: .35em; border-left: 1px solid currentColor; opacity: .85; }
+
+/* 4장 묶음 슬라이드: 한 번에 4장씩 넘어감, 배치는 기존 4칸 그대로 */
+.carousel--pages .carousel-track { grid-auto-columns: 100%; gap: 1.5rem; padding-top: .5rem; }
+.carousel--pages::after { display: none; }
+.carousel--pages .carousel-track > .slide-page { scroll-snap-align: start; transform: none !important; box-shadow: none !important; }
+.slide-page.card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); align-content: start; }
+.slide-page > * { transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s ease; }
+.slide-page > .fcard:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(20, 50, 40, .16); }
+.carousel--pages.is-tick .slide-page > * { animation: pageIn .7s cubic-bezier(.2,.7,.2,1) both; }
+.carousel--pages.is-tick .slide-page > *:nth-child(2) { animation-delay: .08s; }
+.carousel--pages.is-tick .slide-page > *:nth-child(3) { animation-delay: .16s; }
+.carousel--pages.is-tick .slide-page > *:nth-child(4) { animation-delay: .24s; }
+.carousel--pages.is-tick .slide-page > *:nth-child(5),.carousel--pages.is-tick .slide-page > *:nth-child(6) { animation-delay: .08s; }
+.carousel--pages.is-tick .slide-page > *:nth-child(7),.carousel--pages.is-tick .slide-page > *:nth-child(8) { animation-delay: .16s; }
+@keyframes pageIn { from { opacity: .55; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (max-width: 900px) { .slide-page.card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  .carousel--pages .carousel-track { grid-auto-columns: 100%; gap: 1rem; }
+  #home .slide-page.card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) { .carousel--pages.is-tick .slide-page > * { animation: none; } }
+@media (max-width: 767px) { .ftile .qb--meal { white-space: normal; flex-wrap: wrap; row-gap: 0; } .ftile .qb-per { border-left: 0; padding-left: 0; margin-left: .15em; } }
