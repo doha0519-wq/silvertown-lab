@@ -944,3 +944,31 @@ html.yt-open .float-bar { display: none; }
 @media (prefers-reduced-motion: reduce) { .carousel--pages.is-tick .slide-page > * { animation: none; } }
 @media (max-width: 767px) { .ftile .qb--meal { white-space: normal; flex-wrap: wrap; row-gap: 0; } .ftile .qb-per { border-left: 0; padding-left: 0; margin-left: .15em; } }
 
+
+/* 휴대폰 슬라이드: 4장(2×2)이 헤더 아래~화면 끝 안에 들어오고, 사진 높이는 4장 모두 같게 */
+@media (max-width: 767px) {
+  #home .slide-page.card-grid { height: calc(100svh - 76px); min-height: 520px; max-height: 760px; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: .625rem; }
+  .slide-page .ftile { min-height: 0; }
+  .slide-page .ftile-link { height: 100%; }
+  .slide-page .ftile-img { aspect-ratio: auto; flex: 1 1 0; min-height: 84px; overflow: hidden; }
+  .slide-page .ftile-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .slide-page .ftile-body { flex: 0 0 11.75rem; overflow: hidden; padding: .5rem .7rem .6rem; gap: .125rem; }
+  .slide-page .ftile-name { font-size: 1.0625rem; -webkit-line-clamp: 1; }
+  .slide-page .ftile-meta { display: block; font-size: .8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .slide-page .qbs { display: flex; flex-wrap: wrap; gap: .2rem; max-height: 3.1rem; overflow: hidden; margin: .1rem 0; }
+  .slide-page .qb { font-size: .75rem; padding: .1rem .45rem; }
+  .slide-page .ftile .qb--meal { flex-wrap: nowrap; white-space: nowrap; }
+  .slide-page .ftile-price { flex-direction: row; align-items: baseline; justify-content: space-between; gap: .25rem; font-size: .8125rem; line-height: 1.4; }
+  .slide-page .ftile-price b { font-size: .9375rem; }
+  .slide-page .ftile-price:first-of-type { margin-top: auto; padding-top: .3rem; }
+  .slide-page .ftile-go { margin-top: .2rem; padding-top: 0; font-size: .875rem; }
+}
+@media (max-width: 767px) {
+  .slide-page .ftile-go { margin-top: auto; padding-top: .25rem; }
+  .slide-page .qb { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .slide-page .qb-per { font-size: .9em; letter-spacing: -0.02em; }
+}
+@media (max-width: 767px) {
+  .slide-page .qbs + .ftile-price, .slide-page .ftile-meta + .ftile-price { margin-top: auto; }
+  .slide-page .ftile-go { margin-top: .25rem; }
+}
