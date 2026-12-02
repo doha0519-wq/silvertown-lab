@@ -437,6 +437,7 @@
   /* 카드 4장씩 한 장면으로 묶기 (기존 4칸 배치 그대로) */
   function pages(list, per) {
     var out = "";
+    if (list.length > per && list.length % per) list = list.concat(list.slice(0, per - list.length % per)); // 마지막 묶음도 4장 채우기
     for (var k = 0; k < list.length; k += per) out += '<div class="card-grid slide-page">' + list.slice(k, k + per).map(function (f) { return facilityCard(f); }).join("") + "</div>";
     return out;
   }
@@ -677,7 +678,7 @@
           (s.kv.note ? '<p class="kv-note">' + esc(s.kv.note) + "</p>" : "") +
         "</div>" +
         '<div class="container section" style="padding-top:var(--gap-lg)">' +
-          carousel("sec-" + i, pages(list.slice(0, 12), 4), s.kv.title.replace(/\n/g, " "), { auto: 3000, delay: 1000 + i * 1000, pages: true }) +
+          carousel("sec-" + i, pages(list.slice(0, 12), 4), s.kv.title.replace(/\n/g, " "), { auto: 2000, delay: 600 + i * 700, pages: true }) +
         "</div></section>";
     });
 
@@ -700,7 +701,7 @@
           return '<a class="rcard" href="' + detailUrl(f) + '"><div class="rcard-img">' + img(im.src, 680, 680, f.name) + "</div>" +
             '<h3 class="rcard-title">' + esc(f.name) + "</h3>" + '<p class="rcard-desc">' + esc(f.summary || "") + "</p>" +
             '<p class="rcard-price"><span>보증금</span><b>' + priceFrom(f, "deposit") + "</b><span>월 생활비</span><b>" + priceFrom(f, "monthly").replace(/^월 /, "") + "</b></p></a>";
-        }).join(""), SITE.recommendTitle, { auto: 3000, delay: 500 }) +
+        }).join(""), SITE.recommendTitle, { auto: 2000, delay: 300 }) +
       "</div></section>";
     }
 
