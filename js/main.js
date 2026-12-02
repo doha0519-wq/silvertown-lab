@@ -664,7 +664,7 @@
           (s.kv.note ? '<p class="kv-note">' + esc(s.kv.note) + "</p>" : "") +
         "</div>" +
         '<div class="container section" style="padding-top:var(--gap-lg)">' +
-          carousel("sec-" + i, pages(list.slice(0, 12), 4), s.kv.title.replace(/\n/g, " "), { auto: 5200, delay: 1600 + i * 1300, pages: true }) +
+          carousel("sec-" + i, pages(list.slice(0, 12), 4), s.kv.title.replace(/\n/g, " "), { auto: 3000, delay: 1000 + i * 1000, pages: true }) +
         "</div></section>";
     });
 
@@ -687,7 +687,7 @@
           return '<a class="rcard" href="' + detailUrl(f) + '"><div class="rcard-img">' + img(im.src, 680, 680, f.name) + "</div>" +
             '<h3 class="rcard-title">' + esc(f.name) + "</h3>" + '<p class="rcard-desc">' + esc(f.summary || "") + "</p>" +
             '<p class="rcard-price"><span>보증금</span><b>' + priceFrom(f, "deposit") + "</b><span>월 생활비</span><b>" + priceFrom(f, "monthly").replace(/^월 /, "") + "</b></p></a>";
-        }).join(""), SITE.recommendTitle, { auto: 3800, delay: 900 }) +
+        }).join(""), SITE.recommendTitle, { auto: 3000, delay: 500 }) +
       "</div></section>";
     }
 
