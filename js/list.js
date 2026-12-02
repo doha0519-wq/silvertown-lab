@@ -169,7 +169,7 @@
         [A.term("보증금"), function (f) { return A.priceFrom(f, "deposit"); }],
         [A.term("월 생활비"), function (f) { return A.priceFrom(f, "monthly"); }],
         [A.term("식비"), function (f) { return A.priceFrom(f, "meal"); }],
-        ["의무식", function (f) { var m = f.meal || {}; return m.mandatory == null ? A.statusHtml("확인중") : m.mandatory === 0 ? "없음" : "월 " + m.mandatory + "식"; }],
+        ["의무식", function (f) { var m = f.meal || {}; return m.mandatory == null ? A.statusHtml("확인중") : m.mandatory === 0 ? "없음" : "월 " + m.mandatory + "식" + (A.mealPer(f) ? "<br><small>" + A.mealPer(f) + "</small>" : ""); }],
         ["입점 병원", function (f) { return f.medical && f.medical.inHouse ? esc(f.medical.inHouse) : "없음 또는 확인 중"; }],
         ["종합병원", function (f) { var g = (f.medical || {}).generalHospital || {}; return g.distance ? esc(g.distance) : A.statusHtml("확인중"); }],
         ["너싱홈", function (f) { return yn((f.care || {}).nursingHome); }],

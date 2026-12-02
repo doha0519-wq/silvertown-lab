@@ -920,3 +920,4 @@ html.yt-open .float-bar { display: none; }
 @media (prefers-reduced-motion: reduce) { .carousel--auto .carousel-track > * { transition: none; } .carousel-prog { display: none; } }
 @media (max-width: 600px) { .carousel--auto::after { width: 2rem; } }
 .section--surface .carousel--auto::after { display: none; }
+.qb-per { font-style: normal; font-weight: 700; margin-left: .3em; padding-left: .35em; border-left: 1px solid currentColor; opacity: .85; }

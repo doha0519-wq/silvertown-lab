@@ -74,6 +74,18 @@
 
   /* ---------- 시설 데이터 도구 ---------- */
   function getFacility(id) { for (var i = 0; i < ALL.length; i++) if (ALL[i].id === id) return ALL[i]; return null; }
+  /* 의무식 끼니당 가격: 10556 → "1만 556원", 9000 → "9,000원" */
+  function mealWon(n) {
+    if (!n) return ""; n = Math.round(n);
+    var man = Math.floor(n / 10000), r = n % 10000;
+    return (man ? man + "만" + (r ? " " : "") : "") + (r ? r.toLocaleString("ko-KR") : "") + "원";
+  }
+  function mealPer(f) {
+    var m = (f && f.meal) || {};
+    if (m.perMeal) return "끼니당 " + mealWon(m.perMeal);
+    return /생활비에 포함/.test(m.note || "") ? "생활비에 포함" : "";
+  }
+
   function isPlanned(f) { return f.status && f.status !== "운영중"; }
   function statusBadge(f) {
     if (!isPlanned(f)) return "";
@@ -461,7 +473,7 @@
     if (f.trial && f.trial.available) out.push(['<span class="qb qb--trial">🛏 체험숙박</span>']);
     if (c.nursingHome) out.push(['<span class="qb qb--care">🏥 너싱홈</span>']);
     else if (c.inHouseCare) out.push(['<span class="qb qb--care2">🤝 요양 연계</span>']);
-    if (m.mandatory) out.push(['<span class="qb qb--meal">🍚 월 ' + m.mandatory + "식</span>"]);
+    if (m.mandatory) out.push(['<span class="qb qb--meal">🍚 월 ' + m.mandatory + "식" + (mealPer(f) ? '<em class="qb-per">' + mealPer(f) + "</em>" : "") + "</span>"]);
     else if (m.mandatory === 0) out.push(['<span class="qb qb--meal">🍚 자율식</span>']);
     return out.length ? '<span class="qbs">' + out.slice(0, max || 3).join("") + "</span>" : "";
   }
@@ -821,7 +833,7 @@
     money: money, moneyMonthly: moneyMonthly, nw: nw, typeLabel: typeLabel, img: img, imgSrc: imgSrc,
     getFacility: getFacility, regionGroup: regionGroup, minOf: minOf, priceFrom: priceFrom,
     hasProtectInfo: hasProtectInfo, moneyShort: moneyShort, matches: matches, filterGroups: filterGroups, bandOf: bandOf, households: households, initTabs: initTabs, statusHtml: statusHtml, term: term,
-    facilityCard: facilityCard, carousel: carousel, initCarousels: initCarousels, initReveal: initReveal,
+    facilityCard: facilityCard, mealPer: mealPer, mealWon: mealWon, carousel: carousel, initCarousels: initCarousels, initReveal: initReveal,
     detailUrl: detailUrl, getUtm: getUtm, currentFs: currentFs, isMember: isMember, setMember: setMember, goJoin: goJoin, route: route, fixLinks: fixLinks
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

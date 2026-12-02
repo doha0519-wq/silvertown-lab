@@ -54,7 +54,7 @@
     function quickChips() { // 핵심 체크: 의무식 · 체험숙박 · 너싱홈 · 계약
       var m = f.meal || {}, tl = f.trial || {}, c = f.care || {};
       var items = [
-        ["🍚", "의무식", m.mandatory == null ? ["확인 중", "q-na"] : m.mandatory === 0 ? ["자율 선택식", "q-yes"] : ["월 " + m.mandatory + "식", "q-info"]],
+        ["🍚", "의무식", m.mandatory == null ? ["확인 중", "q-na"] : m.mandatory === 0 ? ["자율 선택식", "q-yes"] : ["월 " + m.mandatory + "식" + (A.mealPer(f) ? " · " + A.mealPer(f) : ""), "q-info"]],
         ["🛏", "체험숙박", tl.available ? ["가능", "q-yes"] : tl.available === false ? ["운영 안 함", "q-no"] : ["상담 시 확인", "q-na"]],
         ["🏥", "너싱홈·요양", c.nursingHome ? ["단지 내 운영", "q-yes"] : c.inHouseCare ? ["시설 내 요양 연계", "q-info"] : (c.nearby || []).length ? ["인근 연계", "q-info"] : c.nursingHome === false ? ["단지 내 없음", "q-no"] : ["확인 중", "q-na"]],
         ["📄", "계약", [A.typeLabel(f), "q-info"]]
@@ -84,7 +84,7 @@
       var keys = [
         ["보증금", minNum("deposit") ? A.money(minNum("deposit")) + "~" : "문의"],
         ["월 생활비", minNum("monthly") ? "월 " + minNum("monthly") + "만원~" : "문의"],
-        ["의무식", m.mandatory == null ? "확인 중" : m.mandatory === 0 ? "없음" : "월 " + m.mandatory + "식"],
+        ["의무식", m.mandatory == null ? "확인 중" : m.mandatory === 0 ? "없음" : "월 " + m.mandatory + "식" + (A.mealPer(f) ? " (" + A.mealPer(f) + ")" : "")],
         ["규모", A.households(f) ? A.households(f) + "세대" : "확인 중"]
       ];
       var rows = [
@@ -198,7 +198,7 @@
         return '<tr><th scope="row">' + esc(p.area) + "</th><td>" + A.money(p.deposit) + "</td><td>" + A.moneyMonthly(p.monthly) + "</td><td>" + A.moneyMonthly(p.meal) + "</td><td>" + esc((p.includes || []).join(", ")) + "</td><td>" + esc(p.note || "") + "</td></tr>";
       }).join("") + "</tbody></table></div>")) +
       "<h3>식사</h3>" +
-      '<dl class="dl-grid"><dt>의무식</dt><dd>' + (m.mandatory == null ? st("확인중") : m.mandatory === 0 ? "없음 (원하는 만큼 이용)" : "월 " + m.mandatory + "식 " + (m.mandatoryUnit ? "" : "")) + "</dd>" +
+      '<dl class="dl-grid"><dt>의무식</dt><dd>' + (m.mandatory == null ? st("확인중") : m.mandatory === 0 ? "없음 (원하는 만큼 이용)" : "월 " + m.mandatory + "식" + (m.perMeal ? " · " + A.mealPer(f) + " (월 " + A.mealWon(m.perMeal * m.mandatory) + ")" : "")) + "</dd>" +
         "<dt>1식 가격</dt><dd>" + (m.perMeal ? m.perMeal.toLocaleString("ko-KR") + "원" : m.perMeal === 0 ? "생활비에 포함" : st("확인중")) + "</dd>" +
         "<dt>객실 주방</dt><dd>" + yn(m.kitchenInUnit) + "</dd>" +
         "<dt>식사 대체 환경</dt><dd>" + ((m.alternatives || []).length ? esc(m.alternatives.join(", ")) : st("확인중")) + "</dd>" +
