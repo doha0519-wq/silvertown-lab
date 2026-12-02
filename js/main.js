@@ -102,10 +102,20 @@
     document.head.appendChild(l);
   })();
 
+  /* 문을 연 지 N개월 이내인지 (개원월 openPlanned "YYYY-MM" 우선, 없으면 준공·운영 시작 연도의 1월로 계산) */
+  function openedWithin(f, months) {
+    if (isPlanned(f)) return false;
+    var m = /^(\d{4})-(\d{2})/.exec(f.openPlanned || ""), y, mo;
+    if (m) { y = +m[1]; mo = +m[2]; }
+    else { y = +((f.scale || {}).builtYear || (f.entities || {}).operatingSince || (f.entities || {}).builtYear || 0); mo = 1; }
+    if (!y) return false;
+    var now = new Date(), diff = (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - mo);
+    return diff >= 0 && diff < months;
+  }
   /* 대표 사진 위 추천·신규 표시 */
   function imgBadges(f) {
     var C = SITE.contact || {}, recL = C.recommendIds || SITE.recommendIds || [], newL = C.newIds || SITE.newIds || [];
-    var rec = recL.indexOf(f.id) > -1, isNew = newL.indexOf(f.id) > -1 || isPlanned(f);
+    var rec = recL.indexOf(f.id) > -1, isNew = newL.indexOf(f.id) > -1 || isPlanned(f) || openedWithin(f, 24);
     if (!rec && !isNew) return "";
     return '<span class="ib-wrap">' + (rec ? '<span class="ib ib--rec"><i aria-hidden="true">★</i>추천</span>' : "") + (isNew ? '<span class="ib ib--new">NEW</span>' : "") + "</span>";
   }
