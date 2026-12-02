@@ -158,17 +158,35 @@
     function cta() {
       return '<div class="chat-actions"><a class="btn btn--call" href="' + A.telHref(phone) + '">📞 ' + esc(phone) + '</a><a class="btn btn--fill" href="apply.html">✍ 상담 신청</a></div>';
     }
-    var started = false;
+    var started = false, lockY = 0, mobile = function () { return innerWidth <= 767; };
+    // 휴대폰: 창이 열린 동안 뒤 페이지를 고정하고, 창 크기는 연 순간의 화면 높이로 고정 (스크롤해도 창이 움직이지 않게)
+    function sizePanel() {
+      if (!mobile()) { panel.style.height = ""; return; }
+      var vh = (window.visualViewport && visualViewport.height) || innerHeight;
+      panel.style.height = Math.round(Math.min(vh - 16, innerHeight * 0.88)) + "px";
+    }
+    function lock() {
+      if (!mobile()) return;
+      lockY = scrollY; var b = document.body.style;
+      b.position = "fixed"; b.top = -lockY + "px"; b.left = "0"; b.right = "0"; b.width = "100%";
+    }
+    function unlock() {
+      var b = document.body.style; if (b.position !== "fixed") return;
+      b.position = ""; b.top = ""; b.left = ""; b.right = ""; b.width = "";
+      document.documentElement.style.scrollBehavior = "auto"; scrollTo(0, lockY); document.documentElement.style.scrollBehavior = "";
+    }
+    if (window.visualViewport) visualViewport.addEventListener("resize", function () { if (!panel.hidden) sizePanel(); }); // 키보드가 올라오면 입력칸이 보이게
     function open() {
       panel.hidden = false; openBtn.setAttribute("aria-expanded", "true");
       document.documentElement.classList.add("chat-open");
+      sizePanel(); lock();
       if (!started) {
         started = true;
         add("bot", "<p>" + esc(C.greeting).replace(/\n/g, "<br>") + "</p>" + chips(C.suggestions));
       }
-      setTimeout(function () { input.focus(); }, 50);
+      if (!mobile()) setTimeout(function () { input.focus(); }, 50); // 휴대폰은 키보드가 창을 가리지 않게 자동 입력 대기 안 함
     }
-    function close() { panel.hidden = true; openBtn.setAttribute("aria-expanded", "false"); document.documentElement.classList.remove("chat-open"); openBtn.focus(); }
+    function close() { panel.hidden = true; openBtn.setAttribute("aria-expanded", "false"); document.documentElement.classList.remove("chat-open"); unlock(); openBtn.focus({ preventScroll: true }); }
     openBtn.addEventListener("click", function () { panel.hidden ? open() : close(); });
     wrap.querySelector("[data-chat-close]").addEventListener("click", close);
     panel.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });

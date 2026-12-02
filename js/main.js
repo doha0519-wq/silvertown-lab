@@ -418,6 +418,27 @@
     });
   }
 
+  /* 대표 인사말: 화면에 보이면 첫 줄부터 한 글자씩 써지는 효과 (자리는 미리 잡아 둬서 아래가 밀리지 않음) */
+  function typeIntro() {
+    var el = document.querySelector(".profile-intro"); if (!el || el.dataset.typed) return;
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var full = el.textContent; el.dataset.typed = "1";
+    el.setAttribute("aria-label", full); el.classList.add("pi-typing");
+    el.innerHTML = '<span class="pi-ghost" aria-hidden="true"></span><span class="pi-txt" aria-hidden="true"></span>';
+    el.firstChild.textContent = full;
+    var out = el.lastChild, i = 0, caret = document.createElement("i"); caret.className = "pi-caret"; caret.setAttribute("aria-hidden", "true");
+    function step() {
+      i++; out.textContent = full.slice(0, i); out.appendChild(caret);
+      if (i >= full.length) { setTimeout(function () { el.classList.add("pi-done"); }, 1600); return; }
+      var ch = full.charAt(i - 1);
+      setTimeout(step, /[.!?。]/.test(ch) ? 420 : /[,·]/.test(ch) ? 160 : 38);
+    }
+    function start() { out.appendChild(caret); setTimeout(step, 350); }
+    if (!("IntersectionObserver" in window)) return start();
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); start(); } }, { threshold: 0.5 });
+    io.observe(el);
+  }
+
   /* 휴대폰 슬라이드 높이: 처음 화면 높이로 한 번만 정함 (스크롤로 주소창이 숨어도 커지지 않게) */
   function fixSlideHeight() {
     var root = document.documentElement, lastW = 0, cur = 0;
@@ -780,6 +801,7 @@
 
     main.innerHTML = html;
     fixSlideHeight();
+    typeIntro();
     initCarousels(main);
     initTabs(main);
   }

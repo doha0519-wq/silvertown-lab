@@ -1051,3 +1051,18 @@ html.yt-open .float-bar { display: none; }
 .d-map-canvas.is-map .nm-pin { transform: translateX(-50%); }
 .d-map-canvas.is-map .nm-pin::after { left: 50%; margin-left: -8px; }
 @media (max-width: 767px) { .d-map-btns { width: 100%; } .d-map-btns .d-map-btn { flex: 1; justify-content: center; } }
+
+/* Q&A 창: 휴대폰에서 화면 위쪽 기준으로 고정, 안쪽만 스크롤 */
+@media (max-width: 767px) {
+  .chat-panel { top: calc(.5rem + env(safe-area-inset-top)); bottom: auto; max-height: calc(100% - 1rem); }
+}
+.chat-panel, .chat-panel * { overscroll-behavior: contain; }
+
+/* 대표 인사말 타이핑 효과 */
+.profile-intro.pi-typing { position: relative; }
+.pi-ghost { visibility: hidden; }
+.pi-txt { position: absolute; inset: 0; }
+.pi-caret { display: inline-block; width: 2px; height: 1.15em; margin-left: 2px; vertical-align: -0.2em; background: #f3d27a; animation: piBlink .8s steps(1) infinite; }
+.pi-done .pi-caret { display: none; }
+.profile-intro.pi-typing .pi-txt { color: #fff; text-shadow: 0 0 18px rgba(243,210,122,.18); }
+@keyframes piBlink { 50% { opacity: 0; } }
