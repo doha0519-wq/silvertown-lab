@@ -972,3 +972,8 @@ html.yt-open .float-bar { display: none; }
   .slide-page .qbs + .ftile-price, .slide-page .ftile-meta + .ftile-price { margin-top: auto; }
   .slide-page .ftile-go { margin-top: .25rem; }
 }
+@media (max-width: 767px) {
+  #home .slide-page.card-grid { height: var(--slide-h, calc(100svh - 76px)); }
+}
+/* 슬라이드 안 사진은 확대 효과 없이 고정 */
+.slide-page .fx img, .fx-on .slide-page .fx:not(.fx-in) img { transform: none !important; }

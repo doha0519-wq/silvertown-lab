@@ -393,6 +393,19 @@
     });
   }
 
+  /* 휴대폰 슬라이드 높이: 처음 화면 높이로 한 번만 정함 (스크롤로 주소창이 숨어도 커지지 않게) */
+  function fixSlideHeight() {
+    var root = document.documentElement, lastW = 0;
+    function set(force) {
+      var w = innerWidth; if (!force && w === lastW) return; lastW = w;
+      var hd = document.querySelector(".site-header, header"), hh = hd ? hd.offsetHeight : 61;
+      root.style.setProperty("--slide-h", Math.round(innerHeight - hh - 15) + "px");
+    }
+    set(true);
+    addEventListener("resize", function () { set(false); });
+    addEventListener("orientationchange", function () { setTimeout(function () { set(true); }, 300); });
+  }
+
   /* 자동 넘김: 화면에 보일 때만, 손을 대면 잠시 멈춤, 끝에 닿으면 처음으로 */
   function autoPlay(c, track, step) {
     var ms = +c.dataset.auto; if (!ms) return;
@@ -737,6 +750,7 @@
       }).join("") + "</div></div></section>";
 
     main.innerHTML = html;
+    fixSlideHeight();
     initCarousels(main);
     initTabs(main);
   }
