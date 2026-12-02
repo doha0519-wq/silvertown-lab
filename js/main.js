@@ -98,7 +98,7 @@
   (function () {
     if (document.getElementById("st-title-font")) return;
     var l = document.createElement("link"); l.id = "st-title-font"; l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap";
+    l.href = "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@600;700&display=swap";
     document.head.appendChild(l);
   })();
 
@@ -446,6 +446,24 @@
       addEventListener("resize", update);
       update();
       autoPlay(c, track, step);
+    });
+  }
+
+  /* 테마 제목: 글자에 색(그라데이션)을 입히고, 이모지는 원래 색 유지 */
+  function colorTitles(root) {
+    (root || document).querySelectorAll(".section-title:not([data-ct])").forEach(function (h) {
+      h.setAttribute("data-ct", "1");
+      [].slice.call(h.childNodes).forEach(function (n) {
+        if (n.nodeType !== 3 || !n.textContent.trim()) return;
+        var frag = document.createDocumentFragment();
+        n.textContent.split(/(\p{Extended_Pictographic}\uFE0F?)/u).forEach(function (part) {
+          if (!part) return;
+          var sp = document.createElement("span");
+          sp.className = /\p{Extended_Pictographic}/u.test(part) ? "t-emo" : "t-grad";
+          sp.textContent = part; frag.appendChild(sp);
+        });
+        h.replaceChild(frag, n);
+      });
     });
   }
 
@@ -826,6 +844,7 @@
     main.innerHTML = html;
     fixSlideHeight();
     typeIntro();
+    colorTitles();
     initCarousels(main);
     initTabs(main);
   }
@@ -896,7 +915,7 @@
       });
     }
     scan();
-    var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { scan(); }, 60); }).observe(document.body, { childList: true, subtree: true });
+    var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { scan(); colorTitles(); }, 60); }).observe(document.body, { childList: true, subtree: true });
 
     // 헤더: 스크롤하면 반투명 + 그림자
     var head = document.querySelector(".site-header");
