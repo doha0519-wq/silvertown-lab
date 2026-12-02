@@ -1090,3 +1090,18 @@ html.yt-open .float-bar { display: none; }
 .d-yt-more em { font-style: normal; font-weight: 900; font-size: 1.25rem; color: #d0021b; }
 @media (max-width: 767px) { .d-yt-list { gap: .5rem; } .d-yt-name { font-size: .8125rem; } .d-yt-play .yt-logo { width: 2.25rem; height: 1.6rem; } }
 @media (prefers-reduced-motion: reduce) { .d-yt-play .yt-logo { animation: none; } }
+
+/* ===== 스크롤 안정화 ===== */
+/* 1) 가로 슬라이더가 세로 손가락 스크롤을 가로채지 않게 */
+.carousel-track, .shorts-track, #home .card-grid { overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+/* 2) 스크롤할 때 사진이 커지거나 움직이지 않게: 등장 효과는 투명도만, 사진 확대·시차 없음 */
+.fx-on .fx { transform: none !important; transition: opacity .7s ease; transition-delay: calc(var(--fx-i, 0) * 70ms); }
+.fx-on .fx img, .fx-on .fx:not(.fx-in) img { transform: none !important; }
+.fx-on .hero-bg img, .hero-bg img { transform: none !important; animation: none !important; }
+/* 3) TOP 버튼이 나타날 때 다른 버튼이 밀리지 않게 자리 유지 */
+.float-bar .to-top { display: inline-flex; visibility: hidden; opacity: 0; transition: opacity .25s ease, visibility .25s; }
+.float-bar .to-top.show { visibility: visible; opacity: 1; }
+.float-bar .to-top:not(.show) { display: inline-flex; }
+/* 4) 카드 사진 틀 크기를 사진과 무관하게 고정 (사진이 늦게 떠도 크기·위치가 바뀌지 않게) */
+.ftile-img, .fcard-img { position: relative; overflow: hidden; }
+.ftile-img > img, .fcard-img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

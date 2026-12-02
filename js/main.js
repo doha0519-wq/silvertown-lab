@@ -881,7 +881,7 @@
       ticking = false;
       var y = scrollY;
       if (head) head.classList.toggle("is-scrolled", y > 8);
-      if (heroImg && y < innerHeight * 1.2) heroImg.style.transform = "translate3d(0," + (y * 0.22).toFixed(1) + "px,0) scale(1.06)";
+      // (스크롤 시차 효과 제거: 스크롤할 때 배경 사진이 움직이지 않게)
     }
     addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
     onScroll();
