@@ -645,11 +645,7 @@
           '<p class="profile-name"><b>' + esc(P.name) + "</b> " + esc(P.role) + "</p>" +
           '<p class="profile-intro">' + esc(P.intro) + "</p>" +
           (stats.length ? '<dl class="profile-stats">' + stats.map(function (x) { return "<div><dt>" + esc(x.label) + "</dt><dd>" + esc(x.num) + "</dd></div>"; }).join("") + "</dl>" : "") +
-          (career.length ? '<ul class="profile-career">' + career.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>" : "") +
-          (P.directPhone ? '<p class="profile-direct">' + esc(P.name) + ' 대표 직통 <a href="' + telHref(P.directPhone) + '">' + esc(P.directPhone) + "</a></p>" : "") +
-          '<div class="btn-row">' + (P.youtube ? '<a class="btn btn--yt btn--lg" href="' + esc(P.youtube) + '" target="_blank" rel="noopener">▶ 유튜브 채널 보기</a>' : "") +
-          (P.directPhone ? '<a class="btn btn--call btn--lg" href="' + telHref(P.directPhone) + '">📞 대표 직통 전화</a>' : "") +
-          (P.links || []).map(function (l) { return '<a class="btn btn--white btn--lg" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " ↗</a>"; }).join("") + "</div>" +
+          // (이력·대표 직통·버튼 영역은 대표님 요청으로 제거)
         "</div>" +
         '<div class="shorts" aria-label="유튜브 쇼츠">' +
           '<div class="shorts-head"><b>김대한의 실버타운 이야기 <span>쇼츠</span></b>' + (P.youtube ? '<a href="' + esc(shortsUrl) + '" target="_blank" rel="noopener">전체 보기 ↗</a>' : "") + "</div>" +
