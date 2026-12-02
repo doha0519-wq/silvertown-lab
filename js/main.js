@@ -696,13 +696,7 @@
       }).join("") +
     "</div></section>";
 
-    // 신청 유형 4칸
-    html += '<section class="section section--surface" aria-labelledby="apply-title" data-reveal><div class="container">' +
-      '<h2 class="section-title" id="apply-title">무엇을 도와드릴까요?</h2>' +
-      '<p class="section-desc">직접 보고, 먹어 보고, 살아 보고 결정하세요. 신청하시면 상담사가 일정을 잡아 드립니다.</p>' +
-      '<div class="apply-grid">' + SITE.applyTypes.map(function (a) {
-        return '<a class="apply-tile" href="apply.html?type=' + a.type + '"><span class="ico" aria-hidden="true">' + a.icon + "</span><b>" + esc(a.title) + "</b><span>" + esc(a.desc) + '</span><span class="go">신청하기 →</span></a>';
-      }).join("") + "</div></div></section>";
+    // (첫 화면 '무엇을 도와드릴까요?' 신청 유형 4칸은 대표님 요청으로 제거)
 
     // 지역·유형 묶음 (배너 + 카드)
     (SITE.sections || []).forEach(function (s, i) {
