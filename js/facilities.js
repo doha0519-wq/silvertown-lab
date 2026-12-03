@@ -2259,6 +2259,10 @@ window.FACILITIES = [
         "url": "https://pyeongchang-county.com/assets/pdf/KB골든라이프케어_종로평창카운티_리플릿_260907.pdf"
       },
       {
+        "label": "KB골든라이프케어 종로평창카운티 항목별 정리 (사용자 제공, 2026-12)",
+        "url": ""
+      },
+      {
         "label": "공빠TV 「보증금 3천만원?! 입주체험, 반려동물까지 가능한 서울 평창동 실버타운」 (2024 영상)",
         "url": "https://www.youtube.com/watch?v=hOhC_n9YCgY"
       }
@@ -2375,7 +2379,14 @@ window.FACILITIES = [
     "built": {
       "when": "2023년 12월",
       "kind": "개원"
-    }
+    },
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=MXv28OJRXlA",
+        "title": "KB골든라이프케어 종로평창카운티 브랜드 필름 (공식)",
+        "img": "images/short-MXv28OJRXlA.jpg"
+      }
+    ]
   },
   {
     "id": "gyeonggi-001",
