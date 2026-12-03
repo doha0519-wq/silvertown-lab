@@ -111,6 +111,19 @@
     var c = layers.pop(); if (c) c(true);
   });
 
+  /* 옛 화면 자동 새로고침: 배포 버전(version.txt)과 지금 페이지의 버전이 다르면 한 번만 새로고침 */
+  (function () {
+    try {
+      var sc = document.querySelector('script[src*="js/main.js?v="]'); if (!sc || !window.fetch) return;
+      var mine = (sc.getAttribute("src").split("v=")[1] || "").trim(); if (!mine) return;
+      fetch("version.txt?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+        var latest = (t || "").trim(); if (!latest || latest === mine) return;
+        var key = "st_reload_" + latest; if (sessionStorage.getItem(key)) return;   // 같은 버전으로 두 번 새로고침하지 않음
+        sessionStorage.setItem(key, "1"); location.reload();
+      }).catch(function () {});
+    } catch (e) {}
+  })();
+
   /* 테마 제목용 굵은 글꼴 (Google Fonts) — 실패해도 기존 글꼴로 표시 */
   (function () {
     if (document.getElementById("st-title-font")) return;
