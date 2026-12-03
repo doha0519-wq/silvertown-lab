@@ -1937,3 +1937,9 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
 }
 .rcard-foot .rcard-price span { white-space: nowrap; }
 .rcard-foot .qb-per { display: none; }
+/* Q&A 상자: 아래 두 버튼을 휴대폰에서 같은 너비로 나란히 */
+@media (max-width: 767px) {
+  [aria-labelledby="qa-title"] .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  [aria-labelledby="qa-title"] .btn-row .btn { width: 100%; min-width: 0; padding-inline: .5rem; font-size: 1rem; white-space: nowrap; justify-content: center; }
+}
+@media (max-width: 400px) { [aria-labelledby="qa-title"] .btn-row .btn { font-size: .875rem; padding-inline: .25rem; letter-spacing: -0.03em; } }
