@@ -171,7 +171,22 @@
     var vals = (f.prices || []).map(function (p) { return p[key]; }).filter(function (v) { return v > 0; });
     return vals.length ? Math.min.apply(null, vals) : 0;
   }
-  function priceFrom(f, key) { var v = minOf(f, key); return key === "deposit" ? (v ? money(v) + "~" : "문의") : (v ? moneyMonthly(v) + "~" : "문의"); }
+  function maxOf(f, key) {
+    var vals = (f.prices || []).map(function (p) { return p[key]; }).filter(function (v) { return v > 0; });
+    return vals.length ? Math.max.apply(null, vals) : 0;
+  }
+  /** 월 생활비는 최소~최대(타입별)로, 보증금은 최소부터 */
+  function priceFrom(f, key) {
+    var v = minOf(f, key); if (!v) return "문의";
+    if (key === "deposit") return money(v) + "~";
+    var hi = maxOf(f, key);
+    return hi > v ? "월 " + v.toLocaleString("ko-KR") + "~" + hi.toLocaleString("ko-KR") + "만원" : moneyMonthly(v);
+  }
+  /** 월 생활비 범위가 구간과 겹치면 그 구간에 포함 (경계값은 아래 구간) */
+  function monthlyInBand(f, b) {
+    var lo = minOf(f, "monthly"), hi = maxOf(f, "monthly"); if (!lo) return false;
+    return lo <= b.max && (hi > b.min || b.min === 0);
+  }
   function hasProtectInfo(f) {
     var d = f.deposit || {};
     return ["guarantee", "leaseRight", "seniorLiens", "trust"].some(function (k) { return d[k] && d[k].status && d[k].status !== "확인중"; });
@@ -186,7 +201,7 @@
     if (c.type && c.type.length && c.type.indexOf(f.type) < 0) return false;
     if (c.cat && c.cat.length && !c.cat.some(function (x) { return (f.category || []).indexOf(x) > -1; })) return false;
     if (c.dep && c.dep.length && !c.dep.some(function (k) { var b = bandOf(SITE.depositBands, k); return b && inBand(minOf(f, "deposit"), b); })) return false;
-    if (c.mon && c.mon.length && !c.mon.some(function (k) { var b = bandOf(SITE.monthlyBands, k); return b && inBand(minOf(f, "monthly"), b); })) return false;
+    if (c.mon && c.mon.length && !c.mon.some(function (k) { var b = bandOf(SITE.monthlyBands, k); return b && monthlyInBand(f, b); })) return false;
     if (c.size && c.size.length && !c.size.some(function (k) { var b = bandOf(SITE.sizeBands, k); return b && inBand(households(f), b); })) return false;
     return true;
   }
@@ -674,7 +689,7 @@
           '<span class="ftile-meta">' + [esc(f.region + " " + (f.district || "")), esc(typeLabel(f)), esc(f.locationType || "")].filter(Boolean).map(function (x, i) { return '<span class="nw">' + (i ? "· " : "") + x + "</span>"; }).join(" ") + "</span>" +
           quickBadges(f, 2) +
           '<span class="ftile-price"><span>보증금</span><b>' + (dep ? nw(moneyShort(dep) + "원~") : "문의") + "</b></span>" +
-          '<span class="ftile-price"><span>월 생활비</span><b>' + (mon ? nw(moneyShort(mon) + "원~") : "문의") + "</b></span>" +
+          '<span class="ftile-price"><span>월 생활비</span><b>' + (mon ? nw(priceFrom(f, "monthly").replace(/^월 /, "")) : "문의") + "</b></span>" +
           '<span class="ftile-go">자세히 보기 →</span>' +
         "</span>" +
       "</a>" +
@@ -984,7 +999,7 @@
   window.App = {
     SITE: SITE, FACILITIES: FACILITIES, ALL: ALL, LOCAL: LOCAL, isPlanned: isPlanned, statusBadge: statusBadge, store: store, esc: esc, qs: qs, telHref: telHref,
     money: money, moneyMonthly: moneyMonthly, nw: nw, typeLabel: typeLabel, img: img, imgSrc: imgSrc,
-    getFacility: getFacility, regionGroup: regionGroup, minOf: minOf, priceFrom: priceFrom,
+    getFacility: getFacility, regionGroup: regionGroup, minOf: minOf, maxOf: maxOf, monthlyInBand: monthlyInBand, priceFrom: priceFrom,
     hasProtectInfo: hasProtectInfo, moneyShort: moneyShort, matches: matches, filterGroups: filterGroups, bandOf: bandOf, households: households, initTabs: initTabs, statusHtml: statusHtml, term: term,
     facilityCard: facilityCard, pushLayer: pushLayer, popLayer: popLayer, imgBadges: imgBadges, badgeRank: badgeRank, ytId: ytId, YT_LOGO: YT_LOGO, mealPer: mealPer, mealLabel: mealLabel, mealWon: mealWon, carousel: carousel, initCarousels: initCarousels, initReveal: initReveal,
     detailUrl: detailUrl, getUtm: getUtm, currentFs: currentFs, isMember: isMember, setMember: setMember, goJoin: goJoin, route: route, fixLinks: fixLinks
