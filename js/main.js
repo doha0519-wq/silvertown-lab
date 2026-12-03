@@ -740,14 +740,8 @@
           (trust.length ? '<ul class="hero-trust">' + trust.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
         "</div>" +
       "</div></section>";
-    // 실버타운 찾기 말풍선: 누르면 조건별 찾기 + 간단 찾기가 펼쳐짐 (2026-12-03 요청)
-    html += '<section class="find-wrap" aria-label="실버타운 찾기"><span class="fw-orb fw-orb--1" aria-hidden="true"></span><span class="fw-orb fw-orb--2" aria-hidden="true"></span><span class="fw-orb fw-orb--3" aria-hidden="true"></span>' +
-      '<div class="container find-stage">' +
-        '<p class="fw-eyebrow"><span class="fw-spark" aria-hidden="true">✦</span><span>수도권 실버타운 <b>' + FACILITIES.filter(function (f) { return !isPlanned(f); }).length + '곳</b>, 조건만 고르면 바로!</span></p>' +
-        '<ul class="fw-chips">' + [["📍", "지역별", 0], ["💰", "보증금별", 1], ["🗓", "월 생활비별", 2]].map(function (c, i) {
-          return '<li style="--i:' + i + '"><button type="button" class="fw-chip" data-find-open="' + c[2] + '"><span aria-hidden="true">' + c[0] + "</span>" + c[1] + "</button></li>";
-        }).join("") + '<li style="--i:3"><button type="button" class="fw-chip fw-chip--all" data-find-open><span aria-hidden="true">🔍</span>전체 조건으로 찾기</button></li></ul>' +
-      '</div><div class="find-panel" id="find-panel" hidden>';
+    // 찾기 창 내용 (화면에는 숨김 — 오른쪽 아래 '실버타운 찾기' 버튼을 누르면 창으로 열림)
+    html += '<div class="find-holder" hidden><div class="find-panel" id="find-panel" hidden>';
     // 조건별 찾기 — 간단 찾기 바로 위 (2026-12-03 요청) (지역 / 보증금 / 월 생활비 / 입지 유형 / 규모 / 분양·임대)
     var groups = filterGroups();
     html += '<section class="section qf-sec" aria-labelledby="qf-title"><div class="container">' +
@@ -787,7 +781,24 @@
         "</div>" +
         '<button class="btn btn--fill btn--lg" type="submit">찾기</button>' +
       "</form></div></section>";
-    html += "</div></section>"; // find-panel / find-wrap 닫기
+    html += "</div></div>"; // find-panel / find-holder 닫기
+
+    // 추천 캐러셀
+    var pick = SITE.recommendPick || [];
+    var rec = pick.length ? pick.map(function (id) { return FACILITIES.filter(function (f) { return f.id === id; })[0]; }).filter(Boolean)
+      : FACILITIES.filter(function (f) { return f.featured || badgeRank(f) < 2; }).sort(function (a, b) { return badgeRank(a) - badgeRank(b); });
+    if (rec.length) {
+      html += '<section class="section section--surface" aria-labelledby="rec-title"><div class="container">' +
+        '<div class="section-head"><h2 class="section-title" id="rec-title">' + esc(SITE.recommendTitle) + '</h2><a class="link-u" href="list.html">전체 보기 →</a></div>' +
+        carousel("rec", rec.map(function (f) {
+          var im = (f.images && f.images[0]) || {};
+          return '<a class="rcard" href="' + detailUrl(f) + '"><div class="rcard-img">' + img(im.src, 680, 680, f.name) + imgBadges(f) + "</div>" +
+            '<h3 class="rcard-title">' + esc(f.name) + "</h3>" + '<p class="rcard-desc">' + esc(f.summary || "") + "</p>" +
+            '<p class="rcard-price"><span>보증금</span><b>' + priceFrom(f, "deposit") + "</b><span>월 생활비</span><b>" + priceFrom(f, "monthly").replace(/^월 /, "") + "</b></p></a>";
+        }).join(""), SITE.recommendTitle, { auto: 2000, delay: 300 }) +
+      "</div></section>";
+    }
+
 
     // 대표 소개 + 유튜브 쇼츠 배너
     if (P && P.show) {
@@ -816,22 +827,6 @@
           : '<a class="shorts-banner" href="' + esc(shortsUrl) + '" target="_blank" rel="noopener"><span class="sb-play" aria-hidden="true">▶</span>' +
               "<b>실버타운, 1분 만에 알려 드려요</b><span>김대한이 직접 다녀온 실버타운 이야기를<br>유튜브 쇼츠로 만나 보세요</span><em>쇼츠 보러 가기 ↗</em></a>")) +
         "</div>" +
-      "</div></section>";
-    }
-
-    // 추천 캐러셀
-    var pick = SITE.recommendPick || [];
-    var rec = pick.length ? pick.map(function (id) { return FACILITIES.filter(function (f) { return f.id === id; })[0]; }).filter(Boolean)
-      : FACILITIES.filter(function (f) { return f.featured || badgeRank(f) < 2; }).sort(function (a, b) { return badgeRank(a) - badgeRank(b); });
-    if (rec.length) {
-      html += '<section class="section section--surface" aria-labelledby="rec-title"><div class="container">' +
-        '<div class="section-head"><h2 class="section-title" id="rec-title">' + esc(SITE.recommendTitle) + '</h2><a class="link-u" href="list.html">전체 보기 →</a></div>' +
-        carousel("rec", rec.map(function (f) {
-          var im = (f.images && f.images[0]) || {};
-          return '<a class="rcard" href="' + detailUrl(f) + '"><div class="rcard-img">' + img(im.src, 680, 680, f.name) + imgBadges(f) + "</div>" +
-            '<h3 class="rcard-title">' + esc(f.name) + "</h3>" + '<p class="rcard-desc">' + esc(f.summary || "") + "</p>" +
-            '<p class="rcard-price"><span>보증금</span><b>' + priceFrom(f, "deposit") + "</b><span>월 생활비</span><b>" + priceFrom(f, "monthly").replace(/^월 /, "") + "</b></p></a>";
-        }).join(""), SITE.recommendTitle, { auto: 2000, delay: 300 }) +
       "</div></section>";
     }
 
