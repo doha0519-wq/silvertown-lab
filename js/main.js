@@ -603,7 +603,7 @@
   /* 카드 4장씩 한 장면으로 묶기 (기존 4칸 배치 그대로) */
   function pages(list, per) {
     var out = "";
-    if (list.length > per && list.length % per) list = list.concat(list.slice(0, per - list.length % per)); // 마지막 묶음도 4장 채우기
+    // 같은 시설이 두 번 보이지 않게: 마지막 묶음은 남은 카드만 (반복해서 채우지 않음)
     for (var k = 0; k < list.length; k += per) out += '<div class="card-grid slide-page">' + list.slice(k, k + per).map(function (f) { return facilityCard(f); }).join("") + "</div>";
     return out;
   }

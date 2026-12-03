@@ -1,6 +1,6 @@
 /* 앱용 서비스 워커 — 항상 최신 홈페이지를 먼저 보여 주고, 인터넷이 끊기면 저장해 둔 화면을 보여 줍니다.
    css/js 를 크게 바꿨을 때 VERSION 숫자를 올리면 저장본이 새로 바뀝니다. */
-var VERSION = "st-v159";
+var VERSION = "st-v160";
 var CORE = ["/", "/index.html", "/list.html", "/qna.html", "/css/tokens.css", "/css/layout.css", "/css/components.css", "/css/pages.css",
   "/js/data.js", "/js/facilities.js", "/js/knowledge.js", "/js/hexagon.js", "/js/main.js", "/js/chatbot.js", "/js/list.js", "/js/qna.js", "/images/app/icon-192.png"];
 self.addEventListener("install", function (e) {
