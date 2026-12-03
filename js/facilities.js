@@ -1513,7 +1513,9 @@ window.FACILITIES = [
       "마곡역·마곡나루역 지하 연결",
       "롯데호텔 운영 지원",
       "체험숙박 운영",
-      "방문·입주요양 가능"
+      "방문·입주요양 가능",
+      "요양서비스 케어닥·돌봄인 입점",
+      "전세권 1순위 설정"
     ],
     "prices": [
       {
@@ -1619,8 +1621,8 @@ window.FACILITIES = [
         "scope": ""
       },
       "leaseRight": {
-        "status": "가능",
-        "rank": "전세권 설정등기 가능 (시행사 (주)마곡마이스PFV)"
+        "status": "가능 (1순위)",
+        "rank": "전세권 설정등기 1순위 설정 (시행사 (주)마곡마이스PFV)"
       },
       "seniorLiens": {
         "status": "확인중",
@@ -1817,7 +1819,7 @@ window.FACILITIES = [
       "nursingHome": null,
       "nursingHomeNote": "",
       "inHouseCare": true,
-      "inHouseCareNote": "건물 지하에 케어닥 등 요양 서비스가 있어 방문요양·입주요양 이용 가능 (김대한의 실버타운연구소 대표 확인, 2026-11)",
+      "inHouseCareNote": "요양서비스 케어닥 · 돌봄인 입점 — 건물 내에서 방문요양·입주요양 이용 가능 (김대한의 실버타운연구소 대표 확인, 2026-12)",
       "nearby": []
     },
     "imagesNote": "사진 5장: 사용 허락 확인 (2026-11-30)",
