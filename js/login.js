@@ -87,7 +87,7 @@
     var ph = document.getElementById("lg-phone"), nm = document.getElementById("lg-name");
     var cAll = document.getElementById("lg-all"), cReq = document.getElementById("lg-req"), cMkt = document.getElementById("lg-mkt");
     var err = document.getElementById("lg-err"), msg = document.getElementById("sns-msg");
-    if (loginErr) msg.innerHTML = "간편 로그인을 마치지 못했습니다. 다시 시도하시거나 이름·휴대폰 번호로 로그인해 주세요.";
+    if (loginErr) msg.innerHTML = "간편 로그인을 마치지 못했습니다. 다시 시도하시거나 이름·휴대폰 번호로 로그인해 주세요. <small style=\"opacity:.6\">(확인 코드: " + esc(loginErr) + ")</small>";
 
     ph.addEventListener("input", function () {
       var d = digits(ph.value).slice(0, 11);
