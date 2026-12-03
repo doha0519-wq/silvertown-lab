@@ -416,13 +416,13 @@
       '<a class="bcta bcta--apply" href="apply.html"><span aria-hidden="true">✍️</span>상담 신청</a>';
     wrap.appendChild(cta);
     document.documentElement.classList.add("has-bcta");
-    // 스크롤하는 동안 오른쪽 버튼을 투명도 90%로 흐리게, 멈추면 다시 선명하게
+    // 스크롤하는 동안 오른쪽 버튼을 투명도 80%로 흐리게, 멈추면 다시 선명하게
     var lastY = scrollY, idle = 0;
     setTimeout(function () { bar.classList.add("fb-ready"); }, 2200); // 처음 등장 효과가 끝난 뒤부터
     function fade() {
       if (!bar.classList.contains("fb-ready") || document.documentElement.classList.contains("chat-open")) return;
       bar.classList.add("fb-fade");
-      clearTimeout(idle); idle = setTimeout(function () { bar.classList.remove("fb-fade"); }, 450);
+      clearTimeout(idle); idle = setTimeout(function () { bar.classList.remove("fb-fade"); }, 3000); // 멈추고 3초 뒤 다시 선명하게
     }
     addEventListener("scroll", function () { var y = scrollY; if (Math.abs(y - lastY) > 2) fade(); lastY = y; }, { passive: true });
     addEventListener("touchmove", function (e) { if (!bar.contains(e.target)) fade(); }, { passive: true });

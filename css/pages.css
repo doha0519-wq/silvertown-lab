@@ -1887,7 +1887,6 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
   /* 고정 머리글: 흐림 효과 대신 흰 바탕 (스크롤 중 깜빡임 방지) */
   .fx-on .site-header.is-scrolled, .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; background: #fff; }
   /* 오른쪽 떠 있는 버튼: 스크롤 때 흐려지거나 튀지 않게 고정 */
-  .float-bar .float-btn, .float-bar.fb-ready .float-btn, .float-bar.fb-fade .float-btn, .float-bar.fb-ready.fb-fade .float-btn { opacity: 1 !important; transition: none !important; }
   .fx-on .float-bar .float-btn--find, .fx-on .float-bar.fb-ready .float-btn--find, .float-bar.fb-ready .float-btn--find,
   .fx-on .float-bar.fb-ready .float-btn--call, .fx-on .float-bar .float-btn--call { animation: none !important; }
   .float-bar, .float-bar.has-chat { gap: .375rem; }
@@ -1908,4 +1907,15 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
   html:not([data-fs]) .slide-page .ftile-body { flex: 1 1 auto !important; display: flex; flex-direction: column; }
   html:not([data-fs]) .slide-page .ftile-body > :last-child { margin-top: auto !important; }
   html:not([data-fs]) .slide-page .ftile .qb, html:not([data-fs]) .slide-page .ftile .qb--meal { white-space: nowrap !important; flex-wrap: nowrap !important; }
+}
+/* 오른쪽 떠 있는 버튼: 스크롤 중 투명도 80% (불투명도 0.2), 멈추고 3초 뒤 다시 선명하게 (2026-12-03) */
+.float-bar.fb-ready .float-btn { transition: opacity .3s ease, transform .15s ease; }
+.float-bar.fb-fade .float-btn, .float-bar.fb-ready.fb-fade .float-btn, .float-bar.fb-fade .to-top { opacity: .2 !important; }
+@media (max-width: 767px) {
+  /* 가로로 조금 넓은 둥근 버튼 + 짧은 이름 */
+  .float-bar .float-btn, .float-bar.has-chat .float-btn, .fx-on .float-bar .float-btn, .float-bar.fb-ready .float-btn { width: 4.75rem !important; height: 3.375rem !important; border-radius: 1.5rem !important; font-size: .75rem; font-weight: 900; }
+  .float-bar .fab-e { font-size: 1.125rem; }
+  .float-bar .fab-t { max-width: none; white-space: nowrap; }
+  .float-bar .float-btn--core .fab-t::after { content: "핵심문답"; font-size: .75rem; }
+  .float-bar .float-btn--find .fab-t::after { content: "내집찾기"; font-size: .75rem; }
 }
