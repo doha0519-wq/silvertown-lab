@@ -17,6 +17,33 @@
     set: function (k, v, s) { try { (s ? sessionStorage : localStorage).setItem(k, v); } catch (e) {} }
   };
 
+  /* ---------- 로그인 잠금 (2026-12-03)
+     전화 상담·상담 신청·첫 화면은 누구나. 실버타운 찾기·지역별·상세(자세히 보기)·100문답·Q&A 도우미·내집찾기는 로그인 후.
+     검색 로봇은 잠그지 않음(검색 노출 유지). ---------- */
+  var GATE_RE = /^(list|detail|qna|local)\.html$|^st-[\w-]+\.html$/i;
+  var BOT_RE = /bot|crawl|spider|slurp|yeti|daum|bingpreview|facebookexternalhit|kakaotalk-scrap|naver|Headless|Lighthouse/i;
+  function gateOn() { return !!(SITE.join && SITE.join.required) && !BOT_RE.test(navigator.userAgent || ""); }
+  function loggedIn() { return !!(store.get("st_member") || store.get("st_member", true)); }
+  function gatePath(href) {
+    try { var u = new URL(href, location.href); if (u.origin !== location.origin) return false; return GATE_RE.test(u.pathname.split("/").pop() || ""); } catch (e) { return false; }
+  }
+  function toLogin(next) { location.href = "login.html?next=" + encodeURIComponent(next || (location.pathname.split("/").pop() + location.search + location.hash)); }
+  if (gateOn() && !loggedIn() && GATE_RE.test(location.pathname.split("/").pop() || "")) {
+    document.documentElement.style.visibility = "hidden";
+    location.replace("login.html?next=" + encodeURIComponent(location.pathname.split("/").pop() + location.search + location.hash));
+  }
+  document.addEventListener("click", function (e) {
+    if (!gateOn() || loggedIn() || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey) return;
+    var t = e.target.closest && e.target.closest("a[href], [data-open-chat], [data-find-open], .float-btn--qna, .float-btn--find, .float-btn--core");
+    if (!t) return;
+    if (t.matches("a[href^='tel:'], .bcta, .float-btn--call, .float-btn--apply, .btn--call")) return;
+    var href = t.tagName === "A" ? t.getAttribute("href") : "";
+    var lock = t.tagName === "A" ? gatePath(href) : true;
+    if (!lock) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    toLogin(t.tagName === "A" ? new URL(href, location.href).pathname.split("/").pop() + new URL(href, location.href).search : "");
+  }, true);
+
   /* ---------- 도구 ---------- */
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -320,7 +347,7 @@
   }
   /** 가입 페이지로 보내기. next = 가입 후 돌아올 주소 */
   function goJoin(next) {
-    location.href = route("join.html") + "?next=" + encodeURIComponent(next || (location.pathname + location.search + location.hash));
+    location.href = "login.html?next=" + encodeURIComponent(next || (location.pathname.split("/").pop() + location.search + location.hash));
   }
   function getUtm() { try { return JSON.parse(store.get("st_utm", true) || "{}"); } catch (e) { return {}; } }
 
