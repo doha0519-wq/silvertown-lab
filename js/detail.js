@@ -242,6 +242,7 @@
       (f.notice ? '<p class="d-note" style="margin:.5rem 0"><b>안내</b> ' + esc(f.notice) + "</p>" : "") +
       (f.group === "local" ? '<p class="d-note" style="margin:.5rem 0">지방 실버타운은 참고 정보로 따로 안내합니다. <a href="local.html">지방 실버타운 목록</a></p>' : "") +
       "<p>" + esc(f.address || f.region) + "</p>" +
+      (f.built ? '<p class="d-built">🏗 <b>준공·개원</b> ' + (f.built.when ? "<span>" + esc(f.built.when) + " " + esc(f.built.kind) + "</span>" : "<span class=\"status status--pending\">확인 중</span>") + "</p>" : "") +
       (f.summary ? '<p style="margin-top:.5rem;font-size:var(--fs-lg)">' + esc(f.summary) + "</p>" : "") +
       mapHtml() + videoHtml() +
       '<dl class="d-keyprices"><div><dt>' + term("보증금") + "</dt><dd>" + A.priceFrom(f, "deposit") + "</dd></div>" +
@@ -306,7 +307,7 @@
     // 7. 시행·시공·운영 주체
     html += '<section class="d-sec" aria-labelledby="d-ent"><h2 id="d-ent">시행·시공·운영 주체</h2><dl class="dl-grid">' +
       "<dt>시행사</dt><dd>" + val(en.developer) + "</dd>" +
-      "<dt>시공사</dt><dd>" + joinNote(val(en.builder), en.builtYear ? en.builtYear + "년 준공" : "") + "</dd>" +
+      "<dt>시공사</dt><dd>" + joinNote(val(en.builder), f.built && f.built.when ? f.built.when + " " + f.built.kind : en.builtYear ? en.builtYear + "년 준공" : "") + "</dd>" +
       "<dt>운영사</dt><dd>" + joinNote(val(en.operator), [en.operatingSince ? en.operatingSince + "년부터 운영" : "", en.otherSites ? "다른 시설 " + en.otherSites + "곳" : ""].filter(Boolean).join(" · ")) + "</dd>" +
       "<dt>" + term("노인복지주택", "설치 신고") + "</dt><dd>" + st((en.registered || {}).status) + ((en.registered || {}).authority ? note("관할 " + esc(en.registered.authority)) : "") + "</dd>" +
       "<dt>재무 정보 공개</dt><dd>" + ((en.auditReport || {}).public ? "감사보고서 공개" + (en.auditReport.url ? ' · <a href="' + esc(en.auditReport.url) + '" target="_blank" rel="noopener">보기 ↗</a>' : "") : st("확인중")) + "</dd>" +

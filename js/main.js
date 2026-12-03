@@ -218,6 +218,13 @@
   }
   function countFor(param, value) { var c = {}; c[param] = [value]; return FACILITIES.filter(function (f) { return matches(f, c); }).length; }
 
+  /* 준공·개원 짧은 표기: "2025년 준공", "2009년 개원" */
+  function builtShort(f) {
+    var b = f.built; if (!b || !b.when) return "";
+    var y = (/^(\d{4}년(?: 이전)?)/.exec(b.when) || [b.when])[0];
+    return y + " " + String(b.kind).replace(/\s*\(.*\)\s*$/, "");
+  }
+
   function statusHtml(s) {
     if (!s || s === "확인중") return '<span class="status status--pending">확인 중</span>';
     return '<span class="status">' + esc(s) + "</span>";
@@ -673,7 +680,7 @@
       '<div class="fcard-body">' +
         '<p class="fcard-meta">' + statusBadge(f) + '<span class="type-badge type-badge--' + esc(f.type) + '">' + esc(typeLabel(f)) + "</span>" +
           (f.locationType ? '<span class="loc-badge">' + esc(f.locationType) + "</span>" : "") + "</p>" +
-        '<p class="fcard-region">' + esc(f.region + " " + (f.district || "")) + (households(f) ? " · " + households(f) + "세대" : "") + "</p>" +
+        '<p class="fcard-region">' + esc(f.region + " " + (f.district || "")) + (households(f) ? " · " + households(f) + "세대" : "") + (builtShort(f) ? " · " + esc(builtShort(f)) : "") + "</p>" +
         '<h3 class="fcard-name"><a href="' + url + '">' + esc(f.name) + "</a></h3>" +
         (f.summary ? '<p class="fcard-summary">' + esc(f.summary) + "</p>" : "") +
         (f.notice ? '<p class="fcard-notice">' + esc(f.notice) + "</p>" : "") +
@@ -693,7 +700,7 @@
           (isPlanned(f) ? '<span class="ftile-flag">' + statusBadge(f) + "</span>" : "") + "</span>" +
         '<span class="ftile-body">' +
           '<b class="ftile-name">' + esc(f.name) + "</b>" +
-          '<span class="ftile-meta">' + [esc(f.region + " " + (f.district || "")), esc(typeLabel(f)), esc(f.locationType || "")].filter(Boolean).map(function (x, i) { return '<span class="nw">' + (i ? "· " : "") + x + "</span>"; }).join(" ") + "</span>" +
+          '<span class="ftile-meta">' + [esc(f.region + " " + (f.district || "")), esc(typeLabel(f)), esc(f.locationType || ""), esc(builtShort(f))].filter(Boolean).map(function (x, i) { return '<span class="nw">' + (i ? "· " : "") + x + "</span>"; }).join(" ") + "</span>" +
           quickBadges(f, 2) +
           '<span class="ftile-price"><span>보증금</span><b>' + (dep ? nw(moneyShort(dep) + "원~") : "문의") + "</b></span>" +
           '<span class="ftile-price"><span>월 생활비</span><b>' + (mon ? nw(priceFrom(f, "monthly").replace(/^월 /, "")) : "문의") + "</b></span>" +

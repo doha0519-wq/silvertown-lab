@@ -366,7 +366,11 @@ window.FACILITIES = [
       "img": "images/map/seoul-001.jpg",
       "note": ""
     },
-    "typeNote": "노인복지법상 유료양로시설(임대형)"
+    "typeNote": "노인복지법상 유료양로시설(임대형)",
+    "built": {
+      "when": "2009년",
+      "kind": "개원"
+    }
   },
   {
     "id": "seoul-002",
@@ -661,6 +665,10 @@ window.FACILITIES = [
     "map": {
       "img": "images/map/seoul-002.jpg",
       "note": "서울송도병원 옆"
+    },
+    "built": {
+      "when": "1998년",
+      "kind": "개원"
     }
   },
   {
@@ -1122,7 +1130,11 @@ window.FACILITIES = [
         ]
       }
     ],
-    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
+    "built": {
+      "when": "2008년 4월",
+      "kind": "입주 시작"
+    }
   },
   {
     "id": "seoul-004",
@@ -1468,6 +1480,10 @@ window.FACILITIES = [
     "map": {
       "img": "images/map/seoul-004.jpg",
       "note": "단지 앞 기준"
+    },
+    "built": {
+      "when": "2017년",
+      "kind": "준공"
     }
   },
   {
@@ -1976,7 +1992,11 @@ window.FACILITIES = [
         "img": "images/short-eqBZkxAp3Q0.jpg"
       }
     ],
-    "contractDocs": "계약 시 구비서류: 인감증명서·주민등록등본·신분증·입금증 (대리인 계약 시 위임장·대리인 신분증·대리인 도장·계약자 인감증명서 추가). 납부는 신탁사 지정계좌로만 가능, 현금 납부 불가."
+    "contractDocs": "계약 시 구비서류: 인감증명서·주민등록등본·신분증·입금증 (대리인 계약 시 위임장·대리인 신분증·대리인 도장·계약자 인감증명서 추가). 납부는 신탁사 지정계좌로만 가능, 현금 납부 불가.",
+    "built": {
+      "when": "2025년 10월",
+      "kind": "준공"
+    }
   },
   {
     "id": "seoul-006",
@@ -2238,7 +2258,11 @@ window.FACILITIES = [
           "서비스는 운영에 따라 유료로 제공될 수 있음"
         ]
       }
-    ]
+    ],
+    "built": {
+      "when": "2023년 12월",
+      "kind": "개원"
+    }
   },
   {
     "id": "gyeonggi-001",
@@ -2749,6 +2773,10 @@ window.FACILITIES = [
     "map": {
       "img": "images/map/gyeonggi-001.jpg",
       "note": "노블카운티 정류장 기준"
+    },
+    "built": {
+      "when": "2001년",
+      "kind": "개원"
     }
   },
   {
@@ -3133,7 +3161,11 @@ window.FACILITIES = [
         ]
       }
     ],
-    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
+    "built": {
+      "when": "2003년",
+      "kind": "개원"
+    }
   },
   {
     "id": "gyeonggi-003",
@@ -3565,6 +3597,10 @@ window.FACILITIES = [
     "map": {
       "img": "images/map/gyeonggi-003.jpg",
       "note": "유당마을 정류장 기준"
+    },
+    "built": {
+      "when": "1988년",
+      "kind": "개원"
     }
   },
   {
@@ -3864,6 +3900,10 @@ window.FACILITIES = [
     "map": {
       "img": "images/map/gyeonggi-004.jpg",
       "note": ""
+    },
+    "built": {
+      "when": "2019년 10월",
+      "kind": "입주 시작"
     }
   },
   {
@@ -4230,6 +4270,10 @@ window.FACILITIES = [
     "map": {
       "img": "images/map/gyeonggi-005.jpg",
       "note": "청심빌리지 정류장 기준"
+    },
+    "built": {
+      "when": "",
+      "kind": "확인 중"
     }
   },
   {
@@ -4571,7 +4615,11 @@ window.FACILITIES = [
         ]
       }
     ],
-    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
+    "built": {
+      "when": "2025년 10월",
+      "kind": "준공 (11월 입주)"
+    }
   },
   {
     "id": "incheon-001",
@@ -5044,7 +5092,11 @@ window.FACILITIES = [
         ]
       }
     ],
-    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
+    "built": {
+      "when": "2024년 1월",
+      "kind": "개원"
+    }
   },
   {
     "id": "incheon-002",
@@ -5432,6 +5484,10 @@ window.FACILITIES = [
     "map": {
       "img": "images/map/incheon-002.jpg",
       "note": ""
+    },
+    "built": {
+      "when": "",
+      "kind": "확인 중"
     }
   },
   {
@@ -5853,6 +5909,10 @@ window.FACILITIES = [
     "map": {
       "img": "images/map/seoul-101.jpg",
       "note": "위례별초등학교 맞은편"
+    },
+    "built": {
+      "when": "2025년 5월",
+      "kind": "준공·입주"
     }
   },
   {
@@ -6089,7 +6149,11 @@ window.FACILITIES = [
       }
     ],
     "group": "main",
-    "notice": "분양 조건과 일정은 공식 공고로 확정됩니다."
+    "notice": "분양 조건과 일정은 공식 공고로 확정됩니다.",
+    "built": {
+      "when": "2030년",
+      "kind": "준공 목표"
+    }
   },
   {
     "geo": {
@@ -6498,7 +6562,11 @@ window.FACILITIES = [
         ]
       }
     ],
-    "typeNote": "장기일반민간임대주택 (연령 제한 없음)"
+    "typeNote": "장기일반민간임대주택 (연령 제한 없음)",
+    "built": {
+      "when": "2028년 7월",
+      "kind": "입주 예정"
+    }
   },
   {
     "id": "seoul-007",
@@ -6801,6 +6869,10 @@ window.FACILITIES = [
     "map": {
       "img": "images/map/seoul-007.jpg",
       "note": ""
+    },
+    "built": {
+      "when": "2003년 3월",
+      "kind": "개원"
     }
   },
   {
@@ -7330,6 +7402,10 @@ window.FACILITIES = [
     "map": {
       "img": "images/map/seoul-008.jpg",
       "note": ""
+    },
+    "built": {
+      "when": "2007년 12월",
+      "kind": "개원"
     }
   },
   {
@@ -7675,7 +7751,11 @@ window.FACILITIES = [
       }
     ],
     "notice": "2025년 기준 즉시 계약 가능한 매물: 소유권 이전 16평(원룸), 26평·31평(방 2·화장실 2). 26평·31평은 개인 전세 계약도 가능. 문진·상담 후 대기자 등록",
-    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
+    "built": {
+      "when": "2015년 4월",
+      "kind": "개원"
+    }
   },
   {
     "geo": {
@@ -7893,7 +7973,11 @@ window.FACILITIES = [
       }
     ],
     "group": "main",
-    "notice": "사업명·일정이 확정되지 않은 계획 단계 사업입니다."
+    "notice": "사업명·일정이 확정되지 않은 계획 단계 사업입니다.",
+    "built": {
+      "when": "2030년",
+      "kind": "준공 예정"
+    }
   },
   {
     "id": "gyeonggi-007",
@@ -8184,7 +8268,11 @@ window.FACILITIES = [
       }
     ],
     "notice": "",
-    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
+    "built": {
+      "when": "2010년 7월",
+      "kind": "사용승인"
+    }
   },
   {
     "id": "gyeonggi-008",
@@ -8491,7 +8579,11 @@ window.FACILITIES = [
       }
     ],
     "notice": "",
-    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
+    "built": {
+      "when": "2003년 이전",
+      "kind": "개원 (보도 기준)"
+    }
   },
   {
     "id": "gyeonggi-103",
@@ -8678,7 +8770,11 @@ window.FACILITIES = [
     "group": "main",
     "status": "운영중",
     "openPlanned": "2026-09",
-    "notice": ""
+    "notice": "",
+    "built": {
+      "when": "2026년 9월",
+      "kind": "개원"
+    }
   },
   {
     "id": "gangwon-001",
@@ -8874,7 +8970,11 @@ window.FACILITIES = [
     },
     "group": "local",
     "status": "운영중",
-    "openPlanned": ""
+    "openPlanned": "",
+    "built": {
+      "when": "2004년",
+      "kind": "개원"
+    }
   },
   {
     "id": "daejeon-001",
@@ -9068,6 +9168,10 @@ window.FACILITIES = [
     "map": {
       "img": "images/map/daejeon-001.jpg",
       "note": ""
+    },
+    "built": {
+      "when": "2019년",
+      "kind": "준공"
     }
   },
   {
@@ -9251,7 +9355,11 @@ window.FACILITIES = [
     },
     "group": "local",
     "status": "운영중",
-    "openPlanned": ""
+    "openPlanned": "",
+    "built": {
+      "when": "",
+      "kind": "확인 중"
+    }
   },
   {
     "id": "busan-001",
@@ -9440,6 +9548,10 @@ window.FACILITIES = [
     "map": {
       "img": "images/map/busan-001.jpg",
       "note": ""
+    },
+    "built": {
+      "when": "2017년 10월",
+      "kind": "사용승인 (건축물 정보 기준)"
     }
   },
   {
@@ -9692,7 +9804,11 @@ window.FACILITIES = [
     },
     "group": "main",
     "status": "운영중",
-    "openPlanned": ""
+    "openPlanned": "",
+    "built": {
+      "when": "2025년 2월",
+      "kind": "준공"
+    }
   },
   {
     "id": "jeonbuk-001",
@@ -10221,6 +10337,10 @@ window.FACILITIES = [
         ]
       }
     ],
-    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
+    "built": {
+      "when": "2017년 10월",
+      "kind": "개원"
+    }
   }
 ];
