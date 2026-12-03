@@ -2092,83 +2092,103 @@ window.FACILITIES = [
     "images": [
       {
         "src": "images/fac/seoul-006-1.jpg",
-        "alt": "로비·안내데스크"
+        "alt": "KB골든라이프케어 종로평창카운티 외관 (북한산 자락)"
       },
       {
         "src": "images/fac/seoul-006-2.jpg",
-        "alt": "원룸형 거실 (슬라이딩 도어 너머 침실)"
+        "alt": "로비·안내데스크"
       },
       {
         "src": "images/fac/seoul-006-3.jpg",
-        "alt": "거실 (발코니 창)"
+        "alt": "옥상정원 (잔디·퍼걸러)"
       },
       {
         "src": "images/fac/seoul-006-4.jpg",
-        "alt": "대형 타입 복도와 거실"
+        "alt": "사우나 대욕장"
       },
       {
         "src": "images/fac/seoul-006-5.jpg",
-        "alt": "주방과 아일랜드 식탁"
+        "alt": "라운지 (서가)"
       },
       {
         "src": "images/fac/seoul-006-6.jpg",
-        "alt": "침실"
+        "alt": "원룸형 거실 (슬라이딩 도어 너머 침실)"
       },
       {
         "src": "images/fac/seoul-006-7.jpg",
-        "alt": "침실 (발코니 연결)"
+        "alt": "거실 (발코니 창)"
       },
       {
         "src": "images/fac/seoul-006-8.jpg",
-        "alt": "침실 (원목 벽 마감)"
+        "alt": "대형 타입 복도와 거실"
       },
       {
         "src": "images/fac/seoul-006-9.jpg",
-        "alt": "침실과 붙박이장"
+        "alt": "주방과 아일랜드 식탁"
       },
       {
         "src": "images/fac/seoul-006-10.jpg",
-        "alt": "거실과 주방 (세탁기 빌트인)"
+        "alt": "침실"
       },
       {
         "src": "images/fac/seoul-006-11.jpg",
-        "alt": "주방·식탁과 현관"
+        "alt": "침실 (발코니 연결)"
       },
       {
         "src": "images/fac/seoul-006-12.jpg",
-        "alt": "거실·주방"
+        "alt": "침실 (원목 벽 마감)"
       },
       {
         "src": "images/fac/seoul-006-13.jpg",
-        "alt": "발코니 (숲 조망)"
+        "alt": "침실과 붙박이장"
       },
       {
         "src": "images/fac/seoul-006-14.jpg",
-        "alt": "발코니 (가로수 조망)"
+        "alt": "거실과 주방 (세탁기 빌트인)"
       },
       {
         "src": "images/fac/seoul-006-15.jpg",
-        "alt": "욕실 (욕조)"
+        "alt": "주방·식탁과 현관"
       },
       {
         "src": "images/fac/seoul-006-16.jpg",
-        "alt": "대형 욕실"
+        "alt": "거실·주방"
       },
       {
         "src": "images/fac/seoul-006-17.jpg",
-        "alt": "라운지 (피아노)"
+        "alt": "발코니 (숲 조망)"
       },
       {
         "src": "images/fac/seoul-006-18.jpg",
-        "alt": "라운지"
+        "alt": "발코니 (가로수 조망)"
       },
       {
         "src": "images/fac/seoul-006-19.jpg",
-        "alt": "영화관"
+        "alt": "욕실 (욕조)"
       },
       {
         "src": "images/fac/seoul-006-20.jpg",
+        "alt": "대형 욕실"
+      },
+      {
+        "src": "images/fac/seoul-006-21.jpg",
+        "alt": "라운지 (피아노)"
+      },
+      {
+        "src": "images/fac/seoul-006-22.jpg",
+        "alt": "라운지"
+      },
+      {
+        "src": "images/fac/seoul-006-23.jpg",
+        "alt": "영화관"
+      },
+      {
+        "src": "images/fac/seoul-006-24.jpg",
         "alt": "영화관 (리클라이너 좌석)"
+      },
+      {
+        "src": "images/fac/seoul-006-25.jpg",
+        "alt": "영화관 상영 모습"
       }
     ],
     "summary": "KB라이프생명 자회사 KB골든라이프케어가 운영하는 평창동 도심형 노인복지주택(164세대, 2023년 말 리모델링 개관). 보증금 3,000만원부터, 1인 월 350만원대(의무식 60식 포함)·보증금을 높이면 190만원대부터. 의무거주·연령 상한 없음, 1층 방문요양센터 연계.",
