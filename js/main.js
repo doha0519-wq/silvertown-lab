@@ -812,7 +812,7 @@
       html += '<section class="profile" aria-labelledby="pf-title"><div class="container profile-inner">' +
         '<div class="profile-text">' +
           '<h2 class="profile-headline" id="pf-title">' + esc(P.headline) + "</h2>" +
-          (P.youtube ? '<a class="pf-more" href="' + esc(shortsUrl) + '" target="_blank" rel="noopener">' + YT_LOGO + "<span>쇼츠 전체 보기</span><i aria-hidden=\"true\">↗</i></a>" : "") +
+          (P.youtube ? '<a class="pf-more" href="' + esc((P.youtube || "").replace(/\/$/, "") + "/videos") + '" target="_blank" rel="noopener">' + YT_LOGO + "<span>영상 전체 보기</span><i aria-hidden=\"true\">↗</i></a>" : "") +
           (stats.length ? '<dl class="profile-stats">' + stats.map(function (x) { return "<div><dt>" + esc(x.label) + "</dt><dd>" + esc(x.num) + "</dd></div>"; }).join("") + "</dl>" : "") +
           // (이력·대표 직통·버튼 영역은 대표님 요청으로 제거)
         "</div>" +
