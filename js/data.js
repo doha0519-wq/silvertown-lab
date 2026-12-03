@@ -36,7 +36,7 @@ window.SITE = {
      - 키가 비어 있으면 버튼을 누를 때 "준비 중" 안내가 나오고 휴대폰 번호 가입·로그인으로 안내합니다. */
   login: {
     kakaoRestKey: "",      // 카카오 REST API 키 (공개 키)
-    naverClientId: ""      // 네이버 Client ID (공개 키)
+    naverClientId: "b2mgpWLqCSTIuc451ee2"      // 네이버 Client ID (공개 키)
   },
 
   join: {
