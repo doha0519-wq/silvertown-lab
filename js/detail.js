@@ -349,9 +349,9 @@
     var mapQ = encodeURIComponent((f.address || "").replace(/\{\{.*?\}\}/g, "").trim() || f.name);
     html += '<section class="d-sec" aria-labelledby="d-loc"><h2 id="d-loc">위치·교통</h2><dl class="dl-grid">' +
       "<dt>주소</dt><dd>" + esc(f.address || "") + "</dd>" +
-      "<dt>가까운 역</dt><dd>" + (sw.walkMinutes != null ? val(sw.name) + " · 도보 " + sw.walkMinutes + "분" : st("확인중")) + "</dd>" +
+      "<dt>가까운 역</dt><dd>" + (sw.walkMinutes != null ? val(sw.name) + " · 도보 " + sw.walkMinutes + "분" : sw.name ? esc(sw.name) : st("확인중")) + "</dd>" +
       "<dt>셔틀버스</dt><dd>" + yn(sh.available, "운행" + (sh.route ? " · " + sh.route : "") + (sh.freq ? " · " + sh.freq : ""), "없음") + "</dd>" +
-      "<dt>버스 정류장</dt><dd>" + yn(tr.busStop, "가까움", "멀음") + "</dd>" +
+      "<dt>버스 정류장</dt><dd>" + (typeof tr.busStop === "string" && tr.busStop ? esc(tr.busStop) : yn(tr.busStop, "가까움", "멀음")) + "</dd>" +
       (((f.location || {}).nearby || []).length ? "<dt>주변</dt><dd>" + f.location.nearby.map(function (n) { return esc(n.label + " " + n.dist); }).join(", ") + "</dd>" : "") +
       "</dl>" +
       '<div class="btn-row" style="margin-top:1rem"><a class="btn" href="https://map.naver.com/p/search/' + mapQ + '" target="_blank" rel="noopener">네이버 지도에서 보기 ↗</a>' +
