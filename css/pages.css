@@ -1902,3 +1902,10 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
   .float-bar .float-btn--core .fab-t { font-size: 0; } .float-bar .float-btn--core .fab-t::after { content: "100문답"; font-size: .625rem; }
   .float-bar .float-btn--find .fab-t { font-size: 0; } .float-bar .float-btn--find .fab-t::after { content: "찾기"; font-size: .6875rem; }
 }
+/* 휴대폰 넘김 카드: 사진 높이를 모든 카드에서 똑같이 (이름이 두 줄이어도 사진이 줄지 않게) */
+@media (max-width: 767px) {
+  html:not([data-fs]) .slide-page .ftile-img { flex: 0 0 auto !important; aspect-ratio: auto !important; min-height: 0 !important; height: clamp(84px, calc((var(--slide-h, 600px) - 4.75rem) / 2 - 12.75rem), 150px) !important; }
+  html:not([data-fs]) .slide-page .ftile-body { flex: 1 1 auto !important; display: flex; flex-direction: column; }
+  html:not([data-fs]) .slide-page .ftile-body > :last-child { margin-top: auto !important; }
+  html:not([data-fs]) .slide-page .ftile .qb, html:not([data-fs]) .slide-page .ftile .qb--meal { white-space: nowrap !important; flex-wrap: nowrap !important; }
+}
