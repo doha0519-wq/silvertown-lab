@@ -739,6 +739,11 @@
           (trust.length ? '<ul class="hero-trust">' + trust.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
         "</div>" +
       "</div></section>";
+    // 실버타운 찾기 말풍선: 누르면 조건별 찾기 + 간단 찾기가 펼쳐짐 (2026-12-03 요청)
+    html += '<section class="find-wrap" aria-label="실버타운 찾기"><div class="container find-bubble-row">' +
+      '<button type="button" class="find-bubble" aria-expanded="false" aria-controls="find-panel">' +
+        '<span class="fb-ico" aria-hidden="true">🔍</span><span class="fb-txt"><b>실버타운 찾기</b><small>눌러서 조건별·간단 찾기 열기</small></span><span class="fb-arrow" aria-hidden="true">▾</span>' +
+      '</button></div><div class="find-panel" id="find-panel" hidden>';
     // 조건별 찾기 — 간단 찾기 바로 위 (2026-12-03 요청) (지역 / 보증금 / 월 생활비 / 입지 유형 / 규모 / 분양·임대)
     var groups = filterGroups();
     html += '<section class="section qf-sec" aria-labelledby="qf-title"><div class="container">' +
@@ -778,6 +783,7 @@
         "</div>" +
         '<button class="btn btn--fill btn--lg" type="submit">찾기</button>' +
       "</form></div></section>";
+    html += "</div></section>"; // find-panel / find-wrap 닫기
 
     // 대표 소개 + 유튜브 쇼츠 배너
     if (P && P.show) {
@@ -1021,3 +1027,14 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
   addEventListener("load", boot);
 })();
+
+/* 실버타운 찾기 말풍선 열고 닫기 */
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest(".find-bubble"); if (!b) return;
+  var panel = document.getElementById(b.getAttribute("aria-controls")); if (!panel) return;
+  var open = b.getAttribute("aria-expanded") !== "true";
+  b.setAttribute("aria-expanded", open ? "true" : "false");
+  panel.hidden = !open;
+  if (open) panel.classList.add("is-in");
+  var sm = b.querySelector("small"); if (sm) sm.textContent = open ? "눌러서 닫기" : "눌러서 조건별·간단 찾기 열기";
+});

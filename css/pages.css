@@ -1313,3 +1313,22 @@ html.yt-open .float-bar { display: none; }
 /* 조건별 찾기 → 간단 찾기 바로 위에 붙임 */
 .qf-sec { background: var(--c-surface-2); padding-bottom: .5rem; }
 .qf-sec + .finder-band { padding-top: .5rem; }
+/* 실버타운 찾기 말풍선 */
+.find-wrap { background: var(--c-surface-2); padding: 1.25rem 0 1.5rem; }
+.find-bubble-row { display: flex; justify-content: center; }
+.find-bubble { position: relative; display: inline-flex; align-items: center; gap: .75rem; min-height: var(--touch); padding: .875rem 1.5rem; border: 0; border-radius: 999px; background: linear-gradient(135deg, #1f6b52, #123d31); color: #fff; font: inherit; cursor: pointer; box-shadow: 0 8px 22px rgba(18,61,49,.28); animation: fbPulse 2.4s ease-in-out infinite; }
+.find-bubble::after { content: ""; position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); border: 11px solid transparent; border-bottom: 0; border-top-color: #17503f; }
+.find-bubble .fb-ico { font-size: 1.6rem; line-height: 1; }
+.find-bubble .fb-txt { display: grid; text-align: left; line-height: 1.25; }
+.find-bubble b { font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; }
+.find-bubble small { font-size: .875rem; opacity: .85; }
+.find-bubble .fb-arrow { font-size: 1.1rem; transition: transform .25s ease; }
+.find-bubble[aria-expanded="true"] { animation: none; }
+.find-bubble[aria-expanded="true"] .fb-arrow { transform: rotate(180deg); }
+.find-bubble:focus-visible { outline: 3px solid var(--c-point, #c9a24a); outline-offset: 3px; }
+@keyframes fbPulse { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .find-bubble { animation: none; } }
+.find-panel { margin-top: 1rem; }
+.find-panel.is-in { animation: fpIn .3s ease; }
+@keyframes fpIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.find-panel .qf-sec { padding-top: .5rem; }
