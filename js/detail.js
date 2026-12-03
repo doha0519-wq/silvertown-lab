@@ -270,7 +270,7 @@
 
     // 4. 비용 상세
     html += '<section class="d-sec" aria-labelledby="d-price"><h2 id="d-price">비용 상세</h2>' +
-      ((f.priceTables || []).length ? tables(f.priceTables) + '<p class="d-note">출처: ' + esc(((f.sources || [])[0] || {}).label || "공개 자료") + ". 금액은 바뀔 수 있으니 상담으로 꼭 확인해 주세요.</p>" : (
+      ((f.priceTables || []).length ? tables(f.priceTables) + (f.contractDocs ? '<p class="d-note">📝 ' + esc(f.contractDocs) + "</p>" : "") + '<p class="d-note">출처: ' + esc(((f.sources || [])[0] || {}).label || "공개 자료") + ". 금액은 바뀔 수 있으니 상담으로 꼭 확인해 주세요.</p>" : (
       '<div class="table-wrap"><table class="table"><thead><tr><th scope="col">평형(전용면적)</th><th scope="col">' + term("보증금") + '</th><th scope="col">' + term("월 생활비") + '</th><th scope="col">' + term("식비") + '</th><th scope="col">포함 항목</th><th scope="col">참고</th></tr></thead><tbody>' +
       (f.prices || []).map(function (p) {
         return '<tr><th scope="row">' + esc(p.area) + "</th><td>" + A.money(p.deposit) + "</td><td>" + A.moneyMonthly(p.monthly) + "</td><td>" + A.moneyMonthly(p.meal) + "</td><td>" + esc((p.includes || []).join(", ")) + "</td><td>" + esc(p.note || "") + "</td></tr>";
