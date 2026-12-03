@@ -99,7 +99,7 @@
         ["🏥 입점 병원", clean(med.inHouse) || (med.inHouse === "" ? "없음" : "확인 중")],
         ["🚑 종합병원", clean(g.name) ? g.name + (g.distance ? " · " + g.distance : "") : g.distance || "확인 중"],
         ["🛏 너싱홈·요양", c.nursingHome ? "단지 내 너싱홈" : c.inHouseCare ? "시설 내 요양 서비스" : (c.nearby || []).length ? "근처 요양시설 " + c.nearby.length + "곳" : (c.nursingHome === false ? "단지 내 없음" : "확인 중")],
-        ["🚌 교통", [tr.subway && tr.subway.walkMinutes != null ? "역 도보 " + tr.subway.walkMinutes + "분" : "", tr.shuttle && tr.shuttle.available ? "셔틀 운행" : ""].filter(Boolean).join(" · ") || "확인 중"],
+        ["🚌 교통", [tr.subway && tr.subway.walkMinutes != null ? "역 도보 " + tr.subway.walkMinutes + "분" : tr.subway && tr.subway.name && !/^도보권 역 없음/.test(tr.subway.name) ? tr.subway.name.split(" · ")[0] : "", tr.shuttle && tr.shuttle.available ? "셔틀 운행" : ""].filter(Boolean).join(" · ") || "확인 중"],
         ["🌳 녹지", [gr.garden ? "정원" : "", gr.trail ? "산책로" : "", clean(gr.parkNearby)].filter(Boolean).join(" · ") || "확인 중"],
         ["🏊 커뮤니티", (f.community || []).slice(0, 5).join(" · ") || "확인 중"]
       ];
