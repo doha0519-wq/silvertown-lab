@@ -167,12 +167,12 @@
     for (var i = 0; i < rs.length; i++) if (rs[i].match.indexOf(f.region) > -1) return rs[i].key;
     return f.region;
   }
-  function minOf(f, key) {
-    var vals = (f.prices || []).map(function (p) { return p[key]; }).filter(function (v) { return v > 0; });
+  function minOf(f, key) { // 월 생활비는 의무식 포함 1인 총액(mon1) 기준
+    var vals = (f.prices || []).map(function (p) { return key !== "monthly" ? p[key] : p.mon1 != null ? p.mon1 : p.mon2 != null ? 0 : p.monthly; }).filter(function (v) { return v > 0; });
     return vals.length ? Math.min.apply(null, vals) : 0;
   }
   function maxOf(f, key) { // 월 생활비 최대치는 2인 금액(monthly2)이 있으면 그 값까지
-    var vals = (f.prices || []).map(function (p) { return key === "monthly" ? Math.max(p.monthly || 0, p.monthly2 || 0) : p[key]; }).filter(function (v) { return v > 0; });
+    var vals = (f.prices || []).map(function (p) { return key !== "monthly" ? p[key] : (p.mon1 != null || p.mon2 != null) ? Math.max(p.mon1 || 0, p.mon2 || 0) : p.monthly; }).filter(function (v) { return v > 0; });
     return vals.length ? Math.max.apply(null, vals) : 0;
   }
   /** 월 생활비는 최소~최대(타입별)로, 보증금은 최소부터 */

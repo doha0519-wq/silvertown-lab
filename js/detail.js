@@ -245,7 +245,7 @@
       (f.summary ? '<p style="margin-top:.5rem;font-size:var(--fs-lg)">' + esc(f.summary) + "</p>" : "") +
       mapHtml() + videoHtml() +
       '<dl class="d-keyprices"><div><dt>' + term("보증금") + "</dt><dd>" + A.priceFrom(f, "deposit") + "</dd></div>" +
-        "<div><dt>" + term("월 생활비") + "</dt><dd>" + A.nw(A.priceFrom(f, "monthly")) + ((f.prices || []).some(function (p) { return p.monthly2; }) ? '<small class="d-kp-note">최소 1인 ~ 최대 2인 기준</small>' : "") + "</dd></div>" +
+        "<div><dt>" + term("월 생활비") + "</dt><dd>" + A.nw(A.priceFrom(f, "monthly")) + (A.minOf(f, "monthly") ? '<small class="d-kp-note">의무식 포함' + ((f.prices || []).some(function (p) { return p.mon2; }) ? " · 최소 1인 ~ 최대 2인" : " · 1인") + " 기준</small>" : "") + "</dd></div>" +
         "<div><dt>" + term("식비") + "</dt><dd>" + (A.minOf(f, "meal") ? A.nw(A.priceFrom(f, "meal")) : (f.prices || []).some(function (p) { return (p.includes || []).some(function (x) { return /식대|식사/.test(x); }); }) ? "월 이용료에 포함" : "문의") + "</dd></div></dl>" + quickChips() +
       '<div class="btn-row"><a class="btn btn--call btn--lg" href="' + A.telHref(phone) + '">📞 ' + esc(phone) + " 전화 문의</a>" +
       (f.homepage && f.homepage.url ? '<a class="btn btn--lg" href="' + esc(f.homepage.url) + '" target="_blank" rel="noopener">' + esc(f.homepage.label || "안내 홈페이지") + " ↗</a>" : "") + "</div>" +
