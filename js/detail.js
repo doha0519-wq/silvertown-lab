@@ -373,7 +373,7 @@
       '<p class="src">정보 확인일 ' + esc(f.updatedAt || "-") + "</p></section>";
 
     html += "</div>" + // 본문 끝
-      '<aside class="detail-aside" aria-label="신청하기"><h2>' + esc(f.name) + '</h2><p class="hint">원하시는 신청을 누르세요</p>' + applyHtml() +
+      '<aside class="detail-aside" aria-label="신청하기"><h2>' + esc(f.name) + '</h2><p class="hint">원하시는 신청을 누르세요</p>' + menuBtn("aside-menu") + applyHtml() +
       '<a class="btn btn--call" href="' + A.telHref(SITE.contact.phone) + '">📞 ' + esc(SITE.contact.phone) + "</a></aside>" +
       "</div></div>";
 

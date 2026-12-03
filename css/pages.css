@@ -1793,3 +1793,5 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
   .qchip .qc-menu .mb-arr { display: none; }
   .menu-view.is-zoom .mv-body img { width: 1000px; }
 }
+.detail-aside .aside-menu { display: flex; width: 100%; justify-content: center; margin: 0 0 .5rem; font-size: .9375rem; }
+@media (max-width: 1023px) { .detail-aside .aside-menu { display: none; } }
