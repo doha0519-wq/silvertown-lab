@@ -29,6 +29,16 @@ window.SITE = {
      - endpoint: 가입 정보를 받을 구글 Apps Script 웹 앱 주소 (신청 폼·챗봇과 같은 주소 사용 가능)
        비워 두면 "연습 모드": 가입은 진행되지만 정보가 저장·전송되지 않습니다.
      - 가입 정보 메일 수신 주소는 apps-script/Code.gs 의 SIGNUP_EMAIL 에서 정합니다 (현재 doha00@naver.com) */
+  /* 간편 로그인 (카카오·네이버)
+     - 카카오 디벨로퍼스 / 네이버 개발자센터에 앱을 등록하고 아래 공개 키(클라이언트 ID)만 넣습니다.
+     - 비밀 키(카카오 Client Secret·네이버 Client Secret)는 절대 여기 넣지 말고 Apps Script "스크립트 속성"에만 넣습니다.
+     - 로그인 후 돌아오는 주소(Redirect URI)는 join.endpoint(Apps Script 웹 앱 주소) 하나로 등록합니다.
+     - 키가 비어 있으면 버튼을 누를 때 "준비 중" 안내가 나오고 휴대폰 번호 가입·로그인으로 안내합니다. */
+  login: {
+    kakaoRestKey: "",      // 카카오 REST API 키 (공개 키)
+    naverClientId: ""      // 네이버 Client ID (공개 키)
+  },
+
   join: {
     required: true,                              // false 로 바꾸면 가입 없이 누구나 이용
     endpoint: "",
@@ -295,7 +305,8 @@ window.SITE = {
         { label: "입주 후기", href: "index.html#stories" },
         { label: "부가 서비스", href: "index.html#services" } ] },
       { title: "회원", links: [
-        { label: "회원가입", href: "join.html", bold: true },
+        { label: "로그인", href: "login.html", bold: true },
+        { label: "회원가입", href: "join.html" },
         { label: "Q&A 도우미", href: "index.html#chat" } ] },
       { title: "회사", links: [
         { label: "개인정보처리방침", href: "privacy.html", strong: true },

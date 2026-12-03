@@ -1945,3 +1945,39 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
 @media (max-width: 400px) { [aria-labelledby="qa-title"] .btn-row .btn { font-size: .875rem; padding-inline: .25rem; letter-spacing: -0.03em; } }
 /* Q&A 상자: 휴대폰에서는 상자 전체 숨김 (오른쪽 Q&A·핵심문답 버튼으로 대신), PC는 그대로 */
 @media (max-width: 767px) { section[aria-labelledby="qa-title"] { display: none !important; } }
+/* ===== 로그인 페이지 + 카카오·네이버 간편 로그인 (2026-12-03) ===== */
+.login-head { background: linear-gradient(135deg, #123d31, #1d5c4a); color: #fff; }
+.login-head .breadcrumb a, .login-head p { color: #eef5f1; }
+.login-head h1 { color: #fff; font-weight: 900; }
+.login-wrap { max-width: 34rem; margin: 0 auto; padding-top: 1.5rem; }
+.login-card { background: #fff; border: 1px solid var(--c-line-light); border-radius: 1.25rem; padding: 1.5rem; box-shadow: 0 4px 18px rgba(18,61,49,.06); }
+.login-card .field { margin-bottom: 1rem; }
+.login-card .field label { display: block; font-weight: 800; margin-bottom: .375rem; }
+.login-card .input { width: 100%; }
+.login-submit { width: 100%; justify-content: center; min-height: 3.5rem; border-radius: .875rem; font-size: 1.1875rem; margin-top: .25rem; }
+.login-help { text-align: center; margin-top: 1.125rem; }
+.login-help a { color: var(--c-point-dark); font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+.login-join { text-align: center; margin-top: .75rem; color: var(--c-sub); }
+.login-join a { color: var(--c-point-dark); font-weight: 900; text-decoration: underline; text-underline-offset: 4px; margin-left: .25rem; }
+.login-divider { display: flex; align-items: center; gap: 1rem; margin: 2rem 0 1.25rem; color: var(--c-sub); font-weight: 700; }
+.login-divider::before, .login-divider::after { content: ""; flex: 1; height: 1px; background: var(--c-line-light); }
+.login-social { display: grid; gap: .875rem; }
+.sns-btn { display: flex; align-items: center; justify-content: center; gap: .625rem; width: 100%; min-height: 3.5rem; border: 0; border-radius: .875rem; font: inherit; font-size: 1.1875rem; font-weight: 800; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,.08); }
+.sns-btn svg { width: 1.5rem; height: 1.5rem; flex: none; }
+.sns-kakao { background: #FEE500; color: #191919; }
+.sns-kakao:hover { background: #f5dc00; }
+.sns-naver { background: #03C75A; color: #fff; }
+.sns-naver:hover { background: #02b351; }
+.sns-naver svg { width: 1.125rem; height: 1.125rem; }
+.sns-btn:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.sns-msg:empty { display: none; }
+.sns-msg { background: var(--c-point-soft); border-radius: .75rem; padding: .75rem 1rem; font-size: .9375rem; line-height: 1.6; }
+.sns-msg a { color: var(--c-point-dark); font-weight: 800; text-decoration: underline; }
+.login-terms { text-align: center; color: var(--c-sub); font-size: .9375rem; }
+.login-terms a { text-decoration: underline; text-underline-offset: 3px; }
+.login-note { margin-top: 1.5rem; padding: 1rem 1.125rem; background: var(--c-surface); border-radius: 1rem; color: var(--c-sub); font-size: .9375rem; line-height: 1.7; word-break: keep-all; }
+#lg-err:empty { display: none; }
+#lg-err a { text-decoration: underline; font-weight: 800; }
+@media (max-width: 767px) { .login-card { padding: 1.25rem 1rem; } }
+.join-login { margin: .75rem 0 0; text-align: center; color: var(--c-sub); }
+.join-login a { color: var(--c-point-dark); font-weight: 900; text-decoration: underline; text-underline-offset: 4px; }

@@ -37,6 +37,7 @@
       '<ul class="join-benefits">' + (J.benefits || []).map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul></div></div>" +
       '<div class="container section" style="padding-top:1.5rem"><div class="form-wrap">' +
       '<div class="form-call"><span>상담만 원하시면 가입 없이 바로 신청하실 수 있어요</span><a class="btn btn--fill" href="apply.html">상담 신청</a></div>' +
+      '<p class="join-login">이미 회원이신가요? <a href="login.html' + (next ? "?next=" + encodeURIComponent(next) : "") + '">로그인</a> <span aria-hidden="true">·</span> 카카오·네이버 간편 로그인도 가능합니다</p>' +
       '<form id="join-form" class="join-form" novalidate>' +
         '<section class="step" aria-labelledby="jh1"><h2 id="jh1">기본 정보</h2>' +
           '<div class="field" data-field="name"><label for="in-name">이름<span class="req">*</span></label><input class="input" type="text" id="in-name" name="name" autocomplete="name" maxlength="30" required><p class="error-msg" id="err-name" role="alert"></p></div>' +
@@ -118,7 +119,7 @@
         : Promise.resolve({ ok: true, demo: true });
       send.then(function (res) {
         if (!res || !res.ok) throw new Error("fail");
-        A.setMember({ at: Date.now(), name: payload.name, no: res.memberNo || "" });
+        A.setMember({ at: Date.now(), name: payload.name, phone: payload.phone, no: res.memberNo || "", via: "phone" }); try { localStorage.setItem("st_member_saved", JSON.stringify({ name: payload.name, phone: payload.phone, no: res.memberNo || "" })); } catch (x) {}
         root.innerHTML = '<div class="container section"><div class="done box">' +
           '<p class="big" tabindex="-1" id="join-done">' + esc(payload.name) + "님, 가입을 환영합니다</p>" +
           "<p>이제 100문 100답과 Q&amp;A 도우미를 이용하실 수 있습니다. 조건에 맞는 실버타운 소식도 알려 드릴게요.</p>" +
