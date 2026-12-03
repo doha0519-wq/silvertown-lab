@@ -147,7 +147,6 @@
       s += t(60, 1250, SITE.brand.name + "  ·  상담 " + SITE.contact.phone, 38, 900, "#b4400b");
       s += t(60, 1305, "확인일 " + (f.updatedAt || "") + " 기준 · 비용·조건은 바뀔 수 있으니 계약 전 꼭 확인하세요.", 26, 500, "#333");
       if (f.sample) s += t(1020, 132, "예시 데이터", 26, 800, "#f3d27a", "end");
-      else if (f.verified === false) s += t(1020, 132, "공개 자료 기준", 26, 700, "#e4efea", "end");
       return s + "</svg>";
     }
 
