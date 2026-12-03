@@ -1950,4 +1950,4 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
 .bgm-btn.is-on { border-color: #c8a24a; opacity: 1; }
 .bgm-btn:hover, .bgm-btn:focus-visible { opacity: 1; }
 html.chat-open .bgm-btn { display: none; }
-@media (max-width: 767px) { .bgm-btn { left: .5rem; bottom: calc(var(--bar-h, 4.5rem) + .75rem + env(safe-area-inset-bottom)); width: 2.5rem; height: 2.5rem; font-size: 1rem; } }
+@media (max-width: 767px) { .bgm-btn { left: .5rem; bottom: calc(var(--bar-h, 4.5rem) + .75rem + env(safe-area-inset-bottom)); width: 2.125rem; height: 2.125rem; font-size: .8125rem; border-width: 1px; } }

@@ -1141,7 +1141,7 @@
   if (window.__stBgm) return; window.__stBgm = 1;
   var KEY = "st-bgm", VOL = 0.12, saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
-  var a = new Audio("audio/bgm.mp3"); a.loop = true; a.preload = "none"; a.volume = 0;
+  var a = new Audio("audio/bgm-jazz.mp3"); a.loop = true; a.preload = "none"; a.volume = 0;
   var on = saved !== "off", playing = false, pausedBy = "";
   var btn = document.createElement("button");
   btn.type = "button"; btn.className = "bgm-btn";
