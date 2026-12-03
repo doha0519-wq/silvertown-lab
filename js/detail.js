@@ -45,7 +45,7 @@
           return out + '<tr' + (!g && n > LIM ? ' class="ptable-more"' : "") + ">" + cells.map(function (c, i) { return i ? "<td>" + cell(c) + "</td>" : '<th scope="row">' + esc(c) + "</th>"; }).join("") + "</tr>";
         }).join("");
         var more = !g && n > LIM;
-        return '<div class="ptable' + (more ? " is-folded" : "") + '"><h3 class="ptable-title">' + esc(t.title || "") + '</h3><div class="table-wrap"><table class="table table--price"><thead><tr>' +
+        return '<div class="ptable' + (more ? " is-folded" : "") + '"><h3 class="ptable-title">' + esc(t.title || "") + '</h3><div class="table-wrap"><table class="table table--price' + (g ? " table--grp" : "") + '"><thead><tr>' +
           head.map(function (h) { return '<th scope="col">' + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" + body + "</tbody></table></div>" +
           (more ? '<button type="button" class="btn ptable-toggle" data-ptoggle aria-expanded="false">▼ 전체 ' + n + "개 타입 보기</button>" : "") +
           ((t.notes || []).length ? '<ul class="ptable-notes">' + t.notes.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") + "</div>";
@@ -248,7 +248,7 @@
         "<div><dt>" + term("월 생활비") + "</dt><dd>" + A.nw(A.priceFrom(f, "monthly")) + (A.minOf(f, "monthly") ? '<small class="d-kp-note">임대료·관리비·의무식 등 모두 합산' + ((f.prices || []).some(function (p) { return p.mon2; }) ? " · 최소 1인 ~ 최대 2인" : " · 1인") + " 기준</small>" : "") + "</dd></div>" +
         "<div><dt>" + term("식비") + "</dt><dd>" + (A.minOf(f, "meal") ? A.nw(A.priceFrom(f, "meal")) + '<small class="d-kp-note">월 생활비에 이미 포함</small>' : (f.prices || []).some(function (p) { return (p.includes || []).some(function (x) { return /식대|식사/.test(x); }); }) ? "월 생활비에 포함" : "문의") + "</dd></div></dl>" + quickChips() +
       '<div class="btn-row"><a class="btn btn--call btn--lg" href="' + A.telHref(phone) + '">📞 ' + esc(phone) + " 전화 문의</a>" +
-      (f.homepage && f.homepage.url ? '<a class="btn btn--lg" href="' + esc(f.homepage.url) + '" target="_blank" rel="noopener">' + esc(f.homepage.label || "안내 홈페이지") + " ↗</a>" : "") + "</div>" +
+      "</div>" +
       "</section>";
 
     // 2. 신청 버튼 (모바일에서 보이도록 본문에도)

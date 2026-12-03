@@ -1290,3 +1290,12 @@ html.yt-open .float-bar { display: none; }
 @media (min-width: 768px) { .gallery-frame .car-side--prev { left: .75rem; } .gallery-frame .car-side--next { right: .75rem; } }
 .d-kp-note { display: block; margin-top: .125rem; font-size: .8125rem; font-weight: 600; color: var(--c-sub); letter-spacing: 0; }
 .qb--na { background: #f3f2ee; color: #6b6b6b; box-shadow: inset 0 0 0 1px #dedbd3; }
+
+/* 그룹형 가격표: 첫 칸도 줄바꿈 → 모바일에서 오른쪽 열이 잘리지 않게 */
+.table--grp tbody th { white-space: normal; font-weight: 600; background: #fff; }
+.table--grp { table-layout: fixed; width: 100%; }
+.table--grp td, .table--grp tbody th { width: 50%; word-break: keep-all; overflow-wrap: anywhere; }
+.table--grp td .nw { white-space: normal; }
+/* 신청 버튼 중복 제거: 모바일=본문 신청 섹션만, PC=오른쪽 고정 패널만 */
+@media (max-width: 1023px) { .detail-aside { display: none; } }
+@media (min-width: 1024px) { .d-sec[aria-labelledby="d-apply"] { display: none; } }
