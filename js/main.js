@@ -82,7 +82,7 @@
   }
   function mealPer(f) {
     var m = (f && f.meal) || {};
-    if (m.perMeal) return "끼니당 " + mealWon(m.perMeal);
+    if (m.perMeal) return "1식 " + Math.round(m.perMeal).toLocaleString("ko-KR") + "원";
     return /(생활비|이용료)에 (식사 )?포함|식사 포함/.test(m.note || "") ? "생활비에 포함" : "";
   }
 
@@ -665,7 +665,7 @@
     // 의무식: 항상 표시
     if (m.mandatory || m.mandatoryWon) out.push(['<span class="qb qb--meal">🍚 ' + mealLabel(f) + (mealPer(f) ? '<em class="qb-per">' + mealPer(f) + "</em>" : "") + "</span>"]);
     else if (m.mandatory === 0) out.push(['<span class="qb qb--meal">🍚 자율식</span>']);
-    else if (mealPer(f)) out.push(['<span class="qb qb--meal">🍚 ' + (m.perMeal ? "식사 " + mealPer(f) : "식사 생활비 포함") + "</span>"]);
+    else if (mealPer(f)) out.push(['<span class="qb qb--meal">🍚 ' + (m.perMeal ? mealPer(f) : "식사 생활비 포함") + "</span>"]);
     else out.push(['<span class="qb qb--na">🍚 의무식 상담 확인</span>']);
     if (max && max < 3 && f.trial && f.trial.available) out.push(out.shift()); // 좁은 카드: 요양·의무식을 먼저, 체험숙박은 뒤로
     return out.length ? '<span class="qbs">' + out.slice(0, max || 3).join("") + "</span>" : "";
