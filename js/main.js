@@ -697,16 +697,16 @@
       "</div></section>";
     html += '<section class="finder-band" aria-labelledby="finder-title"><div class="container">' +
       '<form class="finder" action="list.html" method="get">' +
-        '<h2 id="finder-title"><span class="ft-ico" aria-hidden="true">🔍</span><span class="ft-txt">실버타운 <br>간단 찾기</span></h2>' +
+        '<h2 id="finder-title"><span class="ft-txt">실버타운 <br>간단 찾기</span></h2>' +
         '<div class="finder-fields">' +
-          '<div class="field"><label for="f-region">📍 지역</label><select class="select" id="f-region" name="region"><option value="">전체 지역</option>' + regionOpts + "</select></div>" +
-          '<div class="field"><label for="f-loc">🏙 도심·근교·전원</label><select class="select" id="f-loc" name="loc"><option value="">상관없음</option>' +
+          '<div class="field"><label for="f-region">지역</label><select class="select" id="f-region" name="region"><option value="">전체 지역</option>' + regionOpts + "</select></div>" +
+          '<div class="field"><label for="f-loc">도심·근교·전원</label><select class="select" id="f-loc" name="loc"><option value="">상관없음</option>' +
             (SITE.locationTypes || []).map(function (t) { return '<option value="' + esc(t.key) + '">' + esc(t.key) + "</option>"; }).join("") + "</select></div>" +
-          '<div class="field"><label for="f-dep">💰 보증금</label><select class="select" id="f-dep" name="dep"><option value="">상관없음</option>' +
+          '<div class="field"><label for="f-dep">보증금</label><select class="select" id="f-dep" name="dep"><option value="">상관없음</option>' +
             (SITE.depositBands || []).map(function (b) { return '<option value="' + esc(b.key) + '">' + esc(b.label) + "</option>"; }).join("") + "</select></div>" +
-          '<div class="field"><label for="f-mon">🧾 월 생활비</label><select class="select" id="f-mon" name="mon"><option value="">상관없음</option>' + monOpts + "</select></div>" +
+          '<div class="field"><label for="f-mon">월 생활비</label><select class="select" id="f-mon" name="mon"><option value="">상관없음</option>' + monOpts + "</select></div>" +
         "</div>" +
-        '<button class="btn btn--fill btn--lg" type="submit">🔍 찾기</button>' +
+        '<button class="btn btn--fill btn--lg" type="submit">찾기</button>' +
       "</form></div></section>";
 
     // 대표 소개 + 유튜브 쇼츠 배너
