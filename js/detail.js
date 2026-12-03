@@ -228,11 +228,12 @@
 
     // 1. 요약
     html += '<section class="d-summary" aria-labelledby="d-name">' +
-      '<div class="gallery" data-gallery><div class="gallery-frame">' + A.imgBadges(f) + pics.map(function (p, i) {
-        return '<figure data-slide' + (i ? " hidden" : "") + ">" + A.img(p.src, 1200, 800, p.alt || f.name, i === 0) + "" + "</figure>";
+      '<div class="gallery" data-gallery><div class="gallery-frame">' + A.imgBadges(f) + '<div class="gallery-track" tabindex="0" aria-label="시설 사진 (옆으로 넘겨 보기)">' + pics.map(function (p, i) {
+        return '<figure data-slide>' + A.img(p.src, 1200, 800, p.alt || f.name, i === 0) + "</figure>";
       }).join("") + "</div>" +
-      (pics.length > 1 ? '<div class="gallery-ctrl"><button type="button" class="arrow-btn" data-gprev>← 이전</button><span class="carousel-count" data-gcount aria-live="polite">1 / ' + pics.length + '</span><button type="button" class="arrow-btn" data-gnext>다음 →</button></div>' : "") +
-      "</div>" +
+      (pics.length > 1 ? '<button type="button" class="car-side car-side--prev is-off" data-gprev aria-label="이전 사진"><span aria-hidden="true">‹</span></button><button type="button" class="car-side car-side--next" data-gnext aria-label="다음 사진"><span aria-hidden="true">›</span></button>' +
+        '<span class="gallery-count" data-gcount aria-live="polite">1 / ' + pics.length + '</span><div class="gallery-dots" aria-hidden="true">' + pics.map(function (p, i) { return "<i" + (i ? "" : ' class="on"') + "></i>"; }).join("") + "</div>" : "") +
+      "</div></div>" +
       '<p class="fcard-meta" style="margin-top:1.25rem">' + A.statusBadge(f) + '<span class="type-badge type-badge--' + esc(f.type) + '">' + esc(A.typeLabel(f)) + "</span>" + term(f.type, "") +
         (f.locationType ? '<span class="loc-badge">' + esc(f.locationType) + "</span>" : "") +
         (f.category || []).map(function (c) { return '<span class="tag">' + esc(c) + "</span>"; }).join("") + (f.sample ? '<span class="badge-sample">예시 데이터</span>' : f.verified === false ? '<span class="badge-sample badge-unverified">공개 자료 기준 · 시설 확인 전</span>' : "") + "</p>" +
@@ -377,12 +378,21 @@
     root.innerHTML = html;
     initMap();
 
-    // 갤러리 (수동 넘김)
-    var slides = root.querySelectorAll("[data-slide]"), cur = 0, gcount = root.querySelector("[data-gcount]");
-    function go(n) { slides[cur].hidden = true; cur = (n + slides.length) % slides.length; slides[cur].hidden = false; if (gcount) gcount.textContent = (cur + 1) + " / " + slides.length; }
-    var gp = root.querySelector("[data-gprev]"), gn = root.querySelector("[data-gnext]");
-    if (gp) gp.addEventListener("click", function () { go(cur - 1); });
-    if (gn) gn.addEventListener("click", function () { go(cur + 1); });
+    // 갤러리 (손가락으로 밀어 넘기는 슬라이드 + 자동 넘김)
+    (function () {
+      var g = root.querySelector("[data-gallery]"); if (!g) return;
+      var tr = g.querySelector(".gallery-track"), n = tr.children.length; if (n < 2) return;
+      var gcount = g.querySelector("[data-gcount]"), dots = g.querySelectorAll(".gallery-dots i"), gp = g.querySelector("[data-gprev]"), gn = g.querySelector("[data-gnext]"), cur = 0, timer, paused = false;
+      function idx() { return Math.round(tr.scrollLeft / (tr.clientWidth || 1)); }
+      function go(k) { tr.scrollTo({ left: ((k + n) % n) * tr.clientWidth, behavior: "smooth" }); }
+      function upd() { cur = Math.min(n - 1, idx()); gcount.textContent = (cur + 1) + " / " + n; [].forEach.call(dots, function (d, i) { d.classList.toggle("on", i === cur); }); gp.classList.toggle("is-off", cur === 0); gn.classList.toggle("is-off", cur === n - 1); }
+      tr.addEventListener("scroll", function () { clearTimeout(tr._t); tr._t = setTimeout(upd, 60); }, { passive: true });
+      gp.addEventListener("click", function () { stop(); go(cur - 1); });
+      gn.addEventListener("click", function () { stop(); go(cur + 1); });
+      function stop() { paused = true; clearInterval(timer); }
+      ["touchstart", "pointerdown", "wheel"].forEach(function (ev) { tr.addEventListener(ev, stop, { passive: true }); });
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(function () { if (!paused && !document.hidden) go(cur + 1); }, 3500);
+    })();
 
     // 요약 카드 저장 / 공유
     root.querySelector("#save-card").addEventListener("click", function () { Hex.downloadPng(infographic(), f.name.replace(/[\\/:*?"<>|)( ]/g, "") + "_요약카드.png", 1080, 1350); });

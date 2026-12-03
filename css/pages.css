@@ -1276,3 +1276,15 @@ html.yt-open .float-bar { display: none; }
 .car-side--next::before { border-color: rgba(226,180,72,.7); }
 .car-side:hover, .car-side:focus-visible { opacity: .95; }
 .car-side.is-off { opacity: 0; }
+
+/* 상세 사진: 손가락으로 밀어 넘기는 슬라이드 */
+.gallery-frame .gallery-track { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.gallery-frame .gallery-track::-webkit-scrollbar { display: none; }
+.gallery-frame .gallery-track > figure { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.gallery-frame .ib-wrap { z-index: 4; }
+.gallery-frame .car-side { top: 50%; }
+.gallery-count { position: absolute; left: .75rem; bottom: .75rem; z-index: 3; padding: .2rem .65rem; border-radius: 999px; background: rgba(0,0,0,.45); color: #fff; font-size: .875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.gallery-dots { position: absolute; left: 0; right: 0; bottom: .9rem; z-index: 3; display: flex; justify-content: center; gap: .375rem; pointer-events: none; }
+.gallery-dots i { width: .5rem; height: .5rem; border-radius: 999px; background: rgba(255,255,255,.6); box-shadow: 0 0 2px rgba(0,0,0,.4); transition: width .3s ease, background .3s ease; }
+.gallery-dots i.on { width: 1.375rem; background: #fff; }
+@media (min-width: 768px) { .gallery-frame .car-side--prev { left: .75rem; } .gallery-frame .car-side--next { right: .75rem; } }
