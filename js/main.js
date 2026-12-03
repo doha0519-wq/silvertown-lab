@@ -378,7 +378,6 @@
     var bar = document.createElement("div");
     bar.className = "float-bar";
     bar.innerHTML =
-      '<button type="button" class="to-top" aria-label="맨 위로">TOP</button>' +
       '<a class="float-btn float-btn--core" href="qna.html" aria-label="실버타운 핵심질문 100문답 바로가기"><span class="fab-e" aria-hidden="true">📖</span><span class="fab-t">핵심 100문답</span></a>' +
       '<a class="float-btn float-btn--call" href="' + telHref(phone) + '" aria-label="전화 상담 ' + esc(phone) + '"><span class="fab-e" aria-hidden="true">📞</span><span class="fab-t">전화 상담</span></a>' +
       '<button type="button" class="float-btn float-btn--qna" aria-controls="st-chat" aria-expanded="false"><span class="fab-e" aria-hidden="true">💬</span><span class="fab-t">Q&amp;A</span></button>' +
@@ -394,9 +393,6 @@
       '<a class="bcta bcta--apply" href="apply.html"><span aria-hidden="true">✍️</span>상담 신청</a>';
     wrap.appendChild(cta);
     document.documentElement.classList.add("has-bcta");
-    var top = bar.querySelector(".to-top");
-    top.addEventListener("click", function () { scrollTo({ top: 0, behavior: "smooth" }); });
-    addEventListener("scroll", function () { top.classList.toggle("show", scrollY > 300); }, { passive: true });
     // 스크롤하는 동안 오른쪽 버튼을 투명도 90%로 흐리게, 멈추면 다시 선명하게
     var lastY = scrollY, idle = 0;
     setTimeout(function () { bar.classList.add("fb-ready"); }, 2200); // 처음 등장 효과가 끝난 뒤부터
