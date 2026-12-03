@@ -1307,3 +1307,6 @@ html.yt-open .float-bar { display: none; }
 .table-wrap.is-wide::before { content: "← 표를 옆으로 밀어서 보세요 →"; display: block; position: sticky; left: 0; padding: .375rem .75rem; font-size: var(--fs-min); font-weight: 700; color: var(--c-point-dark); background: #f3f8f5; border-bottom: 1px solid var(--c-line-light); }
 .d-built { margin-top: .375rem; font-size: var(--fs-base); color: var(--c-ink); }
 .d-built b { color: var(--c-point-dark); margin-right: .25rem; }
+.gallery-dots.is-many { gap: .25rem; }
+.gallery-dots.is-many i { width: .375rem; height: .375rem; }
+.gallery-dots.is-many i.on { width: 1rem; }

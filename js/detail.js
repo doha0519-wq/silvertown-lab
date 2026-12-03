@@ -232,7 +232,7 @@
         return '<figure data-slide>' + A.img(p.src, 1200, 800, p.alt || f.name, i === 0) + "</figure>";
       }).join("") + "</div>" +
       (pics.length > 1 ? '<button type="button" class="car-side car-side--prev is-off" data-gprev aria-label="이전 사진"><span aria-hidden="true">‹</span></button><button type="button" class="car-side car-side--next" data-gnext aria-label="다음 사진"><span aria-hidden="true">›</span></button>' +
-        '<span class="gallery-count" data-gcount aria-live="polite">1 / ' + pics.length + '</span><div class="gallery-dots" aria-hidden="true">' + pics.map(function (p, i) { return "<i" + (i ? "" : ' class="on"') + "></i>"; }).join("") + "</div>" : "") +
+        '<span class="gallery-count" data-gcount aria-live="polite">1 / ' + pics.length + '</span><div class="gallery-dots' + (pics.length > 12 ? " is-many" : "") + '" aria-hidden="true">' + pics.map(function (p, i) { return "<i" + (i ? "" : ' class="on"') + "></i>"; }).join("") + "</div>" : "") +
       "</div></div>" +
       '<p class="fcard-meta" style="margin-top:1.25rem">' + A.statusBadge(f) + '<span class="type-badge type-badge--' + esc(f.type) + '">' + esc(A.typeLabel(f)) + "</span>" + term(f.type, "") +
         (f.locationType ? '<span class="loc-badge">' + esc(f.locationType) + "</span>" : "") +

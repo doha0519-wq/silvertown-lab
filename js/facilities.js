@@ -1501,24 +1501,88 @@ window.FACILITIES = [
     "phone": "",
     "images": [
       {
+        "src": "images/vl-lewest-01.jpg",
+        "alt": "VL르웨스트 중정 정원 (야경)"
+      },
+      {
+        "src": "images/vl-lewest-02.jpg",
+        "alt": "VL르웨스트 로비 커뮤니티 라운지 '살롱 드 VL'"
+      },
+      {
         "src": "images/vl-lewest-1.jpg",
         "alt": "VL르웨스트 로비 라운지 (위에서 본 모습)"
       },
       {
-        "src": "images/vl-lewest-2.jpg",
-        "alt": "VL르웨스트 커뮤니티 살롱 드 VL과 당구장"
+        "src": "images/vl-lewest-03.jpg",
+        "alt": "VL르웨스트 지하 1층 VL 레스토랑"
       },
       {
-        "src": "images/vl-lewest-3.jpg",
-        "alt": "VL르웨스트 지하 1층 영화관"
+        "src": "images/vl-lewest-04.jpg",
+        "alt": "VL르웨스트 피트니스센터 (테크노짐 장비)"
       },
       {
-        "src": "images/vl-lewest-4.jpg",
-        "alt": "VL르웨스트 지하 1층 다목적실"
+        "src": "images/vl-lewest-05.jpg",
+        "alt": "VL르웨스트 스파 대욕장"
       },
       {
-        "src": "images/vl-lewest-5.jpg",
-        "alt": "VL르웨스트 지하 1층 노래방"
+        "src": "images/vl-lewest-06.jpg",
+        "alt": "VL르웨스트 스크린 골프 연습장"
+      },
+      {
+        "src": "images/vl-lewest-07.jpg",
+        "alt": "VL르웨스트 운동·재활 케어센터"
+      },
+      {
+        "src": "images/vl-lewest-08.jpg",
+        "alt": "VL르웨스트 GX룸 (요가·그룹운동실)"
+      },
+      {
+        "src": "images/vl-lewest-09.jpg",
+        "alt": "VL르웨스트 라이브러리 라운지"
+      },
+      {
+        "src": "images/vl-lewest-10.jpg",
+        "alt": "VL르웨스트 영화관"
+      },
+      {
+        "src": "images/vl-lewest-11.jpg",
+        "alt": "VL르웨스트 다목적실 (강의·행사)"
+      },
+      {
+        "src": "images/vl-lewest-12.jpg",
+        "alt": "VL르웨스트 노래방"
+      },
+      {
+        "src": "images/vl-lewest-13.jpg",
+        "alt": "VL르웨스트 키친 라운지"
+      },
+      {
+        "src": "images/vl-lewest-14.jpg",
+        "alt": "VL르웨스트 커뮤니티 라운지"
+      },
+      {
+        "src": "images/vl-lewest-15.jpg",
+        "alt": "VL르웨스트 휴게 라운지 (정원 연결)"
+      },
+      {
+        "src": "images/vl-lewest-16.jpg",
+        "alt": "VL르웨스트 좌식 휴게 라운지"
+      },
+      {
+        "src": "images/vl-lewest-17.jpg",
+        "alt": "VL르웨스트 휴식실 (안마 베드)"
+      },
+      {
+        "src": "images/vl-lewest-18.jpg",
+        "alt": "VL르웨스트 피트니스센터 유산소존"
+      },
+      {
+        "src": "images/vl-lewest-19.jpg",
+        "alt": "VL르웨스트 라운지 (투시도)"
+      },
+      {
+        "src": "images/vl-lewest-20.jpg",
+        "alt": "VL르웨스트 지하 연결 통로 (투시도)"
       }
     ],
     "summary": "롯데건설이 짓고 롯데호텔앤리조트가 운영을 지원하는 810세대 어반 시니어 레지던스. 마곡역·마곡나루역과 지하로 바로 연결되고 서울식물원이 앞마당입니다.",
@@ -1839,7 +1903,7 @@ window.FACILITIES = [
       "inHouseCareNote": "요양서비스 케어닥 · 돌봄인 입점 — 건물 내에서 방문요양·입주요양 이용 가능 (김대한의 실버타운연구소 대표 확인, 2026-12)",
       "nearby": []
     },
-    "imagesNote": "사진 5장: 사용 허락 확인 (2026-11-30)",
+    "imagesNote": "사진 21장: 시설 제공 사진 (2026-12-03 업로드, 투시도 2장 포함)",
     "group": "main",
     "status": "운영중",
     "openPlanned": "",
