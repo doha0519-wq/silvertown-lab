@@ -697,7 +697,7 @@
       "</div></section>";
     html += '<section class="finder-band" aria-labelledby="finder-title"><div class="container">' +
       '<form class="finder" action="list.html" method="get">' +
-        '<h2 id="finder-title">실버타운 <br>간단 찾기</h2>' +
+        '<h2 id="finder-title"><span class="ft-ico" aria-hidden="true">🔍</span><span class="ft-txt">실버타운 <br>간단 찾기</span></h2>' +
         '<div class="finder-fields">' +
           '<div class="field"><label for="f-region">📍 지역</label><select class="select" id="f-region" name="region"><option value="">전체 지역</option>' + regionOpts + "</select></div>" +
           '<div class="field"><label for="f-loc">🏙 도심·근교·전원</label><select class="select" id="f-loc" name="loc"><option value="">상관없음</option>' +
