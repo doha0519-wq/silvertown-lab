@@ -54,7 +54,7 @@
     function quickChips() { // 핵심 체크: 의무식 · 체험숙박 · 너싱홈 · 계약
       var m = f.meal || {}, tl = f.trial || {}, c = f.care || {};
       var items = [
-        ["🍚", "의무식", m.mandatoryWon && !m.mandatory ? [A.mealLabel(f) + (A.mealPer(f) ? " · " + A.mealPer(f) : ""), "q-info"] : m.mandatory == null ? ["확인 중", "q-na"] : m.mandatory === 0 ? ["자율 선택식", "q-yes"] : ["월 " + m.mandatory + "식" + (A.mealPer(f) ? " · " + A.mealPer(f) : ""), "q-info"]],
+        ["🍚", "의무식", m.mandatoryWon && !m.mandatory ? [A.mealLabel(f) + (A.mealPer(f) ? " · " + A.mealPer(f) : ""), "q-info"] : m.mandatory == null ? (A.mealPer(f) ? ["횟수 확인 중 · " + A.mealPer(f), "q-info"] : ["확인 중", "q-na"]) : m.mandatory === 0 ? ["자율 선택식", "q-yes"] : [A.mealLabel(f) + (A.mealPer(f) ? " · " + A.mealPer(f) : ""), "q-info"]],
         ["🛏", "체험숙박", tl.available ? ["가능", "q-yes"] : tl.available === false ? ["운영 안 함", "q-no"] : ["상담 시 확인", "q-na"]],
         ["🏥", "너싱홈·요양", c.nursingHome ? ["단지 내 운영", "q-yes"] : c.inHouseCare ? ["시설 내 요양 연계", "q-info"] : (c.nearby || []).length ? ["인근 연계", "q-info"] : c.nursingHome === false ? ["단지 내 없음", "q-no"] : ["확인 중", "q-na"]],
         ["📄", "계약", [A.typeLabel(f), "q-info"]]

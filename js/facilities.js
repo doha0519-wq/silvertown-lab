@@ -2061,6 +2061,41 @@ window.FACILITIES = [
         ]
       },
       {
+        "title": "대표 타입 면적 · 기본 제공 품목",
+        "head": [
+          "항목",
+          "51타입 (446실)",
+          "79A타입 (84실)"
+        ],
+        "rows": [
+          [
+            "전용 / 공급 면적",
+            "51.80㎡(15.67평) / 78.27㎡(23.68평)",
+            "79.17㎡(23.95평) / 119.62㎡(36.19평)"
+          ],
+          [
+            "계약 면적",
+            "126.17㎡(38.17평)",
+            "192.68㎡(58.29평)"
+          ],
+          [
+            "발코니 포함 실사용",
+            "18.77평",
+            "28.61평 (전용률 79%)"
+          ],
+          [
+            "구조",
+            "2Bay 순환형 · 분리형 1룸 · 1~2인 맞춤",
+            "3Bay · 침실 2 · 욕실 2 · 아일랜드 식탁"
+          ],
+          [
+            "기본 가전",
+            "렌지후드·인덕션 2구·빌트인 냉장/냉동고·드럼세탁기·전기오븐·붙박이장",
+            "렌지후드·인덕션 3구·빌트인 냉장/냉동고·드럼세탁기·전기오븐·금고"
+          ]
+        ]
+      },
+      {
         "title": "실제 견적 예시 — 51타입 C동 7층 (2026-11-29 견적서)",
         "head": [
           "항목",
@@ -6444,10 +6479,10 @@ window.FACILITIES = [
       "perMeal": null,
       "kitchenInUnit": null,
       "alternatives": [],
-      "note": "호텔IPARK 건강식단 컨설팅 · 고메드갤러리아 프리미엄 영양 식단 · 카페테리아"
+      "note": "호텔IPARK 건강식단 컨설팅 · 고메드갤러리아 프리미엄 영양 식단 · 카페테리아 · 고메드갤러리아 식사 서비스(보도) · 의무식 여부 미확인"
     },
     "medical": {
-      "inHouse": "단지 내 서울아산병원 헬스케어 프로그램 · 24시 열린의원 · 전문간호사 상주",
+      "inHouse": "단지 내 서울아산병원 헬스케어 · 노원을지대학교병원 연계(보도)",
       "nurse24": true,
       "generalHospital": {
         "name": "노원을지대학교병원 등 2차 병원 연계",
@@ -6456,8 +6491,8 @@ window.FACILITIES = [
       }
     },
     "care": {
-      "nursingHome": null,
-      "nursingHomeNote": "",
+      "nursingHome": false,
+      "nursingHomeNote": "연령 제한 없는 민간임대 시니어 레지던스로 요양시설은 아님 · 병원 연계 서비스 제공(보도)",
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
@@ -8910,8 +8945,8 @@ window.FACILITIES = [
       "note": ""
     },
     "care": {
-      "nursingHome": null,
-      "nursingHomeNote": "",
+      "nursingHome": false,
+      "nursingHomeNote": "강원도 복지시설 목록상 '노인주거복지시설'로만 등록(노인의료복지시설 목록에는 없음)",
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
@@ -9700,8 +9735,8 @@ window.FACILITIES = [
       "천연잔디 골프장(단지, 보도)"
     ],
     "medical": {
-      "inHouse": "라우어 한방병원, 종합 메디컬센터(라우어 르메디 센터), 단지 내(2022년 보도)",
-      "nurse24": null,
+      "inHouse": "건강관리센터 24시간 간호사 상주 · 단지 내 무이재한방병원(2026-03 개원, 양·한방 협진)",
+      "nurse24": true,
       "generalHospital": {
         "name": "",
         "distance": "",
@@ -9731,7 +9766,7 @@ window.FACILITIES = [
       "nursingHome": null,
       "nursingHomeNote": "헬스케어 레지던스(라티브)의 시설 종류를 양로시설에서 노인복지주택으로 변경(2026-11 보도). 요양원 여부 미확인",
       "inHouseCare": true,
-      "inHouseCareNote": "건강 상태에 따른 1~2인실 케어 서비스 보도(2021~22). 노인복지주택 전환 후 유지 여부 확인 중",
+      "inHouseCareNote": "건강관리센터 24시간 간호사 상주, 단지 내 한방병원 협진(파이낸셜뉴스 2026-11). 1~2인실 케어 서비스 유지 여부는 상담 시 확인",
       "nearby": []
     },
     "group": "main",

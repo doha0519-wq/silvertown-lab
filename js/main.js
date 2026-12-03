@@ -83,13 +83,13 @@
   function mealPer(f) {
     var m = (f && f.meal) || {};
     if (m.perMeal) return "끼니당 " + mealWon(m.perMeal);
-    return /생활비에 포함/.test(m.note || "") ? "생활비에 포함" : "";
+    return /(생활비|이용료)에 (식사 )?포함|식사 포함/.test(m.note || "") ? "생활비에 포함" : "";
   }
 
   /* 의무식 표기: 횟수가 있으면 "월 30식", 금액만 있으면 "월 50만원", 없으면 자율 */
   function mealLabel(f) {
     var m = (f && f.meal) || {};
-    if (m.mandatory) return "월 " + m.mandatory + "식";
+    if (m.mandatory) return (m.mandatoryUnit === "식/일" ? "하루 " : "월 ") + m.mandatory + "식";
     if (m.mandatoryWon) return "월 " + mealWon(m.mandatoryWon);
     if (m.mandatory === 0) return "자율";
     return "";
@@ -649,10 +649,17 @@
   function quickBadges(f, max) {
     var out = [], m = f.meal || {}, c = f.care || {};
     if (f.trial && f.trial.available) out.push(['<span class="qb qb--trial">🛏 체험숙박</span>']);
+    // 요양: 항상 표시 (단지 내 너싱홈 / 요양 연계 / 없음 / 확인 중)
     if (c.nursingHome) out.push(['<span class="qb qb--care">🏥 너싱홈</span>']);
-    else if (c.inHouseCare) out.push(['<span class="qb qb--care2">🤝 요양 연계</span>']);
+    else if (c.inHouseCare || (c.nearby || []).length) out.push(['<span class="qb qb--care2">🤝 요양 연계</span>']);
+    else if (c.nursingHome === false) out.push(['<span class="qb qb--na">🏥 요양시설 없음</span>']);
+    else out.push(['<span class="qb qb--na">🏥 요양 상담 확인</span>']);
+    // 의무식: 항상 표시
     if (m.mandatory || m.mandatoryWon) out.push(['<span class="qb qb--meal">🍚 ' + mealLabel(f) + (mealPer(f) ? '<em class="qb-per">' + mealPer(f) + "</em>" : "") + "</span>"]);
     else if (m.mandatory === 0) out.push(['<span class="qb qb--meal">🍚 자율식</span>']);
+    else if (mealPer(f)) out.push(['<span class="qb qb--meal">🍚 ' + (m.perMeal ? "식사 " + mealPer(f) : "식사 생활비 포함") + "</span>"]);
+    else out.push(['<span class="qb qb--na">🍚 의무식 상담 확인</span>']);
+    if (max && max < 3 && f.trial && f.trial.available) out.push(out.shift()); // 좁은 카드: 요양·의무식을 먼저, 체험숙박은 뒤로
     return out.length ? '<span class="qbs">' + out.slice(0, max || 3).join("") + "</span>" : "";
   }
   function facilityCard(f, opts) {
