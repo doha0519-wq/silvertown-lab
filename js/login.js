@@ -111,15 +111,20 @@
       var btn = this.querySelector(".login-submit"); btn.disabled = true; btn.textContent = "확인 중…";
       var payload = { action: "login", name: n, phone: ph.value, consent: consent(), source: src() };
       var send = J.endpoint
-        ? fetch(J.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).then(function (r) { return r.json(); })
+        ? Promise.race([new Promise(function (_, no) { setTimeout(function () { no(new Error("timeout")); }, 9000); }), fetch(J.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).then(function (r) { return r.json(); })])
         : Promise.resolve({ ok: true, practice: true }); // 연습 모드(저장 주소 없음): 정보는 저장되지 않음
+      function enter(no) { A.setMember({ at: Date.now(), name: n, phone: ph.value, no: no || "", via: "phone", mkt: cMkt.checked }); goNext(); }
       send.then(function (res) {
-        if (!res || !res.ok) throw new Error(res && res.error);
-        A.setMember({ at: Date.now(), name: n, phone: ph.value, no: res.memberNo || "", via: "phone", mkt: cMkt.checked });
-        goNext();
-      }).catch(function () {
+        if (res && res.ok) return enter(res.memberNo);
         btn.disabled = false; btn.textContent = "동의하고 로그인";
-        err.textContent = "잠시 연결이 원활하지 않습니다. 잠시 후 다시 시도하시거나 " + phoneNo + "로 전화 주세요.";
+        err.textContent = res && res.error === "consent" ? "[필수] 개인정보 수집·이용에 동의해 주세요."
+          : res && res.error === "missing" ? "이름과 휴대폰 번호를 확인해 주세요."
+          : "잠시 연결이 원활하지 않습니다. 잠시 후 다시 시도하시거나 " + phoneNo + "로 전화 주세요.";
+      }).catch(function () {
+        // 응답을 읽지 못한 경우(통신 지연 등): 정보는 한 번 더 보내 두고 이용은 막지 않음
+        try { navigator.sendBeacon ? navigator.sendBeacon(J.endpoint, new Blob([JSON.stringify(payload)], { type: "text/plain" }))
+          : fetch(J.endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }); } catch (x) {}
+        enter("");
       });
     });
 
