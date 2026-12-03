@@ -490,7 +490,10 @@
         var idx = Math.round(track.scrollLeft / s);
         var max = track.scrollWidth - track.clientWidth - 2;
         var items = vis();
-        if (count) count.textContent = Math.min(idx + 1, items.length) + " / " + items.length;
+        // 한 화면에 여러 장이 보이면 넘길 수 있는 위치 수 = 전체 - 한 화면 장수 + 1
+        var pages = Math.max(1, Math.min(items.length, Math.round(Math.max(0, max + 2) / s) + 1));
+        if (track.scrollLeft >= max - s / 2) idx = pages - 1;
+        if (count) count.textContent = Math.min(idx + 1, pages) + " / " + pages;
         // 끝에서는 처음으로, 처음에서는 끝으로 돌아가므로 넘길 수 있으면 항상 활성
         var none = max <= 2;
         if (prev) prev.disabled = none;
@@ -505,8 +508,8 @@
       if (sp) sp.addEventListener("click", function () { if (prev) prev.click(); else track.scrollBy({ left: -step(), behavior: "smooth" }); });
       if (sn) sn.addEventListener("click", function () { if (next) next.click(); else track.scrollBy({ left: step(), behavior: "smooth" }); });
       function maxL() { return track.scrollWidth - track.clientWidth - 2; }
-      if (prev) prev.addEventListener("click", function () { if (track.scrollLeft <= 2) track.scrollTo({ left: track.scrollWidth, behavior: "smooth" }); else track.scrollBy({ left: -step(), behavior: "smooth" }); });
-      if (next) next.addEventListener("click", function () { if (track.scrollLeft >= maxL()) track.scrollTo({ left: 0, behavior: "smooth" }); else track.scrollBy({ left: step(), behavior: "smooth" }); });
+      if (prev) prev.addEventListener("click", function () { if (track.scrollLeft <= Math.min(2 + step() / 2, maxL())) track.scrollTo({ left: track.scrollWidth, behavior: "smooth" }); else track.scrollBy({ left: -step(), behavior: "smooth" }); });
+      if (next) next.addEventListener("click", function () { if (track.scrollLeft >= maxL() - step() / 2) track.scrollTo({ left: 0, behavior: "smooth" }); else track.scrollBy({ left: step(), behavior: "smooth" }); });
       track.addEventListener("scroll", function () { clearTimeout(track._t); track._t = setTimeout(update, 60); }, { passive: true });
       addEventListener("resize", update);
       update(); addEventListener("load", update); setTimeout(update, 1200);
