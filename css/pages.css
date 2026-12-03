@@ -1176,3 +1176,19 @@ html.yt-open .float-bar { display: none; }
 .qf-tab:hover { background: rgba(29, 92, 74, .26) !important; transform: translateY(-1px); }
 .qf-tab[aria-selected="true"] { background: #1d5c4a !important; border-color: #1d5c4a !important; color: #fff !important; box-shadow: 0 6px 16px rgba(18, 61, 49, .30); }
 .qf-tab[aria-selected="true"]::after { width: 2.25rem; }
+
+/* ===== 간단 찾기: 지역·도심/전원 / 보증금·월 생활비 (2×2) ===== */
+.finder-band .finder { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem 1.25rem; align-items: center; }
+.finder-band .finder .finder-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem 1rem; }
+.finder-band .finder .field + .field { margin-top: 0; }
+.finder-band .finder label { display: block; font-weight: 800; margin-bottom: .35rem; color: #123d31; }
+.finder-band .finder .btn { margin-top: 0; align-self: end; }
+@media (max-width: 1100px) { .finder-band .finder .finder-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  .finder-band .finder { grid-template-columns: 1fr; }
+  .finder-band .finder h2 br { display: none; }
+  .finder-band .finder .finder-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem .6rem; }
+  .finder-band .finder .select { font-size: 1rem; padding-left: .75rem; }
+  .finder-band .finder .btn { width: 100%; }
+}
+.finder-band .finder .finder-fields > .field { grid-column: auto !important; }
