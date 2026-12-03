@@ -1945,3 +1945,9 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
 @media (max-width: 400px) { [aria-labelledby="qa-title"] .btn-row .btn { font-size: .875rem; padding-inline: .25rem; letter-spacing: -0.03em; } }
 /* Q&A 상자: 휴대폰에서는 상자 전체 숨김 (오른쪽 Q&A·핵심문답 버튼으로 대신), PC는 그대로 */
 @media (max-width: 767px) { section[aria-labelledby="qa-title"] { display: none !important; } }
+/* 배경음악 버튼 (왼쪽 아래 작은 동그라미) */
+.bgm-btn { position: fixed; z-index: 89; left: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1.5px solid var(--c-line); background: rgba(255,255,255,.92); box-shadow: 0 3px 10px rgba(0,0,0,.15); font-size: 1.125rem; line-height: 1; display: grid; place-items: center; cursor: pointer; padding: 0; opacity: .85; }
+.bgm-btn.is-on { border-color: #c8a24a; opacity: 1; }
+.bgm-btn:hover, .bgm-btn:focus-visible { opacity: 1; }
+html.chat-open .bgm-btn { display: none; }
+@media (max-width: 767px) { .bgm-btn { left: .5rem; bottom: calc(var(--bar-h, 4.5rem) + .75rem + env(safe-area-inset-bottom)); width: 2.5rem; height: 2.5rem; font-size: 1rem; } }
