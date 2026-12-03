@@ -2091,109 +2091,110 @@ window.FACILITIES = [
     "phone": "",
     "images": [
       {
-        "src": "images/fac/seoul-006-1.jpg",
+        "src": "images/fac/seoul-006-1.jpg?v=20261203c",
         "alt": "KB골든라이프케어 종로평창카운티 외관 (북한산 자락)"
       },
       {
-        "src": "images/fac/seoul-006-2.jpg",
-        "alt": "로비·안내데스크"
-      },
-      {
-        "src": "images/fac/seoul-006-3.jpg",
+        "src": "images/fac/seoul-006-2.jpg?v=20261203c",
         "alt": "옥상정원 (잔디·퍼걸러)"
       },
       {
-        "src": "images/fac/seoul-006-4.jpg",
-        "alt": "사우나 대욕장"
-      },
-      {
-        "src": "images/fac/seoul-006-5.jpg",
-        "alt": "라운지 (서가)"
-      },
-      {
-        "src": "images/fac/seoul-006-6.jpg",
-        "alt": "원룸형 거실 (슬라이딩 도어 너머 침실)"
-      },
-      {
-        "src": "images/fac/seoul-006-7.jpg",
-        "alt": "거실 (발코니 창)"
-      },
-      {
-        "src": "images/fac/seoul-006-8.jpg",
+        "src": "images/fac/seoul-006-3.jpg?v=20261203c",
         "alt": "대형 타입 복도와 거실"
       },
       {
-        "src": "images/fac/seoul-006-9.jpg",
-        "alt": "주방과 아일랜드 식탁"
-      },
-      {
-        "src": "images/fac/seoul-006-10.jpg",
-        "alt": "침실"
-      },
-      {
-        "src": "images/fac/seoul-006-11.jpg",
+        "src": "images/fac/seoul-006-4.jpg?v=20261203c",
         "alt": "침실 (발코니 연결)"
       },
       {
-        "src": "images/fac/seoul-006-12.jpg",
-        "alt": "침실 (원목 벽 마감)"
+        "src": "images/fac/seoul-006-5.jpg?v=20261203c",
+        "alt": "라운지 (서가)"
       },
       {
-        "src": "images/fac/seoul-006-13.jpg",
-        "alt": "침실과 붙박이장"
+        "src": "images/fac/seoul-006-6.jpg?v=20261203c",
+        "alt": "사우나 대욕장"
       },
       {
-        "src": "images/fac/seoul-006-14.jpg",
-        "alt": "거실과 주방 (세탁기 빌트인)"
-      },
-      {
-        "src": "images/fac/seoul-006-15.jpg",
-        "alt": "주방·식탁과 현관"
-      },
-      {
-        "src": "images/fac/seoul-006-16.jpg",
-        "alt": "거실·주방"
-      },
-      {
-        "src": "images/fac/seoul-006-17.jpg",
-        "alt": "발코니 (숲 조망)"
-      },
-      {
-        "src": "images/fac/seoul-006-18.jpg",
-        "alt": "발코니 (가로수 조망)"
-      },
-      {
-        "src": "images/fac/seoul-006-19.jpg",
-        "alt": "욕실 (욕조)"
-      },
-      {
-        "src": "images/fac/seoul-006-20.jpg",
-        "alt": "대형 욕실"
-      },
-      {
-        "src": "images/fac/seoul-006-21.jpg",
-        "alt": "라운지 (피아노)"
-      },
-      {
-        "src": "images/fac/seoul-006-22.jpg",
-        "alt": "라운지"
-      },
-      {
-        "src": "images/fac/seoul-006-23.jpg",
-        "alt": "영화관"
-      },
-      {
-        "src": "images/fac/seoul-006-24.jpg",
+        "src": "images/fac/seoul-006-7.jpg?v=20261203c",
         "alt": "영화관 (리클라이너 좌석)"
       },
       {
-        "src": "images/fac/seoul-006-25.jpg",
+        "src": "images/fac/seoul-006-8.jpg?v=20261203c",
+        "alt": "로비·안내데스크"
+      },
+      {
+        "src": "images/fac/seoul-006-9.jpg?v=20261203c",
+        "alt": "원룸형 거실 (슬라이딩 도어 너머 침실)"
+      },
+      {
+        "src": "images/fac/seoul-006-10.jpg?v=20261203c",
+        "alt": "거실 (발코니 창)"
+      },
+      {
+        "src": "images/fac/seoul-006-11.jpg?v=20261203c",
+        "alt": "주방과 아일랜드 식탁"
+      },
+      {
+        "src": "images/fac/seoul-006-12.jpg?v=20261203c",
+        "alt": "침실"
+      },
+      {
+        "src": "images/fac/seoul-006-13.jpg?v=20261203c",
+        "alt": "침실 (원목 벽 마감)"
+      },
+      {
+        "src": "images/fac/seoul-006-14.jpg?v=20261203c",
+        "alt": "침실과 붙박이장"
+      },
+      {
+        "src": "images/fac/seoul-006-15.jpg?v=20261203c",
+        "alt": "거실과 주방 (세탁기 빌트인)"
+      },
+      {
+        "src": "images/fac/seoul-006-16.jpg?v=20261203c",
+        "alt": "주방·식탁과 현관"
+      },
+      {
+        "src": "images/fac/seoul-006-17.jpg?v=20261203c",
+        "alt": "거실·주방"
+      },
+      {
+        "src": "images/fac/seoul-006-18.jpg?v=20261203c",
+        "alt": "발코니 (숲 조망)"
+      },
+      {
+        "src": "images/fac/seoul-006-19.jpg?v=20261203c",
+        "alt": "발코니 (가로수 조망)"
+      },
+      {
+        "src": "images/fac/seoul-006-20.jpg?v=20261203c",
+        "alt": "욕실 (욕조)"
+      },
+      {
+        "src": "images/fac/seoul-006-21.jpg?v=20261203c",
+        "alt": "대형 욕실"
+      },
+      {
+        "src": "images/fac/seoul-006-22.jpg?v=20261203c",
+        "alt": "라운지 (피아노)"
+      },
+      {
+        "src": "images/fac/seoul-006-23.jpg?v=20261203c",
+        "alt": "라운지"
+      },
+      {
+        "src": "images/fac/seoul-006-24.jpg?v=20261203c",
+        "alt": "영화관"
+      },
+      {
+        "src": "images/fac/seoul-006-25.jpg?v=20261203c",
         "alt": "영화관 상영 모습"
       }
     ],
     "summary": "KB라이프생명 자회사 KB골든라이프케어가 운영하는 평창동 도심형 노인복지주택(164세대, 2023년 말 리모델링 개관). 보증금 3,000만원부터, 1인 월 350만원대(의무식 60식 포함)·보증금을 높이면 190만원대부터. 의무거주·연령 상한 없음, 1층 방문요양센터 연계.",
     "tags": [
       "보증금 3,000만원부터",
+      "입주 프로모션 진행 중",
       "의무거주 없음",
       "연령 상한 없음",
       "즉시 입주·입주체험",
@@ -2473,7 +2474,8 @@ window.FACILITIES = [
         "notes": [
           "부가가치세와 세대별 실비(일부 공과금·유료 선택 서비스)는 별도입니다.",
           "의무식: 1인 월 60식, 1식 10,000원 (월 60만원) — 호실·운영 시점에 따라 변동 가능.",
-          "주거 타입 8개 (전용 34.3~66.4㎡) — 공식 비용표는 이미지로만 공개되어 정확한 타입별 금액은 상담으로 확인하세요."
+          "주거 타입 8개 (전용 34.3~66.4㎡) — 공식 비용표는 이미지로만 공개되어 정확한 타입별 금액은 상담으로 확인하세요.",
+          "입주 상담 안내문(2026-12): 월 이용료 1인 230만원부터 (식비 포함) — 보증금 선택·호실에 따라 달라지니 상담 시 확인하세요."
         ]
       }
     ],
@@ -2488,7 +2490,120 @@ window.FACILITIES = [
         "img": "images/short-MXv28OJRXlA.jpg"
       }
     ],
-    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
+    "promo": {
+      "label": "입주 프로모션",
+      "period": "공식 안내문 기준 · 2026-12-03 확인",
+      "lead": "즉시 입주 가능 · 마감 임박 혜택",
+      "groups": [
+        {
+          "title": "잔여세대 특별 혜택",
+          "items": [
+            [
+              "월 이용료 할인",
+              "일부 세대 적용"
+            ],
+            [
+              "보증금 면제",
+              "1+1 계약 (부부·가족 동반 입주) 시"
+            ],
+            [
+              "한샘 가구 제공",
+              "5세대 한정 — 남은 수량은 상담 시 확인"
+            ],
+            [
+              "살아보기 프로그램",
+              "유료 운영 — 입주 전에 직접 살아보기"
+            ]
+          ]
+        },
+        {
+          "title": "스페셜 프로모션",
+          "items": [
+            [
+              "언제든 퇴소 가능",
+              "의무계약 기간 없음 · 희망 퇴거일 3개월 전 신청"
+            ],
+            [
+              "한 달 식비 부담 없이",
+              "입주일부터 1개월간 의무식 60식 제공"
+            ],
+            [
+              "입주 축하 비치품",
+              "세탁기·현관 의자 비치"
+            ]
+          ]
+        }
+      ],
+      "facts": [
+        "입주 보증금 3,000만원부터 선택",
+        "월 이용료 1인 230만원부터 (식비 포함, 안내문 기준 — 보증금·호실별 상이)",
+        "MBC 〈구해줘! 홈즈〉 288편에 소개된 평창동 실버타운"
+      ],
+      "note": "프로모션은 잔여세대·시점에 따라 조기 종료되거나 바뀔 수 있습니다. 우리 집에 적용되는지 상담 때 바로 확인해 드립니다.",
+      "adminImgs": [
+        {
+          "src": "images/promo/seoul-006-1.jpg",
+          "w": 767,
+          "h": 1205,
+          "cap": "잔여세대 특별 혜택 (4가지)"
+        },
+        {
+          "src": "images/promo/seoul-006-2.jpg",
+          "w": 767,
+          "h": 1205,
+          "cap": "잔여세대 특별 혜택 (3가지)"
+        },
+        {
+          "src": "images/promo/seoul-006-3.jpg",
+          "w": 450,
+          "h": 706,
+          "cap": "잔여세대 특별 혜택 (동반 입주 보증금 면제)"
+        },
+        {
+          "src": "images/promo/seoul-006-4.jpg",
+          "w": 450,
+          "h": 706,
+          "cap": "종로 평창 카운티 스페셜 프로모션"
+        },
+        {
+          "src": "images/promo/seoul-006-5.jpg",
+          "w": 450,
+          "h": 706,
+          "cap": "평창 카운티 스페셜 프로모션"
+        },
+        {
+          "src": "images/promo/seoul-006-6.jpg",
+          "w": 767,
+          "h": 1205,
+          "cap": "입주 상담 안내 (월 이용료 230만원부터)"
+        },
+        {
+          "src": "images/promo/seoul-006-7.jpg",
+          "w": 767,
+          "h": 1205,
+          "cap": "입주 상담 안내 (대표번호)"
+        },
+        {
+          "src": "images/promo/seoul-006-8.jpg",
+          "w": 767,
+          "h": 1205,
+          "cap": "4·5월 한정 일주일 살아보기 50% (지난 행사)"
+        },
+        {
+          "src": "images/promo/seoul-006-9.jpg",
+          "w": 450,
+          "h": 706,
+          "cap": "MBC 구해줘! 홈즈 288편 소개"
+        },
+        {
+          "src": "images/promo/seoul-006-10.jpg",
+          "w": 1245,
+          "h": 1800,
+          "cap": "제5회 송년 미니 콘서트 (2025-12-18, 지난 행사)"
+        }
+      ]
+    }
   },
   {
     "id": "gyeonggi-001",

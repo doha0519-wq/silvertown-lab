@@ -1809,3 +1809,42 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
 .d-yt-card--wide .d-yt-thumb { aspect-ratio: 16 / 9; }
 .d-yt-card--wide .d-yt-name { font-size: 1.0625rem; }
 .d-yt-card--wide .d-yt-go { display: inline-flex; width: fit-content; padding: .375rem .875rem; border-radius: 999px; background: #e62117; color: #fff; font-weight: 800; }
+
+/* ---- 입주 프로모션 버튼 + 보기 창 (2026-12-03) ---- */
+.pm-btn { position: relative; display: flex; align-items: center; gap: .75rem; width: 100%; margin: 1rem 0 0; padding: .875rem 1.125rem; border: 0; border-radius: 1rem; cursor: pointer; font: inherit; text-align: left; color: #3b2a00;
+  background: linear-gradient(135deg, #ffd54a 0%, #ffb81f 100%); box-shadow: 0 6px 18px rgba(230,160,20,.35); transition: transform .2s ease, box-shadow .2s ease; }
+.pm-btn::after { content: ""; position: absolute; inset: -3px; border-radius: 1.15rem; border: 2px solid rgba(255,184,31,.6); animation: mbRing 2.4s ease-out infinite; pointer-events: none; }
+.pm-btn .pm-ico { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff; font-size: 1.5rem; }
+.pm-btn .pm-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.pm-btn .pm-tx b { font-size: 1.125rem; font-weight: 900; }
+.pm-btn .pm-tx small { font-size: .9375rem; font-weight: 700; opacity: .85; }
+.pm-btn .mb-arr { font-size: 1.75rem; font-weight: 800; line-height: 1; transition: transform .2s ease; }
+.pm-btn:hover, .pm-btn:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(230,160,20,.45); }
+.pm-btn:hover .mb-arr { transform: translateX(3px); }
+.pm-btn:focus-visible { outline: 3px solid #1d5c4a; outline-offset: 3px; }
+.pm-aside { margin: 0 0 .75rem; padding: .625rem .75rem; } .pm-aside .pm-ico { width: 2.25rem; height: 2.25rem; font-size: 1.25rem; } .pm-aside .pm-tx b { font-size: 1rem; } .pm-aside .pm-tx small { font-size: .8125rem; }
+@media (max-width: 1023px) { .pm-aside { display: none; } }
+.promo-view .pv-body { flex: 1; min-height: 0; overflow: auto; padding: 1rem 1rem calc(1.5rem + env(safe-area-inset-bottom)); -webkit-overflow-scrolling: touch; }
+.pv-card { max-width: 36rem; margin: 0 auto; padding: 1.5rem 1.25rem; border-radius: 1.25rem; background: #fff; color: #222; border: 6px solid #ffc629; box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+.pv-lead { margin: 0 0 1rem; text-align: center; font-size: 1.25rem; font-weight: 900; color: #c62f12; }
+.pv-h { display: table; margin: 1.25rem auto .75rem; padding: .25rem .875rem; background: #ffc629; color: #111; font-size: 1.1875rem; font-weight: 900; }
+.pv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .625rem; }
+.pv-list li { display: flex; align-items: center; gap: .875rem; }
+.pv-no { flex: none; display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: #fbc02d; color: #4a3b10; font-size: .8125rem; font-weight: 800; line-height: 1; text-align: center; }
+.pv-no b { display: block; font-size: 1.5rem; margin-top: .125rem; }
+.pv-list li > span:last-child { display: flex; flex-direction: column; line-height: 1.4; }
+.pv-list li b { font-size: 1.1875rem; font-weight: 900; } .pv-list li small { font-size: 1rem; color: #555; }
+.pv-facts { list-style: none; margin: 1.25rem 0 0; padding: .875rem 1rem; border-radius: .75rem; background: #fff8e1; font-size: 1.0625rem; font-weight: 700; line-height: 1.6; }
+.pv-note { margin: .875rem 0 0; font-size: .9375rem; color: #555; line-height: 1.55; }
+.pv-cta { display: grid; gap: .625rem; margin-top: 1.125rem; } .pv-cta .btn { width: 100%; justify-content: center; }
+.pv-src { margin: .75rem 0 0; text-align: center; font-size: .8125rem; color: #777; }
+.pv-admin { max-width: 36rem; margin: 1rem auto 0; text-align: right; }
+.pv-lock { min-height: 2.25rem; padding: 0 .875rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: rgba(255,255,255,.65); font: inherit; font-size: .8125rem; cursor: pointer; }
+.pv-orig { max-width: 60rem; margin: 1.5rem auto 0; color: #fff; }
+.pv-orig h3 { font-size: 1.125rem; margin: 0 0 .75rem; } .pv-orig h3 small { display: block; font-size: .8125rem; font-weight: 600; color: #ffd54a; }
+.pv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .75rem; }
+.pv-grid figure { margin: 0; } .pv-grid img { width: 100%; height: auto; border-radius: .5rem; background: #fff; }
+.pv-grid figcaption { margin-top: .25rem; font-size: .8125rem; color: rgba(255,255,255,.8); }
+.pm-main { margin-bottom: 1.25rem; }
+.pv-no { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .125rem; width: 3.75rem; height: 3.75rem; }
+.pv-no b { margin-top: 0; font-size: 1.375rem; line-height: 1; }

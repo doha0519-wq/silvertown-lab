@@ -55,6 +55,10 @@
       var mn = (f.meal || {}).menu; if (!mn || !mn.img) return "";
       return '<button type="button" class="mm-btn ' + cls + '" data-menu-open aria-haspopup="dialog"><span aria-hidden="true">🍽️</span> ' + esc(mn.label || "식단표") + ' 보기<span class="mb-arr" aria-hidden="true">›</span></button>';
     }
+    function promoBtn(cls) { // 입주 프로모션 버튼 (누르면 혜택 보기 + 상담 연결)
+      var pr = f.promo; if (!pr) return "";
+      return '<button type="button" class="pm-btn ' + cls + '" data-promo-open aria-haspopup="dialog"><span class="pm-ico" aria-hidden="true">🎁</span><span class="pm-tx"><b>' + esc(pr.label || "프로모션") + '</b><small>' + (cls === "pm-aside" ? "혜택 보기 · 상담 연결" : esc(pr.lead || "") + " · 혜택 보기") + '</small></span><span class="mb-arr" aria-hidden="true">›</span></button>';
+    }
     function quickChips() { // 핵심 체크: 의무식 · 체험숙박 · 너싱홈 · 계약
       var m = f.meal || {}, tl = f.trial || {}, c = f.care || {};
       var items = [
@@ -251,7 +255,7 @@
       mapHtml() + videoHtml() +
       '<dl class="d-keyprices"><div><dt>' + term("보증금") + "</dt><dd>" + A.priceFrom(f, "deposit") + "</dd></div>" +
         "<div><dt>" + term("월 생활비") + "</dt><dd>" + A.nw(A.priceFrom(f, "monthly")) + (A.minOf(f, "monthly") ? '<small class="d-kp-note">임대료·관리비·의무식 등 모두 합산' + ((f.prices || []).some(function (p) { return p.mon2; }) ? " · 최소 1인 ~ 최대 2인" : " · 1인") + " 기준</small>" : "") + "</dd></div>" +
-        "<div><dt>" + term("식비") + "</dt><dd>" + (A.minOf(f, "meal") ? A.nw(A.priceFrom(f, "meal")) + '<small class="d-kp-note">월 생활비에 이미 포함</small>' : (f.prices || []).some(function (p) { return (p.includes || []).some(function (x) { return /식대|식사/.test(x); }); }) ? "월 생활비에 포함" : "문의") + "</dd></div></dl>" + quickChips() +
+        "<div><dt>" + term("식비") + "</dt><dd>" + (A.minOf(f, "meal") ? A.nw(A.priceFrom(f, "meal")) + '<small class="d-kp-note">월 생활비에 이미 포함</small>' : (f.prices || []).some(function (p) { return (p.includes || []).some(function (x) { return /식대|식사/.test(x); }); }) ? "월 생활비에 포함" : "문의") + "</dd></div></dl>" + quickChips() + promoBtn("pm-main") +
       '<div class="btn-row"><a class="btn btn--call btn--lg" href="' + A.telHref(phone) + '">📞 ' + esc(phone) + " 전화 문의</a>" +
       "</div>" +
       "</section>";
@@ -373,7 +377,7 @@
       '<p class="src">정보 확인일 ' + esc(f.updatedAt || "-") + "</p></section>";
 
     html += "</div>" + // 본문 끝
-      '<aside class="detail-aside" aria-label="신청하기"><h2>' + esc(f.name) + '</h2><p class="hint">원하시는 신청을 누르세요</p>' + menuBtn("aside-menu") + applyHtml() +
+      '<aside class="detail-aside" aria-label="신청하기"><h2>' + esc(f.name) + '</h2><p class="hint">원하시는 신청을 누르세요</p>' + menuBtn("aside-menu") + promoBtn("pm-aside") + applyHtml() +
       '<a class="btn btn--call" href="' + A.telHref(SITE.contact.phone) + '">📞 ' + esc(SITE.contact.phone) + "</a></aside>" +
       "</div></div>";
 
@@ -463,3 +467,57 @@
   document.addEventListener("dblclick", function (e) { if (dlg && e.target.closest && e.target.closest("[data-mv-body]")) zoom(); });
   document.addEventListener("keydown", function (e) { if (dlg && e.key === "Escape") close(); });
 })();
+
+/* ---- 입주 프로모션 보기 (공개: 혜택 내용 + 상담 연결 / 관리자: 원본 안내문) ---- */
+(function () {
+  var KEY = "st-admin", HASH = "699a9669343b2a88379ff4e9c46ba93bb4149fee5db99d0701b6c07480656a51";
+  function A() { return window.App; }
+  function fac() { var a = A(); if (!a) return null; var id = a.qs("id") || document.body.getAttribute("data-fid"); return id ? a.getFacility(id) : null; }
+  function isAdmin() { try { return localStorage.getItem(KEY) === HASH; } catch (e) { return false; } }
+  function e(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var dlg = null, last = null;
+  function close() { if (!dlg) return; dlg.remove(); dlg = null; document.documentElement.classList.remove("menu-lock"); if (last && last.focus) last.focus(); }
+  function adminHtml(pr) {
+    if (!isAdmin()) return '<p class="pv-admin"><button type="button" class="pv-lock" data-pv-admin>🔒 관리자</button></p>';
+    return '<section class="pv-orig" aria-label="원본 안내문 (관리자 전용)"><h3>원본 안내문 <small>관리자 전용 · 시설 번호가 들어 있으니 고객에게 그대로 보내지 마세요</small></h3><div class="pv-grid">' +
+      (pr.adminImgs || []).map(function (im) { return '<figure><a href="' + e(im.src) + '" target="_blank" rel="noopener"><img src="' + e(im.src) + '" width="' + im.w + '" height="' + im.h + '" alt="' + e(im.cap) + '" loading="lazy" decoding="async"></a><figcaption>' + e(im.cap) + "</figcaption></figure>"; }).join("") +
+      '</div><p class="pv-admin"><button type="button" class="pv-lock" data-pv-logout>관리자 보기 끄기</button></p></section>';
+  }
+  function render() {
+    var f = fac(), pr = f && f.promo; if (!pr || !dlg) return;
+    var S = window.SITE || {}, phone = (S.contact || {}).phone || "1666-9389", tel = "tel:" + phone.replace(/[^0-9]/g, "");
+    dlg.querySelector("[data-pv-body]").innerHTML =
+      '<div class="pv-card"><p class="pv-lead">' + e(pr.lead) + "</p>" +
+      (pr.groups || []).map(function (g) { return '<h3 class="pv-h">' + e(g.title) + '</h3><ol class="pv-list">' + g.items.map(function (it, i) { return '<li><span class="pv-no" aria-hidden="true">혜택<b>' + (i + 1) + '</b></span><span><b>' + e(it[0]) + "</b><small>" + e(it[1]) + "</small></span></li>"; }).join("") + "</ol>"; }).join("") +
+      (pr.facts && pr.facts.length ? '<ul class="pv-facts">' + pr.facts.map(function (x) { return "<li>✔ " + e(x) + "</li>"; }).join("") + "</ul>" : "") +
+      '<p class="pv-note">' + e(pr.note) + '</p>' +
+      '<div class="pv-cta"><a class="btn btn--call btn--lg" href="' + tel + '">📞 상담 연결 ' + e(phone) + '</a><a class="btn btn--fill btn--lg" href="apply.html?id=' + encodeURIComponent(f.id) + '&type=consult">✍ 프로모션 상담 신청</a></div>' +
+      '<p class="pv-src">' + e(pr.period) + " · 실버타운연구소가 무료로 상담·연결해 드립니다</p></div>" + adminHtml(pr);
+  }
+  function open(btn) {
+    var f = fac(), pr = f && f.promo; if (!pr) return;
+    last = btn;
+    dlg = document.createElement("div");
+    dlg.className = "menu-view promo-view"; dlg.setAttribute("role", "dialog"); dlg.setAttribute("aria-modal", "true"); dlg.setAttribute("aria-label", f.name + " " + (pr.label || "프로모션"));
+    dlg.innerHTML = '<div class="mv-bar"><div class="mv-tt"><b>🎁 ' + e(f.name) + " · " + e(pr.label || "프로모션") + "</b><small>" + e(pr.period || "") + '</small></div><button type="button" class="mv-close" data-mv-close aria-label="닫기">✕ 닫기</button></div><div class="pv-body" data-pv-body></div>';
+    document.body.appendChild(dlg); document.documentElement.classList.add("menu-lock");
+    render(); dlg.querySelector("[data-mv-close]").focus();
+  }
+  function sha(t) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }); }
+  function login() {
+    var code = window.prompt("관리자 비밀번호를 입력하세요"); if (!code) return;
+    if (!window.crypto || !crypto.subtle) { alert("이 브라우저에서는 관리자 보기를 쓸 수 없습니다."); return; }
+    sha("st-admin:" + code.trim()).then(function (h) { if (h === HASH) { try { localStorage.setItem(KEY, h); } catch (x) {} render(); } else alert("비밀번호가 맞지 않습니다."); });
+  }
+  document.addEventListener("click", function (ev) {
+    var t = ev.target.closest ? ev.target : null; if (!t) return;
+    if (t.closest("[data-promo-open]")) { ev.preventDefault(); open(t.closest("[data-promo-open]")); return; }
+    if (!dlg) return;
+    if (t.closest("[data-mv-close]")) close();
+    else if (t.closest("[data-pv-admin]")) login();
+    else if (t.closest("[data-pv-logout]")) { try { localStorage.removeItem(KEY); } catch (x) {} render(); }
+    else if (t === dlg) close();
+  });
+  document.addEventListener("keydown", function (ev) { if (dlg && ev.key === "Escape") close(); });
+})();
+

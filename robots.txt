@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /join.html
 Disallow: /detail.html
+Disallow: /images/promo/
 
 Sitemap: https://xn--2e0b69zpxdiqbq7gu7an84b.com/sitemap.xml
