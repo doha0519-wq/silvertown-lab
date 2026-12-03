@@ -740,10 +740,19 @@
         "</div>" +
       "</div></section>";
     // 실버타운 찾기 말풍선: 누르면 조건별 찾기 + 간단 찾기가 펼쳐짐 (2026-12-03 요청)
-    html += '<section class="find-wrap" aria-label="실버타운 찾기"><div class="container find-bubble-row">' +
-      '<button type="button" class="find-bubble" aria-expanded="false" aria-controls="find-panel">' +
-        '<span class="fb-ico" aria-hidden="true">🔍</span><span class="fb-txt"><b>실버타운 찾기</b><small>눌러서 조건별·간단 찾기 열기</small></span><span class="fb-arrow" aria-hidden="true">▾</span>' +
-      '</button></div><div class="find-panel" id="find-panel" hidden>';
+    html += '<section class="find-wrap" aria-label="실버타운 찾기"><span class="fw-orb fw-orb--1" aria-hidden="true"></span><span class="fw-orb fw-orb--2" aria-hidden="true"></span><span class="fw-orb fw-orb--3" aria-hidden="true"></span>' +
+      '<div class="container find-stage">' +
+        '<p class="fw-eyebrow"><span class="fw-spark" aria-hidden="true">✦</span><span>수도권 실버타운 <b>' + FACILITIES.filter(function (f) { return !isPlanned(f); }).length + '곳</b>, 조건만 고르면 바로!</span></p>' +
+        '<div class="find-bubble-row"><span class="fb-ring" aria-hidden="true"></span><span class="fb-ring fb-ring--2" aria-hidden="true"></span>' +
+        '<button type="button" class="find-bubble" aria-expanded="false" aria-controls="find-panel">' +
+          '<span class="fb-shine" aria-hidden="true"></span>' +
+          '<span class="fb-ico" aria-hidden="true">🔍</span><span class="fb-txt"><b>실버타운 찾기</b><small>눌러서 조건별·간단 찾기 열기</small></span><span class="fb-arrow" aria-hidden="true">▾</span>' +
+          '<span class="fb-tail" aria-hidden="true"></span>' +
+        "</button></div>" +
+        '<ul class="fw-chips">' + [["📍", "지역별", 0], ["💰", "보증금별", 1], ["🗓", "월 생활비별", 2]].map(function (c, i) {
+          return '<li style="--i:' + i + '"><button type="button" class="fw-chip" data-qf="' + c[2] + '"><span aria-hidden="true">' + c[0] + "</span>" + c[1] + "</button></li>";
+        }).join("") + "</ul>" +
+      '</div><div class="find-panel" id="find-panel" hidden>';
     // 조건별 찾기 — 간단 찾기 바로 위 (2026-12-03 요청) (지역 / 보증금 / 월 생활비 / 입지 유형 / 규모 / 분양·임대)
     var groups = filterGroups();
     html += '<section class="section qf-sec" aria-labelledby="qf-title"><div class="container">' +
@@ -1029,6 +1038,12 @@
 })();
 
 /* 실버타운 찾기 말풍선 열고 닫기 */
+document.addEventListener("click", function (e) {
+  var c = e.target.closest && e.target.closest(".fw-chip"); if (!c) return;
+  var b = document.querySelector(".find-bubble"); if (b && b.getAttribute("aria-expanded") !== "true") b.click();
+  var t = document.getElementById("qf-tab-" + c.getAttribute("data-qf"));
+  if (t) { if (t.getAttribute("aria-selected") !== "true") t.click(); setTimeout(function () { t.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); }
+});
 document.addEventListener("click", function (e) {
   var b = e.target.closest && e.target.closest(".find-bubble"); if (!b) return;
   var panel = document.getElementById(b.getAttribute("aria-controls")); if (!panel) return;
