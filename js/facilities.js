@@ -1609,10 +1609,11 @@ window.FACILITIES = [
     ],
     "eligibility": {
       "minAge": 60,
-      "independentLiving": null,
-      "couple": null,
+      "independentLiving": true,
+      "couple": true,
       "pet": true,
-      "note": "반려견 허용 정책 보도. 연령 기준은 노인복지주택 일반 기준(60세 이상), 시설 확인 중"
+      "note": "반려견 허용 정책 보도. 연령 기준은 노인복지주택 일반 기준(60세 이상), 시설 확인 중",
+      "healthNote": "자립 생활 기준 · 건강이 나빠져도 방문요양 이용 가능 (건물 내 케어닥·돌봄인)"
     },
     "deposit": {
       "guarantee": {
@@ -1760,7 +1761,7 @@ window.FACILITIES = [
       "mandatory": 30,
       "mandatoryUnit": "식/월",
       "perMeal": 15000,
-      "kitchenInUnit": null,
+      "kitchenInUnit": true,
       "alternatives": [
         "샐러드바 운영",
         "1인 한상식"

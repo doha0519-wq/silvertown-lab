@@ -286,7 +286,7 @@
     // 5. 입주 조건
     html += '<section class="d-sec" aria-labelledby="d-elig"><h2 id="d-elig">입주 조건</h2><dl class="dl-grid">' +
       "<dt>나이</dt><dd>" + (el.minAge ? "만 " + el.minAge + "세 이상" : st("확인중")) + "</dd>" +
-      "<dt>건강 상태</dt><dd>" + (el.independentLiving ? "혼자 일상생활이 가능하신 분" : st("확인중")) + "</dd>" +
+      "<dt>건강 상태</dt><dd>" + (el.healthNote ? esc(el.healthNote) : el.independentLiving ? "혼자 일상생활이 가능하신 분" : st("확인중")) + "</dd>" +
       "<dt>부부 입주</dt><dd>" + yn(el.couple, "가능", "불가") + "</dd>" +
       "<dt>반려동물</dt><dd>" + yn(el.pet, "가능", "불가") + "</dd>" +
       (el.note ? "<dt>참고</dt><dd>" + esc(el.note) + "</dd>" : "") + "</dl></section>";
