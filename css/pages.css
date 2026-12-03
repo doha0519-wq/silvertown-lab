@@ -1459,3 +1459,26 @@ html.find-open .float-bar, html.find-open .bottom-cta { display: none; }
 @media (prefers-reduced-motion: reduce) { [aria-labelledby="rec-title"] .rcard-img .rc-sweep::before { animation: none !important; } }
 /* 화면 밖 구역의 반복 모션 일시정지 (JS가 .anim-off 를 붙임) */
 .anim-off *, .anim-off *::before, .anim-off *::after { animation-play-state: paused !important; }
+
+/* ===== PC 시설 카드: 같은 줄의 카드끼리 항목 높이·위치 통일 (subgrid, 2026-12-03) ===== */
+@media (min-width: 768px) {
+  @supports (grid-template-rows: subgrid) {
+    .card-grid:has(> .fcard) { row-gap: 0; }
+    .card-grid > .fcard { display: grid; grid-template-rows: subgrid; grid-row: span 13; row-gap: 0; margin-bottom: var(--gap-lg); align-content: start; }
+    .card-grid > .fcard > .fcard-body { display: contents; }
+    .card-grid > .fcard .fcard-img { grid-row: 1; }
+    .card-grid > .fcard .fcard-body > * { margin: 0; padding-left: 1.25rem; padding-right: 1.25rem; min-width: 0; }
+    .card-grid > .fcard .fcard-meta { grid-row: 2; padding-top: 1.125rem; align-self: start; align-content: flex-start; }
+    .card-grid > .fcard .fcard-region { grid-row: 3; padding-top: .5rem; line-height: 1.5; }
+    .card-grid > .fcard .fcard-name { grid-row: 4; padding-top: .125rem; align-self: start; }
+    .card-grid > .fcard .fcard-summary { grid-row: 5; align-self: start; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.65; }
+    .card-grid > .fcard .fcard-notice { grid-row: 6; margin: .625rem 1.25rem 0; padding: .375rem .625rem; align-self: start; }
+    .card-grid > .fcard .fcard-prices { grid-row: 7; padding-top: .875rem; align-self: start; }
+    .card-grid > .fcard .fcard-hexrow { grid-row: 8; }
+    .card-grid > .fcard .qbs { grid-row: 9; padding-top: .75rem; align-self: start; display: flex; flex-wrap: wrap; gap: .375rem; align-content: flex-start; }
+    .card-grid > .fcard .fcard-tags { grid-row: 10; padding-top: .625rem; align-self: start; align-content: flex-start; }
+    .card-grid > .fcard .fcard-protect { grid-row: 11; padding-top: .625rem; padding-bottom: 1rem; align-self: end; }
+    .card-grid > .fcard .fcard-compare { grid-row: 12; }
+    .card-grid > .fcard .fcard-actions { grid-row: 13; align-self: end; }
+  }
+}
