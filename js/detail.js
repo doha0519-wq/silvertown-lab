@@ -51,6 +51,10 @@
           ((t.notes || []).length ? '<ul class="ptable-notes">' + t.notes.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") + "</div>";
       }).join("");
     }
+    function menuBtn(cls) { // 식단표 버튼 (누르면 큰 화면으로 보기)
+      var mn = (f.meal || {}).menu; if (!mn || !mn.img) return "";
+      return '<button type="button" class="mm-btn ' + cls + '" data-menu-open aria-haspopup="dialog"><span aria-hidden="true">🍽️</span> ' + esc(mn.label || "식단표") + ' 보기<span class="mb-arr" aria-hidden="true">›</span></button>';
+    }
     function quickChips() { // 핵심 체크: 의무식 · 체험숙박 · 너싱홈 · 계약
       var m = f.meal || {}, tl = f.trial || {}, c = f.care || {};
       var items = [
@@ -59,7 +63,7 @@
         ["🏥", "너싱홈·요양", c.nursingHome ? ["단지 내 운영", "q-yes"] : c.inHouseCare ? ["시설 내 요양 연계", "q-info"] : (c.nearby || []).length ? ["인근 연계", "q-info"] : c.nursingHome === false ? ["단지 내 없음", "q-no"] : ["확인 중", "q-na"]],
         ["📄", "계약", [A.typeLabel(f), "q-info"]]
       ];
-      return '<ul class="qchips" aria-label="핵심 체크">' + items.map(function (it) { return '<li class="qchip ' + it[2][1] + '"><span class="qc-ico" aria-hidden="true">' + it[0] + '</span><span class="qc-k">' + it[1] + '</span><b class="qc-v">' + esc(it[2][0]) + "</b></li>"; }).join("") + "</ul>";
+      return '<ul class="qchips" aria-label="핵심 체크">' + items.map(function (it) { return '<li class="qchip ' + it[2][1] + '"><span class="qc-ico" aria-hidden="true">' + it[0] + '</span><span class="qc-k">' + it[1] + '</span><b class="qc-v">' + esc(it[2][0]) + "</b>" + (it[1] === "의무식" ? menuBtn("qc-menu") : "") + "</li>"; }).join("") + "</ul>";
     }
     if (!window.__ptoggle) { window.__ptoggle = 1; document.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("[data-ptoggle]"); if (!b) return;
@@ -277,7 +281,7 @@
         return '<tr><th scope="row">' + esc(p.area) + "</th><td>" + A.money(p.deposit) + "</td><td>" + A.moneyMonthly(p.monthly) + "</td><td>" + A.moneyMonthly(p.meal) + "</td><td>" + esc((p.includes || []).join(", ")) + "</td><td>" + esc(p.note || "") + "</td></tr>";
       }).join("") + "</tbody></table></div>")) +
       "<h3>식사</h3>" +
-      '<dl class="dl-grid"><dt>의무식</dt><dd>' + (m.mandatoryWon && !m.mandatory ? A.mealLabel(f) + " · " + A.mealPer(f) : m.mandatory == null ? st("확인중") : m.mandatory === 0 ? "없음 (원하는 만큼 이용)" : "월 " + m.mandatory + "식" + (m.perMeal ? " · " + A.mealPer(f) + " (월 " + A.mealWon(m.perMeal * m.mandatory) + ")" : "")) + "</dd>" +
+      '<dl class="dl-grid"><dt>의무식</dt><dd>' + (m.mandatoryWon && !m.mandatory ? A.mealLabel(f) + " · " + A.mealPer(f) : m.mandatory == null ? st("확인중") : m.mandatory === 0 ? "없음 (원하는 만큼 이용)" : "월 " + m.mandatory + "식" + (m.perMeal ? " · " + A.mealPer(f) + " (월 " + A.mealWon(m.perMeal * m.mandatory) + ")" : "")) + menuBtn("dl-menu") + "</dd>" +
         "<dt>1식 가격</dt><dd>" + (m.perMeal ? m.perMeal.toLocaleString("ko-KR") + "원" + (m.perMealNote ? " (" + esc(m.perMealNote) + ")" : "") : m.perMeal === 0 ? "생활비에 포함" : st("확인중")) + "</dd>" +
         "<dt>객실 주방</dt><dd>" + yn(m.kitchenInUnit) + "</dd>" +
         "<dt>식사 대체 환경</dt><dd>" + ((m.alternatives || []).length ? esc(m.alternatives.join(", ")) : st("확인중")) + "</dd>" +
@@ -412,4 +416,50 @@
     sheet.addEventListener("click", function (e) { if (e.target === sheet || e.target.closest("[data-close]")) closeSheet(); });
     sheet.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
   });
+})();
+
+/* ---- 식단표 큰 화면 보기 ---- */
+(function () {
+  var F = null;
+  function find() {
+    if (F) return F;
+    var A = window.App; if (!A) return null;
+    var id = A.qs("id") || document.body.getAttribute("data-fid");
+    return (F = id ? A.getFacility(id) : null);
+  }
+  var dlg = null, last = null;
+  function close() {
+    if (!dlg) return;
+    dlg.remove(); dlg = null; document.documentElement.classList.remove("menu-lock");
+    if (last && last.focus) last.focus();
+  }
+  function open(btn) {
+    var f = find(), mn = f && f.meal && f.meal.menu; if (!mn) return;
+    last = btn;
+    dlg = document.createElement("div");
+    dlg.className = "menu-view"; dlg.setAttribute("role", "dialog"); dlg.setAttribute("aria-modal", "true"); dlg.setAttribute("aria-label", (f.name || "") + " " + (mn.label || "식단표"));
+    dlg.innerHTML = '<div class="mv-bar"><div class="mv-tt"><b>' + (f.name || "") + " · " + (mn.label || "식단표") + "</b>" + (mn.period ? "<small>" + mn.period + "</small>" : "") + '</div>' +
+      '<button type="button" class="mv-zoom" data-mv-zoom aria-pressed="false">🔍 크게</button>' +
+      '<button type="button" class="mv-close" data-mv-close aria-label="닫기">✕ 닫기</button></div>' +
+      '<div class="mv-body" data-mv-body><img src="' + mn.img + '" width="' + (mn.w || "") + '" height="' + (mn.h || "") + '" alt="' + (f.name || "") + " " + (mn.label || "식단표") + (mn.period ? " " + mn.period : "") + '" decoding="async"></div>' +
+      '<p class="mv-hint">사진을 두 번 누르거나 「크게」를 누르면 확대됩니다 · 식단은 시설 사정에 따라 바뀔 수 있습니다</p>';
+    document.body.appendChild(dlg);
+    document.documentElement.classList.add("menu-lock");
+    dlg.querySelector("[data-mv-close]").focus();
+  }
+  function zoom() {
+    if (!dlg) return;
+    var on = dlg.classList.toggle("is-zoom"), z = dlg.querySelector("[data-mv-zoom]");
+    z.setAttribute("aria-pressed", on ? "true" : "false"); z.textContent = on ? "↙ 화면 맞춤" : "🔍 크게";
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target : null; if (!t) return;
+    if (t.closest("[data-menu-open]")) { e.preventDefault(); open(t.closest("[data-menu-open]")); return; }
+    if (!dlg) return;
+    if (t.closest("[data-mv-close]")) close();
+    else if (t.closest("[data-mv-zoom]")) zoom();
+    else if (t === dlg) close();
+  });
+  document.addEventListener("dblclick", function (e) { if (dlg && e.target.closest && e.target.closest("[data-mv-body]")) zoom(); });
+  document.addEventListener("keydown", function (e) { if (dlg && e.key === "Escape") close(); });
 })();
