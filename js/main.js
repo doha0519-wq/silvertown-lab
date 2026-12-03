@@ -805,7 +805,7 @@
               '<span class="rcard-meta">' + [esc(f.region + " " + (f.district || "")), households(f) ? households(f) + "세대" : "", esc(builtShort(f) || "")].filter(Boolean).map(function (x) { return '<span class="nw">' + x + "</span>"; }).join('<i aria-hidden="true">·</i>') + "</span></div>" +
             '<p class="rcard-desc">' + esc(f.summary || "") + "</p>" +
             '<div class="rcard-foot"><p class="rcard-price"><span>보증금</span><b>' + priceFrom(f, "deposit") + "</b><span>월 생활비</span><b>" + priceFrom(f, "monthly").replace(/^월 /, "") + "</b></p>" + quickBadges(f, 3) + "</div></a>";
-        }).join(""), SITE.recommendTitle, { auto: 2000, delay: 300 }) +
+        }).join(""), SITE.recommendTitle, { auto: 4000, delay: 300 }) +
       "</div></section>";
     }
 
