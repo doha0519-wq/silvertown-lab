@@ -422,7 +422,7 @@
     function fade() {
       if (!bar.classList.contains("fb-ready") || document.documentElement.classList.contains("chat-open")) return;
       bar.classList.add("fb-fade");
-      clearTimeout(idle); idle = setTimeout(function () { bar.classList.remove("fb-fade"); }, 3000); // 멈추고 3초 뒤 다시 선명하게
+      clearTimeout(idle); idle = setTimeout(function () { bar.classList.remove("fb-fade"); }, 2000); // 멈추고 2초 뒤 다시 선명하게
     }
     addEventListener("scroll", function () { var y = scrollY; if (Math.abs(y - lastY) > 2) fade(); lastY = y; }, { passive: true });
     addEventListener("touchmove", function (e) { if (!bar.contains(e.target)) fade(); }, { passive: true });
@@ -801,8 +801,10 @@
         carousel("rec", rec.map(function (f) {
           var im = (f.images && f.images[0]) || {};
           return '<a class="rcard" href="' + detailUrl(f) + '"><div class="rcard-img">' + img(im.src, 680, 680, f.name) + '<span class="rc-sweep" aria-hidden="true"></span>' + imgBadges(f) + "</div>" +
-            '<h3 class="rcard-title">' + esc(f.name) + "</h3>" + '<p class="rcard-desc">' + esc(f.summary || "") + "</p>" +
-            '<p class="rcard-price"><span>보증금</span><b>' + priceFrom(f, "deposit") + "</b><span>월 생활비</span><b>" + priceFrom(f, "monthly").replace(/^월 /, "") + "</b></p></a>";
+            '<div class="rcard-head"><h3 class="rcard-title">' + esc(f.name) + "</h3>" +
+              '<span class="rcard-meta">' + [esc(f.region + " " + (f.district || "")), households(f) ? households(f) + "세대" : "", esc(builtShort(f) || "")].filter(Boolean).map(function (x) { return '<span class="nw">' + x + "</span>"; }).join('<i aria-hidden="true">·</i>') + "</span></div>" +
+            '<p class="rcard-desc">' + esc(f.summary || "") + "</p>" +
+            '<div class="rcard-foot"><p class="rcard-price"><span>보증금</span><b>' + priceFrom(f, "deposit") + "</b><span>월 생활비</span><b>" + priceFrom(f, "monthly").replace(/^월 /, "") + "</b></p>" + quickBadges(f, 3) + "</div></a>";
         }).join(""), SITE.recommendTitle, { auto: 2000, delay: 300 }) +
       "</div></section>";
     }
