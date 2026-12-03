@@ -403,7 +403,7 @@
     })();
 
     // 요약 카드 저장 / 공유
-    root.querySelector("#save-card").addEventListener("click", function () { Hex.downloadPng(infographic(), f.name.replace(/[\\/:*?"<>|)( ]/g, "") + "_요약카드.png", 1080, 1350); });
+    root.querySelector("#save-card").addEventListener("click", function () { Hex.downloadPng(infographic(), f.name.replace(/[\\/:*?"<>|)( ]/g, "") + "_요약카드.jpg", 1080, 1350); });
     var sp = root.querySelector("#share-page");
     if (sp) sp.addEventListener("click", function () { navigator.share({ title: f.name, text: f.summary || f.name, url: location.href }).catch(function () {}); });
 

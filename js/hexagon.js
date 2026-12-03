@@ -178,7 +178,7 @@
       c.toBlob(function (blob) {
         var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename || "silvertown.png";
         document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
-      }, "image/png");
+      }, /\.jpe?g$/i.test(filename || "") ? "image/jpeg" : "image/png", 0.92);
     };
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgString.replace("<svg ", '<svg width="' + w + '" height="' + h + '" '));
   }
