@@ -273,7 +273,7 @@
     if (k) document.documentElement.setAttribute("data-fs", k); else document.documentElement.removeAttribute("data-fs");
     document.querySelectorAll("[data-fs-toggle]").forEach(function (b) {
       var cur = FS.filter(function (f) { return f.key === k; })[0] || FS[0];
-      b.innerHTML = '<span class="fs-label">글자 </span><b><span class="fs-full">' + cur.label + '</span><span class="fs-short">' + cur.short + "</span></b>";
+      b.innerHTML = '<span class="fs-arr" aria-hidden="true"><i>▲</i><i>▼</i></span><span class="fs-label">글자 </span><b><span class="fs-full">' + cur.label + '</span><span class="fs-short">' + cur.short + "</span></b>";
       b.setAttribute("aria-label", "글자 크기 바꾸기, 지금 " + cur.label);
     });
   }
@@ -338,7 +338,7 @@
         return '<li class="gnb-item"><button type="button" class="gnb-link" aria-expanded="false" aria-controls="drop-' + i + '">' + esc(g.label) + ' <span aria-hidden="true">▾</span></button>' +
           '<ul class="gnb-drop" id="drop-' + i + '"><li><a href="list.html">전체 (수도권·부산)</a></li>' + regionLinks + '<li><a href="list.html?x=planned">오픈 예정지</a></li><li><a href="local.html">지방 실버타운 (별도)</a></li></ul></li>';
       }
-      return '<li class="gnb-item"><a class="gnb-link' + (g.primary ? " gnb-link--primary" : "") + '" href="' + esc(g.href) + '"' + cur + ">" + esc(g.label) + "</a></li>";
+      return '<li class="gnb-item"><a class="gnb-link' + (g.primary ? " gnb-link--primary" : "") + '" href="' + esc(g.href) + '"' + cur + ">" + (g.primary ? '<span class="gb-ico" aria-hidden="true">✍️</span>' : "") + esc(g.label) + "</a></li>";
     }).join("");
     var logo = SITE.brand.logo ? '<img src="' + esc(SITE.brand.logo) + '" alt="' + esc(SITE.brand.name) + '">' :
       '<span class="logo-mark" aria-hidden="true">⌂</span><span class="logo-text"><small>' + esc(SITE.brand.logoSmall || "") + "</small><span>" + esc(SITE.brand.logoMain || SITE.brand.name) + (SITE.brand.logoTag ? '<em class="logo-tag">' + esc(SITE.brand.logoTag) + "</em>" : "") + "</span></span>";
