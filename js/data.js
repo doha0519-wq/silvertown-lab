@@ -41,7 +41,7 @@ window.SITE = {
 
   join: {
     required: true,                              // false 로 바꾸면 가입 없이 누구나 이용
-    endpoint: "https://script.google.com/macros/s/AKfycbxL5s9TeQVLJDuM98zZAbwg7ljsu0_keUXIXvbmvLeYLg7PG7dlKnPcgzuWGPpF6uUS/exec",
+    endpoint: "https://script.google.com/macros/s/AKfycbyV8a_zIRoHSXvw4wZqXcxjh6RvUtmc20TnTWaDkws1GOHK_Tb2z-kRRR-T7f_wvXRK/exec",
     benefits: ["『실버타운 100문 100답』 답변 전체 보기", "Q&A 도우미에게 무엇이든 묻기", "부모님 조건에 맞는 실버타운 맞춤 안내", "오픈 예정 실버타운 소식 먼저 받기"],
     residences: ["서울", "경기", "인천", "부산", "대구", "대전", "광주", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주", "해외"],
     wishRegions: ["서울", "경기", "인천", "부산", "아직 모름"]
