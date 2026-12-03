@@ -470,7 +470,7 @@
 
 /* ---- 입주 프로모션 보기 (공개: 혜택 내용 + 상담 연결 / 관리자: 원본 안내문) ---- */
 (function () {
-  var KEY = "st-admin", HASH = "699a9669343b2a88379ff4e9c46ba93bb4149fee5db99d0701b6c07480656a51";
+  var KEY = "st-admin", HASH = "ae2cbe72ed92973a49b00070b3a839f6e6bd64c83c7cd4803bbe26ea61a257de";
   function A() { return window.App; }
   function fac() { var a = A(); if (!a) return null; var id = a.qs("id") || document.body.getAttribute("data-fid"); return id ? a.getFacility(id) : null; }
   function isAdmin() { try { return localStorage.getItem(KEY) === HASH; } catch (e) { return false; } }
