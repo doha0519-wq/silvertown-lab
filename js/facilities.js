@@ -1833,8 +1833,8 @@ window.FACILITIES = [
       "minAge": 60,
       "independentLiving": null,
       "couple": true,
-      "pet": null,
-      "note": "연령 상한 없음 · 의무거주 기간 없음 · 즉시 입주 가능 (공식 홈페이지)"
+      "pet": true,
+      "note": "반려동물 동반 가능 (공빠TV 2024 영상 소개, 조건은 상담 시 확인)"
     },
     "deposit": {
       "guarantee": {
@@ -1906,10 +1906,12 @@ window.FACILITIES = [
       "shuttle": null
     },
     "trial": {
-      "available": null,
-      "options": [],
-      "price": "",
-      "note": "공식 홈페이지에 '살아보고 결정하세요' 안내 — 체험 조건은 상담 시 확인"
+      "available": true,
+      "options": [
+        "입주체험 가능 (공빠TV 부부가 몇 달 거주하며 소개)"
+      ],
+      "price": "상담 시 안내",
+      "note": "공빠TV 영상(2024): 보증금 3천만원부터, 입주체험·반려동물 가능으로 소개"
     },
     "mealTrial": {
       "available": null,
@@ -1929,6 +1931,10 @@ window.FACILITIES = [
       {
         "label": "KB골든라이프케어 종로평창카운티 공식 홈페이지 (pyeongchang-county.com, 2026-12-02 확인)",
         "url": "https://pyeongchang-county.com/"
+      },
+      {
+        "label": "공빠TV 「보증금 3천만원?! 입주체험, 반려동물까지 가능한 서울 평창동 실버타운」 (2024 영상)",
+        "url": "https://www.youtube.com/watch?v=hOhC_n9YCgY"
       }
     ],
     "verified": false,
@@ -5567,10 +5573,10 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2026-12-02",
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2026-12-02",
     "id": "gyeonggi-101",
     "name": "남판교 더 힐 (고기동 노인복지주택)",
     "region": "경기",
@@ -5596,10 +5602,10 @@ window.FACILITIES = [
       {
         "area": "확인중(18~30평형, 전용 59~99㎡)",
         "deposit": 0,
-        "monthly": 0,
+        "monthly": 100,
         "meal": 0,
         "includes": [],
-        "note": "분양가·관리비는 공개 자료로 미확인. 분양형·임대형 혼합 구성(보도)."
+        "note": "공빠TV 영상(2026-11): '1인 월 생활비 100만원으로 충분?' 국내 마지막 분양형 실버타운으로 소개 — 분양가·관리비는 분양 상담 시 확인"
       }
     ],
     "eligibility": {
@@ -5633,7 +5639,7 @@ window.FACILITIES = [
         "deathOrHospital": "",
         "penalty": "분양형이므로 보증금 반환 구조 대신 소유권·전매·임대 제한(노인복지법상 60세 이상에게만 양도·임대 가능 여부) 확인 중"
       },
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sources": [
         "공개 자료(언론 보도), 시설 확인 전"
       ]
@@ -5772,6 +5778,10 @@ window.FACILITIES = [
       {
         "label": "이코노미스트 현대건설 고기동 시니어 레지던스 892가구(2025-01)",
         "url": "https://economist.co.kr/article/view/ecn202501070054"
+      },
+      {
+        "label": "공빠TV 「1인 월 생활비 100만원으로 충분? 국내 마지막 분양형 실버타운 (남판교 더힐)」 (2026-11 영상)",
+        "url": "https://www.youtube.com/watch?v=-CDJ4MjRrWo"
       }
     ],
     "group": "main",
@@ -8031,6 +8041,192 @@ window.FACILITIES = [
     "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정"
   },
   {
+    "id": "gyeonggi-103",
+    "name": "더네이버스타운",
+    "region": "경기",
+    "district": "시흥시",
+    "address": "경기도 시흥시 배곧5로 66-20 (배곧신도시)",
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "type": "임대형",
+    "category": [
+      "중산층형"
+    ],
+    "phone": "",
+    "images": [],
+    "summary": "비영리 법인이 만든 중산층 맞춤 실버타운(2026 개원, 시흥 배곧신도시). 공빠TV 소개 기준 월 생활비 158만원부터입니다. 세부 비용·의무식·체험은 상담으로 확인하세요.",
+    "tags": [
+      "중산층 맞춤",
+      "비영리 법인 운영",
+      "2026 신규 개원",
+      "배곧신도시"
+    ],
+    "prices": [
+      {
+        "area": "1인 기준",
+        "deposit": 0,
+        "monthly": 158,
+        "meal": 0,
+        "includes": [],
+        "note": "공빠TV 영상(2026-09): 월 생활비 158만원 — 보증금·평형은 상담 시 확인"
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": true,
+      "couple": null,
+      "pet": null,
+      "note": "노인복지주택 기준 만 60세 이상 — 상세 조건은 상담 시 확인"
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2026-12-02",
+      "sources": [
+        "공빠TV 영상 (2026-09)"
+      ]
+    },
+    "entities": {
+      "developer": "",
+      "builder": "",
+      "builtYear": null,
+      "operator": "비영리 법인 (공빠TV 소개)",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": ""
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [],
+      "checkedAt": "2026-12-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2026-12-02",
+    "location": {
+      "nearby": [],
+      "note": "시흥 배곧신도시"
+    },
+    "sources": [
+      {
+        "label": "공빠TV 「월 생활비 158만원 비영리 법인이 만든 중산층 맞춤 실버타운! (더네이버스타운)」 (2026-09 영상)",
+        "url": "https://www.youtube.com/watch?v=CsgmBYo24Rs"
+      },
+      {
+        "label": "공빠TV 「드디어 만들었습니다! 중산층을 위한 실버타운 (더네이버스타운)」 (2026-09 영상)",
+        "url": "https://www.youtube.com/watch?v=rb7frRRIzCM"
+      }
+    ],
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2026-12-02",
+    "locationType": "도심근교형",
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "scale": {
+      "households": null,
+      "floors": "",
+      "builtYear": 2026,
+      "note": ""
+    },
+    "community": [],
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "transport": {
+      "subway": {
+        "name": "",
+        "walkMinutes": null
+      },
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "배곧신도시 (배곧생명공원·한울공원 인근)",
+      "farm": null,
+      "note": ""
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "group": "main",
+    "status": "운영중",
+    "openPlanned": "2026-09",
+    "notice": ""
+  },
+  {
     "id": "gangwon-001",
     "name": "동해약천온천실버타운",
     "region": "강원",
@@ -8044,18 +8240,21 @@ window.FACILITIES = [
     "category": [],
     "phone": "033-534-6600",
     "images": [],
-    "summary": "2004년 설립된 온천 입지 실버타운, 146세대. 2024년 기준 강원도 내 유일한 노인복지주택으로 보도됨.",
+    "summary": "동해 망상 바닷가 근처 온천형 실버타운. 공빠TV 소개 기준 보증금 1억대, 월 생활비 약 140만원(하루 3식 포함)의 가성비 시설입니다.",
     "tags": [
       "온천"
     ],
     "prices": [
       {
-        "area": "확인중",
-        "deposit": 0,
-        "monthly": 0,
+        "area": "기본형",
+        "deposit": 10000,
+        "monthly": 140,
         "meal": 0,
-        "includes": [],
-        "note": "블로그 등에 가격이 돌지만 신뢰 가능한 출처 미확인, 기재하지 않음"
+        "includes": [
+          "하루 3식",
+          "온천"
+        ],
+        "note": "공빠TV 영상(2026-09): 보증금 1억대, 월 생활비 140만원 (식사 포함) — 정확한 금액은 상담 시 확인"
       }
     ],
     "eligibility": {
@@ -8089,7 +8288,7 @@ window.FACILITIES = [
         "deathOrHospital": "",
         "penalty": ""
       },
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sources": [
         "공개 자료(언론 보도), 시설 확인 전"
       ]
@@ -8137,7 +8336,7 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2026-12-02",
     "location": {
       "nearby": [],
       "note": "입지 유형 판단 근거: 동해시 망상동, 도보권 편의시설 없음, 셔틀 하루 2회(보도)"
@@ -8154,11 +8353,15 @@ window.FACILITIES = [
       {
         "label": "고령자주택신문 '김덕기 박사의 실버이야기 76'(동해 온천·고창타워 요양원·병원 언급)",
         "url": "https://www.elderlypress.co.kr/news/articleView.html?idxno=53083"
+      },
+      {
+        "label": "공빠TV 「가성비 최강 보증금 1억대, 월 생활비 140만원 실버타운」 (2026-09 영상)",
+        "url": "https://www.youtube.com/watch?v=tj7LenA3GAo"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2026-12-02",
     "locationType": "전원형",
     "meal": {
       "mandatory": 3,
@@ -8789,7 +8992,7 @@ window.FACILITIES = [
     "name": "라우어 라티브 (LHOUR 시니어타운)",
     "region": "부산",
     "district": "기장군",
-    "address": "부산광역시 기장군 오시리아관광단지 내",
+    "address": "부산광역시 기장군 기장읍 동부산관광1로 60 (오시리아관광단지)",
     "geo": {
       "lat": 0,
       "lng": 0
@@ -8809,12 +9012,12 @@ window.FACILITIES = [
     ],
     "prices": [
       {
-        "area": "확인중",
+        "area": "1인 기준",
         "deposit": 0,
-        "monthly": 0,
+        "monthly": 150,
         "meal": 0,
         "includes": [],
-        "note": "공개 자료로 보증금·월 생활비 미확인"
+        "note": "공빠TV 영상(2026-11): '월 150만원에 살 수 있다' — 평형·보증금은 상담 시 확인"
       }
     ],
     "eligibility": {
@@ -8848,7 +9051,7 @@ window.FACILITIES = [
         "deathOrHospital": "",
         "penalty": "최소 의무 거주기간 2년, 이전 퇴소 시 위약금 발생 가능"
       },
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
       "sources": [
         "공개 자료(언론 보도), 시설 확인 전"
       ]
@@ -8894,9 +9097,13 @@ window.FACILITIES = [
       "shuttle": null
     },
     "trial": {
-      "available": null,
-      "options": [],
-      "price": ""
+      "available": true,
+      "options": [
+        "1주일 입주체험",
+        "한 달 체험숙박"
+      ],
+      "price": "상담 시 안내",
+      "note": "공빠TV가 1주일 입주체험·한 달 체험숙박 후기 영상을 올림 (2025~2026)"
     },
     "mealTrial": {
       "available": null,
@@ -8907,7 +9114,7 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2026-12-02",
     "location": {
       "nearby": [],
       "note": "입지 유형 판단 근거: 부산 기장군 오시리아관광단지(부산 외곽)"
@@ -8960,11 +9167,19 @@ window.FACILITIES = [
       {
         "label": "한국경제 관련 기사(2026-09)",
         "url": "https://www.hankyung.com/article/2026090327851"
+      },
+      {
+        "label": "공빠TV 「월 150만원에 살 수 있다고? 부산 최고급 실버타운 가격 공개합니다」 (2026-11 영상)",
+        "url": "https://www.youtube.com/watch?v=D0Hl2IoPLXo"
+      },
+      {
+        "label": "공빠TV 「실버타운에서 1주일 살아봤더니 — 라우어 시니어타운 입주체험 찐후기」 (2026-10 영상)",
+        "url": "https://www.youtube.com/watch?v=fof9St7LZLA"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2026-12-02",
     "locationType": "도심근교형",
     "meal": {
       "mandatory": null,
