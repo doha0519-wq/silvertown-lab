@@ -682,7 +682,6 @@
       '<div class="hero-bg"><picture>' + (H.img.mo ? '<source media="(max-width:767px)" srcset="' + esc(H.img.mo) + '">' : "") + (H.img.pc ? img(H.img.pc, 1920, 1080, "", true) : "") + "</picture></div>" +
       '<div class="container hero-inner">' +
         '<div class="hero-text">' +
-          '<p class="hero-eyebrow"><span aria-hidden="true">▶</span> ' + esc(H.eyebrow) + "</p>" +
           '<h1 class="hero-title" id="hero-title">' + hl(H.title) + "</h1>" +
           '<p class="hero-sub"><span class="sub-pc">' + esc(H.sub) + '</span><span class="sub-mo">' + esc(H.subMobile || H.sub) + "</span></p>" +
         "</div>" +
