@@ -9620,7 +9620,7 @@ window.FACILITIES = [
   },
   {
     "id": "busan-002",
-    "name": "라우어 라티브 (LHOUR 시니어타운)",
+    "name": "라우어 시니어타운 (구 라티브 E동 포함)",
     "region": "부산",
     "district": "기장군",
     "address": "부산광역시 기장군 기장읍 동부산관광1로 60 (오시리아관광단지)",
