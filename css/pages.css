@@ -1251,3 +1251,21 @@ html.yt-open .float-bar { display: none; }
   .carousel:not(.carousel--pages) .rcard-price { margin-top: .5rem; grid-template-columns: auto 1fr; column-gap: .625rem; row-gap: 0; align-items: baseline; }
   .carousel:not(.carousel--pages) .rcard-price b { font-size: 1.125rem; }
 }
+
+/* 가로 카드: 옆 카드 겹침 없이 한 장씩 + 사진 위 화살표(눈에 띄는 모션) */
+.carousel { position: relative; }
+.car-side { position: absolute; top: var(--side-y, 40%); z-index: 3; width: 3rem; height: 3rem; margin-top: -1.5rem; border-radius: 50%; border: 2px solid #fff; background: var(--c-brand, #1f5c4a); color: #fff; display: grid; place-items: center; font-size: 2rem; line-height: 1; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.28); transition: opacity .3s ease, transform .2s ease; }
+.car-side span { display: block; margin-top: -.2rem; }
+.car-side--prev { left: .5rem; background: rgba(255,255,255,.92); color: var(--c-brand, #1f5c4a); border-color: rgba(31,92,74,.25); }
+.car-side--next { right: .5rem; background: linear-gradient(135deg, #1f5c4a, #2f7d63); }
+.car-side--next::before { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 3px solid #e2b448; animation: carRing 1.6s ease-out infinite; pointer-events: none; }
+.car-side--next span { animation: carNudge 1.1s ease-in-out infinite; }
+.car-side.is-off { opacity: 0; pointer-events: none; }
+.car-side:active { transform: scale(.92); }
+@keyframes carNudge { 0%,100% { transform: translateX(-3px); } 50% { transform: translateX(5px); } }
+@keyframes carRing { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.55); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .car-side--next::before, .car-side--next span { animation: none; } }
+@media (max-width: 767px) {
+  .carousel:not(.carousel--pages) .carousel-track { grid-auto-columns: 100%; gap: 1rem; }
+}
+@media (min-width: 768px) { .car-side { width: 3.5rem; height: 3.5rem; margin-top: -1.75rem; } .car-side--prev { left: -.75rem; } .car-side--next { right: -.75rem; } }
