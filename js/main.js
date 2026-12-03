@@ -690,8 +690,6 @@
           '<img src="' + esc(P.photo) + '" alt="' + esc(P.name) + ' 대표" fetchpriority="high" onerror="this.closest(\'figure\').remove()">' +
           '<figcaption class="hero-nameplate"><span class="np-channel">▶ ' + esc(P.channel) + '</span><b>' + esc(P.name) + ' <small>대표</small></b><span>' + esc(P.roleShort || P.role) + "</span></figcaption></figure>" : "") +
         '<div class="hero-actions">' +
-          '<div class="hero-cta"><a class="btn btn--call btn--lg" href="' + telHref(phone) + '"><span aria-hidden="true">📞</span> <span>전화 상담 <b>' + esc(phone) + "</b></span></a>" +
-          '<a class="btn btn--gold btn--lg" href="apply.html"><span aria-hidden="true">✍</span> 무료 상담 신청</a></div>' +
           (trust.length ? '<ul class="hero-trust">' + trust.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
         "</div>" +
       "</div></section>";
