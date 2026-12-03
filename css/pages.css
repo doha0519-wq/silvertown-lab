@@ -1678,3 +1678,26 @@ html, body { overflow-x: clip; }
   .float-bar .float-btn--apply .fab-e { font-size: 1rem; }
 }
 @media (min-width: 1025px) { .float-bar .float-btn--call { display: none !important; } }
+/* 지역·유형 카드 묶음(넘김 페이지): 좌우 반투명 넘기기 버튼 (PC·태블릿, 2026-12-03) */
+.carousel--pages { position: relative; }
+.carousel--pages .car-side { display: none; }
+@media (min-width: 768px) {
+  .carousel--pages .car-side { display: grid; place-items: center; top: 42%; width: 3.25rem; height: 3.25rem; margin-top: -1.625rem; font-size: 2.25rem; font-weight: 300; line-height: 1;
+    color: #fff; background: rgba(13,42,33,.32); border: 1.5px solid rgba(255,255,255,.75); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    box-shadow: 0 6px 18px rgba(0,0,0,.18); opacity: .55; transition: opacity .25s ease, background-color .25s ease, transform .2s ease; }
+  .carousel--pages .car-side--prev { left: -1.375rem; }
+  .carousel--pages .car-side--next { right: -1.375rem; }
+  .carousel--pages .car-side--next::before { display: none; }
+  .carousel--pages .car-side span { animation: none; margin-top: -.25rem; }
+  .carousel--pages:hover .car-side { opacity: .85; }
+  .carousel--pages .car-side:hover, .carousel--pages .car-side:focus-visible { opacity: 1; background: rgba(29,92,74,.85); transform: scale(1.06); }
+  .carousel--pages .car-side.is-off { display: none; }
+}
+@media (min-width: 1500px) {
+  .carousel--pages .car-side--prev { left: -4rem; }
+  .carousel--pages .car-side--next { right: -4rem; }
+  .carousel--pages .car-side { background: rgba(13,42,33,.18); color: var(--c-point-dark); border-color: rgba(29,92,74,.35); }
+  .carousel--pages .car-side:hover, .carousel--pages .car-side:focus-visible { color: #fff; }
+}
+@media (min-width: 768px) { .carousel--pages .car-side { top: 12rem; } }
+@media (min-width: 768px) { .carousel--pages .car-side { opacity: .72; background: rgba(13,42,33,.42); } .carousel--pages:hover .car-side { opacity: .9; } }

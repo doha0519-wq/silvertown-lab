@@ -495,14 +495,14 @@
         if (prev) prev.disabled = none;
         if (next) next.disabled = none;
         c.classList.toggle("is-static", none);
-        if (sp) sp.classList.toggle("is-off", track.scrollLeft <= 2);
-        if (sn) sn.classList.toggle("is-off", track.scrollLeft >= max);
+        if (sp) sp.classList.toggle("is-off", none);
+        if (sn) sn.classList.toggle("is-off", none);
         var fi = track.querySelector(".rcard-img, img");
         if (fi && (sp || sn)) { var cr = c.getBoundingClientRect(), ir = fi.getBoundingClientRect(); if (ir.height) c.style.setProperty("--side-y", Math.round(ir.top - cr.top + ir.height / 2) + "px"); }
       }
       var sp = c.querySelector("[data-side-prev]"), sn = c.querySelector("[data-side-next]");
-      if (sp) sp.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
-      if (sn) sn.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
+      if (sp) sp.addEventListener("click", function () { if (prev) prev.click(); else track.scrollBy({ left: -step(), behavior: "smooth" }); });
+      if (sn) sn.addEventListener("click", function () { if (next) next.click(); else track.scrollBy({ left: step(), behavior: "smooth" }); });
       function maxL() { return track.scrollWidth - track.clientWidth - 2; }
       if (prev) prev.addEventListener("click", function () { if (track.scrollLeft <= 2) track.scrollTo({ left: track.scrollWidth, behavior: "smooth" }); else track.scrollBy({ left: -step(), behavior: "smooth" }); });
       if (next) next.addEventListener("click", function () { if (track.scrollLeft >= maxL()) track.scrollTo({ left: 0, behavior: "smooth" }); else track.scrollBy({ left: step(), behavior: "smooth" }); });
@@ -609,8 +609,8 @@
       (opt.auto ? ' data-auto="' + opt.auto + '" data-delay="' + (opt.delay || 0) + '" style="--auto:' + opt.auto + 'ms"' : "") + ">" +
       (opt.auto ? '<div class="carousel-prog" aria-hidden="true"><i></i></div>' : "") +
       '<div class="carousel-track" tabindex="0">' + itemsHtml + "</div>" +
-      (opt.pages ? "" : '<button type="button" class="car-side car-side--prev" data-side-prev aria-label="이전 보기"><span aria-hidden="true">‹</span></button>' +
-        '<button type="button" class="car-side car-side--next" data-side-next aria-label="다음 보기"><span aria-hidden="true">›</span></button>') +
+      '<button type="button" class="car-side car-side--prev" data-side-prev aria-label="이전 보기"><span aria-hidden="true">‹</span></button>' +
+        '<button type="button" class="car-side car-side--next" data-side-next aria-label="다음 보기"><span aria-hidden="true">›</span></button>' +
       '<div class="carousel-ctrl"><button type="button" class="arrow-btn" data-prev aria-label="이전 보기">← 이전</button>' +
       '<span class="carousel-count" aria-live="polite"></span>' +
       '<button type="button" class="arrow-btn" data-next aria-label="다음 보기">다음 →</button></div></div>';
