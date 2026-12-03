@@ -1424,3 +1424,38 @@ html.find-open .float-bar, html.find-open .bottom-cta { display: none; }
 @keyframes rcSweep { 0%, 55% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
 @keyframes rcGlow { 0%, 100% { box-shadow: 0 0 0 1px rgba(224,169,28,.25), 0 10px 26px rgba(15,62,48,.18); } 50% { box-shadow: 0 0 0 3px rgba(245,198,74,.35), 0 12px 30px rgba(224,169,28,.32); } }
 @media (prefers-reduced-motion: reduce) { [aria-labelledby="rec-title"] .rcard-img, [aria-labelledby="rec-title"] .rcard-img::before, [aria-labelledby="rec-title"] .rcard-img::after { animation: none !important; } }
+/* ===== 실버타운 찾기 버튼 v2 — 선명한 파랑·보라 + 큰 모션 (transform/opacity만 사용해 스크롤에 부담 없음) ===== */
+.float-bar .float-btn--find { position: relative; isolation: isolate; overflow: visible; color: #fff; border: 0; background: transparent; box-shadow: 0 10px 26px rgba(63,72,214,.45); text-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.float-bar .float-btn--find::before { content: ""; position: absolute; inset: -3px; z-index: -2; border-radius: inherit; border: 3px solid #8fa2ff; background: none; opacity: 0; animation: fb2Ring 2s cubic-bezier(.2,.7,.3,1) infinite; will-change: transform, opacity; }
+.float-bar .float-btn--find::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(120deg, #3a5bff 0%, #6a3df0 55%, #b03ae8 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+.fb-rim { position: absolute; inset: -3px; z-index: -1; border-radius: 999px; overflow: hidden; pointer-events: none; }
+.fb-rim::before { content: ""; position: absolute; left: 50%; top: 50%; width: 170%; aspect-ratio: 1; margin: -85% 0 0 -85%; background: conic-gradient(#ffe27a, #ffb31f, #fff6cf, #ff8a3d, #ffe27a, #ffb31f, #fff6cf, #ffe27a); animation: fb2Spin 2.6s linear infinite; will-change: transform; }
+.float-bar .float-btn--find .fb-shine::before { left: 0; animation: fb2Shine 3s ease-in-out infinite; will-change: transform; }
+.float-bar .float-btn--find .fab-e { display: inline-block; animation: fbWiggle 2.4s ease-in-out infinite; }
+.fx-on .float-bar .float-btn--find, .fx-on .float-bar.fb-ready .float-btn--find, .float-bar.fb-ready .float-btn--find { animation: fb2Jump 3s cubic-bezier(.3,.7,.3,1) infinite !important; }
+.float-bar .float-btn--find:hover, .float-bar .float-btn--find:focus-visible { filter: brightness(1.1) saturate(1.1); }
+@keyframes fb2Spin { to { transform: rotate(360deg); } }
+@keyframes fb2Ring { 0% { transform: scale(1); opacity: .85; } 100% { transform: scale(1.12, 1.45); opacity: 0; } }
+@keyframes fb2Shine { 0%, 50% { transform: translateX(-140%) skewX(-20deg); } 100% { transform: translateX(480%) skewX(-20deg); } }
+@keyframes fb2Jump { 0%, 52%, 100% { transform: translateY(0) scale(1); } 60% { transform: translateY(-10px) scale(1.07); } 68% { transform: translateY(0) scale(.97, 1.03); } 74% { transform: translateY(-4px) scale(1.03); } 80% { transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .float-bar .float-btn--find, .float-bar .float-btn--find::before, .fb-rim::before, .float-bar .float-btn--find .fb-shine::before, .float-bar .float-btn--find .fab-e { animation: none !important; } }
+
+/* ===== 스크롤 부드럽게 (2026-12-03 점검) ===== */
+/* 1) 헤더 흐림(backdrop blur)은 휴대폰에서 스크롤마다 다시 그려 끊김의 원인 → 거의 불투명한 흰색으로 */
+.fx-on .site-header.is-scrolled { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255,255,255,.97); }
+/* 2) 스크롤 등장 효과: 이동 거리·시간을 줄여 빠르게 내릴 때 빈 화면처럼 보이지 않게 */
+.fx-on .fx { transform: translate3d(0, 16px, 0); transition: opacity .5s var(--fx-ease), transform .6s var(--fx-ease); transition-delay: calc(var(--fx-i, 0) * 60ms); }
+/* 3) 추천 사진 테두리: 화면에 보일 때만 움직이고, 회전은 transform으로 (매 프레임 다시 그리기 방지) */
+[aria-labelledby="rec-title"] .rcard-img { animation: none; box-shadow: 0 0 0 1px rgba(224,169,28,.3), 0 12px 28px rgba(15,62,48,.2); }
+[aria-labelledby="rec-title"] .rcard-img::before { background: none; box-shadow: inset 0 0 0 7px rgba(255,255,255,.22); animation: none; overflow: hidden; }
+[aria-labelledby="rec-title"] .rcard-img::after { animation: rcSpin 5s linear infinite paused; }
+[aria-labelledby="rec-title"].rc-vis .rcard-img::after { animation-play-state: running; }
+[aria-labelledby="rec-title"] .rcard-img .rc-sweep { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; border-radius: inherit; }
+[aria-labelledby="rec-title"] .rcard-img .rc-sweep::before { content: ""; position: absolute; top: -10%; bottom: -10%; left: 0; width: 45%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.4) 45%, rgba(255,244,201,.25) 55%, transparent); transform: translateX(-120%) skewX(-18deg); animation: rcSweep2 4.2s ease-in-out infinite paused; will-change: transform; }
+[aria-labelledby="rec-title"].rc-vis .rcard-img .rc-sweep::before { animation-play-state: running; }
+[aria-labelledby="rec-title"] .carousel-track > :nth-child(2n) .rc-sweep::before { animation-delay: -1.4s; }
+[aria-labelledby="rec-title"] .carousel-track > :nth-child(3n) .rc-sweep::before { animation-delay: -2.6s; }
+@keyframes rcSweep2 { 0%, 55% { transform: translateX(-120%) skewX(-18deg); } 100% { transform: translateX(330%) skewX(-18deg); } }
+@media (prefers-reduced-motion: reduce) { [aria-labelledby="rec-title"] .rcard-img .rc-sweep::before { animation: none !important; } }
+/* 화면 밖 구역의 반복 모션 일시정지 (JS가 .anim-off 를 붙임) */
+.anim-off *, .anim-off *::before, .anim-off *::after { animation-play-state: paused !important; }

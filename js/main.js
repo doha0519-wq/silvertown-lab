@@ -403,7 +403,7 @@
       '<a class="float-btn float-btn--core" href="qna.html" aria-label="실버타운 핵심질문 100문답 바로가기"><span class="fab-e" aria-hidden="true">📖</span><span class="fab-t">핵심 100문답</span></a>' +
       '<a class="float-btn float-btn--call" href="' + telHref(phone) + '" aria-label="전화 상담 ' + esc(phone) + '"><span class="fab-e" aria-hidden="true">📞</span><span class="fab-t">전화 상담</span></a>' +
       '<button type="button" class="float-btn float-btn--qna" aria-controls="st-chat" aria-expanded="false"><span class="fab-e" aria-hidden="true">💬</span><span class="fab-t">Q&amp;A</span></button>' +
-      '<button type="button" class="float-btn float-btn--find" data-find-open aria-haspopup="dialog"><span class="fb-shine" aria-hidden="true"></span><span class="fab-e" aria-hidden="true">🔍</span><span class="fab-t">실버타운 찾기</span></button>' +
+      '<button type="button" class="float-btn float-btn--find" data-find-open aria-haspopup="dialog"><span class="fb-rim" aria-hidden="true"></span><span class="fb-shine" aria-hidden="true"></span><span class="fab-e" aria-hidden="true">🔍</span><span class="fab-t">실버타운 찾기</span></button>' +
       '<a class="float-btn float-btn--apply" href="apply.html"><span class="fab-e" aria-hidden="true">✍️</span><span class="fab-t">상담 신청</span></a>';
     var wrap = document.createElement("div");
     wrap.className = "st-app st-float-wrap"; // 아임웹용 스타일 범위
@@ -792,7 +792,7 @@
         '<div class="section-head"><h2 class="section-title" id="rec-title">' + esc(SITE.recommendTitle) + '</h2><a class="link-u" href="list.html">전체 보기 →</a></div>' +
         carousel("rec", rec.map(function (f) {
           var im = (f.images && f.images[0]) || {};
-          return '<a class="rcard" href="' + detailUrl(f) + '"><div class="rcard-img">' + img(im.src, 680, 680, f.name) + imgBadges(f) + "</div>" +
+          return '<a class="rcard" href="' + detailUrl(f) + '"><div class="rcard-img">' + img(im.src, 680, 680, f.name) + '<span class="rc-sweep" aria-hidden="true"></span>' + imgBadges(f) + "</div>" +
             '<h3 class="rcard-title">' + esc(f.name) + "</h3>" + '<p class="rcard-desc">' + esc(f.summary || "") + "</p>" +
             '<p class="rcard-price"><span>보증금</span><b>' + priceFrom(f, "deposit") + "</b><span>월 생활비</span><b>" + priceFrom(f, "monthly").replace(/^월 /, "") + "</b></p></a>";
         }).join(""), SITE.recommendTitle, { auto: 2000, delay: 300 }) +
@@ -1071,4 +1071,32 @@
   // 다른 페이지에서 버튼을 누르면 첫 화면으로 와서 바로 열기
   function auto() { var m = /[?&]find=(\d*)/.exec(location.search); if (m && document.getElementById("find-panel")) open(m[1]); }
   if (document.readyState === "complete") setTimeout(auto, 300); else addEventListener("load", function () { setTimeout(auto, 300); });
+})();
+
+/* 추천 사진 테두리 모션: 화면에 보일 때만 (스크롤 부담 줄이기) */
+(function () {
+  function go() {
+    var sec = document.querySelector('[aria-labelledby="rec-title"]');
+    if (!sec) return;
+    if (!("IntersectionObserver" in window)) { sec.classList.add("rc-vis"); return; }
+    new IntersectionObserver(function (es) { sec.classList.toggle("rc-vis", es[0].isIntersecting); }, { rootMargin: "100px 0px" }).observe(sec);
+  }
+  if (document.readyState === "complete") setTimeout(go, 0); else addEventListener("load", function () { setTimeout(go, 0); });
+})();
+
+/* 화면 밖 구역의 반복 모션은 멈춰 두기 → 스크롤이 더 매끄럽게 (2026-12-03) */
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.target.classList.toggle("anim-off", !e.isIntersecting); });
+  }, { rootMargin: "150px 0px" });
+  var seen = typeof WeakSet === "function" ? new WeakSet() : null;
+  function scan() {
+    [].forEach.call(document.querySelectorAll("main section, main .section, .site-footer"), function (el) {
+      if (seen) { if (seen.has(el)) return; seen.add(el); }
+      io.observe(el);
+    });
+  }
+  function start() { scan(); var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(scan, 120); }).observe(document.body, { childList: true, subtree: true }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
