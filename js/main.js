@@ -730,15 +730,12 @@
       var shortsUrl = (P.youtube || "").replace(/\/$/, "") + "/shorts";
       html += '<section class="profile" aria-labelledby="pf-title"><div class="container profile-inner">' +
         '<div class="profile-text">' +
-          '<p class="profile-channel">▶ ' + esc(P.channel) + "</p>" +
           '<h2 class="profile-headline" id="pf-title">' + esc(P.headline) + "</h2>" +
-          '<p class="profile-name"><b>' + esc(P.name) + "</b> " + esc(P.role) + "</p>" +
-          '<p class="profile-intro">' + esc(P.intro) + "</p>" +
           (stats.length ? '<dl class="profile-stats">' + stats.map(function (x) { return "<div><dt>" + esc(x.label) + "</dt><dd>" + esc(x.num) + "</dd></div>"; }).join("") + "</dl>" : "") +
           // (이력·대표 직통·버튼 영역은 대표님 요청으로 제거)
         "</div>" +
         '<div class="shorts" aria-label="유튜브 쇼츠">' +
-          '<div class="shorts-head"><b>김대한의 실버타운 이야기 <span>쇼츠</span></b>' + (P.youtube ? '<a href="' + esc(shortsUrl) + '" target="_blank" rel="noopener">전체 보기 ↗</a>' : "") + "</div>" +
+          '<div class="shorts-head shorts-head--link">' + (P.youtube ? '<a href="' + esc(shortsUrl) + '" target="_blank" rel="noopener">전체 보기 ↗</a>' : "") + "</div>" +
           (shorts.length ? '<div class="shorts-track">' + shorts.map(function (v) {
             return '<a class="short-card" href="' + esc(v.url || "https://www.youtube.com/shorts/" + v.id) + '" target="_blank" rel="noopener" data-yt="' + v.id + '">' +
               '<span class="short-thumb"><img src="' + esc(v.img || "https://i.ytimg.com/vi/" + v.id + "/oardefault.jpg") + '" alt="" loading="lazy" width="540" height="960"><span class="sp-yt" aria-hidden="true">' + YT_LOGO + "</span></span>" +

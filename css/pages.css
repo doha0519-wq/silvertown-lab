@@ -1204,3 +1204,4 @@ html.yt-open .float-bar { display: none; }
 /* 간단 찾기 제목 앞 돋보기: 배경 없이 크게 */
 #finder-title .ft-ico { width: auto; height: auto; border-radius: 0; background: none; box-shadow: none; font-size: 2.4rem; line-height: 1; filter: drop-shadow(0 3px 6px rgba(0,0,0,.18)); transform-origin: 60% 60%; }
 @media (max-width: 767px) { #finder-title .ft-ico { font-size: 2.25rem; } }
+.shorts-head--link { justify-content: flex-end; }
