@@ -1237,3 +1237,8 @@ html.yt-open .float-bar { display: none; }
   .profile .profile-headline { font-size: clamp(1.8rem, 1.2rem + 1.4vw, 2.5rem); }
   .profile .short-title { font-size: 1.0625rem; }
 }
+
+/* 모바일 가로 카드: 옆 카드 엿보기 폭 축소 → 현재 카드 크게 */
+@media (max-width: 767px) {
+  .carousel:not(.carousel--pages) .carousel-track { grid-auto-columns: 90%; gap: .625rem; scroll-padding-left: 0; }
+}
