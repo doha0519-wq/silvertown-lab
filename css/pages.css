@@ -1310,3 +1310,6 @@ html.yt-open .float-bar { display: none; }
 .gallery-dots.is-many { gap: .25rem; }
 .gallery-dots.is-many i { width: .375rem; height: .375rem; }
 .gallery-dots.is-many i.on { width: 1rem; }
+/* 조건별 찾기 → 간단 찾기 바로 위에 붙임 */
+.qf-sec { background: var(--c-surface-2); padding-bottom: .5rem; }
+.qf-sec + .finder-band { padding-top: .5rem; }

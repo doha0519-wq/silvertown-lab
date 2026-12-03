@@ -739,6 +739,32 @@
           (trust.length ? '<ul class="hero-trust">' + trust.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
         "</div>" +
       "</div></section>";
+    // 조건별 찾기 — 간단 찾기 바로 위 (2026-12-03 요청) (지역 / 보증금 / 월 생활비 / 입지 유형 / 규모 / 분양·임대)
+    var groups = filterGroups();
+    html += '<section class="section qf-sec" aria-labelledby="qf-title"><div class="container">' +
+      '<h2 class="section-title" id="qf-title">조건별로 찾아보세요</h2>' +
+      '<p class="section-desc">기준을 고른 뒤 원하는 항목을 누르면 해당 실버타운만 모아 보여 드립니다.</p>' +
+      '<div class="qf-tabs" role="tablist" aria-label="찾기 기준" data-collapsible>' + groups.map(function (g, i) {
+        return '<button type="button" role="tab" class="qf-tab" id="qf-tab-' + i + '" aria-controls="qf-panel-' + i + '" aria-selected="false" tabindex="' + (i === 0 ? 0 : -1) + '">' + esc(g.title) + "</button>";
+      }).join("") + "</div>" +
+      groups.map(function (g, i) {
+        return '<div class="qf-panel" role="tabpanel" id="qf-panel-' + i + '" aria-labelledby="qf-tab-' + i + '" hidden>' +   // 처음엔 모두 닫힘
+          (g.term ? '<p class="qf-help">' + term(g.term, g.term + "이란?") + "</p>" : "") +
+          '<div class="qf-grid">' + g.options.map(function (o) {
+            var n = countFor(g.param, o.value);
+            var ico = o.icon || g.icon || "🔍", href = "list.html?" + g.param + "=" + encodeURIComponent(o.value);
+            return '<a class="qf-btn pc-only" href="' + href + '">' +
+              (o.icon ? '<span class="ico" aria-hidden="true">' + o.icon + "</span>" : "") +
+              "<b>" + esc(o.label) + ' <span class="qf-n">(' + n + ")</span></b>" + (o.desc ? "<span>" + esc(o.desc) + "</span>" : "") + "</a>" +
+              '<a class="qf-tile mo-only" href="' + href + '">' +
+              '<span class="ico" aria-hidden="true">' + ico + "</span>" +
+              "<b>" + esc(o.label) + "</b>" +
+              "<span>" + (o.desc ? esc(o.desc) : "등록 " + n + "곳") + "</span>" +
+              '<span class="go">' + (o.desc ? n + "곳 보기 →" : "보기 →") + "</span></a>";
+          }).join("") + "</div></div>";
+      }).join("") +
+    "</div></section>";
+
     html += '<section class="finder-band" aria-labelledby="finder-title"><div class="container">' +
       '<form class="finder" action="list.html" method="get">' +
         '<h2 id="finder-title"><span class="ft-ico" aria-hidden="true">🔍</span><span class="ft-txt">실버타운 <br>간단 찾기</span></h2>' +
@@ -798,32 +824,6 @@
         }).join(""), SITE.recommendTitle, { auto: 2000, delay: 300 }) +
       "</div></section>";
     }
-
-    // 조건별 찾기 (지역 / 보증금 / 월 생활비 / 입지 유형 / 규모 / 분양·임대)
-    var groups = filterGroups();
-    html += '<section class="section" aria-labelledby="qf-title"><div class="container">' +
-      '<h2 class="section-title" id="qf-title">조건별로 찾아보세요</h2>' +
-      '<p class="section-desc">기준을 고른 뒤 원하는 항목을 누르면 해당 실버타운만 모아 보여 드립니다.</p>' +
-      '<div class="qf-tabs" role="tablist" aria-label="찾기 기준" data-collapsible>' + groups.map(function (g, i) {
-        return '<button type="button" role="tab" class="qf-tab" id="qf-tab-' + i + '" aria-controls="qf-panel-' + i + '" aria-selected="false" tabindex="' + (i === 0 ? 0 : -1) + '">' + esc(g.title) + "</button>";
-      }).join("") + "</div>" +
-      groups.map(function (g, i) {
-        return '<div class="qf-panel" role="tabpanel" id="qf-panel-' + i + '" aria-labelledby="qf-tab-' + i + '" hidden>' +   // 처음엔 모두 닫힘
-          (g.term ? '<p class="qf-help">' + term(g.term, g.term + "이란?") + "</p>" : "") +
-          '<div class="qf-grid">' + g.options.map(function (o) {
-            var n = countFor(g.param, o.value);
-            var ico = o.icon || g.icon || "🔍", href = "list.html?" + g.param + "=" + encodeURIComponent(o.value);
-            return '<a class="qf-btn pc-only" href="' + href + '">' +
-              (o.icon ? '<span class="ico" aria-hidden="true">' + o.icon + "</span>" : "") +
-              "<b>" + esc(o.label) + ' <span class="qf-n">(' + n + ")</span></b>" + (o.desc ? "<span>" + esc(o.desc) + "</span>" : "") + "</a>" +
-              '<a class="qf-tile mo-only" href="' + href + '">' +
-              '<span class="ico" aria-hidden="true">' + ico + "</span>" +
-              "<b>" + esc(o.label) + "</b>" +
-              "<span>" + (o.desc ? esc(o.desc) : "등록 " + n + "곳") + "</span>" +
-              '<span class="go">' + (o.desc ? n + "곳 보기 →" : "보기 →") + "</span></a>";
-          }).join("") + "</div></div>";
-      }).join("") +
-    "</div></section>";
 
     // (첫 화면 '무엇을 도와드릴까요?' 신청 유형 4칸은 대표님 요청으로 제거)
 
