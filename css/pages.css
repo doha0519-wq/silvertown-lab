@@ -1378,3 +1378,31 @@ html.yt-open .float-bar { display: none; }
   .fw-orb, .fw-spark, .fb-ring, .find-bubble, .find-bubble::before, .fb-shine::before, .fb-ico, .fb-arrow, .fw-chips li, .fw-eyebrow { animation: none !important; }
   .fb-ring { display: none; }
 }
+
+/* 오른쪽 아래 '실버타운 찾기' 버튼 + 찾기 창 (2026-12-03) */
+.float-bar .float-btn--find { position: relative; isolation: isolate; overflow: visible; background: linear-gradient(135deg, #22805f, #0f3e30); color: #fff; border: 0; box-shadow: 0 10px 24px rgba(15,62,48,.4); animation: fbBob 2.2s ease-in-out infinite; }
+.float-bar .float-btn--find::before { content: ""; position: absolute; inset: -3px; z-index: -1; border-radius: inherit; background: conic-gradient(from var(--fb-ang), #f6d77a, #e0a526, #fff4c9, #ffb37a, #f6d77a); animation: fbSpinB 3s linear infinite; }
+.float-bar .float-btn--find::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(135deg, #22805f, #0f3e30); }
+.float-bar .float-btn--find .fab-e { display: inline-block; animation: fbWiggle 2.2s ease-in-out infinite; }
+.float-bar .float-btn--find:hover { filter: brightness(1.08); }
+.fw-chip--all { background: linear-gradient(135deg, #22805f, #0f3e30); color: #fff; border-color: #e0a526; }
+.fw-chip--all:hover, .fw-chip--all:focus-visible { background: #0f3e30; }
+.find-modal { position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-end; justify-content: center; }
+.find-modal[hidden] { display: none; }
+.fm-backdrop { position: absolute; inset: 0; background: rgba(10,30,24,.55); backdrop-filter: blur(3px); animation: fmFade .25s ease; }
+.fm-box { position: relative; width: min(100%, 60rem); max-height: 92svh; display: flex; flex-direction: column; background: radial-gradient(120% 60% at 50% 0%, #fff8e6 0%, #f3ead7 60%, #e6efe9 100%); border-radius: 1.5rem 1.5rem 0 0; box-shadow: 0 -10px 40px rgba(0,0,0,.25); overflow: hidden; }
+.fm-box.is-in { animation: fmUp .42s cubic-bezier(.2,.9,.3,1.1); }
+.fm-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; background: linear-gradient(135deg, #22805f, #0f3e30); color: #fff; border-bottom: 3px solid #e0a526; }
+.fm-head h2 { margin: 0; font-size: 1.5rem; font-weight: 900; color: #fff; }
+.fm-x { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid rgba(255,255,255,.6); background: rgba(255,255,255,.12); color: #fff; font-size: 1.25rem; font-weight: 900; cursor: pointer; }
+.fm-x:hover { background: rgba(255,255,255,.25); }
+.fm-body { overflow-y: auto; overscroll-behavior: contain; padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+.fm-body .find-panel { margin-top: 0; }
+.fm-body .qf-sec { padding-top: 1.25rem; }
+html.find-open { overflow: hidden; }
+html.find-open .float-bar, html.find-open .bottom-cta { display: none; }
+@media (min-width: 768px) { .find-modal { align-items: center; } .fm-box { border-radius: 1.5rem; max-height: 88vh; } }
+@keyframes fmUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fmFade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .float-bar .float-btn--find, .float-bar .float-btn--find::before, .float-bar .float-btn--find .fab-e, .fm-box.is-in, .fm-backdrop { animation: none !important; } }
+.fx-on .float-bar .float-btn--find { animation: fxIn .7s var(--fx-ease) .6s both, fbBob 2.2s ease-in-out 1.6s infinite; }

@@ -403,6 +403,7 @@
       '<a class="float-btn float-btn--core" href="qna.html" aria-label="실버타운 핵심질문 100문답 바로가기"><span class="fab-e" aria-hidden="true">📖</span><span class="fab-t">핵심 100문답</span></a>' +
       '<a class="float-btn float-btn--call" href="' + telHref(phone) + '" aria-label="전화 상담 ' + esc(phone) + '"><span class="fab-e" aria-hidden="true">📞</span><span class="fab-t">전화 상담</span></a>' +
       '<button type="button" class="float-btn float-btn--qna" aria-controls="st-chat" aria-expanded="false"><span class="fab-e" aria-hidden="true">💬</span><span class="fab-t">Q&amp;A</span></button>' +
+      '<button type="button" class="float-btn float-btn--find" data-find-open aria-haspopup="dialog"><span class="fb-shine" aria-hidden="true"></span><span class="fab-e" aria-hidden="true">🔍</span><span class="fab-t">실버타운 찾기</span></button>' +
       '<a class="float-btn float-btn--apply" href="apply.html"><span class="fab-e" aria-hidden="true">✍️</span><span class="fab-t">상담 신청</span></a>';
     var wrap = document.createElement("div");
     wrap.className = "st-app st-float-wrap"; // 아임웹용 스타일 범위
@@ -743,15 +744,9 @@
     html += '<section class="find-wrap" aria-label="실버타운 찾기"><span class="fw-orb fw-orb--1" aria-hidden="true"></span><span class="fw-orb fw-orb--2" aria-hidden="true"></span><span class="fw-orb fw-orb--3" aria-hidden="true"></span>' +
       '<div class="container find-stage">' +
         '<p class="fw-eyebrow"><span class="fw-spark" aria-hidden="true">✦</span><span>수도권 실버타운 <b>' + FACILITIES.filter(function (f) { return !isPlanned(f); }).length + '곳</b>, 조건만 고르면 바로!</span></p>' +
-        '<div class="find-bubble-row"><span class="fb-ring" aria-hidden="true"></span><span class="fb-ring fb-ring--2" aria-hidden="true"></span>' +
-        '<button type="button" class="find-bubble" aria-expanded="false" aria-controls="find-panel">' +
-          '<span class="fb-shine" aria-hidden="true"></span>' +
-          '<span class="fb-ico" aria-hidden="true">🔍</span><span class="fb-txt"><b>실버타운 찾기</b><small>눌러서 조건별·간단 찾기 열기</small></span><span class="fb-arrow" aria-hidden="true">▾</span>' +
-          '<span class="fb-tail" aria-hidden="true"></span>' +
-        "</button></div>" +
         '<ul class="fw-chips">' + [["📍", "지역별", 0], ["💰", "보증금별", 1], ["🗓", "월 생활비별", 2]].map(function (c, i) {
-          return '<li style="--i:' + i + '"><button type="button" class="fw-chip" data-qf="' + c[2] + '"><span aria-hidden="true">' + c[0] + "</span>" + c[1] + "</button></li>";
-        }).join("") + "</ul>" +
+          return '<li style="--i:' + i + '"><button type="button" class="fw-chip" data-find-open="' + c[2] + '"><span aria-hidden="true">' + c[0] + "</span>" + c[1] + "</button></li>";
+        }).join("") + '<li style="--i:3"><button type="button" class="fw-chip fw-chip--all" data-find-open><span aria-hidden="true">🔍</span>전체 조건으로 찾기</button></li></ul>' +
       '</div><div class="find-panel" id="find-panel" hidden>';
     // 조건별 찾기 — 간단 찾기 바로 위 (2026-12-03 요청) (지역 / 보증금 / 월 생활비 / 입지 유형 / 규모 / 분양·임대)
     var groups = filterGroups();
@@ -1037,19 +1032,48 @@
   addEventListener("load", boot);
 })();
 
-/* 실버타운 찾기 말풍선 열고 닫기 */
-document.addEventListener("click", function (e) {
-  var c = e.target.closest && e.target.closest(".fw-chip"); if (!c) return;
-  var b = document.querySelector(".find-bubble"); if (b && b.getAttribute("aria-expanded") !== "true") b.click();
-  var t = document.getElementById("qf-tab-" + c.getAttribute("data-qf"));
-  if (t) { if (t.getAttribute("aria-selected") !== "true") t.click(); setTimeout(function () { t.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); }
-});
-document.addEventListener("click", function (e) {
-  var b = e.target.closest && e.target.closest(".find-bubble"); if (!b) return;
-  var panel = document.getElementById(b.getAttribute("aria-controls")); if (!panel) return;
-  var open = b.getAttribute("aria-expanded") !== "true";
-  b.setAttribute("aria-expanded", open ? "true" : "false");
-  panel.hidden = !open;
-  if (open) panel.classList.add("is-in");
-  var sm = b.querySelector("small"); if (sm) sm.textContent = open ? "눌러서 닫기" : "눌러서 조건별·간단 찾기 열기";
-});
+/* 실버타운 찾기 창 (오른쪽 아래 버튼 · 첫 화면 칩) — 조건별 찾기 + 간단 찾기를 팝업 창으로 */
+(function () {
+  var modal = null, lastFocus = null;
+  function close(fromBack) {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true; document.documentElement.classList.remove("find-open");
+    if (!fromBack && window.App && App.popLayer) App.popLayer(onBack);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function onBack() { close(true); }
+  function build() {
+    var panel = document.getElementById("find-panel");
+    if (!panel) return null;
+    modal = document.createElement("div");
+    modal.className = "find-modal st-app"; modal.hidden = true;
+    modal.innerHTML = '<div class="fm-backdrop" data-find-close></div>' +
+      '<div class="fm-box" role="dialog" aria-modal="true" aria-labelledby="fm-title">' +
+        '<div class="fm-head"><h2 id="fm-title"><span aria-hidden="true">🔍</span> 실버타운 찾기</h2><button type="button" class="fm-x" data-find-close aria-label="닫기">✕</button></div>' +
+        '<div class="fm-body"></div></div>';
+    modal.querySelector(".fm-body").appendChild(panel);
+    panel.hidden = false;
+    document.body.appendChild(modal);
+    return modal;
+  }
+  function open(tab) {
+    if (!modal && !build()) { location.href = "index.html?find=" + (tab == null ? "" : tab); return; }
+    lastFocus = document.activeElement;
+    modal.hidden = false; document.documentElement.classList.add("find-open");
+    modal.querySelector(".fm-box").classList.remove("is-in"); void modal.offsetWidth; modal.querySelector(".fm-box").classList.add("is-in");
+    if (window.App && App.pushLayer) App.pushLayer(onBack);
+    var t = tab != null && tab !== "" ? document.getElementById("qf-tab-" + tab) : null;
+    if (t && t.getAttribute("aria-selected") !== "true") t.click();
+    modal.querySelector(".fm-body").scrollTop = 0;
+    setTimeout(function () { (t || modal.querySelector(".fm-x")).focus(); }, 60);
+  }
+  document.addEventListener("click", function (e) {
+    var o = e.target.closest && e.target.closest("[data-find-open]");
+    if (o) { e.preventDefault(); open(o.getAttribute("data-find-open")); return; }
+    if (e.target.closest && e.target.closest("[data-find-close]")) close();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  // 다른 페이지에서 버튼을 누르면 첫 화면으로 와서 바로 열기
+  function auto() { var m = /[?&]find=(\d*)/.exec(location.search); if (m && document.getElementById("find-panel")) open(m[1]); }
+  if (document.readyState === "complete") setTimeout(auto, 300); else addEventListener("load", function () { setTimeout(auto, 300); });
+})();
