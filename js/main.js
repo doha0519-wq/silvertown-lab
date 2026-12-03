@@ -171,8 +171,8 @@
     var vals = (f.prices || []).map(function (p) { return p[key]; }).filter(function (v) { return v > 0; });
     return vals.length ? Math.min.apply(null, vals) : 0;
   }
-  function maxOf(f, key) {
-    var vals = (f.prices || []).map(function (p) { return p[key]; }).filter(function (v) { return v > 0; });
+  function maxOf(f, key) { // 월 생활비 최대치는 2인 금액(monthly2)이 있으면 그 값까지
+    var vals = (f.prices || []).map(function (p) { return key === "monthly" ? Math.max(p.monthly || 0, p.monthly2 || 0) : p[key]; }).filter(function (v) { return v > 0; });
     return vals.length ? Math.max.apply(null, vals) : 0;
   }
   /** 월 생활비는 최소~최대(타입별)로, 보증금은 최소부터 */
