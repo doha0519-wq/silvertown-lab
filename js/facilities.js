@@ -9225,6 +9225,13 @@ window.FACILITIES = [
         ]
       }
     ],
+    "videos": [
+      {
+        "url": "https://youtu.be/5QRODBESZNM",
+        "title": "좋은 이웃과 함께 살아가는 '더네이버스타운' 소개 (굿네이버스 미래재단)",
+        "img": "images/short-5QRODBESZNM.jpg"
+      }
+    ],
     "map": {
       "img": "images/map/gyeonggi-103.jpg",
       "note": "배곧5로 · 배곧누리초 인근 기준 (대략 위치)"

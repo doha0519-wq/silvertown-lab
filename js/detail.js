@@ -182,7 +182,7 @@
       var search = ch ? ch + "/search?query=" + encodeURIComponent(f.name.replace(/\s*\(.*?\)\s*/g, " ").trim()) : "https://www.youtube.com/results?search_query=" + encodeURIComponent(f.name + " 실버타운");
       return '<section class="d-yt" aria-labelledby="d-yt-title"><h2 class="d-yt-title" id="d-yt-title">' + A.YT_LOGO + ' ' + esc(f.name) + ' 영상</h2>' +
         (vids.length ? '<div class="d-yt-list">' + vids.map(function (v) {
-          return '<a class="d-yt-card" href="' + esc(v.url) + '" target="_blank" rel="noopener" data-yt="' + v.id + '">' +
+          return '<a class="d-yt-card' + (/shorts\//.test(v.url) ? "" : " d-yt-card--wide") + '" href="' + esc(v.url) + '" target="_blank" rel="noopener" data-yt="' + v.id + '">' +
             '<span class="d-yt-thumb"><img src="' + esc(v.img || "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg") + '" alt="" loading="lazy" width="480" height="360"><span class="d-yt-play" aria-hidden="true">' + A.YT_LOGO + "</span></span>" +
             '<span class="d-yt-name">' + esc(v.title) + '</span><span class="d-yt-go">바로 보기 ▶</span></a>';
         }).join("") + "</div>" : "") +

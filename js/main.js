@@ -457,7 +457,8 @@
   function ytId(u) { var m = /(?:shorts\/|v=|youtu\.be\/|embed\/)([\w-]{11})/.exec(u || ""); return m ? m[1] : ""; }
   function openYt(id, href) {
     var w = document.createElement("div");
-    w.className = "st-app yt-modal"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-label", "유튜브 쇼츠 재생");
+    var wide = !!href && !/shorts\//.test(href); // 일반(가로) 영상은 16:9 화면
+    w.className = "st-app yt-modal" + (wide ? " yt-modal--wide" : ""); w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-label", "유튜브 쇼츠 재생");
     w.innerHTML = '<div class="yt-box"><button type="button" class="yt-close" aria-label="닫기">✕</button>' +
       '<div class="yt-frame"><iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="유튜브 쇼츠" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
       '<a class="yt-out" href="' + esc(href || "https://www.youtube.com/shorts/" + id) + '" target="_blank" rel="noopener">' + YT_LOGO + ' 유튜브 앱에서 보기 ↗</a></div>';

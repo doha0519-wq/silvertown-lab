@@ -1801,3 +1801,11 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
   html:not([data-fs]) .slide-page .ftile-body { flex: 1 0 auto; display: flex; flex-direction: column; }
   html:not([data-fs]) .slide-page .ftile-body > :last-child { margin-top: auto; }
 }
+/* 일반(가로) 유튜브 영상: 16:9 화면으로 바로 재생 */
+.yt-modal--wide .yt-box { width: min(60rem, 100%, calc((100vh - 9rem) * 16 / 9)); }
+.yt-modal--wide .yt-frame { aspect-ratio: 16 / 9; }
+.d-yt-thumb img { object-fit: cover; }
+.d-yt-card--wide { grid-column: 1 / -1; max-width: 40rem; }
+.d-yt-card--wide .d-yt-thumb { aspect-ratio: 16 / 9; }
+.d-yt-card--wide .d-yt-name { font-size: 1.0625rem; }
+.d-yt-card--wide .d-yt-go { display: inline-flex; width: fit-content; padding: .375rem .875rem; border-radius: 999px; background: #e62117; color: #fff; font-weight: 800; }
