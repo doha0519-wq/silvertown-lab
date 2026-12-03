@@ -1623,7 +1623,7 @@ window.FACILITIES = [
       },
       "leaseRight": {
         "status": "가능 (1순위)",
-        "rank": "전세권 설정등기 1순위 설정 (시행사 (주)마곡마이스PFV · 롯데건설 29% 1대 주주)"
+        "rank": "전세권 설정등기 1순위 설정 (시행사 (주)마곡마이스PFV · 롯데건설 29.9% 최대 주주)"
       },
       "seniorLiens": {
         "status": "확인중",
@@ -1645,7 +1645,7 @@ window.FACILITIES = [
       ]
     },
     "entities": {
-      "developer": "(주)마곡마이스PFV — 롯데건설 지분 29% 보유 1대 주주",
+      "developer": "(주)마곡마이스PFV — 롯데건설 지분 29.9% 보유 최대 주주",
       "builder": "롯데건설",
       "builtYear": null,
       "operator": "롯데호텔앤리조트 (운영 지원)",
