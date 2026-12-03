@@ -439,17 +439,27 @@
   }
   function open(btn) {
     var f = find(), mn = f && f.meal && f.meal.menu; if (!mn) return;
+    var pages = mn.pages || [mn];
     last = btn;
     dlg = document.createElement("div");
     dlg.className = "menu-view"; dlg.setAttribute("role", "dialog"); dlg.setAttribute("aria-modal", "true"); dlg.setAttribute("aria-label", (f.name || "") + " " + (mn.label || "식단표"));
     dlg.innerHTML = '<div class="mv-bar"><div class="mv-tt"><b>' + (f.name || "") + " · " + (mn.label || "식단표") + "</b>" + (mn.period ? "<small>" + mn.period + "</small>" : "") + '</div>' +
       '<button type="button" class="mv-zoom" data-mv-zoom aria-pressed="false">🔍 크게</button>' +
       '<button type="button" class="mv-close" data-mv-close aria-label="닫기">✕ 닫기</button></div>' +
+      (pages.length > 1 ? '<div class="mv-tabs" role="tablist">' + pages.map(function (p, i) { return '<button type="button" role="tab" class="mv-tab" data-mv-page="' + i + '" aria-selected="' + (i ? "false" : "true") + '">' + (p.tab || p.label || ("식단표 " + (i + 1))) + (p.period ? "<small>" + p.period + "</small>" : "") + "</button>"; }).join("") + "</div>" : "") +
       '<div class="mv-body" data-mv-body><img src="' + mn.img + '" width="' + (mn.w || "") + '" height="' + (mn.h || "") + '" alt="' + (f.name || "") + " " + (mn.label || "식단표") + (mn.period ? " " + mn.period : "") + '" decoding="async"></div>' +
       '<p class="mv-hint">사진을 두 번 누르거나 「크게」를 누르면 확대됩니다 · 식단은 시설 사정에 따라 바뀔 수 있습니다</p>';
     document.body.appendChild(dlg);
     document.documentElement.classList.add("menu-lock");
     dlg.querySelector("[data-mv-close]").focus();
+  }
+  function page(i) { // 식단표가 여러 장일 때 (주간 · 주말 등) 탭으로 바꿔 보기
+    var f = find(), mn = f && f.meal && f.meal.menu, p = mn && mn.pages && mn.pages[i]; if (!dlg || !p) return;
+    var img = dlg.querySelector("[data-mv-body] img");
+    img.src = p.img; img.width = p.w || 0; img.height = p.h || 0; img.alt = (f.name || "") + " " + (p.label || "식단표") + (p.period ? " " + p.period : "");
+    dlg.querySelector("[data-mv-body]").scrollTop = 0;
+    var tt = dlg.querySelector(".mv-tt"); tt.innerHTML = "<b>" + (f.name || "") + " · " + (p.label || "식단표") + "</b>" + (p.period ? "<small>" + p.period + "</small>" : "");
+    [].forEach.call(dlg.querySelectorAll("[data-mv-page]"), function (b, k) { b.setAttribute("aria-selected", k === i ? "true" : "false"); });
   }
   function zoom() {
     if (!dlg) return;
@@ -462,6 +472,7 @@
     if (!dlg) return;
     if (t.closest("[data-mv-close]")) close();
     else if (t.closest("[data-mv-zoom]")) zoom();
+    else if (t.closest("[data-mv-page]")) page(+t.closest("[data-mv-page]").getAttribute("data-mv-page"));
     else if (t === dlg) close();
   });
   document.addEventListener("dblclick", function (e) { if (dlg && e.target.closest && e.target.closest("[data-mv-body]")) zoom(); });
