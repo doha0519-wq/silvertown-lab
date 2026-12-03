@@ -490,8 +490,11 @@
         var max = track.scrollWidth - track.clientWidth - 2;
         var items = vis();
         if (count) count.textContent = Math.min(idx + 1, items.length) + " / " + items.length;
-        if (prev) prev.disabled = track.scrollLeft <= 2;
-        if (next) next.disabled = track.scrollLeft >= max;
+        // 끝에서는 처음으로, 처음에서는 끝으로 돌아가므로 넘길 수 있으면 항상 활성
+        var none = max <= 2;
+        if (prev) prev.disabled = none;
+        if (next) next.disabled = none;
+        c.classList.toggle("is-static", none);
         if (sp) sp.classList.toggle("is-off", track.scrollLeft <= 2);
         if (sn) sn.classList.toggle("is-off", track.scrollLeft >= max);
         var fi = track.querySelector(".rcard-img, img");
@@ -500,11 +503,12 @@
       var sp = c.querySelector("[data-side-prev]"), sn = c.querySelector("[data-side-next]");
       if (sp) sp.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
       if (sn) sn.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
-      if (prev) prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
-      if (next) next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
+      function maxL() { return track.scrollWidth - track.clientWidth - 2; }
+      if (prev) prev.addEventListener("click", function () { if (track.scrollLeft <= 2) track.scrollTo({ left: track.scrollWidth, behavior: "smooth" }); else track.scrollBy({ left: -step(), behavior: "smooth" }); });
+      if (next) next.addEventListener("click", function () { if (track.scrollLeft >= maxL()) track.scrollTo({ left: 0, behavior: "smooth" }); else track.scrollBy({ left: step(), behavior: "smooth" }); });
       track.addEventListener("scroll", function () { clearTimeout(track._t); track._t = setTimeout(update, 60); }, { passive: true });
       addEventListener("resize", update);
-      update();
+      update(); addEventListener("load", update); setTimeout(update, 1200);
       autoPlay(c, track, step);
     });
   }
