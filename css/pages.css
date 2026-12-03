@@ -1943,3 +1943,5 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
   [aria-labelledby="qa-title"] .btn-row .btn { width: 100%; min-width: 0; padding-inline: .5rem; font-size: 1rem; white-space: nowrap; justify-content: center; }
 }
 @media (max-width: 400px) { [aria-labelledby="qa-title"] .btn-row .btn { font-size: .875rem; padding-inline: .25rem; letter-spacing: -0.03em; } }
+/* Q&A 상자: 휴대폰에서는 상자 전체 숨김 (오른쪽 Q&A·핵심문답 버튼으로 대신), PC는 그대로 */
+@media (max-width: 767px) { section[aria-labelledby="qa-title"] { display: none !important; } }

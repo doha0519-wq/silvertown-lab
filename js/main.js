@@ -884,7 +884,7 @@
     if (KN && KN.items && KN.items.length) {
       var picks = ["의무식이란?", "100% 반환이 보장되나요?", "건강이 나빠지면 나가야 하나요?", "몇 살쯤 입주가 좋나요?", "부부 입주 시 얼마나 오르나요?", "실버타운은 요양원·요양병원과 어떻게 다른가요?"];
       html += '<section class="section" aria-labelledby="qa-title" data-reveal><div class="container"><div class="box">' +
-        '<div class="section-head"><h2 class="section-title" id="qa-title">💬 실버타운, 무엇이든 물어보세요</h2></div>' +
+        '<div class="section-head"><h2 class="section-title" id="qa-title">💬 실버타운, 무엇이든 물어보세요</h2><a class="link-u qa-all" href="qna.html">100문 100답 전체 보기 →</a></div>' +
         '<p class="section-desc">『실버타운 100문 100답』 자료를 바탕으로 Q&amp;A 도우미가 바로 답해 드립니다. 아래 질문을 눌러 보세요.</p>' +
         '<div class="chips">' + picks.map(function (q) { return '<button type="button" class="chip" data-open-chat data-q="' + esc(q) + '">' + esc(q) + "</button>"; }).join("") + "</div>" +
         '<div class="btn-row" style="margin-top:1.25rem"><button type="button" class="btn btn--fill btn--lg" data-open-chat>💬 Q&amp;A 도우미 열기</button><a class="btn btn--lg" href="qna.html">100문 100답 보기</a></div>' +
