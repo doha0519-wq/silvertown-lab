@@ -1738,3 +1738,11 @@ html, body { overflow-x: clip; }
 @media (min-width: 768px) {
   .fcard-img .badge-sample, .fcard-img .badge-unverified { top: auto; bottom: .5rem; left: .5rem; font-size: .8125rem; padding: .125rem .5rem; line-height: 1.4; max-width: calc(100% - 1rem); }
 }
+/* ===== PC 추천 카드: 너무 작아진 크기를 원래보다 약간 작은 정도로 (2026-12-03 b) ===== */
+@media (min-width: 1025px) {
+  [aria-labelledby="rec-title"] .rcard-img { aspect-ratio: 5 / 4; max-height: max(13rem, calc(100vh - 23rem)); }
+  [aria-labelledby="rec-title"] .rcard-title { margin-top: .875rem; font-size: 1.5rem; }
+  [aria-labelledby="rec-title"] .rcard-desc { margin-top: .375rem; font-size: 1.0625rem; line-height: 1.6; -webkit-line-clamp: 3; }
+  [aria-labelledby="rec-title"] .rcard-price { margin-top: .625rem; grid-template-columns: auto 1fr; column-gap: .75rem; row-gap: .125rem; }
+  [aria-labelledby="rec-title"] .rcard-price b { font-size: 1.3125rem; }
+}
