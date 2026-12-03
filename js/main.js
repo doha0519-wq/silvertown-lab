@@ -1105,3 +1105,28 @@
   function start() { scan(); var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(scan, 120); }).observe(document.body, { childList: true, subtree: true }); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
+
+/* 옆으로 넘기는 사진 줄(상세 갤러리·추천·쇼츠 등): 화면 가까이 오면 안의 사진을 미리 받아 두기
+   — loading="lazy" 사진은 옆으로 넘겨 화면에 들어온 뒤에야 받기 시작해서 슬라이드 때 늦게 뜨던 문제 수정 */
+(function () {
+  var SEL = ".gallery-track, .carousel-track, .shorts-track, #home .card-grid, .slide-page";
+  var seen = typeof WeakSet === "function" ? new WeakSet() : null;
+  function warm(track) {
+    var ims = track.querySelectorAll('img[loading="lazy"]');
+    [].forEach.call(ims, function (im, i) {
+      if (i > 2 && "fetchPriority" in im) im.fetchPriority = "low"; // 바로 다음 몇 장 먼저, 나머지는 천천히
+      im.decoding = "async"; im.loading = "eager";
+    });
+  }
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); warm(e.target); } });
+  }, { rootMargin: "600px 0px" }) : null;
+  function scan() {
+    [].forEach.call(document.querySelectorAll(SEL), function (t) {
+      if (seen) { if (seen.has(t)) return; seen.add(t); } else if (t._warm) return; else t._warm = 1;
+      if (io) io.observe(t); else warm(t);
+    });
+  }
+  function start() { scan(); var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(scan, 150); }).observe(document.body, { childList: true, subtree: true }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();

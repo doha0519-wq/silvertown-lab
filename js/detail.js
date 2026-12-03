@@ -55,6 +55,10 @@
       var mn = (f.meal || {}).menu; if (!mn || !mn.img) return "";
       return '<button type="button" class="mm-btn ' + cls + '" data-menu-open aria-haspopup="dialog"><span aria-hidden="true">🍽️</span> ' + esc(mn.label || "식단표") + ' 보기<span class="mb-arr" aria-hidden="true">›</span></button>';
     }
+    function progBtn(cls) { // 월간 프로그램표 버튼 (식단표와 같은 큰 화면 보기)
+      var pg = f.program; if (!pg || !pg.img) return "";
+      return '<button type="button" class="mm-btn mm-prog ' + cls + '" data-menu-open="program" aria-haspopup="dialog"><span aria-hidden="true">🎨</span> ' + esc(pg.label || "프로그램") + ' 보기<span class="mb-arr" aria-hidden="true">›</span></button>';
+    }
     function promoBtn(cls) { // 입주 프로모션 버튼 (누르면 혜택 보기 + 상담 연결)
       var pr = f.promo; if (!pr) return "";
       return '<button type="button" class="pm-btn ' + cls + '" data-promo-open aria-haspopup="dialog"><span class="pm-ico" aria-hidden="true">🎁</span><span class="pm-tx"><b>' + esc(pr.label || "프로모션") + '</b><small>' + (cls === "pm-aside" ? "혜택 보기 · 상담 연결" : esc(pr.lead || "") + " · 혜택 보기") + '</small></span><span class="mb-arr" aria-hidden="true">›</span></button>';
@@ -340,7 +344,7 @@
       "<dt>규모</dt><dd>" + (A.households(f) ? A.households(f) + "세대" : st("확인중")) + (f.scale && f.scale.floors ? note(esc(f.scale.floors)) : "") + "</dd>" +
       "<dt>제공 서비스</dt><dd>" + ((sv.list || []).length ? esc(sv.list.join(", ")) : st("확인중")) + "</dd>" +
       "<dt>커뮤니티 시설</dt><dd>" + ((f.community || []).length ? esc(f.community.join(", ")) : st("확인중")) + "</dd>" +
-      "<dt>프로그램</dt><dd>" + ((sv.programs || []).length ? esc(sv.programs.join(", ")) : st("확인중")) + "</dd>" +
+      "<dt>프로그램</dt><dd>" + ((sv.programs || []).length ? esc(sv.programs.join(", ")) : st("확인중")) + progBtn("dl-menu") + "</dd>" +
       "<dt>녹지</dt><dd>" + [gr.garden ? "정원" : "", gr.trail ? "산책로" : "", gr.farm ? "텃밭" : "", gr.parkNearby ? "인접: " + gr.parkNearby : ""].filter(Boolean).map(esc).join(", ") + (gr.note ? " (" + esc(gr.note) + ")" : "") + "</dd></dl></section>";
 
     // 10. 위치·교통
@@ -376,7 +380,7 @@
       '<p class="src">정보 확인일 ' + esc(f.updatedAt || "-") + "</p></section>";
 
     html += "</div>" + // 본문 끝
-      '<aside class="detail-aside" aria-label="신청하기"><h2>' + esc(f.name) + '</h2><p class="hint">원하시는 신청을 누르세요</p>' + menuBtn("aside-menu") + promoBtn("pm-aside") + applyHtml() +
+      '<aside class="detail-aside" aria-label="신청하기"><h2>' + esc(f.name) + '</h2><p class="hint">원하시는 신청을 누르세요</p>' + menuBtn("aside-menu") + progBtn("aside-menu") + promoBtn("pm-aside") + applyHtml() +
       '<a class="btn btn--call" href="' + A.telHref(SITE.contact.phone) + '">📞 ' + esc(SITE.contact.phone) + "</a></aside>" +
       "</div></div>";
 
@@ -430,30 +434,33 @@
     var id = A.qs("id") || document.body.getAttribute("data-fid");
     return (F = id ? A.getFacility(id) : null);
   }
-  var dlg = null, last = null;
+  var dlg = null, last = null, src = "menu";
   function close() {
     if (!dlg) return;
     dlg.remove(); dlg = null; document.documentElement.classList.remove("menu-lock");
     if (last && last.focus) last.focus();
   }
   function open(btn) {
-    var f = find(), mn = f && f.meal && f.meal.menu; if (!mn) return;
+    var f = find(); if (!f) return;
+    src = btn && btn.getAttribute("data-menu-open") === "program" ? "program" : "menu";
+    var mn = cur(); if (!mn) return;
     var pages = mn.pages || [mn];
     last = btn;
     dlg = document.createElement("div");
-    dlg.className = "menu-view"; dlg.setAttribute("role", "dialog"); dlg.setAttribute("aria-modal", "true"); dlg.setAttribute("aria-label", (f.name || "") + " " + (mn.label || "식단표"));
+    dlg.className = "menu-view" + (src === "program" ? " mv-tall" : ""); dlg.setAttribute("role", "dialog"); dlg.setAttribute("aria-modal", "true"); dlg.setAttribute("aria-label", (f.name || "") + " " + (mn.label || "식단표"));
     dlg.innerHTML = '<div class="mv-bar"><div class="mv-tt"><b>' + (f.name || "") + " · " + (mn.label || "식단표") + "</b>" + (mn.period ? "<small>" + mn.period + "</small>" : "") + '</div>' +
       '<button type="button" class="mv-zoom" data-mv-zoom aria-pressed="false">🔍 크게</button>' +
       '<button type="button" class="mv-close" data-mv-close aria-label="닫기">✕ 닫기</button></div>' +
       (pages.length > 1 ? '<div class="mv-tabs" role="tablist">' + pages.map(function (p, i) { return '<button type="button" role="tab" class="mv-tab" data-mv-page="' + i + '" aria-selected="' + (i ? "false" : "true") + '">' + (p.tab || p.label || ("식단표 " + (i + 1))) + (p.period ? "<small>" + p.period + "</small>" : "") + "</button>"; }).join("") + "</div>" : "") +
       '<div class="mv-body" data-mv-body><img src="' + mn.img + '" width="' + (mn.w || "") + '" height="' + (mn.h || "") + '" alt="' + (f.name || "") + " " + (mn.label || "식단표") + (mn.period ? " " + mn.period : "") + '" decoding="async"></div>' +
-      '<p class="mv-hint">사진을 두 번 누르거나 「크게」를 누르면 확대됩니다 · 식단은 시설 사정에 따라 바뀔 수 있습니다</p>';
+      '<p class="mv-hint">사진을 두 번 누르거나 「크게」를 누르면 확대됩니다 · ' + (src === "program" ? "프로그램은" : "식단은") + ' 시설 사정에 따라 바뀔 수 있습니다</p>';
     document.body.appendChild(dlg);
     document.documentElement.classList.add("menu-lock");
     dlg.querySelector("[data-mv-close]").focus();
   }
-  function page(i) { // 식단표가 여러 장일 때 (주간 · 주말 등) 탭으로 바꿔 보기
-    var f = find(), mn = f && f.meal && f.meal.menu, p = mn && mn.pages && mn.pages[i]; if (!dlg || !p) return;
+  function cur() { var f = find(); return !f ? null : src === "program" ? f.program : (f.meal && f.meal.menu); }
+  function page(i) { // 식단표·프로그램표가 여러 장일 때 (주간 · 주말 · 주차별) 탭으로 바꿔 보기
+    var f = find(), mn = cur(), p = mn && mn.pages && mn.pages[i]; if (!dlg || !p) return;
     var img = dlg.querySelector("[data-mv-body] img");
     img.src = p.img; img.width = p.w || 0; img.height = p.h || 0; img.alt = (f.name || "") + " " + (p.label || "식단표") + (p.period ? " " + p.period : "");
     dlg.querySelector("[data-mv-body]").scrollTop = 0;
