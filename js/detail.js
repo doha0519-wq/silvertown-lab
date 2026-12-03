@@ -278,7 +278,7 @@
       }).join("") + "</tbody></table></div>")) +
       "<h3>식사</h3>" +
       '<dl class="dl-grid"><dt>의무식</dt><dd>' + (m.mandatoryWon && !m.mandatory ? A.mealLabel(f) + " · " + A.mealPer(f) : m.mandatory == null ? st("확인중") : m.mandatory === 0 ? "없음 (원하는 만큼 이용)" : "월 " + m.mandatory + "식" + (m.perMeal ? " · " + A.mealPer(f) + " (월 " + A.mealWon(m.perMeal * m.mandatory) + ")" : "")) + "</dd>" +
-        "<dt>1식 가격</dt><dd>" + (m.perMeal ? m.perMeal.toLocaleString("ko-KR") + "원" : m.perMeal === 0 ? "생활비에 포함" : st("확인중")) + "</dd>" +
+        "<dt>1식 가격</dt><dd>" + (m.perMeal ? m.perMeal.toLocaleString("ko-KR") + "원" + (m.perMealNote ? " (" + esc(m.perMealNote) + ")" : "") : m.perMeal === 0 ? "생활비에 포함" : st("확인중")) + "</dd>" +
         "<dt>객실 주방</dt><dd>" + yn(m.kitchenInUnit) + "</dd>" +
         "<dt>식사 대체 환경</dt><dd>" + ((m.alternatives || []).length ? esc(m.alternatives.join(", ")) : st("확인중")) + "</dd>" +
         (m.note ? "<dt>식사 안내</dt><dd>" + esc(m.note) + "</dd>" : "") + "</dl>" +
