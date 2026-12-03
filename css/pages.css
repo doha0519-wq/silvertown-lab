@@ -1795,3 +1795,9 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
 }
 .detail-aside .aside-menu { display: flex; width: 100%; justify-content: center; margin: 0 0 .5rem; font-size: .9375rem; }
 @media (max-width: 1023px) { .detail-aside .aside-menu { display: none; } }
+/* ===== 휴대폰 넘김 카드: 사진 높이 통일 (2026-12-03) — 사진은 같은 비율, 남는 공간은 글씨 영역 아래로 ===== */
+@media (max-width: 767px) {
+  html:not([data-fs]) .slide-page .ftile-img { flex: 0 0 auto; aspect-ratio: 4 / 3; height: auto; min-height: 0; }
+  html:not([data-fs]) .slide-page .ftile-body { flex: 1 0 auto; display: flex; flex-direction: column; }
+  html:not([data-fs]) .slide-page .ftile-body > :last-child { margin-top: auto; }
+}
