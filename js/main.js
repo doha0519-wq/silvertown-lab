@@ -731,14 +731,14 @@
       html += '<section class="profile" aria-labelledby="pf-title"><div class="container profile-inner">' +
         '<div class="profile-text">' +
           '<h2 class="profile-headline" id="pf-title">' + esc(P.headline) + "</h2>" +
+          (P.youtube ? '<a class="pf-more" href="' + esc(shortsUrl) + '" target="_blank" rel="noopener">' + YT_LOGO + "<span>쇼츠 전체 보기</span><i aria-hidden=\"true\">↗</i></a>" : "") +
           (stats.length ? '<dl class="profile-stats">' + stats.map(function (x) { return "<div><dt>" + esc(x.label) + "</dt><dd>" + esc(x.num) + "</dd></div>"; }).join("") + "</dl>" : "") +
           // (이력·대표 직통·버튼 영역은 대표님 요청으로 제거)
         "</div>" +
         '<div class="shorts" aria-label="유튜브 쇼츠">' +
-          '<div class="shorts-head shorts-head--link">' + (P.youtube ? '<a href="' + esc(shortsUrl) + '" target="_blank" rel="noopener">전체 보기 ↗</a>' : "") + "</div>" +
-          (shorts.length ? '<div class="shorts-track">' + shorts.map(function (v) {
+          (shorts.length ? '<div class="shorts-track">' + shorts.map(function (v, vi) {
             return '<a class="short-card" href="' + esc(v.url || "https://www.youtube.com/shorts/" + v.id) + '" target="_blank" rel="noopener" data-yt="' + v.id + '">' +
-              '<span class="short-thumb"><img src="' + esc(v.img || "https://i.ytimg.com/vi/" + v.id + "/oardefault.jpg") + '" alt="" loading="lazy" width="540" height="960"><span class="sp-yt" aria-hidden="true">' + YT_LOGO + "</span></span>" +
+              '<span class="short-thumb"><img src="' + esc(v.img || "https://i.ytimg.com/vi/" + v.id + "/oardefault.jpg") + '" alt="" loading="lazy" width="540" height="960"><span class="short-num" aria-hidden="true">' + ("0" + (vi + 1)).slice(-2) + '</span><span class="sp-yt" aria-hidden="true">' + YT_LOGO + "</span></span>" +
               '<span class="short-title">' + esc(v.title || "쇼츠 보기") + "</span></a>";
           }).join("") + "</div>"
           : (SITE.shortsBanner && SITE.shortsBanner.img ? '<a class="shorts-poster" href="' + esc(SITE.shortsBanner.url || shortsUrl) + '" target="_blank" rel="noopener"' + (ytId(SITE.shortsBanner.url) ? ' data-yt="' + ytId(SITE.shortsBanner.url) + '"' : "") + '><img src="' + esc(SITE.shortsBanner.img) + '" alt="' + esc(SITE.shortsBanner.alt || "쇼츠 보기") + '" loading="lazy">' +

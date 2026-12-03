@@ -1205,3 +1205,35 @@ html.yt-open .float-bar { display: none; }
 #finder-title .ft-ico { width: auto; height: auto; border-radius: 0; background: none; box-shadow: none; font-size: 2.4rem; line-height: 1; filter: drop-shadow(0 3px 6px rgba(0,0,0,.18)); transform-origin: 60% 60%; }
 @media (max-width: 767px) { #finder-title .ft-ico { font-size: 2.25rem; } }
 .shorts-head--link { justify-content: flex-end; }
+
+/* ===== 대표 소개·쇼츠 칸 디자인 정리 ===== */
+.profile { position: relative; isolation: isolate; background: radial-gradient(60rem 30rem at 100% 0%, rgba(243,210,122,.16), transparent 60%), radial-gradient(40rem 26rem at 0% 100%, rgba(255,255,255,.07), transparent 60%), linear-gradient(140deg, #0f3a2e 0%, #1b5845 55%, #22694f 100%); }
+.profile::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1.2px); background-size: 18px 18px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%); mask-image: linear-gradient(180deg, #000, transparent 70%); }
+.profile .profile-inner { grid-template-columns: 1fr; gap: 1.5rem; align-items: start; padding-top: 2.75rem; padding-bottom: 3rem; }
+.profile .profile-text { padding-bottom: 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 1.5rem; }
+.profile .profile-headline { margin: 0; position: relative; padding-bottom: 1rem; }
+.profile .profile-headline::after { content: ""; position: absolute; left: 0; bottom: 0; width: 3.5rem; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #f3d27a, #c8962a); }
+.pf-more { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.9rem; padding: .45rem 1rem .45rem .8rem; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.55); background: rgba(255,255,255,.08); color: #fff; font-weight: 800; text-decoration: none; transition: background .2s ease, color .2s ease, transform .2s ease; }
+.pf-more .yt-logo { width: 1.6rem; height: 1.15rem; }
+.pf-more:hover { background: #fff; color: #123d31; transform: translateY(-2px); }
+.profile .shorts { margin: 0; }
+.profile .shorts-track { display: grid; grid-auto-flow: initial; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; overflow: visible; }
+.profile .short-card { display: flex; flex-direction: column; gap: 0; background: #fff; color: #123d31; border-radius: 18px; overflow: hidden; border: 2px solid rgba(243,210,122,.6); box-shadow: 0 14px 30px rgba(0,0,0,.28); transition: transform .3s ease, box-shadow .3s ease; }
+.profile .short-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,.34); }
+.profile .short-thumb { border-radius: 0; aspect-ratio: 3 / 4; }
+.profile .short-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.short-num { position: absolute; left: .6rem; top: .6rem; z-index: 2; padding: .15rem .55rem; border-radius: 999px; background: linear-gradient(135deg, #f6d77a, #c8962a); color: #2e2104; font-weight: 900; font-size: .8125rem; letter-spacing: .04em; box-shadow: 0 3px 8px rgba(0,0,0,.25); }
+.profile .short-title { display: block; padding: .75rem .85rem .9rem; color: #123d31; font-weight: 800; font-size: 1rem; line-height: 1.4; border-top: 3px solid #f3d27a; }
+@media (max-width: 767px) {
+  .profile .profile-inner { padding-top: 2rem; padding-bottom: 2.25rem; gap: 1.25rem; }
+  .profile .profile-text { align-items: flex-start; }
+  .pf-more { min-height: 2.6rem; font-size: .9375rem; }
+  .profile .shorts-track { gap: .75rem; }
+  .profile .short-title { font-size: .9375rem; padding: .6rem .7rem .75rem; }
+}
+@media (min-width: 900px) {
+  .profile .profile-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 36rem); gap: 3rem; align-items: center; padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .profile .profile-text { flex-direction: column; align-items: flex-start; justify-content: center; gap: 1.5rem; }
+  .profile .profile-headline { font-size: clamp(1.8rem, 1.2rem + 1.4vw, 2.5rem); }
+  .profile .short-title { font-size: 1.0625rem; }
+}
