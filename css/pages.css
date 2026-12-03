@@ -1293,9 +1293,15 @@ html.yt-open .float-bar { display: none; }
 
 /* 그룹형 가격표: 첫 칸도 줄바꿈 → 모바일에서 오른쪽 열이 잘리지 않게 */
 .table--grp tbody th { white-space: normal; font-weight: 600; background: #fff; }
-.table--grp { table-layout: fixed; width: 100%; }
-.table--grp td, .table--grp tbody th { width: 50%; word-break: keep-all; overflow-wrap: anywhere; }
-.table--grp td .nw { white-space: normal; }
+.table--grp.table--c2 { table-layout: fixed; width: 100%; }
+.table--grp.table--c2 td, .table--grp.table--c2 tbody th { width: 50%; word-break: keep-all; overflow-wrap: anywhere; }
+.table--grp.table--c2 td .nw { white-space: normal; }
+.table--grp.table--c2 thead th { white-space: normal; word-break: keep-all; }
+/* 3열 이상 그룹 표: 칸 폭을 내용에 맞추고 옆으로 밀어 보기 (글씨 겹침 방지) */
+.table--grp:not(.table--c2) tbody th { white-space: nowrap; }
+.table--grp:not(.table--c2) td { white-space: nowrap; }
 /* 신청 버튼 중복 제거: 모바일=본문 신청 섹션만, PC=오른쪽 고정 패널만 */
 @media (max-width: 1023px) { .detail-aside { display: none; } }
 @media (min-width: 1024px) { .d-sec[aria-labelledby="d-apply"] { display: none; } }
+/* 옆으로 넘치는 표 안내 */
+.table-wrap.is-wide::before { content: "← 표를 옆으로 밀어서 보세요 →"; display: block; position: sticky; left: 0; padding: .375rem .75rem; font-size: var(--fs-min); font-weight: 700; color: var(--c-point-dark); background: #f3f8f5; border-bottom: 1px solid var(--c-line-light); }

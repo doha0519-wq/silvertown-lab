@@ -45,7 +45,7 @@
           return out + '<tr' + (!g && n > LIM ? ' class="ptable-more"' : "") + ">" + cells.map(function (c, i) { return i ? "<td>" + cell(c) + "</td>" : '<th scope="row">' + esc(c) + "</th>"; }).join("") + "</tr>";
         }).join("");
         var more = !g && n > LIM;
-        return '<div class="ptable' + (more ? " is-folded" : "") + '"><h3 class="ptable-title">' + esc(t.title || "") + '</h3><div class="table-wrap"><table class="table table--price' + (g ? " table--grp" : "") + '"><thead><tr>' +
+        return '<div class="ptable' + (more ? " is-folded" : "") + '"><h3 class="ptable-title">' + esc(t.title || "") + '</h3><div class="table-wrap"><table class="table table--price' + (g ? " table--grp table--c" + head.length : "") + '"><thead><tr>' +
           head.map(function (h) { return '<th scope="col">' + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" + body + "</tbody></table></div>" +
           (more ? '<button type="button" class="btn ptable-toggle" data-ptoggle aria-expanded="false">▼ 전체 ' + n + "개 타입 보기</button>" : "") +
           ((t.notes || []).length ? '<ul class="ptable-notes">' + t.notes.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") + "</div>";
@@ -376,6 +376,9 @@
     html += '<div class="modal" id="apply-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title"><div class="modal-panel"><div class="modal-head"><h2 id="sheet-title">무엇을 신청할까요?</h2><button type="button" class="close-btn" data-close>닫기 ✕</button></div>' + applyHtml() + "</div></div>";
 
     root.innerHTML = html;
+    // 옆으로 넘치는 표에는 '옆으로 밀어 보기' 안내 표시
+    function markWide() { root.querySelectorAll(".table-wrap").forEach(function (w) { w.classList.toggle("is-wide", w.scrollWidth > w.clientWidth + 4); }); }
+    markWide(); addEventListener("resize", markWide);
     initMap();
 
     // 갤러리 (손가락으로 밀어 넘기는 슬라이드 + 자동 넘김)
