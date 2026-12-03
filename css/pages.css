@@ -1269,3 +1269,10 @@ html.yt-open .float-bar { display: none; }
   .carousel:not(.carousel--pages) .carousel-track { grid-auto-columns: 100%; gap: 1rem; }
 }
 @media (min-width: 768px) { .car-side { width: 3.5rem; height: 3.5rem; margin-top: -1.75rem; } .car-side--prev { left: -.75rem; } .car-side--next { right: -.75rem; } }
+/* 화살표 반투명: 사진을 가리지 않게 */
+.car-side { opacity: .8; box-shadow: 0 3px 10px rgba(0,0,0,.15); text-shadow: 0 1px 3px rgba(0,0,0,.45); }
+.car-side--next { background: rgba(31,92,74,.35); border-color: rgba(255,255,255,.7); }
+.car-side--prev { color: #fff; background: rgba(255,255,255,.25); border-color: rgba(255,255,255,.7); }
+.car-side--next::before { border-color: rgba(226,180,72,.7); }
+.car-side:hover, .car-side:focus-visible { opacity: .95; }
+.car-side.is-off { opacity: 0; }
