@@ -4402,7 +4402,7 @@ window.FACILITIES = [
   },
   {
     "id": "gyeonggi-006",
-    "name": "백운호수 푸르지오 숲속의 아침 (스위트)",
+    "name": "백운호수 푸르지오 숲속의 아침",
     "region": "경기",
     "district": "의왕시",
     "address": "경기도 의왕시 백운중앙로1길 10",
@@ -4688,7 +4688,7 @@ window.FACILITIES = [
         ]
       },
       {
-        "title": "주거 타입 (스위트)",
+        "title": "주거 타입",
         "head": [
           "타입",
           "전용면적",
