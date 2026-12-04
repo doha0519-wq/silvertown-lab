@@ -2076,17 +2076,16 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
 /* ---------- 로고 '실버타운연구소' 크게 + 글자 모션 (2026-12-04) ---------- */
 .logo-main { font-weight: 900; letter-spacing: -.01em; display: inline-block; }
 .lm-c { display: inline-block; color: var(--c-point-dark); transform-origin: 50% 90%; }
-.fx-on .lm-c { animation: lmIn .7s cubic-bezier(.2,1.4,.4,1) both, lmWave 4.5s ease-in-out 1.2s infinite; animation-delay: calc(var(--i) * 70ms), calc(1.2s + var(--i) * 90ms); }
-@keyframes lmIn { 0% { opacity: 0; transform: translateY(.6em) scale(.6); } 100% { opacity: 1; transform: none; } }
-@keyframes lmWave {
-  0%, 22%, 100% { transform: none; color: var(--c-point-dark); text-shadow: none; }
-  7% { transform: translateY(-.28em) scale(1.18); color: #e0a21b; text-shadow: 0 2px 0 #8a5a00, 0 0 14px rgba(255,196,60,.85); }
-  14% { transform: translateY(0) scale(.96, 1.04); color: #f0452e; text-shadow: 0 0 10px rgba(240,69,46,.45); }
+/* 움직임 없이 색만: 초록 글자 위로 황금빛이 옅게→진하게→옅게 지나감 */
+.fx-on .lm-c { animation: lmGold 5s ease-in-out infinite; animation-delay: calc(var(--i) * 140ms); }
+@keyframes lmGold {
+  0%, 100% { color: var(--c-point-dark); text-shadow: 0 0 0 rgba(212,160,23,0); }
+  35% { color: rgba(176,125,5,.6); text-shadow: 0 0 6px rgba(240,190,60,.25); }
+  50% { color: #b07d05; text-shadow: 0 0 10px rgba(240,190,60,.55); }
+  65% { color: rgba(176,125,5,.6); text-shadow: 0 0 6px rgba(240,190,60,.25); }
 }
 .logo:hover .lm-c { animation-play-state: paused; }
 .site-header .logo-mark { box-shadow: 0 0 0 3px rgba(29,92,74,.15); }
-.fx-on .site-header .logo-mark { animation: lmMark 4.5s ease-in-out 1.2s infinite; }
-@keyframes lmMark { 0%, 20%, 100% { transform: none; } 6% { transform: rotate(-12deg) scale(1.15); } 12% { transform: rotate(8deg); } }
 /* 크기: 휴대폰 */
 @media (max-width: 767px) {
   .site-header .header-inner .logo { font-size: 23px; gap: 6px; }
