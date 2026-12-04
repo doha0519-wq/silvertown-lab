@@ -2066,3 +2066,8 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
   html[data-fs] .ftile-price b { margin-left: auto; text-align: right; }
   html[data-fs] .ftile-price b .nw { white-space: nowrap; }
 }
+
+/* 대문 움직이는 배경 영상 (사진 위에 겹쳐 재생, 동작 줄이기 설정이면 사진만) */
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; pointer-events: none; }
+.hero-bg::after { z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }

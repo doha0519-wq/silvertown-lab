@@ -770,7 +770,8 @@
     function hl(t) { return esc(t).replace(/\*(.+?)\*/g, '<em class="hl">$1</em>'); }
     var trust = (H.trust || []).map(function (t) { return t.replace("{count}", FACILITIES.filter(function (f) { return !isPlanned(f); }).length); });
     html += '<section class="hero" aria-labelledby="hero-title">' +
-      '<div class="hero-bg"><picture>' + (H.img.mo ? '<source media="(max-width:767px)" srcset="' + esc(H.img.mo) + '">' : "") + (H.img.pc ? img(H.img.pc, 1920, 1080, "", true) : "") + "</picture></div>" +
+      '<div class="hero-bg"><picture>' + (H.img.mo ? '<source media="(max-width:767px)" srcset="' + esc(H.img.mo) + '">' : "") + (H.img.pc ? img(H.img.pc, 1920, 1080, "", true) : "") + "</picture>" +
+        (H.video ? '<video class="hero-video" src="' + esc(H.video) + '" poster="' + esc(H.img.pc || "") + '" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>' : "") + "</div>" +
       '<div class="container hero-inner">' +
         '<div class="hero-text">' +
           '<h1 class="hero-title" id="hero-title">' + hl(H.title) + "</h1>" +
