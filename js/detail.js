@@ -32,7 +32,9 @@
     }
     function joinNote(main, extra) { if (!extra) return main; return main.indexOf("status--pending") > -1 ? main + note(extra) : main + " · " + extra; }
     function cell(c) { // " · " 로 나눈 덩어리 단위로 줄바꿈 (점이 줄 맨 앞에 오지 않게)
-      return String(c).split(" · ").map(function (seg) { return seg.length <= 16 ? '<span class="nw">' + esc(seg) + "</span>" : A.nw(esc(seg)); }).join('<span class="sep"> · </span>');
+      return String(c).split(" · ").map(function (seg) { // "최소 ~ 최대", "전용 / 공급" 처럼 다른 값은 값 단위로만 줄바꿈
+        return seg.replace(/ (~|\/) /g, " $1\u0001").split("\u0001").map(function (pc) { return pc.length <= 16 ? '<span class="nw">' + esc(pc) + "</span>" : A.nw(esc(pc)); }).join(" ");
+      }).join('<span class="sep"> · </span>');
     }
     function tables(list) { // [{title, head[], rows[][], notes[], groupFirst}] → 보기 쉬운 표 (긴 표는 접기)
       return (list || []).map(function (t, ti) {
@@ -42,7 +44,7 @@
           if (g && r[0] && r[0] !== prev) out += '<tr class="ptable-grp"><th colspan="' + cells.length + '" scope="rowgroup">' + esc(r[0]) + "</th></tr>";
           if (g) prev = r[0];
           n++;
-          return out + '<tr' + (!g && n > LIM ? ' class="ptable-more"' : "") + ">" + cells.map(function (c, i) { return i ? "<td>" + cell(c) + "</td>" : '<th scope="row">' + esc(c) + "</th>"; }).join("") + "</tr>";
+          return out + '<tr' + (!g && n > LIM ? ' class="ptable-more"' : "") + ">" + cells.map(function (c, i) { var lb = g ? ' data-label="' + esc(head[i] || "") + '"' : ""; var hl = String(head[i] || ""), k = hl.indexOf(" ("), v = g ? '<span class="cl" aria-hidden="true">' + (k > 0 ? esc(hl.slice(0, k)) + "<small>" + esc(hl.slice(k + 1)) + "</small>" : esc(hl)) + '</span><span class="cv">' + cell(c) + "</span>" : null; return i ? "<td" + lb + ">" + (v || cell(c)) + "</td>" : '<th scope="row"' + lb + ">" + (v || esc(c)) + "</th>"; }).join("") + "</tr>";
         }).join("");
         var more = !g && n > LIM;
         return '<div class="ptable' + (more ? " is-folded" : "") + '"><h3 class="ptable-title">' + esc(t.title || "") + '</h3><div class="table-wrap"><table class="table table--price' + (g ? " table--grp table--c" + head.length : "") + '"><thead><tr>' +

@@ -2025,3 +2025,20 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
   html:not([data-fs]) .slide-page .ftile .qbs { flex-wrap: wrap; max-height: 1.125rem; }
   .ftile .qb { flex-shrink: 0; max-width: 100%; }
 }
+/* 2열 비교표(타입별 면적·보증금 등) 휴대폰: 타입·항목을 한 줄씩 위아래로, 값은 값 단위로만 줄바꿈 */
+@media (max-width: 767px) {
+  .table-wrap:has(.table--grp.table--c2) { overflow: visible; }
+  .table--grp.table--c2 { display: block; table-layout: auto; }
+  .table--grp.table--c2 thead { display: none; }
+  .table--grp.table--c2 tbody, .table--grp.table--c2 tr { display: block; width: 100%; }
+  .table--grp.table--c2 .ptable-grp th { display: block; width: auto !important; }
+  .table--grp.table--c2 tr:not(.ptable-grp) > * { display: grid; grid-template-columns: 6.75em minmax(0, 1fr); column-gap: .75rem; align-items: baseline; width: auto !important; padding: .5rem .875rem; font-weight: 600; background: #fff; text-align: left; border: 0; border-top: 1px solid #e6ece8; }
+  .table--grp.table--c2 tr:not(.ptable-grp) > :first-child { border-top: 0; }
+  .table--grp.table--c2 .cl { display: block; font-size: .8125rem; font-weight: 800; color: var(--c-point-dark); line-height: 1.4; word-break: keep-all; }
+  .table--grp.table--c2 .cl small { display: block; font-size: .75rem; font-weight: 700; color: var(--c-sub); }
+  .table--grp.table--c2 .cv { color: var(--c-text, #1f2a24); }
+  .table--grp.table--c2 td .nw, .table--grp.table--c2 th .nw { white-space: nowrap; }
+  html[data-fs="xl"] .table--grp.table--c2 tr:not(.ptable-grp) > * { grid-template-columns: 1fr; row-gap: .125rem; }
+}
+.table--grp .cl { display: none; }
+@media (max-width: 767px) { .table--grp.table--c2 .cl { display: block; } }
