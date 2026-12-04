@@ -81,13 +81,12 @@ window.SITE = {
     channel: "김대한의 실버타운 이야기",
     name: "김대한",
     role: "김대한의 실버타운연구소 대표",
-    roleShort: "실버타운연구소 · VL르웨스트 입주상담팀장",
+    roleShort: "김대한의 실버타운연구소 대표",
     headline: "직접 가 보고, 먹어 보고, 따져 본\n실버타운 이야기를 전해 드립니다",
     intro: "실버타운을 직접 찾아가 보증금, 의무식, 의료·요양, 교통까지 꼼꼼히 확인해 영상으로 소개하고 있습니다. 부모님께 맞는 '두 번째 집'을 가족의 마음으로 함께 찾아 드리겠습니다.",
     directPhone: "010-8818-1562",                // 대표 직통 번호 (프로필에 표시)
     career: [
       "현) 유튜브 '김대한의 실버타운 이야기' 운영",
-      "현) VL르웨스트 입주상담팀장",
       "{{실버타운 방문·취재 ○○곳}}",
       "{{관련 자격·경력 1}}",
       "{{관련 자격·경력 2}}",
@@ -111,7 +110,7 @@ window.SITE = {
     { url: "https://youtube.com/shorts/O5Ej-JEndBQ?si=3cELq1CT0V0Qz4LP", title: "VL르웨스트 계약기간과 위약금은?", img: "images/short-O5Ej-JEndBQ.jpg" }
   ],
   /* 쇼츠 배너 이미지 (위 shorts 가 비어 있을 때 표시). url 을 비우면 채널의 쇼츠 목록으로 연결 */
-  shortsBanner: { img: "images/shorts-vl-lewest.jpg", url: "https://youtube.com/shorts/Vz25jbHCsdo?si=C-kMQP3iV0GXlLNQ", alt: "VL르웨스트 실버타운의 모든 정보 - 평형대와 보증금? (현)입주상담팀 김대한 팀장 쇼츠 보기" },
+  shortsBanner: { img: "images/shorts-vl-lewest.jpg", url: "https://youtube.com/shorts/Vz25jbHCsdo?si=C-kMQP3iV0GXlLNQ", alt: "VL르웨스트 실버타운의 모든 정보 - 평형대와 보증금? 쇼츠 보기" },
 
   /* 상단 메뉴 (5개 권장) */
   gnb: [
@@ -151,7 +150,7 @@ window.SITE = {
     title: "부모님께 *꼭 맞는*\n*실버타운*을 찾아드립니다",   // *별표* 사이 글자는 강조 색으로 표시
     sub: "서울·경기·인천·부산 실버타운을 직접 찾아가 확인하고\n비용·보증금 안전·의료 연계까지 꼼꼼히 비교해 드립니다.",
     subMobile: "수도권·부산 실버타운, 직접 가 보고\n비용·보증금·의료까지 비교해 드립니다.",
-    trust: ["유튜브 「김대한의 실버타운 이야기」 운영", "현) VL르웨스트 입주상담팀장", "수도권·부산 실버타운 {count}곳 비교 정보"]   // 신뢰 표시 ({count} = 실버타운 찾기 목록의 시설 수, 운영 예정 포함)
+    trust: ["유튜브 「김대한의 실버타운 이야기」 운영", "수도권·부산 실버타운 {count}곳 비교 정보"]   // 신뢰 표시 ({count} = 실버타운 찾기 목록의 시설 수, 운영 예정 포함)
   },
 
   /* 입지 유형 (시설의 locationType 값) */
