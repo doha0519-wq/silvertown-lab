@@ -257,8 +257,8 @@
       (f.summary ? '<p style="margin-top:.5rem;font-size:var(--fs-lg)">' + esc(f.summary) + "</p>" : "") +
       mapHtml() + videoHtml() +
       '<dl class="d-keyprices"><div><dt>' + term("보증금") + "</dt><dd>" + A.priceFrom(f, "deposit") + "</dd></div>" +
-        "<div><dt>" + term("월 생활비") + "</dt><dd>" + A.nw(A.priceFrom(f, "monthly")) + (A.minOf(f, "monthly") ? '<small class="d-kp-note">임대료·관리비·의무식 등 모두 합산' + ((f.prices || []).some(function (p) { return p.mon2; }) ? " · 최소 1인 ~ 최대 2인" : " · 1인") + " 기준</small>" : "") + "</dd></div>" +
-        "<div><dt>" + term("식비") + "</dt><dd>" + (A.minOf(f, "meal") ? A.nw(A.priceFrom(f, "meal")) + '<small class="d-kp-note">월 생활비에 이미 포함</small>' : (f.prices || []).some(function (p) { return (p.includes || []).some(function (x) { return /식대|식사/.test(x); }); }) ? "월 생활비에 포함" : "문의") + "</dd></div></dl>" + quickChips() + promoBtn("pm-main") +
+        "<div><dt>" + term("월 생활비") + "</dt><dd>" + A.nw(A.priceFrom(f, "monthly")) + (A.minOf(f, "monthly") ? '<small class="d-kp-note"><span>임대료·관리비·의무식 등 모두 합산</span><span>' + ((f.prices || []).some(function (p) { return p.mon2; }) ? "최소 1인 ~ 최대 2인" : "1인") + " 기준</span></small>" : "") + "</dd></div>" +
+        "<div><dt>" + term("식비", "식 비") + "</dt><dd>" + (A.minOf(f, "meal") ? A.nw(A.priceFrom(f, "meal")) + '<small class="d-kp-note">월 생활비에 이미 포함</small>' : (f.prices || []).some(function (p) { return (p.includes || []).some(function (x) { return /식대|식사/.test(x); }); }) ? "월 생활비에 포함" : "문의") + "</dd></div></dl>" + quickChips() + promoBtn("pm-main") +
       '<div class="btn-row"><a class="btn btn--call btn--lg" href="' + A.telHref(phone) + '">📞 ' + esc(phone) + " 전화 문의</a>" +
       "</div>" +
       "</section>";
@@ -355,7 +355,7 @@
       "<dt>가까운 역</dt><dd>" + (sw.walkMinutes != null ? val(sw.name) + " · 도보 " + sw.walkMinutes + "분" : sw.name ? esc(sw.name) : st("확인중")) + "</dd>" +
       "<dt>셔틀버스</dt><dd>" + yn(sh.available, "운행" + (sh.route ? " · " + sh.route : "") + (sh.freq ? " · " + sh.freq : ""), "없음") + "</dd>" +
       "<dt>버스 정류장</dt><dd>" + (typeof tr.busStop === "string" && tr.busStop ? esc(tr.busStop) : yn(tr.busStop, "가까움", "멀음")) + "</dd>" +
-      (((f.location || {}).nearby || []).length ? "<dt>주변</dt><dd>" + f.location.nearby.map(function (n) { return esc(n.label + " " + n.dist); }).join(", ") + "</dd>" : "") +
+      (((f.location || {}).nearby || []).length ? "<dt>주변</dt><dd>" + f.location.nearby.map(function (n) { return esc((n.label + " " + (n.dist || "")).trim()); }).join(", ") + "</dd>" : "") +
       "</dl>" +
       '<div class="btn-row" style="margin-top:1rem"><a class="btn" href="https://map.naver.com/p/search/' + mapQ + '" target="_blank" rel="noopener">네이버 지도에서 보기 ↗</a>' +
       '<a class="btn" href="https://map.kakao.com/?q=' + mapQ + '" target="_blank" rel="noopener">카카오맵에서 보기 ↗</a></div></section>';
