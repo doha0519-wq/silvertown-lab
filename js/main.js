@@ -785,7 +785,7 @@
         "</div>" +
         (P.show && P.photo ? '<figure class="hero-person">' +
           '<img src="' + esc(P.photo) + '" alt="' + esc(P.name) + ' 대표" fetchpriority="high" onerror="this.closest(\'figure\').remove()">' +
-          '<figcaption class="hero-nameplate"><span class="np-channel">▶ ' + esc(P.channel) + '</span><b>' + esc(P.name) + ' <small>대표</small></b><span>' + esc(P.roleShort || P.role) + "</span></figcaption></figure>" : "") +
+          '<figcaption class="hero-nameplate"><span class="np-channel">▶ ' + esc(P.channel) + '</span><b>' + esc(P.name) + '</b><span>' + esc(P.roleShort || P.role) + "</span></figcaption></figure>" : "") +
         '<div class="hero-actions">' +
           (trust.length ? '<ul class="hero-trust">' + trust.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
         "</div>" +
