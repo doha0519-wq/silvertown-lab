@@ -2071,3 +2071,4 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; pointer-events: none; }
 .hero-bg::after { z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
+.hero-bg { z-index: 0; isolation: isolate; }
