@@ -1994,3 +1994,6 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
 .lg-p { margin-top: .375rem; font-size: .9375rem; color: var(--c-sub); line-height: 1.6; }
 .req-t { color: #b4400b; } .opt-t { color: var(--c-sub); }
 .login-submit[disabled] { opacity: .7; }
+
+/* 휴대폰: 머리글 전화 아이콘 숨김 (하단 "전화 상담" 버튼 사용) 2026-12-04 */
+@media (max-width: 767px) { .site-header .call-btn, .call-btn { display: none !important; } }
