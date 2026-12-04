@@ -380,8 +380,14 @@
       }
       return '<li class="gnb-item"><a class="gnb-link' + (g.primary ? " gnb-link--primary" : "") + '" href="' + esc(g.href) + '"' + cur + ">" + (g.primary ? '<span class="gb-ico" aria-hidden="true">✍️</span>' : "") + esc(g.label) + "</a></li>";
     }).join("");
+    /* 로고 글자: 한 글자씩 나눠 물결·빛 모션 (읽기 프로그램은 통째로 읽음) */
+    function logoMain(t) {
+      return '<b class="logo-main" aria-label="' + esc(t) + '">' + Array.from(t).map(function (c, i) {
+        return '<span class="lm-c" aria-hidden="true" style="--i:' + i + '">' + esc(c) + "</span>";
+      }).join("") + "</b>";
+    }
     var logo = SITE.brand.logo ? '<img src="' + esc(SITE.brand.logo) + '" alt="' + esc(SITE.brand.name) + '">' :
-      '<span class="logo-mark" aria-hidden="true">⌂</span><span class="logo-text"><small>' + esc(SITE.brand.logoSmall || "") + "</small><span>" + esc(SITE.brand.logoMain || SITE.brand.name) + (SITE.brand.logoTag ? '<em class="logo-tag">' + esc(SITE.brand.logoTag) + "</em>" : "") + "</span></span>";
+      '<span class="logo-mark" aria-hidden="true">⌂</span><span class="logo-text"><small>' + esc(SITE.brand.logoSmall || "") + "</small><span>" + logoMain(SITE.brand.logoMain || SITE.brand.name) + (SITE.brand.logoTag ? '<em class="logo-tag">' + esc(SITE.brand.logoTag) + "</em>" : "") + "</span></span>";
 
     el.className = "site-header";
     el.innerHTML =
