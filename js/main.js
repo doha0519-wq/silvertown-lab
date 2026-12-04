@@ -787,7 +787,7 @@
       }).join("") + "</div>" +
       groups.map(function (g, i) {
         return '<div class="qf-panel" role="tabpanel" id="qf-panel-' + i + '" aria-labelledby="qf-tab-' + i + '" hidden>' +   // 처음엔 모두 닫힘
-          (g.term ? '<p class="qf-help">' + term(g.term, g.term + "이란?") + "</p>" : "") +
+          (g.term ? '<p class="qf-help">' + term(g.term, g.term + (/[가-힣]$/.test(g.term) && (g.term.charCodeAt(g.term.length - 1) - 0xAC00) % 28 ? "이란?" : "란?")) + "</p>" : "") +
           '<div class="qf-grid">' + g.options.map(function (o) {
             var n = countFor(g.param, o.value);
             var ico = o.icon || g.icon || "🔍", href = "list.html?" + g.param + "=" + encodeURIComponent(o.value);
