@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>앱 설치 | 김대한의 실버타운연구소</title>
+<link rel="icon" href="images/app/icon-192.png">
+<style>
+  :root { --g: #1d5c4a; --t: #1f2a24; --s: #5b6660; --bg: #f6f3ee; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif; color: var(--t); background: var(--bg); word-break: keep-all; }
+  main { max-width: 480px; margin: 0 auto; padding: 32px 16px 48px; }
+  .card { background: #fff; border-radius: 20px; padding: 28px 20px; box-shadow: 0 6px 24px rgba(0,0,0,.06); text-align: center; }
+  .card img { width: 96px; height: 96px; border-radius: 22px; }
+  h1 { font-size: 1.5rem; margin: 14px 0 4px; }
+  .ver { color: var(--s); margin: 0 0 20px; }
+  .btn { display: block; width: 100%; padding: 18px; border-radius: 14px; background: var(--g); color: #fff; font-size: 1.25rem; font-weight: 800; text-decoration: none; border: 0; }
+  .btn + .btn { margin-top: 10px; }
+  .btn--sub { background: #fff; color: var(--g); box-shadow: inset 0 0 0 2px var(--g); font-size: 1.0625rem; }
+  .warn { display: none; background: #fff4d6; border-radius: 12px; padding: 14px; margin: 0 0 16px; text-align: left; line-height: 1.6; }
+  ol { text-align: left; line-height: 1.75; padding-left: 1.25rem; margin: 22px 0 0; font-size: 1.0625rem; }
+  .note { color: var(--s); font-size: .9375rem; line-height: 1.6; margin-top: 18px; text-align: left; }
+  a.home { display: block; text-align: center; margin-top: 20px; color: var(--g); font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <img src="images/app/icon-192.png" alt="">
+    <h1>실버타운연구소 앱</h1>
+    <p class="ver">안드로이드용 · v1.0.1 · 4MB</p>
+    <div class="warn" id="inapp">지금 카카오톡·네이버 앱 안에서 열려 있어 설치 파일을 받을 수 없습니다.<br><b>오른쪽 위 ⋮ (또는 ···) → 다른 브라우저로 열기</b>를 누른 뒤 다시 받아 주세요.</div>
+    <a class="btn" id="dl" href="images/share/silvertown-app.apk?v=101" download="실버타운연구소.apk">⬇ 앱 설치 파일 받기</a>
+    <a class="btn btn--sub" id="ext" href="#" style="display:none">크롬으로 열기</a>
+    <ol>
+      <li>위 버튼을 눌러 파일을 받습니다.</li>
+      <li>받은 파일(실버타운연구소.apk)을 누릅니다.</li>
+      <li>"출처를 알 수 없는 앱" 안내가 나오면 <b>설정 → 이 출처 허용</b>을 켭니다.</li>
+      <li><b>설치</b>를 누르면 끝입니다.</li>
+    </ol>
+    <p class="note">Play 프로텍트 안내가 나오면 "세부정보 더보기 → 무시하고 설치"를 누르세요. 플레이스토어 등록 전이라 나오는 안내입니다.<br>아이폰은 사파리에서 홈페이지를 연 뒤 공유 → "홈 화면에 추가"를 누르면 앱처럼 쓸 수 있습니다.</p>
+  </div>
+  <a class="home" href="./">← 홈페이지로</a>
+</main>
+<script>
+(function () {
+  var ua = navigator.userAgent, here = location.href.split("#")[0];
+  var inApp = /KAKAOTALK|NAVER\(|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|; wv\)/i.test(ua);
+  if (/KAKAOTALK/i.test(ua)) { location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(here); }
+  if (inApp) {
+    document.getElementById("inapp").style.display = "block";
+    if (/Android/i.test(ua)) {
+      var ext = document.getElementById("ext");
+      ext.href = "intent://" + here.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;end";
+      ext.style.display = "block";
+    }
+  }
+})();
+</script>
+</body>
+</html>
