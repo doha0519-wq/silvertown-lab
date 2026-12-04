@@ -2042,3 +2042,27 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
 }
 .table--grp .cl { display: none; }
 @media (max-width: 767px) { .table--grp.table--c2 .cl { display: block; } }
+
+/* 카드: 짧은 주소 + 임대형·전원형 말풍선 */
+.ftile-meta { display: flex !important; flex-wrap: wrap; align-items: center; gap: .3125rem; }
+.ftile-loc { font-weight: 700; color: var(--c-text, #1f2a24); margin-right: .125rem; }
+.ftile-loc::before { content: "📍"; font-size: .8em; margin-right: .1em; }
+.tbub { position: relative; display: inline-block; padding: .0625rem .5rem; margin-bottom: .25rem; border-radius: .5rem; background: #eaf4ef; color: #14523f; font-size: .8125rem; font-weight: 800; line-height: 1.5; box-shadow: inset 0 0 0 1px #b9dccb; white-space: nowrap; }
+.tbub::after { content: ""; position: absolute; left: .5rem; bottom: -.3125rem; border: .3125rem solid transparent; border-bottom: 0; border-top-color: #b9dccb; }
+.tbub::before { content: ""; position: absolute; left: calc(.5rem + 1px); bottom: calc(-.3125rem + 1.5px); border: calc(.3125rem - 1px) solid transparent; border-bottom: 0; border-top-color: #eaf4ef; z-index: 1; }
+.tbub + .tbub { background: #f6f1e6; color: #5a4520; box-shadow: inset 0 0 0 1px #e2d3b0; }
+.tbub + .tbub::after { border-top-color: #e2d3b0; }
+.tbub + .tbub::before { border-top-color: #f6f1e6; }
+@media (max-width: 767px) {
+  .tbub { font-size: .75rem; padding: 0 .4375rem; }
+  .slide-page .ftile-meta { flex-wrap: nowrap; overflow: hidden; }
+}
+/* 주소는 한 줄, 말풍선은 그 아래 한 줄 */
+.ftile-loc { flex-basis: 100%; }
+@media (max-width: 767px) { .slide-page .ftile-meta { flex-wrap: wrap; overflow: visible; white-space: normal; } }
+/* 글자 "아주 크게"·"크게": 카드 가격은 이름 아래 줄로 (잘림 방지) */
+@media (max-width: 767px) {
+  html[data-fs] .ftile-price { flex-wrap: wrap !important; }
+  html[data-fs] .ftile-price b { margin-left: auto; text-align: right; }
+  html[data-fs] .ftile-price b .nw { white-space: nowrap; }
+}

@@ -81,6 +81,12 @@
     else out += "원";
     return out;
   }
+  /** 카드용 짧은 주소: "용인시 처인구" → "용인시", "가평군" → "가평군", 서울·부산 등의 구 → "서울 강서구" */
+  function shortPlace(f) {
+    var d = String(f.district || "").replace(/\s*\(.*?\)/g, "").trim(), first = d.split(/\s+/)[0] || "";
+    if (/[시군]$/.test(first)) return first;
+    return (f.region || "") + (first ? " " + first : "");
+  }
   function typeLabel(f) { return !f.type || f.type === "확인중" ? "유형 확인 중" : f.type; }
   function nw(t) { return String(t).split(" ").map(function (w) { return '<span class="nw">' + w + "</span>"; }).join(" "); }
   function moneyMonthly(v) { return v ? "월 " + v.toLocaleString("ko-KR") + "만원" : "문의"; }
@@ -736,7 +742,8 @@
           (isPlanned(f) ? '<span class="ftile-flag">' + statusBadge(f) + "</span>" : "") + "</span>" +
         '<span class="ftile-body">' +
           '<b class="ftile-name">' + esc(f.name) + "</b>" +
-          '<span class="ftile-meta">' + [esc(f.region + " " + (f.district || "")), esc(typeLabel(f)), esc(f.locationType || ""), esc(builtShort(f))].filter(Boolean).map(function (x, i) { return '<span class="nw">' + (i ? "· " : "") + x + "</span>"; }).join(" ") + "</span>" +
+          '<span class="ftile-meta"><span class="nw ftile-loc">' + esc(shortPlace(f)) + "</span>" +
+            [f.type && f.type !== "확인중" ? f.type : "", f.locationType || ""].filter(Boolean).map(function (x) { return '<span class="tbub">' + esc(x) + "</span>"; }).join("") + "</span>" +
           quickBadges(f, 2) +
           '<span class="ftile-price"><span>보증금</span><b>' + (dep ? nw(moneyShort(dep) + "원~") : "문의") + "</b></span>" +
           '<span class="ftile-price"><span>월 생활비</span><b>' + (mon ? nw(priceFrom(f, "monthly").replace(/^월 /, "")) : "문의") + "</b></span>" +
