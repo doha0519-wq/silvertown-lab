@@ -70,7 +70,6 @@
       if (f.summary) lines.push(esc(f.summary));
       if (c.inHouseCare) lines.push("요양: " + esc(c.inHouseCareNote || "시설 내 요양 서비스 이용 가능"));
       else if (c.nursingHome) lines.push("요양: 단지 내 너싱홈 " + esc(c.nursingHomeNote || ""));
-      if (f.verified === false) lines.push('<span class="chat-note">공개 자료 기준이며 시설 확인 전 정보입니다.</span>');
       return '<div class="chat-fac">' + lines.join("<br>") +
         '<div class="chat-actions"><a class="btn btn--fill" href="' + A.detailUrl(f) + '">자세히 보기</a>' +
         '<a class="btn" href="apply.html?type=visit&id=' + encodeURIComponent(f.id) + '">방문 상담 신청</a></div></div>';

@@ -65,7 +65,6 @@
           '<div class="chips" role="group" aria-label="정렬">' + SORTS.map(function (s) {
             return '<button type="button" class="chip" data-sort="' + s.value + '" aria-pressed="' + (state.sort === s.value) + '">' + esc(s.label) + "</button>";
           }).join("") + "</div></div>" +
-        '<p class="hint" style="margin-bottom:.5rem">시설 정보는 공개 자료 기준이며, 시설 확인 전 내용이 포함되어 있습니다.</p>' +
         (SITE.showHexagon !== false ? '<p class="hint" style="margin-bottom:1rem">카드의 육각형은 비용·식사·의료요양·교통·녹지·시설 6가지를 한눈에 비교하는 그림입니다. 바깥쪽일수록 해당 항목이 좋습니다. ' +
           '<a href="#hex-rules" class="link-u" style="min-height:auto">점수 기준 보기</a></p>' : "") +
         '<div class="card-grid" id="results"></div>' +

@@ -249,7 +249,7 @@
       "</div></div>" +
       '<p class="fcard-meta" style="margin-top:1.25rem">' + A.statusBadge(f) + '<span class="type-badge type-badge--' + esc(f.type) + '">' + esc(A.typeLabel(f)) + "</span>" + term(f.type, "") +
         (f.locationType ? '<span class="loc-badge">' + esc(f.locationType) + "</span>" : "") +
-        (f.category || []).map(function (c) { return '<span class="tag">' + esc(c) + "</span>"; }).join("") + (f.sample ? '<span class="badge-sample">예시 데이터</span>' : f.verified === false ? '<span class="badge-sample badge-unverified">공개 자료 기준 · 시설 확인 전</span>' : "") + "</p>" +
+        (f.category || []).map(function (c) { return '<span class="tag">' + esc(c) + "</span>"; }).join("") + (f.sample ? '<span class="badge-sample">예시 데이터</span>' : "") + "</p>" +
       '<h1 id="d-name">' + esc(f.name) + "</h1>" +
       (A.isPlanned(f) ? '<p class="d-note" style="margin:.5rem 0">아직 문을 열지 않은 <b>오픈 예정</b> 실버타운입니다' + (f.openPlanned ? " (예정 " + esc(f.openPlanned) + ")" : "") + ". 일정·비용·조건은 바뀔 수 있으니 상담으로 최신 내용을 확인하세요.</p>" : "") +
       (f.notice ? '<p class="d-note" style="margin:.5rem 0"><b>안내</b> ' + esc(f.notice) + "</p>" : "") +

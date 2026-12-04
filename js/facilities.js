@@ -137,7 +137,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-12-03",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -505,7 +505,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-12-03",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -1365,7 +1365,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-12-03",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -1986,7 +1986,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-12-03",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -3655,7 +3655,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-12-02",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -4071,7 +4071,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-12-03",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -5442,7 +5442,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-12-03",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -5992,7 +5992,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-12-03",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -7304,7 +7304,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-12-02",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -7656,7 +7656,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-12-03",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -8041,7 +8041,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-12-03",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -8377,7 +8377,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-12-03",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -8965,7 +8965,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-12-03",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -9327,7 +9327,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -9566,7 +9566,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-12-03",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -9965,7 +9965,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-12-03",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -11548,7 +11548,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-12-02",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -11745,7 +11745,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -11944,7 +11944,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -12130,7 +12130,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-11-30",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -12468,7 +12468,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-12-03",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -12966,7 +12966,7 @@ window.FACILITIES = [
       },
       "checkedAt": "2026-12-02",
       "sources": [
-        "공개 자료(언론 보도), 시설 확인 전"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
