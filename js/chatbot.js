@@ -121,7 +121,7 @@
       '<div class="chat-panel" id="st-chat" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>' +
         '<div class="chat-head chat-banner">' +
           (P.photo ? '<img class="chat-banner-img" src="' + esc(P.photo) + '" alt="" width="56" height="56">' : '<span class="chat-banner-img" aria-hidden="true">📖</span>') +
-          '<div class="chat-banner-txt"><small>김대한의 실버타운연구소</small><b id="chat-title">실버타운 Q&amp;A 도우미</b><span>100문 100답 자료로 바로 답해 드려요</span></div>' +
+          '<div class="chat-banner-txt"><small>실버타운연구소</small><b id="chat-title">실버타운 Q&amp;A 도우미</b><span>100문 100답 자료로 바로 답해 드려요</span></div>' +
           '<button type="button" class="close-btn" data-chat-close aria-label="도우미 닫기">✕</button></div>' +
         '<div class="chat-log" aria-live="polite"></div>' +
         '<form class="chat-form"><label class="sr-only" for="chat-in">질문 입력</label>' +

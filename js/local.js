@@ -11,7 +11,7 @@
     L.forEach(function (f) { if (regions.indexOf(f.region) < 0) regions.push(f.region); });
     root.innerHTML =
       '<div class="page-head"><div class="container"><nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">처음</a> › 지방 실버타운</nav>' +
-      "<h1>지방 실버타운 (별도 안내)</h1><p>김대한의 실버타운연구소는 수도권·부산 실버타운을 중심으로 상담합니다. 지방 실버타운은 참고 정보로 이곳에 따로 모았습니다.</p></div></div>" +
+      "<h1>지방 실버타운 (별도 안내)</h1><p>실버타운연구소는 수도권·부산 실버타운을 중심으로 상담합니다. 지방 실버타운은 참고 정보로 이곳에 따로 모았습니다.</p></div></div>" +
       '<div class="container section" style="padding-top:1.5rem">' +
         (regions.length ? '<nav class="chips" aria-label="지역 바로가기" style="margin-bottom:1rem">' + regions.map(function (r) { return '<a class="chip" href="#r-' + encodeURIComponent(r) + '">' + esc(r) + "</a>"; }).join("") + "</nav>" : "") +
         regions.map(function (r) {
