@@ -2101,3 +2101,17 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
 @media (min-width: 1101px) { .site-header .header-inner .logo { font-size: 1.75rem; } .site-header .header-inner .logo-tag { font-size: .85rem; vertical-align: .4em; } }
 @media (min-width: 1441px) { .site-header .header-inner .logo { font-size: 2.125rem; } }
 @media (prefers-reduced-motion: reduce) { .lm-c, .site-header .logo-mark { animation: none !important; } }
+
+/* ---------- 대문 대표 사진 크기·위치 (2026-12-04) : PC는 작게 오른쪽, 휴대폰은 살짝 작게 + 아래 신뢰 표시에 붙임 ---------- */
+@media (min-width: 768px) {
+  .hero-person { justify-content: flex-end; padding-right: 1rem; }
+  .hero-person img { max-height: 25rem; }
+  .hero-person::before { left: auto; right: -1rem; transform: none; width: 26rem; height: 75%; }
+  .hero-nameplate { left: auto; right: 1rem; transform: none; bottom: 1rem; min-width: 0; padding: .5rem 1.125rem; }
+  .hero-nameplate b { font-size: 1.375rem; }
+}
+@media (max-width: 767px) {
+  .hero-person img { max-height: 19rem; }
+  .hero-actions { padding-top: 0; }
+  .hero-trust { margin-top: 0; }
+}
