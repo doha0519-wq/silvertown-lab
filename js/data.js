@@ -143,7 +143,7 @@ window.SITE = {
   /* 메인 히어로 */
   hero: {
     img: { pc: "images/ai-hero.jpg", mo: "" },               // 사진 경로 (권장 1920x1080 / 720x1120)
-    video: "images/hero-couple-ai.mp4",                                               // 움직이는 배경 영상(mp4). 비워 두면 사진만 나옵니다. 예: "images/hero-couple.mp4"
+    video: "images/hero-couple-30s.mp4",                                               // 움직이는 배경 영상(mp4). 비워 두면 사진만 나옵니다. 예: "images/hero-couple.mp4"
     eyebrow: "유튜브 「김대한의 실버타운 이야기」 운영자 직접 상담",
     title: "부모님께 *꼭 맞는*\n*실버타운*을 찾아드립니다",   // *별표* 사이 글자는 강조 색으로 표시
     sub: "서울·경기·인천·부산 실버타운을 직접 찾아가 확인하고\n비용·보증금 안전·의료 연계까지 꼼꼼히 비교해 드립니다.",
