@@ -768,7 +768,7 @@
     var filled = function (x) { return x && String(x).indexOf("{{") < 0; };
     // 제목의 *강조* 표시 → 색 강조
     function hl(t) { return esc(t).replace(/\*(.+?)\*/g, '<em class="hl">$1</em>'); }
-    var trust = (H.trust || []).map(function (t) { return t.replace("{count}", FACILITIES.filter(function (f) { return !isPlanned(f); }).length); });
+    var trust = (H.trust || []).map(function (t) { return t.replace("{count}", FACILITIES.length); }); // {count} = 실버타운 찾기 목록과 같은 숫자 (운영 예정 포함)
     html += '<section class="hero" aria-labelledby="hero-title">' +
       '<div class="hero-bg"><picture>' + (H.img.mo ? '<source media="(max-width:767px)" srcset="' + esc(H.img.mo) + '">' : "") + (H.img.pc ? img(H.img.pc, 1920, 1080, "", true) : "") + "</picture>" +
         (H.video ? '<video class="hero-video" src="' + esc(H.video) + '" poster="' + esc(H.img.pc || "") + '" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>' : "") + "</div>" +
