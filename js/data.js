@@ -293,9 +293,10 @@ window.SITE = {
     columns: [
       { title: "실버타운 찾기", links: [
         { label: "전체 실버타운", href: "list.html" },
-        { label: "서울", href: "list.html?region=서울" },
-        { label: "경기·인천", href: "list.html?region=경기·인천" },
-        { label: "부산", href: "list.html?region=부산" },
+        { label: "서울 실버타운", href: "area-seoul.html" },
+        { label: "경기 실버타운", href: "area-gyeonggi.html" },
+        { label: "인천 실버타운", href: "area-incheon.html" },
+        { label: "부산 실버타운", href: "area-busan.html" },
         { label: "오픈 예정지", href: "list.html?x=planned" },
         { label: "지방 실버타운 (별도)", href: "local.html" } ] },
       { title: "신청하기", links: [

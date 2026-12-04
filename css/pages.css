@@ -2114,3 +2114,28 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
   .hero-actions { padding-top: 0; }
   .hero-trust { margin-top: 0; }
 }
+
+/* ---------- 지역별 실버타운 안내 페이지 (area-*.html) ---------- */
+.area-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-lg); box-shadow: 0 2px 12px rgba(13,42,33,.06); background: #fff; }
+.area-table { width: 100%; min-width: 640px; border-collapse: collapse; }
+.area-table caption { text-align: left; padding: .75rem 1rem; font-weight: 700; color: var(--c-sub); }
+.area-table th, .area-table td { padding: .75rem 1rem; border-top: 1px solid #e6ece9; text-align: left; vertical-align: top; }
+.area-table thead th { background: var(--c-point-soft, #eef6f2); font-size: .9375rem; white-space: nowrap; }
+.area-table tbody th a { font-weight: 800; color: var(--c-point-dark); }
+.area-table td:nth-child(4), .area-table td:nth-child(5) { white-space: nowrap; font-weight: 700; }
+.area-h2 { margin: 2.5rem 0 1rem; font-size: var(--fs-h3); }
+.area-faq details { background: #fff; border-radius: var(--radius); padding: .875rem 1.125rem; margin-bottom: .5rem; box-shadow: 0 1px 6px rgba(13,42,33,.06); }
+.area-faq summary { cursor: pointer; font-weight: 800; }
+.area-faq p { margin: .5rem 0 0; line-height: 1.7; }
+.area-cta { display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0 1rem; }
+.area-more { line-height: 2; }
+@media (max-width: 767px) {
+  .area-table { min-width: 0; }
+  .area-table thead { display: none; }
+  .area-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: .125rem .75rem; padding: .875rem 1rem; border-top: 1px solid #e6ece9; }
+  .area-table th, .area-table td { border: 0; padding: 0; }
+  .area-table tbody th { grid-column: 1 / -1; font-size: 1.0625rem; }
+  .area-table td:nth-child(4)::before { content: "보증금 "; font-weight: 400; color: var(--c-sub); }
+  .area-table td:nth-child(5)::before { content: "월 "; font-weight: 400; color: var(--c-sub); }
+  .area-cta .btn { flex: 1 1 100%; }
+}
