@@ -17,16 +17,6 @@
     set: function (k, v, s) { try { (s ? sessionStorage : localStorage).setItem(k, v); } catch (e) {} }
   };
 
-  /* ---------- 카카오톡 안에서 열면 휴대폰 기본 브라우저로 (카톡 아래 도구 막대 없이 넓게 보기) ----------
-     카톡 브라우저의 아래쪽 ← → ⟳ ⋮ 막대는 홈페이지가 숨길 수 없어, 한 번만 바깥 브라우저로 넘깁니다. */
-  (function () {
-    var ua = navigator.userAgent || "";
-    if (!/KAKAOTALK/i.test(ua) || /kakaotalk-scrap/i.test(ua)) return;
-    if (store.get("st_kext", true)) return;           // 이미 한 번 넘겼으면 다시 안 함 (되돌아온 경우 무한 반복 방지)
-    store.set("st_kext", "1", true);
-    try { location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href); } catch (e) {}
-  })();
-
   /* ---------- 로그인 잠금 (2026-12-03)
      전화 상담·상담 신청·첫 화면은 누구나. 실버타운 찾기·지역별·상세(자세히 보기)·100문답·Q&A 도우미·내집찾기는 로그인 후.
      검색 로봇은 잠그지 않음(검색 노출 유지). ---------- */
