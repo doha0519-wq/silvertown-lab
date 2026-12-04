@@ -49,6 +49,41 @@
       return;
     }
 
+    /* ---------- 비밀번호 로그인 (SITE.login.passHash 가 있을 때) ---------- */
+    if (L.passHash) {
+      root.innerHTML =
+        '<div class="page-head login-head"><div class="container"><nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">처음</a> › 로그인</nav>' +
+        "<h1>로그인</h1><p>안내받으신 비밀번호를 넣으시면 바로 이용하실 수 있어요.</p>" +
+        '<p class="login-free">📞 전화 상담·✍️ 상담 신청은 로그인 없이 바로 가능합니다</p></div></div>' +
+        '<div class="container section login-wrap">' +
+          '<form id="pw-form" class="login-card" novalidate>' +
+            '<div class="field"><label for="lg-pw">비밀번호</label><input class="input" type="password" id="lg-pw" inputmode="numeric" autocomplete="current-password" maxlength="20" placeholder="비밀번호 입력" required></div>' +
+            '<p class="error-msg" id="lg-err" role="alert"></p>' +
+            '<button type="submit" class="btn btn--fill btn--lg login-submit">로그인</button>' +
+            '<p class="login-help"><a href="tel:' + esc(digits(phoneNo)) + '">비밀번호를 모르세요? ' + esc(phoneNo) + "</a></p>" +
+          "</form>" +
+        "</div>";
+      var pw = document.getElementById("lg-pw"), perr = document.getElementById("lg-err");
+      function sha(t) {
+        if (!(window.crypto && crypto.subtle && window.TextEncoder)) return Promise.reject(new Error("nocrypto"));
+        return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function (b) {
+          return [].map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+        });
+      }
+      document.getElementById("pw-form").addEventListener("submit", function (e) {
+        e.preventDefault(); perr.textContent = "";
+        var v = pw.value.trim();
+        if (!v) { perr.textContent = "비밀번호를 입력해 주세요."; pw.focus(); return; }
+        sha(v).then(function (hx) {
+          if (hx !== L.passHash) { perr.textContent = "비밀번호가 맞지 않습니다. 다시 확인해 주세요."; pw.value = ""; pw.focus(); return; }
+          A.setMember({ at: Date.now(), via: "pass", pk: L.passHash.slice(0, 12) });
+          goNext();
+        }).catch(function () { perr.textContent = "이 브라우저에서는 로그인이 어렵습니다. 크롬·삼성 인터넷으로 열어 주시거나 " + phoneNo + "로 전화 주세요."; });
+      });
+      pw.focus();
+      return;
+    }
+
     root.innerHTML =
       '<div class="page-head login-head"><div class="container"><nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">처음</a> › 로그인</nav>' +
       "<h1>로그인</h1><p>이름과 휴대폰 번호만 넣으면 바로 이용하실 수 있어요. 처음이시면 자동으로 가입됩니다.</p>" +

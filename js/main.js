@@ -23,7 +23,13 @@
   var GATE_RE = /^(list|detail|qna|local)\.html$|^st-[\w-]+\.html$/i;
   var BOT_RE = /bot|crawl|spider|slurp|yeti|daum|bingpreview|facebookexternalhit|kakaotalk-scrap|naver|Headless|Lighthouse/i;
   function gateOn() { return !!(SITE.join && SITE.join.required) && !BOT_RE.test(navigator.userAgent || ""); }
-  function loggedIn() { return !!(store.get("st_member") || store.get("st_member", true)); }
+  /* 비밀번호 로그인이 켜져 있으면(SITE.login.passHash) 그 비밀번호로 들어온 기록만 로그인으로 인정 (예전 이름·휴대폰 로그인 기록은 다시 입력) */
+  function memberOk(v) {
+    if (!v) return false;
+    var ph = SITE.login && SITE.login.passHash; if (!ph) return true;
+    try { return JSON.parse(v).pk === ph.slice(0, 12); } catch (e) { return false; }
+  }
+  function loggedIn() { return memberOk(store.get("st_member")) || memberOk(store.get("st_member", true)); }
   function gatePath(href) {
     try { var u = new URL(href, location.href); if (u.origin !== location.origin) return false; return GATE_RE.test(u.pathname.split("/").pop() || ""); } catch (e) { return false; }
   }
@@ -345,7 +351,7 @@
   function isMember() {
     if (!SITE.join || !SITE.join.required) return true;
     if (memMem) return true;
-    return !!(store.get("st_member") || store.get("st_member", true));
+    return loggedIn();
   }
   function setMember(info) {
     memMem = info || { at: Date.now() };
