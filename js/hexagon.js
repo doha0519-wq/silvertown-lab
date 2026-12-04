@@ -176,6 +176,8 @@
       var ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
       ctx.drawImage(img, 0, 0, c.width, c.height);
       var jpg = /\.jpe?g$/i.test(filename || ""), type = jpg ? "image/jpeg" : "image/png";
+      // 실버타운연구소 안드로이드 앱: 앱이 사진첩에 바로 저장
+      if (window.STApp && window.STApp.saveImage) { try { window.STApp.saveImage(c.toDataURL(type, 0.92), filename || (jpg ? "silvertown.jpg" : "silvertown.png")); return; } catch (e) {} }
       // 카카오톡·네이버 등 앱 안 브라우저는 파일 저장이 막혀 있어, 사진을 크게 띄워 길게 눌러 저장하도록 안내
       if (/KAKAOTALK|NAVER\(|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(navigator.userAgent || "")) {
         var ov = document.createElement("div");
