@@ -276,7 +276,7 @@
       }).join("") + "</ul></div>" +
       '<p class="hint" style="margin-top:1rem">시설 공개 자료로 자동 계산한 선택 참고용 지표입니다. 안전성·품질 평가가 아닙니다. <a href="list.html#hex-rules">점수 기준 보기</a></p>' : "") +
       '<h3>요약 카드 (가족에게 보내기)</h3><div class="infographic" id="info-card">' + infoHtml() + "</div>" +
-      '<div class="btn-row" style="margin-top:1rem"><button type="button" class="btn btn--fill" id="save-card">⬇ 요약 카드 이미지로 저장</button>' +
+      '<div class="btn-row" style="margin-top:1rem"><button type="button" class="btn btn--fill" id="save-card">⬇ 요약 카드 JPG로 저장</button>' +
       (navigator.share ? '<button type="button" class="btn" id="share-page">↗ 이 페이지 공유하기</button>' : "") + "</div>" +
       "</section>";
 

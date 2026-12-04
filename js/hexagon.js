@@ -175,10 +175,21 @@
       var c = document.createElement("canvas"); c.width = w * scale; c.height = h * scale;
       var ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
       ctx.drawImage(img, 0, 0, c.width, c.height);
+      var jpg = /\.jpe?g$/i.test(filename || ""), type = jpg ? "image/jpeg" : "image/png";
+      // 카카오톡·네이버 등 앱 안 브라우저는 파일 저장이 막혀 있어, 사진을 크게 띄워 길게 눌러 저장하도록 안내
+      if (/KAKAOTALK|NAVER\(|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(navigator.userAgent || "")) {
+        var ov = document.createElement("div");
+        ov.setAttribute("style", "position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem;gap:.875rem");
+        ov.innerHTML = '<p style="color:#fff;font-size:1.125rem;font-weight:800;text-align:center;margin:0">사진을 <u>길게 눌러</u> "이미지 저장"을 선택하세요</p>' +
+          '<img alt="요약 카드" style="max-width:100%;max-height:72vh;border-radius:.75rem;background:#fff" src="' + c.toDataURL(type, 0.92) + '">' +
+          '<button type="button" style="font-size:1.0625rem;font-weight:800;padding:.75rem 2rem;border-radius:999px;border:0;background:#f2cf73;color:#123d31">닫기</button>';
+        ov.addEventListener("click", function (e) { if (e.target === ov || e.target.tagName === "BUTTON") ov.remove(); });
+        document.body.appendChild(ov); return;
+      }
       c.toBlob(function (blob) {
-        var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename || "silvertown.png";
+        var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename || (jpg ? "silvertown.jpg" : "silvertown.png");
         document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
-      }, /\.jpe?g$/i.test(filename || "") ? "image/jpeg" : "image/png", 0.92);
+      }, type, 0.92);
     };
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgString.replace("<svg ", '<svg width="' + w + '" height="' + h + '" '));
   }
