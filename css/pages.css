@@ -1997,3 +1997,5 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
 
 /* 휴대폰: 머리글 전화 아이콘 숨김 (하단 "전화 상담" 버튼 사용) 2026-12-04 */
 @media (max-width: 767px) { .site-header .call-btn, .call-btn { display: none !important; } }
+/* 휴대폰: 글자크기(가) 버튼 조금 작게 2026-12-04 */
+@media (max-width: 767px) { .site-header .fs-toggle { min-height: 36px !important; height: 36px; min-width: 46px !important; padding: 2px 8px !important; font-size: 13px !important; } .site-header .fs-toggle svg, .site-header .fs-toggle i, .site-header .fs-toggle .fs-ico { transform: scale(.85); } }
