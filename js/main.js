@@ -81,11 +81,12 @@
     else out += "원";
     return out;
   }
-  /** 카드용 짧은 주소: "용인시 처인구" → "용인시", "가평군" → "가평군", 서울·부산 등의 구 → "서울 강서구" */
+  /** 카드용 주소: "용인시 처인구" 처럼 시+구는 그대로, 시·군만 있으면 "경기도 시흥시", 광역시는 "서울시 노원구" */
   function shortPlace(f) {
-    var d = String(f.district || "").replace(/\s*\(.*?\)/g, "").trim(), first = d.split(/\s+/)[0] || "";
-    if (/[시군]$/.test(first)) return first;
-    return (f.region || "") + (first ? " " + first : "");
+    var RG = { "서울": "서울시", "부산": "부산시", "인천": "인천시", "대전": "대전시", "대구": "대구시", "광주": "광주시", "울산": "울산시", "경기": "경기도", "강원": "강원도", "충북": "충청북도", "충남": "충청남도", "전북": "전북", "전남": "전라남도", "경북": "경상북도", "경남": "경상남도", "제주": "제주도" };
+    var d = String(f.district || "").replace(/\s*\(.*?\)/g, "").trim(), w = d.split(/\s+/).filter(Boolean), rg = RG[f.region] || f.region || "";
+    if (w.length >= 2 && /시$/.test(w[0])) return w[0] + " " + w[1];
+    return (rg + (w[0] ? " " + w[0] : "")).trim();
   }
   function typeLabel(f) { return !f.type || f.type === "확인중" ? "유형 확인 중" : f.type; }
   function nw(t) { return String(t).split(" ").map(function (w) { return '<span class="nw">' + w + "</span>"; }).join(" "); }
