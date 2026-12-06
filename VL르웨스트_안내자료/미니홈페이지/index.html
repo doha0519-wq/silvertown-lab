@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VL르웨스트 입주상담 안내</title>
+<title>VL르웨스트 입주상담팀</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="description" content="VL르웨스트 입주상담팀 김대한 시니어 컨설턴트의 상담 안내입니다. 입지, 의료, 식사와 식단표, 프로그램, 보증금과 월 이용료, 평면도를 한눈에 보실 수 있습니다. 상담 010-8818-1562 · 예약 1666-9389">
+<meta property="og:title" content="VL르웨스트 입주상담팀">
+<meta property="og:description" content="입지 · 의료 · 식사 · 프로그램 · 보증금과 월 이용료 · 평면도 안내 | 상담 010-8818-1562 · 예약 1666-9389">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quiet, printed brochure handed over by a consultant; few words around the cards.
@@ -64,10 +68,24 @@ footer{text-align:center;font-size:13px;color:light-dark(#6a6d73,#8f97a3);paddin
 <footer>VL르웨스트 입주상담팀 김대한 시니어 컨설턴트 상담 안내 · 금액과 일정은 바뀔 수 있습니다</footer>
 <script>
 {
-const C=[["표지","",1],["입지","location",2],["의료","medical",3],["식사","dining",4],["식단표","menu",5],["정규 프로그램","program",6],["원데이 · 이벤트","",7],["커뮤니티","community",8],["세대 내부","",9],["보증금 · 월 이용료","price",10],["51타입 평면도","plans",11],["79A타입 평면도","",12],["97A타입 평면도","",13],["상담 예약","contact",14]];
+const C=[
+["표지","",1,"VL르웨스트 표지. 서울 강서구 마곡에 있는 810세대 시니어 레지던스, 보증금 7억 5,800만원부터, 월 이용료 215만원부터"],
+["입지","location",2,"입지 안내. 5호선·9호선·공항철도 트리플 역세권, 마곡역과 마곡나루역 지하 연결, 서울식물원이 단지 앞"],
+["의료","medical",3,"의료 안내. 건물 안 마곡 보바스의원(롯데의료재단), 이대서울병원 협약, 24시간 응급 대응"],
+["식사","dining",4,"식사 안내. 의무식 월 30식(1식 15,000원), 샐러드바와 1인 한상차림, 자리까지 직접 서빙, 샌드위치 대체식 픽업"],
+["식단표","menu",5,"12월 7일부터 13일까지 주간 차림표. 요일별 조식·중식·석식 대표 메뉴와 즉석요리·솥밥 데이·선택 메뉴 표시"],
+["정규 프로그램","program",6,"매주 열리는 정규 프로그램. 운동·건강, 댄스, 미술·서예, 음악, 외국어, 당구·디지털"],
+["원데이 · 이벤트","",7,"원데이 클래스와 특별 이벤트. 스마트폰·AI, 인문학, 두뇌·건강, 만들기 클래스, 음악회와 강연"],
+["커뮤니티","community",8,"커뮤니티 시설. 피트니스, 스파·사우나, 골프연습장, 시네마 사진과 시설 목록"],
+["세대 내부","",9,"세대 내부. 침실, 거실, 주방 사진과 구성 안내"],
+["보증금 · 월 이용료","price",10,"타입별 보증금과 월 이용료 표. 51타입 7억 5,800만원부터 149타입 22억 5,300만원까지"],
+["51타입 평면도","plans",11,"51타입 평면도. 실사용 18.77평, 보증금 7억 5,800만원부터, 월 이용료 1인 215만원·2인 290만원"],
+["79A타입 평면도","",12,"79A타입 평면도. 실사용 28.61평, 보증금 11억 7,200만원부터, 월 이용료 1인 315만원·2인 390만원"],
+["97A타입 평면도","",13,"97A타입 평면도. 실사용 35.26평, 보증금 14억 5,100만원부터, 월 이용료 1인 350만원·2인 425만원"],
+["상담 예약","contact",14,"상담 예약 안내. 방문 투어와 체험 숙박, 김대한 시니어 컨설턴트 010-8818-1562, 예약문의 1666-9389"]];
 const nav={location:"입지",medical:"의료",dining:"식사",menu:"식단표",program:"프로그램",community:"시설",price:"비용",plans:"평면도",contact:"상담"};
 const m=document.getElementById('cards'),n=document.getElementById('nav');
-m.innerHTML=C.map(([t,id,i])=>`<img ${id?`id="${id}" `:''}src="cards/${String(i).padStart(2,'0')}.jpg" width="1080" height="1350" alt="VL르웨스트 카드뉴스 ${i} - ${t}" ${i>2?'loading="lazy"':''}>`).join('');
+m.innerHTML=C.map(([t,id,i,d])=>`<img ${id?`id="${id}" `:''}src="cards/${String(i).padStart(2,'0')}.jpg" width="1080" height="1350" alt="${d}" title="${t}" ${i>2?'loading="lazy"':''}>`).join('');
 n.innerHTML=Object.entries(nav).map(([id,t])=>`<a href="#${id}" data-id="${id}">${t}</a>`).join('');
 const links=[...n.querySelectorAll('a')];
 const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id));const a=n.querySelector('.on');if(a)a.scrollIntoView({block:'nearest',inline:'center'})}}},{rootMargin:'-45% 0px -50% 0px'});
