@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>주간 차림표 · 12월 7일 – 12월 13일</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e9e4da;font-family:"Noto Serif CJK KR","Noto Serif KR","Nanum Myeongjo",serif;color:#2b2722;word-break:keep-all;-webkit-font-smoothing:antialiased}
+  .sheet{width:1800px;margin:0 auto;background:#fdfbf6;padding:62px 64px 46px;position:relative}
+  .sheet::before{content:"";position:absolute;inset:20px;border:1.5px solid #c9b48a;pointer-events:none}
+  .sheet::after{content:"";position:absolute;inset:27px;border:.75px solid #e2d5b8;pointer-events:none}
+  header{display:flex;justify-content:space-between;align-items:flex-end;padding:0 6px 22px;border-bottom:1.5px solid #2b2722}
+  .brand{font-size:15px;letter-spacing:.42em;color:#9a7b45;font-weight:600}
+  h1{font-size:50px;font-weight:600;letter-spacing:.12em;margin-top:8px}
+  h1 span{font-size:24px;letter-spacing:.04em;color:#6d6455;font-weight:500;margin-left:20px}
+  .hours{font-size:18px;line-height:1.75;text-align:right;color:#3b362f}
+  .hours b{display:inline-block;width:58px;color:#9a7b45;font-weight:600;text-align:left}
+  .hours .cap{font-size:13px;letter-spacing:.3em;color:#9a7b45;font-weight:600;margin-bottom:4px}
+
+  .grid{display:grid;grid-template-columns:78px 104px repeat(7,1fr);margin-top:0}
+  .grid>div{border-bottom:.75px solid #d8cfbe;border-right:.75px solid #e4dccb;padding:14px 8px;text-align:center}
+  .grid>div.dayend{border-right:none}
+  .dh{padding:16px 6px 14px!important;border-bottom:1.5px solid #2b2722!important}
+  .dh .d{font-size:26px;font-weight:600;letter-spacing:.02em}
+  .dh .w{font-size:16px;color:#6d6455;margin-top:2px;letter-spacing:.1em}
+  .we{background:#f7f2e8}
+  .dh.sun .w,.dh.sun .d{color:#8a2f25}
+  .meal{display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+        font-size:26px;font-weight:600;color:#fdfbf6;background:#2f2a24;border-bottom:1.5px solid #2b2722!important;border-right:none!important;letter-spacing:.2em;writing-mode:vertical-rl}
+  .rl{display:flex!important;align-items:center;justify-content:center;font-size:17px;color:#6d6455;font-weight:600;letter-spacing:.06em;background:#f4efe4}
+  .cell{display:flex!important;flex-direction:column;justify-content:center;gap:3px;font-size:19.5px;line-height:1.42;letter-spacing:-.01em;color:#2b2722}
+  .cell .tag{font-size:13.5px;letter-spacing:.22em;color:#9a7b45;font-weight:600;margin-bottom:5px}
+  .cell .tag::before,.cell .tag::after{content:"—";margin:0 7px;color:#c9b48a;letter-spacing:0}
+  .cell .or{font-size:14px;color:#9a7b45;letter-spacing:.2em;font-style:italic}
+  .cell .note{font-size:14px;color:#6d6455;line-height:1.35}
+  .cell .main{font-weight:600}
+  .cell.side{font-size:18px;color:#3b362f;background:rgba(244,239,228,.45)}
+  .cell.side.we{background:#f3ecdf}
+  .sp{color:#a3342a;font-size:12px;vertical-align:4px;margin-left:3px}
+  .foot{grid-column:2 / -1;text-align:left!important;font-size:15.5px;color:#5d5547;padding:10px 16px!important;background:#faf6ee;border-right:none!important;letter-spacing:.01em}
+  .foot b{color:#9a7b45;font-weight:600;margin-right:12px;letter-spacing:.1em}
+  .mealend{border-bottom:1.5px solid #2b2722!important}
+  .legend{display:flex;justify-content:space-between;margin-top:16px;padding:0 6px;font-size:14.5px;color:#6d6455}
+  .legend .sp{font-size:13px;vertical-align:1px;margin:0 4px 0 0}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <div>
+      <div class="brand">VL LEWEST · DINING</div>
+      <h1>주간 차림표<span>12월 7일(월) – 12월 13일(일)</span></h1>
+    </div>
+    <div class="hours">
+      <div class="cap">주문 가능 시간</div>
+      <div><b>조식</b>07:00 – 08:30</div>
+      <div><b>중식</b>1부 11:20 – 12:10 &nbsp;·&nbsp; 2부 12:30 – 13:10</div>
+      <div><b>석식</b>17:30 – 19:30</div>
+    </div>
+  </header>
+  <div class="grid" id="g"></div>
+  <div class="legend">
+    <span><span class="sp">●</span>매운맛 메뉴</span>
+    <span>식자재 수급 상황에 따라 메뉴가 변경될 수 있습니다.</span>
+  </div>
+</div>
+<script>
+const days=[["12/7","월"],["12/8","화"],["12/9","수"],["12/10","목"],["12/11","금"],["12/12","토"],["12/13","일"]];
+// m = merged 한식+트렌드 cell; k/t = separate; s = 샐러드바
+const OR={or:1};
+const meals=[
+ {name:"조식",foot:"밥 3종 · 김치 2종 · 샐러드 채소 3종 · 토핑 3종 · 드레싱 3종 · 시리얼 · 우유 · 두유 · 그릭요거트",days:[
+  {m:{tag:"즉석요리",i:["계란후라이","황태포조림","얼갈이된장국","세발나물무침"]},s:["새우버섯죽","콩나물무침"]},
+  {k:{i:["백합조개탕","쇠고기장조림","숙주나물 · 삶은 계란"]},t:{i:["닭죽","쇠고기장조림","숙주나물 · 삶은 계란"]},s:["누룽지","청경채나물"]},
+  {m:{tag:"솥밥 데이",i:["강낭콩솥밥","된장찌개","계란말이","고사리나물"]},s:["두부조림","새우살브로콜리볶음"]},
+  {m:{tag:"선택 메뉴",i:["북어김치콩나물국",OR,"북어콩나물국","꽈리고추돼지장조림","근대된장무침"]},s:["녹두죽","순두부찜 · 봄동나물"]},
+  {m:{tag:"즉석요리",i:["계란후라이","소고기탕국","가자미조림","취나물볶음"]},s:["흑임자죽","호박볶음"]},
+  {m:{tag:"솥밥 데이",i:["서리태솥밥","콩나물국","쇠고기장조림","청경채나물"]},s:["계란찜","브로콜리 · 초장"]},
+  {k:{i:["설렁탕","메추리알장조림","새우젓애호박나물"]},t:{i:["전복죽","메추리알장조림","새우젓애호박나물"]},s:["누룽지","두부조림 · 시금치나물"]},
+ ]},
+ {name:"중식",foot:"샐러드 채소 3종 · 토핑 4종 · 드레싱 4종",days:[
+  {k:{i:["양해장국*","가자미구이","가지나물"]},t:{tag:"트렌드 미식회",i:["안동국시","충무김밥","오징어초무침"]},s:["녹두죽","찐고구마"]},
+  {k:{tag:"지역 별미",i:["포항 구룡포 과메기","쌈채소"]},t:{i:["뚝배기불고기","쌈채소 · 쌈장","콩나물무침"]},s:["쇠고기버섯죽","찐감자"]},
+  {m:{tag:"NEW",i:["훈제오리연잎쌈","바지락미역국","무쌈 · 대파무침","부추생채"]},s:["팥죽","찐단호박"]},
+  {k:{i:["백비지찌개","동태전 · 시금치나물"]},t:{tag:"프리미엄",i:["효종갱","호랑이콩솥밥",{note:"의무식 2개 차감 · 한정 판매"}]},s:["단호박죽","찐감자"]},
+  {m:{tag:"보양식",i:["노루궁뎅이버섯전골","삼치구이","물미역초무침"]},s:["참치채소죽","찐고구마"]},
+  {k:{i:["미나리알탕*","쇠고기숙주볶음","감자조림"]},t:{i:["돈가스카레덮밥","일식장국","과일샐러드"]},s:["쇠고기버섯죽","찐단호박"]},
+  {k:{i:["순살감자탕*","가자미구이","오이스틱 · 쌈장"]},t:{i:["XO게살볶음밥","계란파국","핫윙","공심채볶음"]},s:["녹두죽","찐감자"]},
+ ]},
+ {name:"석식",foot:"샐러드 채소 2종 · 토핑 2종 · 드레싱 4종",days:[
+  {m:{tag:"선택 메뉴",i:["해물순두부찌개",OR,"해물순두부백탕","돼지고기간장불고기","물파래무침"]},s:["흑임자죽","오이부추무침","봄동된장나물"]},
+  {m:{tag:"즉석요리",i:["매생이전 & 나주곰탕","새송이메추리알조림","궁채들깨볶음"]},s:["참치계란죽","미역줄기볶음","건새우무조림"]},
+  {m:{i:["시래기돌솥비빔밥",{note:"달래양념장"},"콩나물국","삼치구이","쑥갓두부무침"]},s:["홍합살미역죽","무들깨나물","콩나물무침"]},
+  {m:{tag:"선택 메뉴",i:["돼지고기파채볶음",{note:"기본 · 순한맛 중 선택"},"상추쌈","숙주나물"]},s:["쇠고기채소죽","청포묵무침","시래기된장지짐"]},
+  {m:{tag:"선호 메뉴",i:["떡갈비정식","건새우아욱된장국","더운 채소","토마토샐러드"]},s:["팥죽","땅콩연근조림","마늘종고추장무침"]},
+  {m:{i:["쇠고기미역국","동태조림","오이맛고추쌈장무침"]},s:["흑임자죽","삼색겨자맛살냉채","얼갈이된장무침"]},
+  {m:{i:["자반고등어구이","버섯들깨탕","가지나물"]},s:["단호박죽","꼬시래기무침","검은깨무나물"]},
+ ]},
+];
+const g=document.getElementById('g');
+const add=(html,cls,style)=>{const d=document.createElement('div');d.className=cls||'';if(style)d.style.cssText=style;d.innerHTML=html;g.appendChild(d);return d};
+const item=(x,first)=>{if(x.or)return '<div class="or">또는</div>';if(x.note)return `<div class="note">(${x.note})</div>`;
+  const sp=x.endsWith('*');const t=sp?x.slice(0,-1):x;return `<div class="${first?'main':''}">${t}${sp?'<span class="sp">●</span>':''}</div>`};
+const cellHtml=c=>(c.tag?`<div class="tag">${c.tag}</div>`:'')+c.i.map((x,j)=>item(x,j==0)).join('');
+const we=i=>i>=5?' we':'';const end=i=>i==6?' dayend':'';
+// header row
+add('','', 'grid-column:1/3;border-bottom:1.5px solid #2b2722;border-right:none');
+days.forEach(([d,w],i)=>add(`<div class="d">${d}</div><div class="w">${w}요일</div>`,'dh'+we(i)+end(i)+(i==6?' sun':'')));
+let row=2;
+meals.forEach(M=>{
+  add(M.name,'meal',`grid-column:1;grid-row:${row}/${row+4}`);
+  add('한식','rl',`grid-column:2;grid-row:${row}`);
+  add('트렌드','rl',`grid-column:2;grid-row:${row+1}`);
+  add('샐러드바','rl',`grid-column:2;grid-row:${row+2}`);
+  M.days.forEach((D,i)=>{const col=3+i;
+    if(D.m) add(cellHtml(D.m),'cell'+we(i)+end(i),`grid-column:${col};grid-row:${row}/${row+2}`);
+    else{add(cellHtml(D.k),'cell'+we(i)+end(i),`grid-column:${col};grid-row:${row}`);add(cellHtml(D.t),'cell'+we(i)+end(i),`grid-column:${col};grid-row:${row+1}`);}
+    add(D.s.map(x=>`<div>${x}</div>`).join(''),'cell side'+we(i)+end(i),`grid-column:${col};grid-row:${row+2}`);
+  });
+  add(`<b>공통 제공</b>${M.foot}`,'foot mealend',`grid-row:${row+3}`);
+  row+=4;
+});
+</script>
+</body>
+</html>
