@@ -4,239 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VL르웨스트 입주상담 안내</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm hotel concierge letter for parents in their 70s; large type, few words.
-   IDEA: the same printed card-news set, laid out as a hotel guest booklet you scroll.
-   PICTURE: the floor plans themselves, big, in a swipeable plan viewer.
-   COLOUR and TYPE: navy field, ivory paper, gold rule, wine for prices; Noto Serif KR titles, Noto Sans KR body.
-   LAYOUT: navy hero, sticky section links, ivory bands, navy contact band at the end. */
-:root{color-scheme:light dark;
---navy:#14202e;--navy2:#1c2b3d;--gold:#b8955a;--gold2:#d9bc85;--hl:#f2d08c;
---bg:light-dark(#f8f4ec,#101a26);--card:light-dark(#fff,#18263a);--ink:light-dark(#1d2633,#efe9dc);
---muted:light-dark(#5d6470,#b8b2a6);--line:light-dark(#d8cbb1,#33465e);--wine:light-dark(#9b2231,#f08a95);--soft:light-dark(#efe7d6,#1d2c40)}
+/* VOICE: quiet, printed brochure handed over by a consultant; few words around the cards.
+   IDEA: the 14 card-news pages bound as one booklet you scroll through on a phone.
+   PICTURE: the cards themselves, edge to edge, one after another.
+   COLOUR and TYPE: navy cover and ivory paper from the cards; Noto Serif KR name, Noto Sans KR labels.
+   LAYOUT: navy header with call buttons, sticky chapter links, stacked cards, navy call bar at the end. */
+:root{--navy:#16202c;--ivory:#f4f0e8;--gold:#d9bc85;--hl:#f0cf8e;--bg:light-dark(#e9e4da,#0d141c);--ink:light-dark(#1b1d21,#ece6da);color-scheme:light dark}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 'Noto Sans KR',sans-serif;overflow-x:clip;word-break:keep-all;letter-spacing:-.01em}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Noto Sans KR',sans-serif;word-break:keep-all;overflow-x:clip}
+html{scroll-padding-top:58px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.serif{font-family:'Noto Serif KR',serif}
-.wrap{max-width:1040px;margin:0 auto}
-.band{padding:clamp(40px,6vw,80px) max(5vw,18px)}
-h2{font-family:'Noto Serif KR',serif;font-weight:600;font-size:clamp(30px,5vw,44px);line-height:1.2;margin:0 0 8px;text-wrap:balance}
-.lead{color:var(--muted);font-size:19px;margin:0 0 28px}
-/* hero */
-.hero{background:var(--navy);color:#fff;text-align:center;padding:clamp(56px,9vw,110px) 20px clamp(44px,7vw,80px);position:relative}
-.hero:after{content:"";position:absolute;inset:16px;border:1px solid rgba(217,188,133,.45);pointer-events:none}
-.hero .sub{font-size:clamp(19px,3vw,24px);color:#e6dfd0}
-.hero .logo{font-family:'Noto Serif KR',serif;font-weight:700;font-size:clamp(56px,13vw,120px);line-height:1.1;margin:6px 0 0}
-.rule{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--gold2);font-size:19px;margin-top:12px}
-.rule i{width:56px;height:1px;background:var(--gold2)}
-.hero .t{font-family:'Noto Serif KR',serif;font-weight:600;font-size:clamp(32px,6vw,52px);color:var(--hl);margin:clamp(28px,5vw,48px) 0 6px}
-.hero .who{font-size:19px;color:#d8d3c8}.hero .who b{color:#fff}
-.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px;position:relative;z-index:1}
-.btn{display:inline-flex;flex-direction:column;align-items:center;min-height:56px;padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:700;font-size:22px;line-height:1.25}
-.btn small{font-size:15px;font-weight:500;opacity:.85}
-.btn.g{background:var(--hl);color:var(--navy)}
-.btn.o{border:1.5px solid var(--gold2);color:#fff}
-.btn:focus-visible,.tab:focus-visible,.nb:focus-visible,nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-/* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--navy2);border-bottom:1px solid rgba(217,188,133,.3)}
-nav .scroll{display:flex;gap:4px;overflow-x:auto;max-width:1040px;margin:0 auto;padding:0 10px;scrollbar-width:none}
-nav a{flex:none;color:#e6dfd0;text-decoration:none;font-size:17px;padding:16px 14px;min-height:52px}
-nav a:hover{color:var(--hl)}
-/* features */
-.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.f{background:var(--card);border:1.5px solid var(--line);padding:28px 14px;text-align:center}
-.f .k{font-family:'Noto Serif KR',serif;font-weight:700;font-size:clamp(28px,4vw,40px);color:var(--ink);line-height:1.15}
-.f .k small{font-size:.55em;color:var(--gold);margin-left:3px}
-.f .v{color:var(--muted);margin-top:8px;font-size:17px}
-.addr{margin-top:18px;background:var(--soft);padding:16px 20px;text-align:center;font-size:19px}
-.addr b{color:var(--gold)}
-/* price */
-table{width:100%;border-collapse:collapse;background:var(--card);border:1.5px solid var(--line)}
-th{font-size:16px;font-weight:500;color:var(--muted);text-align:left;padding:14px 18px;border-bottom:2px solid var(--ink)}
-td{padding:18px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
-th.n,td.n{text-align:right}
-.tb{display:inline-block;min-width:74px;text-align:center;background:var(--navy);color:#fff;font-family:'Noto Serif KR',serif;font-weight:600;font-size:24px;padding:2px 10px}
-.py{font-weight:700;color:var(--gold);font-size:19px;margin-left:10px}
-.dep{font-size:28px;font-weight:700;color:var(--wine);white-space:nowrap}.dep small,.mo small{font-size:15px;font-weight:500;margin-left:3px}
-.dep .hi{display:block;font-size:15px;font-weight:400;color:var(--muted)}
-.mo{font-size:26px;font-weight:700}.mo em{font-style:normal;color:var(--gold);font-weight:400;margin:0 6px}
-.note{margin-top:16px;background:var(--soft);padding:16px;text-align:center}.note b{color:var(--wine)}
-/* plans */
-.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.tab{min-height:48px;padding:8px 22px;font:inherit;font-weight:700;font-size:20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
-.tab[aria-selected=true]{background:var(--navy);color:var(--hl);border-color:var(--navy)}
-.viewer{position:relative}
-.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none}
-.track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:start;background:var(--card);border:1.5px solid var(--line);display:flex;flex-direction:column}
-.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:22px 24px 16px;border-bottom:1.5px solid var(--ink)}
-.ty{font-family:'Noto Serif KR',serif;font-weight:700;font-size:clamp(44px,7vw,64px);line-height:1}
-.ty small{font-size:.45em;color:var(--gold);margin-left:4px}
-.pill{display:inline-block;background:#9b2231;color:#fff;font-weight:700;font-size:21px;padding:5px 16px;border-radius:4px}
-.cnt{color:var(--muted);font-size:16px;margin-top:4px;text-align:right}
-.pic{background:#fff;padding:12px;display:flex;justify-content:center}
-.pic img{display:block;max-width:100%;max-height:72vh;height:auto}
-.area{text-align:center;color:var(--muted);padding:14px 10px;font-size:17px}
-.area b{color:var(--ink)}.area .t b{color:var(--wine);font-size:21px}.area i{font-style:normal;color:var(--gold);margin:0 8px}
-.pb{background:var(--navy);color:#fff;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:auto}
-.pb>div{padding:18px 22px}.pb>div+div{border-left:1px solid rgba(217,188,133,.35)}
-.pb .l{color:var(--gold2);font-size:16px}
-.pb .v{font-size:clamp(24px,4vw,32px);font-weight:700;white-space:nowrap}.pb .v.d{color:var(--hl)}
-.pb .v i{font-style:normal;font-size:16px;color:var(--gold2);margin-right:4px;font-weight:500}.pb .v em{font-style:normal;opacity:.4;margin:0 8px;font-weight:400}.pb .v small{font-size:15px;font-weight:400;color:#d8d3c8;margin-left:3px}
-.nb{position:absolute;top:40%;width:48px;height:48px;border-radius:50%;border:0;background:var(--navy);color:var(--hl);font-size:24px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
-.nb.p{left:-12px}.nb.n{right:-12px}
-.hint{text-align:center;color:var(--muted);font-size:16px;margin-top:10px}
-/* services */
-.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.s{background:var(--card);border:1.5px solid var(--line);padding:24px 16px;text-align:center}
-.ic{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:var(--navy);color:var(--hl);font-family:'Noto Serif KR',serif;font-size:30px;font-weight:600;display:flex;align-items:center;justify-content:center}
-.s b{display:block;font-size:22px}.s span{color:var(--wine);font-weight:500;font-size:17px}
-h3{font-family:'Noto Serif KR',serif;font-weight:600;font-size:26px;margin:40px 0 14px}
-.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.chips span{background:var(--card);border:1.5px solid var(--gold);text-align:center;padding:14px 6px;font-weight:500;font-size:19px}
-/* visit */
-.vis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.vb{background:var(--card);border:1.5px solid var(--line);padding:26px 28px}
-.vb .l,.rv .l{color:var(--gold);font-weight:500;font-size:17px}
-.vb .v{font-size:clamp(26px,4vw,34px);font-weight:700;white-space:nowrap}
-.vb .s2,.rv .s2{color:var(--muted);font-size:16px}
-.rv{background:var(--navy);padding:26px 28px;color:#fff}
-.rv .l{color:var(--gold2)}.rv .v{font-size:clamp(26px,4vw,34px);font-weight:700}.rv .v em{font-style:normal;color:var(--hl)}.rv .s2{color:#c9c3b6}
-/* contact */
-.contact{background:var(--navy);color:#fff}
-.contact h2{color:#fff}.contact .lead{color:#c9c3b6}
-.cg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:34px;align-items:center}
-.namecard{display:block;width:100%;box-shadow:0 20px 44px rgba(0,0,0,.45);border-radius:4px}
-.tel{border-top:1px solid rgba(217,188,133,.4);padding:16px 0}
-.tel .l{color:#d8d3c8;font-size:17px}
-.tel a{color:var(--hl);font-size:clamp(34px,5vw,44px);font-weight:700;text-decoration:none;letter-spacing:0}
-.tel a.w{color:#fff}
-.qr{display:flex;gap:16px;align-items:center;border-top:1px solid rgba(217,188,133,.4);padding-top:18px}
-.qr img{width:96px;height:96px;background:#fff;padding:6px;border-radius:4px}
-.qr a{color:var(--gold2);font-size:17px;word-break:break-all}
-footer{background:#0d1620;color:#8f97a3;text-align:center;font-size:14px;padding:22px 16px}
-@media(max-width:760px){.feat,.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.cg{grid-template-columns:1fr}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){
- body{font-size:17px}
- .vis{grid-template-columns:1fr}
- .nb{display:none}
- .pb{grid-template-columns:1fr}.pb>div+div{border-left:0;border-top:1px solid rgba(217,188,133,.35)}
- table,tbody,tr,td{display:block}thead{display:none}
- tr{display:grid!important;grid-template-columns:1fr auto;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
- td{padding:4px 0;border:0;white-space:normal}td.n{text-align:right}
- td:first-child{grid-column:1/3;margin-bottom:6px}
- td.m:before{content:"월 1인/2인 ";display:block;font-size:13px;color:var(--muted);font-weight:400}
- td.d:before{content:"보증금 ";display:block;font-size:13px;color:var(--muted)}
- td.d{text-align:left}
-}
+.wrap{max-width:620px;margin:0 auto}
+header{background:var(--navy);color:#fff;padding:30px 20px 24px;text-align:center}
+header .s{color:#cfd3d9;font-size:16px}
+header h1{font-family:'Noto Serif KR',serif;font-weight:700;font-size:clamp(40px,11vw,56px);line-height:1.1;margin:4px 0 2px;letter-spacing:-.03em}
+header .w{color:var(--gold);font-size:16px}
+.call{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+.call a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px;border-radius:6px;text-decoration:none;font-weight:700;font-size:21px;line-height:1.2;letter-spacing:0}
+.call a small{font-size:13px;font-weight:500;opacity:.85;letter-spacing:-.01em}
+.call .a{background:var(--hl);color:var(--navy)}.call .b{border:1.5px solid var(--gold);color:#fff}
+.call a:focus-visible,nav a:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+nav{position:sticky;top:0;z-index:3;background:#1f2b39;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+nav .scroll{display:flex;overflow-x:auto;scrollbar-width:none;max-width:620px;margin:0 auto}
+nav .scroll::-webkit-scrollbar{display:none}
+nav a{flex:none;color:#d8d3c8;text-decoration:none;font-size:16px;padding:14px 13px;min-height:48px}
+nav a.on{color:var(--hl);box-shadow:inset 0 -3px 0 var(--hl)}
+main{display:flex;flex-direction:column;gap:6px;padding:6px 0}
+main img{display:block;width:100%;height:auto;aspect-ratio:4/5;background:var(--ivory)}
+.end{background:var(--navy);color:#fff;padding:26px 20px 30px;text-align:center}
+.end p{margin:0;color:#cfd3d9;font-size:16px}
+.end .call{margin-top:14px}
+.web{display:inline-block;margin-top:16px;color:var(--gold);font-size:15px;word-break:break-all}
+footer{text-align:center;font-size:13px;color:light-dark(#6a6d73,#8f97a3);padding:16px 16px 28px}
 </style>
 </head>
 <body>
-<header class="hero">
- <div class="sub">마곡 도심형 실버타운</div>
- <div class="logo">VL르웨스트</div>
- <div class="rule"><i></i>롯데 실버타운<i></i></div>
- <div class="t">입주상담 안내</div>
- <div class="who">입주상담팀 <b>김대한 시니어 컨설턴트</b></div>
- <div class="cta">
-  <a class="btn g" href="tel:01088181562"><small>담당 컨설턴트</small>010-8818-1562</a>
-  <a class="btn o" href="tel:16669389"><small>예약 문의</small>1666-9389</a>
+<header><div class="wrap">
+ <div class="s">서울 강서구 마곡 · 롯데 어반 시니어 레지던스</div>
+ <h1>VL르웨스트</h1>
+ <div class="w">입주상담 안내 · 김대한 시니어 컨설턴트</div>
+ <div class="call">
+  <a class="a" href="tel:01088181562"><small>담당 컨설턴트</small>010-8818-1562</a>
+  <a class="b" href="tel:16669389"><small>예약 문의</small>1666-9389</a>
  </div>
-</header>
-<nav><div class="scroll">
- <a href="#about">소개</a><a href="#price">보증금·월 이용료</a><a href="#plans">평면도</a><a href="#service">포함 서비스</a><a href="#visit">상담·예약</a><a href="#contact">연락처</a>
-</div></nav>
-
-<section class="band" id="about"><div class="wrap">
- <h2>도심 한가운데, 건강한 노후를 위한 곳</h2>
- <p class="lead">강서구 마곡신도시에 자리한 도심형 실버타운입니다.</p>
- <div class="feat">
-  <div class="f"><div class="k">810<small>실</small></div><div class="v">국내 최대 규모</div></div>
-  <div class="f"><div class="k">5·9<small>호선</small></div><div class="v">지하철 연결</div></div>
-  <div class="f"><div class="k">원그로브몰</div><div class="v">대형 쇼핑몰 연결</div></div>
-  <div class="f"><div class="k">공원·호수</div><div class="v">대형 공원 · 식물원</div></div>
+</div></header>
+<nav><div class="scroll" id="nav"></div></nav>
+<main class="wrap" id="cards"></main>
+<section class="end"><div class="wrap">
+ <p>번호를 누르면 바로 전화가 연결됩니다</p>
+ <div class="call">
+  <a class="a" href="tel:01088181562"><small>김대한 시니어 컨설턴트</small>010-8818-1562</a>
+  <a class="b" href="tel:16669389"><small>예약 문의</small>1666-9389</a>
  </div>
- <div class="addr"><b>오시는 길</b> &nbsp;서울시 강서구 마곡중앙3로 16</div>
+ <a class="web" href="https://www.xn--vl-rc2iu0tyug3sbwqg18c16iby4a.com">대표 홈페이지 www.마곡롯데vl르웨스트.com</a>
 </div></section>
-
-<section class="band" id="price" style="padding-top:0"><div class="wrap">
- <h2>보증금 &amp; 월 이용료</h2>
- <p class="lead">타입별 최저 보증금과 월 이용료(1인/2인)입니다.</p>
- <table><thead><tr><th>타입 · 실사용</th><th>보증금</th><th class="n">월 이용료 1인 / 2인</th></tr></thead><tbody id="rows"></tbody></table>
- <div class="note">월 이용료 단위 만원 · <b>1인 월 30식</b> 식대 포함</div>
-</div></section>
-
-<section class="band" id="plans" style="padding-top:0"><div class="wrap">
- <h2>타입별 평면도</h2>
- <p class="lead">타입을 누르거나 옆으로 밀어서 보세요.</p>
- <div class="tabs" role="tablist" id="tabs"></div>
- <div class="viewer">
-  <div class="track" id="track"></div>
-  <button class="nb p" id="prev" aria-label="이전 평면도">‹</button>
-  <button class="nb n" id="next" aria-label="다음 평면도">›</button>
- </div>
- <div class="hint">103 · 149 타입 평면도는 상담 시 안내해 드립니다.</div>
-</div></section>
-
-<section class="band" id="service" style="padding-top:0"><div class="wrap">
- <h2>월 이용료 하나로 모두 포함</h2>
- <p class="lead">생활에 필요한 서비스가 월 이용료에 들어 있습니다.</p>
- <div class="svc">
-  <div class="s"><div class="ic">食</div><b>식사</b><span>1인 월 30식</span></div>
-  <div class="s"><div class="ic">醫</div><b>의료케어</b><span>건강관리 서비스</span></div>
-  <div class="s"><div class="ic">樂</div><b>여가 프로그램</b><span>취미 · 문화 활동</span></div>
-  <div class="s"><div class="ic">健</div><b>헬스 프로그램</b><span>운동 · 부대시설</span></div>
- </div>
- <h3>이런 것도 상담해 드립니다</h3>
- <div class="chips"><span>월 관리비</span><span>보증금</span><span>입주 연령</span><span>보증금 보호 방법</span><span>전세 계약기간</span><span>전세 계약조건</span></div>
-</div></section>
-
-<section class="band" id="visit" style="padding-top:0"><div class="wrap">
- <h2>상담 시간 &amp; 예약 안내</h2>
- <p class="lead">방문 전 미리 예약해 주시면 더 자세히 안내해 드립니다.</p>
- <div class="vis">
-  <div class="vb"><div class="l">방문 투어 상담</div><div class="v">오전 10시 ~ 오후 6시</div><div class="s2">평일 · 주말 · 공휴일 모두 가능</div></div>
-  <div class="vb"><div class="l">전화 문의</div><div class="v">오전 9시 ~ 오후 9시</div><div class="s2">편하신 시간에 연락 주세요</div></div>
-  <div class="rv"><div class="l">방문 상담 예약</div><div class="v">최소 <em>하루 전</em></div><div class="s2">레스토랑 저녁식사 체험 포함</div></div>
-  <div class="rv"><div class="l">체험 숙박 예약</div><div class="v">최소 <em>1주일 전</em></div><div class="s2">직접 지내보고 결정하세요</div></div>
- </div>
-</div></section>
-
-<section class="band contact" id="contact"><div class="wrap">
- <h2>입주상담 예약 문의</h2>
- <p class="lead">번호를 누르면 바로 전화가 연결됩니다.</p>
- <div class="cg">
-  <img class="namecard" src="card.jpg" alt="김대한 시니어 컨설턴트 명함">
-  <div>
-   <div class="tel"><div class="l">김대한 시니어 컨설턴트</div><a class="w" href="tel:01088181562">010-8818-1562</a></div>
-   <div class="tel"><div class="l">예약 문의</div><a href="tel:16669389">1666-9389</a></div>
-   <div class="qr"><img src="qr.svg" alt="홈페이지 QR"><div><div style="color:#d8d3c8;font-size:16px">대표 홈페이지</div><a href="https://www.xn--vl-rc2iu0tyug3sbwqg18c16iby4a.com">www.마곡롯데vl르웨스트.com</a></div></div>
-  </div>
- </div>
-</div></section>
-<footer>VL르웨스트 입주상담팀 김대한 시니어 컨설턴트 상담 안내 · 금액은 상담 시점에 따라 달라질 수 있습니다</footer>
-
+<footer>VL르웨스트 입주상담팀 김대한 시니어 컨설턴트 상담 안내 · 금액과 일정은 바뀔 수 있습니다</footer>
 <script>
 {
-const P=[["51","18.77","7억 5,800","7억 8,300","215","290"],["79A","28.61","11억 7,200","11억 9,900","315","390"],["97A","35.26","14억 5,100","14억 9,500","350","425"],["103","36.70","15억 5,000","15억 7,200","360","435"],["149","56.25","22억 5,300","22억 8,700","425","500"]];
-document.getElementById('rows').innerHTML=P.map(r=>`<tr><td><span class="tb">${r[0]}</span><span class="py">${r[1]}평</span></td><td class="d"><span class="dep">${r[2]}<small>만원~</small><span class="hi">최고 ${r[3]}만원</span></span></td><td class="n m"><span class="mo">${r[4]}<em>/</em>${r[5]}<small>만원</small></span></td></tr>`).join('');
-const L=[["51","18.77","446","2Bay 순환형 · 1~2인 거주 맞춤","p51.jpg","15.67","3.10","7억 5,800","215","290"],["79A","28.61","84","3Bay · 1룸 1배스 프라이빗 구성","p79.jpg","23.95","4.66","11억 7,200","315","390"],["97A","35.26","70","3Bay · 취미실 · 발코니 3곳","p97.jpg","29.58","5.68","14억 5,100","350","425"]];
-const tr=document.getElementById('track'),tb=document.getElementById('tabs');
-tr.innerHTML=L.map(p=>`<article class="slide" id="plan-${p[0]}"><div class="sh"><div class="ty">${p[0]}<small>타입</small></div><div><span class="pill">실사용 ${p[1]}평</span><div class="cnt">총 ${p[2]}실 · ${p[3]}</div></div></div><div class="pic"><img src="${p[4]}" alt="${p[0]}타입 평면도" loading="lazy"></div><div class="area">전용 <b>${p[5]}</b><i>+</i>서비스 <b>${p[6]}</b><i>=</i><span class="t">실사용 <b>${p[1]}평</b></span></div><div class="pb"><div><div class="l">보증금</div><div class="v d">${p[7]}<small>만원~</small></div></div><div><div class="l">월 이용료</div><div class="v"><i>1인</i>${p[8]}<em>|</em><i>2인</i>${p[9]}<small>만원</small></div></div></div></article>`).join('');
-tb.innerHTML=L.map((p,i)=>`<button class="tab" role="tab" aria-selected="${i==0}" data-i="${i}">${p[0]}타입</button>`).join('');
-let cur=0;
-const go=i=>{cur=Math.max(0,Math.min(L.length-1,i));mark();tr.scrollTo({left:tr.children[cur].offsetLeft-tr.offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-const mark=()=>{tb.querySelectorAll('.tab').forEach((b,j)=>b.setAttribute('aria-selected',j==cur))};
-tb.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)go(+b.dataset.i)});
-document.getElementById('prev').onclick=()=>go(cur-1);
-document.getElementById('next').onclick=()=>go(cur+1);
-tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==cur){cur=i;mark()}},{passive:true});
-document.addEventListener('keydown',e=>{const r=tr.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
-
+const C=[["표지","",1],["입지","location",2],["의료","medical",3],["식사","dining",4],["식단표","menu",5],["정규 프로그램","program",6],["원데이 · 이벤트","",7],["커뮤니티","community",8],["세대 내부","",9],["보증금 · 월 이용료","price",10],["51타입 평면도","plans",11],["79A타입 평면도","",12],["97A타입 평면도","",13],["상담 예약","contact",14]];
+const nav={location:"입지",medical:"의료",dining:"식사",menu:"식단표",program:"프로그램",community:"시설",price:"비용",plans:"평면도",contact:"상담"};
+const m=document.getElementById('cards'),n=document.getElementById('nav');
+m.innerHTML=C.map(([t,id,i])=>`<img ${id?`id="${id}" `:''}src="cards/${String(i).padStart(2,'0')}.jpg" width="1080" height="1350" alt="VL르웨스트 카드뉴스 ${i} - ${t}" ${i>2?'loading="lazy"':''}>`).join('');
+n.innerHTML=Object.entries(nav).map(([id,t])=>`<a href="#${id}" data-id="${id}">${t}</a>`).join('');
+const links=[...n.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id));const a=n.querySelector('.on');if(a)a.scrollIntoView({block:'nearest',inline:'center'})}}},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main img[id]').forEach(el=>io.observe(el));
 }
 </script>
 </body>
