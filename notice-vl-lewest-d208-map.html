@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>VL 르웨스트 D208호 위치 안내</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f6f4ef;font-family:"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#1d2330}
+  .page{width:1000px;margin:0 auto;background:#fff}
+  .head{background:#1f3a5f;color:#fff;padding:34px 40px 30px;position:relative}
+  .eyebrow{font-size:14px;letter-spacing:.25em;color:#e2b877;font-weight:700}
+  .head h1{font-size:40px;font-weight:800;margin-top:8px;letter-spacing:-.02em}
+  .head h1 em{font-style:normal;color:#ffd58a}
+  .chips{margin-top:14px;display:flex;gap:8px}
+  .chip{font-size:15px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:700}
+  .chip.pink{background:#df8ca6;color:#fff}
+  .mapwrap{width:1000px;height:842px;position:relative;overflow:hidden}
+  .map{width:1900px;height:1600px;position:absolute;left:0;top:0;transform:scale(.52632);transform-origin:0 0;
+       background:url(notice-vl-lewest-b211-map-base.png) no-repeat 0 0/1900px 1600px}
+  .title{position:absolute;left:520px;top:58px;width:870px;height:104px;background:#fff;border-radius:22px;
+         box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;align-items:center;gap:22px;padding:0 34px;
+         font-size:58px;font-weight:800;letter-spacing:-.02em;color:#1d2330}
+  .title .dot{width:46px;height:46px;border-radius:50%;background:#e2261b;box-shadow:0 0 0 8px rgba(226,38,27,.2);flex:none}
+  .title .t97{color:#c7557a}
+  .num{position:absolute;width:34px;height:34px;border-radius:50%;background:#f3ecdf;border:2px solid #b9ab92;
+       font:700 20px/30px "Noto Sans CJK KR",sans-serif;text-align:center;color:#333}
+  .hl{position:absolute;left:712px;top:930px;width:88px;height:72px;border:6px solid #e2261b;border-radius:10px;
+      box-shadow:0 0 0 6px rgba(255,255,255,.85),0 0 30px 8px rgba(226,38,27,.6)}
+  .ring{position:absolute;left:755px;top:966px;width:0;height:0}
+  .ring::before,.ring::after{content:"";position:absolute;left:-75px;top:-75px;width:150px;height:150px;border-radius:50%;
+      border:5px solid rgba(226,38,27,.7)}
+  .ring::after{left:-110px;top:-110px;width:220px;height:220px;border-color:rgba(226,38,27,.35)}
+  .callout{position:absolute;left:520px;top:808px;background:#e2261b;color:#fff;border-radius:18px;padding:12px 26px;
+           font-size:44px;font-weight:800;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.45);border:4px solid #fff}
+  .callout small{font-size:30px;font-weight:700;opacity:.9;margin-left:10px}
+  .callout::after{content:"";position:absolute;left:206px;bottom:-30px;border:16px solid transparent;border-top:18px solid #fff}
+  .info{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:26px 40px 12px}
+  .box{border:1px solid #e3e6ec;border-radius:14px;padding:16px 18px}
+  .box .k{font-size:13px;color:#b8894a;font-weight:800;letter-spacing:.08em}
+  .box .v{font-size:18px;font-weight:700;margin-top:6px;line-height:1.5}
+  .box .v span{color:#5b6474;font-weight:500;font-size:15px}
+  .foot{padding:6px 40px 28px;font-size:12.5px;color:#5b6474}
+
+  .ben{margin:4px 40px 10px;border:3px solid #1f3a5f;border-radius:18px;overflow:hidden}
+  .ben-h{background:#1f3a5f;color:#fff;font-size:32px;font-weight:800;padding:16px 26px;letter-spacing:-.01em}
+  .ben-h span{font-size:20px;font-weight:600;color:#ffd58a;margin-left:12px}
+  .ben-r{display:grid;grid-template-columns:110px 230px 40px 220px 1fr;align-items:center;padding:20px 26px;border-bottom:1.5px solid #e3e6ec}
+  .ben-r .lab{font-size:30px;font-weight:800;color:#1f3a5f}
+  .ben-r .was{font-size:24px;color:#6b7280;text-decoration:line-through;text-decoration-thickness:2px}
+  .ben-r .arr{font-size:30px;color:#1f3a5f;font-weight:800}
+  .ben-r .now{font-size:40px;font-weight:900;color:#d6402f;letter-spacing:-.02em}
+  .ben-r .sub{font-size:20px;line-height:1.4;color:#374151}
+  .ben-r .sub b{color:#1f8a5b;font-weight:800}
+  .ben-t{background:#fff5e0;padding:20px 26px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:#1d2330}
+  .ben-t s{color:#6b7280;font-weight:500}
+  .ben-t b{color:#1f3a5f;font-weight:900}
+  .ben-t .save{background:#d6402f;color:#fff;font-size:34px;font-weight:900;padding:10px 22px;border-radius:12px;letter-spacing:-.02em}
+  .foot{font-size:16px}
+
+  .chip.green{background:#5fae78;color:#fff}
+  .title .t97{color:#2f8a4e}
+  .hl{left:1302px;top:484px;width:86px;height:84px}
+  .ring{left:1345px;top:526px}
+  .callout{left:1420px;top:484px}
+  .callout::after{left:-34px;bottom:auto;top:50%;transform:translateY(-50%);border:16px solid transparent;border-right:18px solid #fff}
+  .ben-r3{display:grid;grid-template-columns:1.25fr 1fr 1fr;align-items:center;padding:16px 26px;border-bottom:1.5px solid #e3e6ec}
+  .ben-r3.hd{padding:10px 26px;background:#f1f4f8;font-size:19px;font-weight:700;color:#5b6474}
+  .ben-r3.hd div:not(:first-child),.ben-r3 .per,.ben-r3 .amt{text-align:center}
+  .ben-r3 .lab{font-size:30px;font-weight:800;color:#1f3a5f;line-height:1.2}
+  .ben-r3 .lab small{display:block;font-size:20px;font-weight:600;color:#6b7280;margin-top:2px}
+  .ben-r3 .per{font-size:32px;font-weight:900;color:#1f8a5b}
+  .ben-r3 .amt{font-size:34px;font-weight:900;color:#d6402f;line-height:1.2}
+  .ben-r3 .amt small{display:block;font-size:20px;font-weight:600;color:#4b5563;margin-top:2px}
+  .legend{position:absolute;left:1600px;top:880px;width:300px;height:720px;padding:22px 22px 10px 14px;background:#1d221c;border-radius:14px;padding:10px 10px}
+  .lr{display:flex;height:52px;margin-bottom:11px;border-radius:10px;overflow:hidden;font:800 26px/52px "Noto Sans CJK KR",sans-serif;color:#222}
+  .lr span{flex:1;text-align:center;background:#fff}
+  .lr.on{outline:7px solid #e2261b;outline-offset:3px;box-shadow:0 0 22px 6px rgba(226,38,27,.6)}
+  .ben-r2{display:flex;align-items:center;padding:18px 26px;border-bottom:1.5px solid #e3e6ec}
+  .ben-r2 .lab{width:210px;font-size:30px;font-weight:800;color:#1f3a5f}
+  .ben-r2 .val{font-size:32px;font-weight:700;color:#1d2330}
+  .ben-r2 .val b{font-weight:900}
+  .ben-r2 .val .red{color:#d6402f}
+  .ben-r2 .val .big{font-size:44px}
+  .ben-r2 .val s{color:#6b7280;font-weight:500;font-size:28px;text-decoration-thickness:2px}
+  .ben-r2 .val i{font-style:normal;color:#1f3a5f;margin:0 8px}
+  .ben-r2 .val span{font-size:22px;color:#6b7280;font-weight:500}
+  .page{padding-bottom:26px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head">
+    <div class="eyebrow">UNIT LOCATION</div>
+    <h1>VL 르웨스트 <em>D동 208호</em> 위치 안내</h1>
+    <div class="chips">
+      <span class="chip">D동 · 2층</span>
+      <span class="chip">8호 라인</span>
+      <span class="chip green">79A타입</span>
+    </div>
+  </div>
+
+  <div class="mapwrap">
+    <div class="map">
+      <div class="title"><span class="dot"></span>D동 208호 <span class="t97">79A타입</span> 배치도</div>
+      <div class="num" style="left:503px;top:806px">1</div>
+      <div class="ring"></div>
+      <div class="hl"></div>
+      <div class="callout">D208호<small>2층</small></div>
+      <div class="legend"><div class="lr"><span style="background:#dabc85">51</span><span>446실</span></div><div class="lr on"><span style="background:#9ecea6">79A</span><span>84실</span></div><div class="lr"><span style="background:#8bbbe3">79B</span><span>14실</span></div><div class="lr"><span style="background:#e5a07d">79C</span><span>14실</span></div><div class="lr"><span style="background:#9cad8d">81</span><span>14실</span></div><div class="lr"><span style="background:#df8ca8">97A</span><span>70실</span></div><div class="lr"><span style="background:#748791">97B</span><span>98실</span></div><div class="lr"><span style="background:#827864">97C</span><span>28실</span></div><div class="lr"><span style="background:#8971aa">103</span><span>14실</span></div><div class="lr"><span style="background:#a1cb6f">149</span><span>28실</span></div><div class="lr"><span style="background:#a4a8a7">계</span><span>810실</span></div></div>
+    </div>
+  </div>
+
+  <div class="info">
+    <div class="box"><div class="k">세대 위치</div><div class="v">D동 2층 8호 <span>(배치도 빨간 표시)</span></div></div>
+    <div class="box"><div class="k">타입</div><div class="v">79A타입 <span>· 단지 내 84실</span></div></div>
+  </div>
+  <div class="ben">
+    <div class="ben-h">입주 혜택 <span>1인 입주 기준</span></div>
+    <div class="ben-r3 hd"><div>항목</div><div>무료 기간</div><div>혜택 금액</div></div>
+    <div class="ben-r3">
+      <div class="lab">기본 생활비<small>월 270만 원</small></div>
+      <div class="per">9개월 무료</div>
+      <div class="amt">2,430만 원<small>270만 원 × 9개월</small></div>
+    </div>
+    <div class="ben-r3">
+      <div class="lab">식사<small>월 45만 원</small></div>
+      <div class="per">6개월 무료</div>
+      <div class="amt">270만 원<small>45만 원 × 6개월</small></div>
+    </div>
+    <div class="ben-r3">
+      <div class="lab">헬스 회원권<small>연 170만 원</small></div>
+      <div class="per">1년 무료</div>
+      <div class="amt">170만 원<small>연회비 1년분</small></div>
+    </div>
+    <div class="ben-t">
+      <div>2,430 + 270 + 170만 원</div>
+      <div class="save">총 2,870만 원 혜택</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

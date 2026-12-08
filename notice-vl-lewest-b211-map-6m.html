@@ -72,6 +72,32 @@
   .ben-r2 .val i{font-style:normal;color:#1f3a5f;margin:0 8px}
   .ben-r2 .val span{font-size:22px;color:#6b7280;font-weight:500}
   .page{padding-bottom:26px}
+  .ben-r3{display:grid;grid-template-columns:1.25fr 1fr 1fr;align-items:center;padding:16px 26px;border-bottom:1.5px solid #e3e6ec}
+  .ben-r3.hd{padding:10px 26px;background:#f1f4f8;font-size:19px;font-weight:700;color:#5b6474}
+  .ben-r3.hd div:not(:first-child),.ben-r3 .per,.ben-r3 .amt{text-align:center}
+  .ben-r3 .lab{font-size:30px;font-weight:800;color:#1f3a5f;line-height:1.2}
+  .ben-r3 .lab small{display:block;font-size:20px;font-weight:600;color:#6b7280;margin-top:2px}
+  .ben-r3 .per{font-size:32px;font-weight:900;color:#1f8a5b}
+  .ben-r3 .amt{font-size:34px;font-weight:900;color:#d6402f;line-height:1.2}
+  .ben-r3 .amt small{display:block;font-size:20px;font-weight:600;color:#4b5563;margin-top:2px}
+  .legend{position:absolute;left:1600px;top:880px;width:300px;height:720px;padding:22px 22px 10px 14px;background:#1d221c;border-radius:14px;padding:10px 10px}
+  .lr{display:flex;height:52px;margin-bottom:11px;border-radius:10px;overflow:hidden;font:800 26px/52px "Noto Sans CJK KR",sans-serif;color:#222}
+  .lr span{flex:1;text-align:center;background:#fff}
+  .lr.on{outline:7px solid #e2261b;outline-offset:3px;box-shadow:0 0 22px 6px rgba(226,38,27,.6)}
+  .ben-r2{display:flex;align-items:center;padding:18px 26px;border-bottom:1.5px solid #e3e6ec}
+  .ben-r2 .lab{width:210px;font-size:30px;font-weight:800;color:#1f3a5f}
+  .ben-r2 .val{font-size:32px;font-weight:700;color:#1d2330}
+  .ben-r2 .val b{font-weight:900}
+  .ben-r2 .val .red{color:#d6402f}
+  .ben-r2 .val .big{font-size:44px}
+  .ben-r2 .val s{color:#6b7280;font-weight:500;font-size:28px;text-decoration-thickness:2px}
+  .ben-r2 .val i{font-style:normal;color:#1f3a5f;margin:0 8px}
+  .ben-r2 .val span{font-size:22px;color:#6b7280;font-weight:500}
+  .page{padding-bottom:26px}
+  .ben-r3 .per small{display:block;font-size:20px;font-weight:600;color:#4b5563}
+  .ben-r2.calc{padding-top:0;margin-top:-10px}
+  .ben-r2.calc .val span{font-size:21px;color:#4b5563;font-weight:600}
+  .ben-r2:has(+ .calc){border-bottom:none}
 </style>
 </head>
 <body>
@@ -103,17 +129,19 @@
   </div>
   <div class="ben">
     <div class="ben-h">입주 혜택 <span>1인 입주 · 2년 거주 기준</span></div>
-    <div class="ben-r2">
-      <div class="lab">기본 생활비</div>
-      <div class="val">월 <b>335만 원</b></div>
-    </div>
-    <div class="ben-r2">
-      <div class="lab">혜택</div>
-      <div class="val"><b class="red">6개월 무료</b> <span>(2년 중)</span></div>
+    <div class="ben-r3 hd"><div>항목</div><div>무료 기간</div><div>혜택 금액</div></div>
+    <div class="ben-r3">
+      <div class="lab">기본 생활비<small>월 335만 원</small></div>
+      <div class="per">6개월 무료<small>2년 중</small></div>
+      <div class="amt">2,010만 원<small>335만 원 × 6개월</small></div>
     </div>
     <div class="ben-r2">
       <div class="lab">2년 납부액</div>
       <div class="val"><s>8,040만 원</s> <i>→</i> <b class="red big">6,030만 원</b></div>
+    </div>
+    <div class="ben-r2 calc">
+      <div class="lab"></div>
+      <div class="val"><span>정상 335만 원 × 24개월 → 실제 335만 원 × 18개월</span></div>
     </div>
     <div class="ben-t">
       <div>335만 원 × 6개월 무료</div>
