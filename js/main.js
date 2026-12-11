@@ -1184,3 +1184,25 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
 
+
+/* 글·이미지 복사·저장 방지: 드래그 선택, 우클릭·길게 누르기 메뉴, 복사·잘라내기, 이미지 끌어가기, 저장·소스보기 단축키를 막음.
+   입력칸(상담 신청·로그인·챗봇 등)은 평소처럼 입력·붙여넣기 가능 */
+(function () {
+  function editable(t) { return !!(t && t.closest && t.closest('input,textarea,select,[contenteditable=""],[contenteditable="true"]')); }
+  try {
+    var st = document.createElement("style");
+    st.textContent = "html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}" +
+      "input,textarea,select,[contenteditable]{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text;-webkit-touch-callout:default}" +
+      "img,svg,video,canvas{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}";
+    (document.head || document.documentElement).appendChild(st);
+  } catch (e) {}
+  ["contextmenu", "selectstart", "copy", "cut", "dragstart"].forEach(function (n) {
+    document.addEventListener(n, function (e) { if (!editable(e.target)) e.preventDefault(); }, true);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    var k = (e.key || "").toLowerCase();
+    if (k === "s" || k === "u" || k === "p") { e.preventDefault(); return; }
+    if ((k === "c" || k === "x" || k === "a") && !editable(e.target)) e.preventDefault();
+  }, true);
+})();
