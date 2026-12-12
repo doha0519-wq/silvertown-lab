@@ -36,10 +36,11 @@ window.SITE = {
      - 키가 비어 있으면 버튼을 누를 때 "준비 중" 안내가 나오고 휴대폰 번호 가입·로그인으로 안내합니다. */
   login: {
     kakaoRestKey: "",      // 카카오 REST API 키 (공개 키)
-    naverClientId: "b2mgpWLqCSTIuc451ee2",     // 네이버 Client ID (공개 키)
+    googleClientId: "8094868503-sf8c4svqknhedp9bj9do00kspah0gdu7.apps.googleusercontent.com",   // 구글 로그인 클라이언트 ID (공개 값, Google Cloud 프로젝트 silvertown-lab-login)
+    naverClientId: "b2mgpWLqCSTIuc451ee2",     // 네이버 Client ID (공개 키, 지금 로그인 화면에서는 사용 안 함)
     // 비밀번호 로그인(임시): 값이 있으면 로그인 화면은 비밀번호 한 칸만, 맞아야 들어감. "" 로 비우면 원래(이름·휴대폰) 로그인으로 돌아감.
     // 비밀번호 자체가 아닌 SHA-256 값만 저장 (지금 비밀번호: 관리자에게 문의)
-    passHash: "4225466f46976e5877d0c8f7a77eafbf97a92841dedabae705816fa4c76e033f"
+    passHash: ""
   },
 
   join: {
