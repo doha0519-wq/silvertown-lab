@@ -151,6 +151,24 @@
     var c = layers.pop(); if (c) c(true);
   });
 
+  /* PC에서 ESC 키 = 뒤로가기 (열린 창·메뉴·도움말이 있으면 그것만 닫고 뒤로 가지 않음) */
+  addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" && e.key !== "Esc") return;
+    if (e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (!matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)").matches) return; // PC만
+    var a = document.activeElement;
+    if (a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) return; // 입력 중에는 무시
+    if (layers.length || document.documentElement.matches(".menu-lock, .yt-open")) return; // 열린 창이 있으면 그 창 닫기만
+    var open = Array.prototype.some.call(document.querySelectorAll('[role="dialog"], [aria-modal="true"], .modal, .term-pop, [aria-expanded="true"], dialog[open]'), function (el) {
+      if (el.hidden || el.closest("[hidden]")) return false;
+      var cs = getComputedStyle(el); if (cs.display === "none" || cs.visibility === "hidden") return false;
+      return el.getClientRects().length > 0;
+    });
+    if (open) return;
+    if (history.length > 1) history.back();
+    else if (!/(^|\/)(index\.html)?$/.test(location.pathname)) location.href = "index.html";
+  }, true);
+
   /* 옛 화면 자동 새로고침: 배포 버전(version.txt)과 지금 페이지의 버전이 다르면 한 번만 새로고침 */
   (function () {
     try {
