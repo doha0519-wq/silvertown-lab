@@ -1059,6 +1059,95 @@
       var b = e.target.closest && e.target.closest("[data-app-install]"); if (!b || !deferred) return;
       deferred.prompt(); deferred.userChoice.then(function () { deferred = null; [].forEach.call(document.querySelectorAll("[data-app-install]"), function (x) { x.hidden = true; }); });
     });
+    addEventListener("appinstalled", function () { try { localStorage.setItem("st_app_installed", "1"); } catch (e) {} });
+    installPopup(function () { return deferred; }, function () { deferred = null; }, standalone);
+  }
+
+  /* ---------- 검색으로 들어온 휴대폰 방문자에게 '앱 설치' 안내 창 ----------
+     - 네이버·구글·다음 등 검색(또는 검색광고)으로 처음 들어온 휴대폰 방문자에게 몇 초 뒤 아래에서 올라오는 창을 보여 줌
+     - 안드로이드 크롬·삼성인터넷: [앱 설치하기] → 기기 기본 설치창 / 설치창을 못 띄우는 곳(네이버·카카오톡 앱 안 등)은 app.html(설치 파일 안내)로
+     - 아이폰: 사파리 '공유 → 홈 화면에 추가' 안내
+     - [다음에]를 누르면 3일, [다시 보지 않기]는 60일 동안 안 보임. 앱으로 연 경우·이미 설치한 경우·PC는 안 보임
+     - 끄려면 data.js 에 SITE.appPopup = false */
+  function installPopup(getDeferred, clearDeferred, standalone) {
+    try {
+      if (SITE.appPopup === false || standalone || inFrame) return;
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
+      if (!isIOS && !isAndroid) return;
+      if (/^(apply|login|join|app)\.html$/i.test(location.pathname.split("/").pop() || "")) return; // 신청·로그인 중에는 방해하지 않음
+      var ls = window.localStorage, ss = window.sessionStorage;
+      if (ls.getItem("st_app_installed")) return;
+      var until = Number(ls.getItem("st_app_pop_until") || 0); if (until > Date.now()) return;
+      if (ss.getItem("st_app_pop_shown")) return;
+      var u = getUtm(), ref = String(u.referrer || document.referrer || ""), land = String(u.landing || location.href);
+      var SEARCH_RE = /^https?:\/\/([^\/]+\.)?(naver|google|daum|bing|zum|nate|yahoo|kakao)\.(com|co\.kr|net)/i;
+      var fromSearch = SEARCH_RE.test(ref) || /[?&](n_media|n_query|n_keyword|gclid|gad_source|NaPm)=/i.test(land) ||
+        /naver|google|daum|kakao|search|cpc/i.test(String(u.source || "") + " " + String(u.medium || ""));
+      if (!fromSearch && !/[?&]apptest=1/.test(location.search)) return;
+      var inApp = /KAKAOTALK|NAVER\(inapp|NAVER\/|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|BAND\/|; wv\)/i.test(ua);
+    } catch (e) { return; }
+
+    var shown = false;
+    function show() {
+      if (shown) return; shown = true;
+      try { ss.setItem("st_app_pop_shown", "1"); } catch (e) {}
+      var canPrompt = !!getDeferred();
+      var how = isIOS
+        ? (inApp ? '<p class="ap-how">지금 앱 안 화면이라 바로 설치가 안 돼요.<br><b>오른쪽 아래 ⋯ 또는 공유 → "Safari로 열기"</b> 후 <b>공유 ⬆ → "홈 화면에 추가"</b>를 눌러 주세요.</p>'
+                 : '<p class="ap-how">화면 아래 <b>공유 버튼 ⬆</b>을 누르고 <b>"홈 화면에 추가"</b>를 누르면 끝!</p>')
+        : "";
+      var box = document.createElement("div");
+      box.className = "app-pop"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "false"); box.setAttribute("aria-labelledby", "app-pop-t");
+      box.innerHTML =
+        '<style>' +
+        '.app-pop{position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:0 .75rem calc(.75rem + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .35s ease}' +
+        '.app-pop.on{transform:none}' +
+        '.app-pop .ap-in{max-width:520px;margin:0 auto;background:#fff;border-radius:1.25rem;box-shadow:0 -6px 30px rgba(0,0,0,.18);padding:1.1rem 1.1rem 1rem;position:relative}' +
+        '.app-pop .ap-top{display:flex;gap:.85rem;align-items:center}' +
+        '.app-pop img{width:56px;height:56px;border-radius:14px;flex:none}' +
+        '.app-pop h2{font-size:1.15rem;margin:0 0 .15rem;line-height:1.35}' +
+        '.app-pop p{margin:0;font-size:.95rem;line-height:1.55;color:#444}' +
+        '.app-pop .ap-how{margin-top:.75rem;background:#f1f7f4;border-radius:.75rem;padding:.65rem .8rem;color:#1d3b31}' +
+        '.app-pop .ap-btns{display:flex;gap:.5rem;margin-top:.85rem}' +
+        '.app-pop .ap-go{flex:1;min-height:3.1rem;border:0;border-radius:.85rem;background:#1d5c4a;color:#fff;font:inherit;font-weight:800;font-size:1.05rem;text-align:center;display:flex;align-items:center;justify-content:center;text-decoration:none}' +
+        '.app-pop .ap-later{min-height:3.1rem;padding:0 1rem;border:1px solid #d5ddd9;border-radius:.85rem;background:#fff;font:inherit;font-weight:700;color:#444}' +
+        '.app-pop .ap-x{position:absolute;top:.4rem;right:.5rem;width:2.4rem;height:2.4rem;border:0;background:none;font-size:1.4rem;color:#888}' +
+        '.app-pop .ap-never{display:block;margin:.6rem auto 0;border:0;background:none;color:#888;font:inherit;font-size:.85rem;text-decoration:underline}' +
+        '</style>' +
+        '<div class="ap-in"><button type="button" class="ap-x" aria-label="닫기">×</button>' +
+          '<div class="ap-top"><img src="images/app/icon-192.png" alt=""><div><h2 id="app-pop-t">실버타운연구소 앱으로 보기</h2>' +
+          "<p>새로 문을 여는 실버타운·입주 혜택 소식을 알림으로 받고, 홈 화면에서 바로 열어 보세요. (무료)</p></div></div>" + how +
+          '<div class="ap-btns">' +
+            (isIOS ? '<button type="button" class="ap-go ap-ok">알겠어요</button>'
+                   : (canPrompt && !inApp ? '<button type="button" class="ap-go ap-install">📲 앱 설치하기</button>'
+                                          : '<a class="ap-go" href="app.html">📲 앱 설치하기</a>')) +
+            '<button type="button" class="ap-later">다음에</button></div>' +
+          '<button type="button" class="ap-never">다시 보지 않기</button></div>';
+      document.body.appendChild(box);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add("on"); }); });
+      function close(days) {
+        try { ls.setItem("st_app_pop_until", String(Date.now() + days * 864e5)); } catch (e) {}
+        box.classList.remove("on"); setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 400);
+      }
+      box.addEventListener("click", function (e) {
+        var t = e.target;
+        if (t.closest(".ap-install")) {
+          var d = getDeferred();
+          if (!d) { location.href = "app.html"; return; }
+          d.prompt(); d.userChoice.then(function (c) { clearDeferred(); close(c && c.outcome === "accepted" ? 365 : 3); });
+        } else if (t.closest(".ap-ok")) close(7);
+        else if (t.closest(".ap-later") || t.closest(".ap-x")) close(3);
+        else if (t.closest(".ap-never")) close(60);
+        else if (t.closest('a[href="app.html"]')) close(7);
+      });
+    }
+    // 들어오고 6초 뒤 또는 화면을 30% 이상 내렸을 때 (먼저 오는 쪽)
+    setTimeout(show, 6000);
+    addEventListener("scroll", function onS() {
+      var h = document.documentElement; if ((h.scrollTop || document.body.scrollTop) > (h.scrollHeight - h.clientHeight) * 0.3) { removeEventListener("scroll", onS); show(); }
+    }, { passive: true });
   }
 
   /* ---------- 모션 효과 (스크롤 등장·헤더·히어로·버튼 물결) ----------
