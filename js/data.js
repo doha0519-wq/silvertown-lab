@@ -79,7 +79,7 @@ window.SITE = {
      ★ {{ }} 부분을 실제 이력으로 바꿔 주세요. 사진은 배경이 투명한 PNG 권장 (세로형) */
   profile: {
     show: true,
-    photo: "images/profile.png",                 // 아임웹: 사진을 올린 뒤 그 이미지 주소를 넣으세요
+    photo: "images/profile.webp",                // 아임웹: 사진을 올린 뒤 그 이미지 주소를 넣으세요
     channel: "김대한의 실버타운 이야기",
     name: "김대한",
     role: "실버타운연구소 대표",

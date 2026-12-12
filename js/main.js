@@ -107,8 +107,15 @@
       "사진 준비 중</text></svg>";
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
+  /** 카드용 가벼운 사진 (images/t/이름.webp, 폭 720px). 없으면 원본 사진으로 자동 대체 */
+  function thumbSrc(src, w) {
+    var m = w <= 700 && /^images\/(?:fac\/)?([\w-]+)\.jpe?g(\?[\w=.-]*)?$/.exec(src || "");
+    return m ? "images/t/" + m[1] + ".webp" + (m[2] || "") : "";
+  }
   function img(src, w, h, alt, eager) {
-    return '<img src="' + imgSrc(src, w, h, alt) + '" width="' + w + '" height="' + h + '" alt="' + esc(alt || "") + '"' +
+    var t = thumbSrc(src, w);
+    return '<img src="' + (t ? esc(t) : imgSrc(src, w, h, alt)) + '"' + (t ? ' data-full="' + esc(src) + '" onerror="this.onerror=null;this.src=this.getAttribute(\'data-full\')"' : "") +
+      ' width="' + w + '" height="' + h + '" alt="' + esc(alt || "") + '"' +
       (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ">";
   }
 
@@ -168,6 +175,20 @@
     if (history.length > 1) history.back();
     else if (!/(^|\/)(index\.html)?$/.test(location.pathname)) location.href = "index.html";
   }, true);
+
+  /* 히어로 배경 영상: 글·사진이 먼저 뜬 뒤에 내려받기 시작 (데이터 절약 모드·느린 통신망에서는 사진만) */
+  (function () {
+    function go() {
+      var v = document.querySelector(".hero-video[data-src]"); if (!v) return;
+      var c = navigator.connection || {};
+      if (c.saveData || /(^|-)2g$/.test(c.effectiveType || "")) return;
+      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      v.muted = true; v.src = v.getAttribute("data-src"); v.removeAttribute("data-src");
+      var p = v.play && v.play(); if (p && p.catch) p.catch(function () {});
+    }
+    if (document.readyState === "complete") setTimeout(go, 400);
+    else addEventListener("load", function () { setTimeout(go, 400); });
+  })();
 
   /* 옛 화면 자동 새로고침: 배포 버전(version.txt)과 지금 페이지의 버전이 다르면 한 번만 새로고침 */
   (function () {
@@ -801,7 +822,7 @@
     var trust = (H.trust || []).map(function (t) { return t.replace("{count}", FACILITIES.length); }); // {count} = 실버타운 찾기 목록과 같은 숫자 (운영 예정 포함)
     html += '<section class="hero" aria-labelledby="hero-title">' +
       '<div class="hero-bg"><picture>' + (H.img.mo ? '<source media="(max-width:767px)" srcset="' + esc(H.img.mo) + '">' : "") + (H.img.pc ? img(H.img.pc, 1920, 1080, "", true) : "") + "</picture>" +
-        (H.video ? '<video class="hero-video" src="' + esc(H.video) + '" poster="' + esc(H.img.pc || "") + '" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>' : "") + "</div>" +
+        (H.video ? '<video class="hero-video" data-src="' + esc(H.video) + '" poster="' + esc(H.img.pc || "") + '" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>' : "") + "</div>" +
       '<div class="container hero-inner">' +
         '<div class="hero-text">' +
           '<h1 class="hero-title" id="hero-title">' + hl(H.title) + "</h1>" +
