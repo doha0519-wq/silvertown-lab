@@ -30,9 +30,10 @@
         '<p class="login-free">📞 전화 상담·✍️ 상담 신청은 로그인 없이 바로 가능합니다</p></div></div>';
     }
     var CSS = '<style>' +
-      '.sns-google-wrap{position:relative;display:flex;justify-content:center;min-height:3.5rem;margin-top:.75rem}' +
-      '.sns-google-wrap .g-block{position:absolute;inset:0;cursor:pointer;z-index:2}' +
-      '.sns-google-fallback{background:#fff;color:#1f1f1f;border:1px solid #dadce0}' +
+      '.sns-google{background:#fff;color:#1f1f1f;border:1px solid #dadce0}' +
+      '.sns-google:hover{background:#f7f8f8}' +
+      '.inapp-box{background:#fff8e1;border:1px solid #f1d27a;border-radius:.75rem;padding:1rem;margin-top:.75rem;line-height:1.6}' +
+      '.inapp-box .btn{margin-top:.5rem}' +
       '.login-social .sns-btn+.sns-btn{margin-top:.75rem}' +
       '.lg-step2 .field{margin-bottom:1rem}' +
       '</style>';
@@ -75,15 +76,56 @@
       askProfile(m);
     }
 
-    /* ---------- 카카오에서 돌아온 경우: login.html#social=kakao&name=…&no=…&st=…&ph=…&tk=… ---------- */
-    var h = new URLSearchParams(location.hash.slice(1));
+    /* ---------- 저장소: 리디렉션 후에도 남도록 sessionStorage + localStorage 둘 다 ---------- */
+    function sset(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} try { localStorage.setItem(k, v); } catch (e) {} }
+    function sget(k) { var v = null; try { v = sessionStorage.getItem(k); } catch (e) {} if (v == null) try { v = localStorage.getItem(k); } catch (e) {} return v; }
+    function sdel(k) { try { sessionStorage.removeItem(k); } catch (e) {} try { localStorage.removeItem(k); } catch (e) {} }
+    function rand() { var a = new Uint8Array(16); try { crypto.getRandomValues(a); } catch (e) { for (var i = 0; i < 16; i++) a[i] = Math.floor(Math.random() * 256); } return [].map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
+    var LOGIN_URL = location.origin + location.pathname.replace(/[^/]*$/, "") + "login.html"; // 카카오·구글에 등록한 돌아오는 주소
+    function savedConsent() { return { required: true, marketing: sget("st_login_mkt") === "1", version: CONSENT_VER, at: new Date().toISOString() }; }
+    function busy(text) { root.innerHTML = '<div class="container section"><div class="done box"><p class="big">' + text + "</p><p>잠시만 기다려 주세요.</p></div></div>"; }
+    function failed(code) {
+      sdel("st_login_state"); sdel("st_login_nonce");
+      history.replaceState(null, "", location.pathname + (next ? "?next=" + encodeURIComponent(next) : "") + "#loginError=" + encodeURIComponent(code || "error"));
+      location.reload();
+    }
+    function finish(via, res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || "fail");
+      var mkt = sget("st_login_mkt") === "1";
+      sdel("st_login_state"); sdel("st_login_nonce");
+      afterLogin({ via: via, name: res.name || "", no: res.memberNo, tk: res.tk, hasPhone: !!res.hasPhone, mkt: mkt });
+    }
+
+    /* ---------- 구글에서 돌아온 경우: login.html#id_token=…&state=… ---------- */
+    var h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
+    if (h.get("id_token") || (h.get("error") && h.get("state"))) {
+      var gOk = h.get("state") && h.get("state") === sget("st_login_state");
+      next = sget("st_login_next") || next;
+      history.replaceState(null, "", location.pathname + (next ? "?next=" + encodeURIComponent(next) : ""));
+      if (!gOk || !h.get("id_token")) return failed(h.get("error") || "state");
+      busy("구글 계정을 확인하는 중입니다…");
+      post({ action: "google", credential: h.get("id_token"), nonce: sget("st_login_nonce") || "", consent: savedConsent() })
+        .then(function (res) { finish("google", res); }).catch(function (e) { failed("google_" + (e && e.message || "")); });
+      return;
+    }
+    /* ---------- 카카오에서 돌아온 경우: login.html?code=…&state=… ---------- */
+    if ((q.get("code") || q.get("error")) && q.get("state")) {
+      var kOk = q.get("state") === sget("st_login_state");
+      next = sget("st_login_next") || next;
+      history.replaceState(null, "", location.pathname + (next ? "?next=" + encodeURIComponent(next) : ""));
+      if (!kOk || !q.get("code")) return failed(q.get("error") || "state");
+      busy("카카오 계정을 확인하는 중입니다…");
+      post({ action: "kakao", code: q.get("code"), redirect_uri: LOGIN_URL, consent: savedConsent() })
+        .then(function (res) { finish("kakao", res); }).catch(function (e) { failed("kakao_" + (e && e.message || "")); });
+      return;
+    }
+    /* 예전 방식(Apps Script 경유) 카카오 복귀: login.html#social=kakao&… */
     if (h.get("social")) {
-      var ok = false; try { ok = h.get("st") && h.get("st") === sessionStorage.getItem("st_login_state"); } catch (e) {}
+      var ok = h.get("st") && h.get("st") === sget("st_login_state");
       history.replaceState(null, "", location.pathname + location.search);
       if (ok) {
-        var mkt = false;
-        try { next = sessionStorage.getItem("st_login_next") || next; mkt = sessionStorage.getItem("st_login_mkt") === "1"; sessionStorage.removeItem("st_login_state"); } catch (e) {}
-        return afterLogin({ via: h.get("social"), name: h.get("name") || "", no: h.get("no") || "", tk: h.get("tk") || "", hasPhone: h.get("ph") === "1", mkt: mkt });
+        next = sget("st_login_next") || next;
+        return afterLogin({ via: h.get("social"), name: h.get("name") || "", no: h.get("no") || "", tk: h.get("tk") || "", hasPhone: h.get("ph") === "1", mkt: sget("st_login_mkt") === "1" });
       }
     }
     var loginErr = h.get("loginError");
@@ -157,7 +199,7 @@
         '<div class="login-divider"><span>간편 로그인</span></div>' +
         '<div class="login-card login-social">' +
           '<button type="button" class="sns-btn sns-kakao" id="btn-kakao"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.7c-.1.3.3.6.6.4l4.4-2.9c.4 0 .9.1 1.3.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카카오로 로그인</button>' +
-          '<div class="sns-google-wrap" id="g-wrap"><div id="g-btn"></div><div class="g-block" id="g-block" title="먼저 필수 동의에 체크해 주세요"></div></div>' +
+          '<button type="button" class="sns-btn sns-google" id="btn-google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>구글로 로그인</button>' +
           '<p class="sns-msg" id="sns-msg" role="status"></p>' +
           '<p class="login-terms">간편 로그인은 위 <b>[필수] 개인정보 수집·이용</b>에 동의하신 뒤 이용하실 수 있습니다. <a href="privacy.html">개인정보처리방침</a></p>' +
         "</div>" +
@@ -166,9 +208,9 @@
       "</div>";
 
     var cAll = document.getElementById("lg-all"), cReq = document.getElementById("lg-req"), cMkt = document.getElementById("lg-mkt");
-    var msg = document.getElementById("sns-msg"), gBlock = document.getElementById("g-block");
+    var msg = document.getElementById("sns-msg");
     if (loginErr) msg.innerHTML = "간편 로그인을 마치지 못했습니다. 다시 시도해 주시거나 " + esc(phoneNo) + "로 전화 주세요. <small style=\"opacity:.6\">(확인 코드: " + esc(loginErr) + ")</small>";
-    function syncBlock() { gBlock.style.display = cReq.checked ? "none" : "block"; if (cReq.checked && /동의해 주세요/.test(msg.textContent)) msg.textContent = ""; }
+    function syncBlock() { if (cReq.checked && /동의해 주세요/.test(msg.textContent)) msg.textContent = ""; }
     cAll.addEventListener("change", function () { cReq.checked = cMkt.checked = cAll.checked; syncBlock(); });
     [cReq, cMkt].forEach(function (c) { c.addEventListener("change", function () { cAll.checked = cReq.checked && cMkt.checked; syncBlock(); }); });
     function needReq() {
@@ -176,44 +218,51 @@
       msg.innerHTML = "<b>[필수] 개인정보 수집·이용</b>에 동의해 주세요."; cReq.focus(); return true;
     }
     function consent() { return { required: cReq.checked, marketing: cMkt.checked, version: CONSENT_VER, at: new Date().toISOString() }; }
-    gBlock.addEventListener("click", needReq);
     syncBlock();
 
-    /* 카카오: 인증 화면 → Apps Script(Redirect URI) → login.html#social=kakao… */
+    function startState() {
+      var st = rand();
+      sset("st_login_state", st); sset("st_login_next", next); sset("st_login_mkt", cMkt.checked ? "1" : "0");
+      return st;
+    }
+
+    /* 카카오: 카카오 인증 화면 → login.html?code=… 로 돌아옴 → Apps Script 가 확인 (모든 브라우저·카카오톡 안에서도 작동) */
     document.getElementById("btn-kakao").addEventListener("click", function () {
       if (needReq()) return;
       if (!L.kakaoRestKey || !J.endpoint) { msg.innerHTML = "카카오 로그인은 준비 중입니다. 지금은 구글로 로그인해 주세요."; return; }
-      var st = Math.random().toString(36).slice(2) + Date.now().toString(36);
-      try { sessionStorage.setItem("st_login_state", st); sessionStorage.setItem("st_login_next", next); sessionStorage.setItem("st_login_mkt", cMkt.checked ? "1" : "0"); } catch (e) {}
-      var back = location.origin + location.pathname.replace(/[^/]*$/, "") + "login.html";
-      var state = encodeURIComponent(JSON.stringify({ p: "kakao", st: st, back: back, mkt: cMkt.checked ? 1 : 0, v: CONSENT_VER }));
-      location.href = "https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=" + encodeURIComponent(L.kakaoRestKey) + "&redirect_uri=" + encodeURIComponent(J.endpoint) + "&state=" + state;
+      var st = startState();
+      location.href = "https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=" + encodeURIComponent(L.kakaoRestKey) +
+        "&redirect_uri=" + encodeURIComponent(LOGIN_URL) + "&state=" + encodeURIComponent(st);
     });
 
-    /* 구글: Google Identity Services 버튼 → ID 토큰 → Apps Script 에서 확인 */
-    function onGoogle(resp) {
-      if (needReq()) return;
-      msg.textContent = "구글 계정을 확인하는 중입니다…";
-      post({ action: "google", credential: resp.credential, consent: consent() }).then(function (res) {
-        if (!res || !res.ok) throw new Error((res && res.error) || "fail");
-        msg.textContent = "";
-        afterLogin({ via: "google", name: res.name || "", no: res.memberNo, tk: res.tk, hasPhone: !!res.hasPhone, mkt: cMkt.checked });
-      }).catch(function (e) {
-        msg.innerHTML = "구글 로그인을 마치지 못했습니다. 다시 시도해 주시거나 " + esc(phoneNo) + "로 전화 주세요. <small style=\"opacity:.6\">(" + esc(e && e.message || "") + ")</small>";
+    /* 앱 안 브라우저(카카오톡·네이버·인스타 등)는 구글이 로그인을 막음 → 기본 브라우저로 열기 */
+    var UA = navigator.userAgent || "";
+    var IN_APP = /KAKAOTALK|NAVER\(inapp|NAVER\/|Instagram|FBAN|FBAV|FB_IAB|Line\/|DaumApps|everytimeApp|BAND\/|Whale\/.*inapp|; wv\)/i.test(UA);
+    var IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    function openOutside() {
+      var url = location.href;
+      if (/KAKAOTALK/i.test(UA)) { location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(url); return true; }
+      if (!IS_IOS && /Android/i.test(UA)) { location.href = "intent://" + url.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(url) + ";end"; return true; }
+      msg.innerHTML = '<span class="inapp-box" style="display:block">이 앱 안에서는 구글 로그인이 막혀 있어요.<br>화면의 <b>⋯</b> 또는 <b>공유</b> 메뉴에서 <b>“Safari로 열기”</b>(또는 “다른 브라우저로 열기”)를 누른 뒤 다시 로그인해 주세요.' +
+        '<br><button type="button" class="btn" id="copy-url">주소 복사하기</button> 카카오로 로그인은 여기서도 됩니다.</span>';
+      var cb = document.getElementById("copy-url");
+      cb.addEventListener("click", function () {
+        var done = function () { cb.textContent = "복사했어요. 사파리에 붙여넣어 주세요"; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { prompt("주소를 길게 눌러 복사하세요", url); });
+        else prompt("주소를 길게 눌러 복사하세요", url);
       });
+      return true;
     }
-    function initGoogle() {
-      var w = document.getElementById("g-btn");
-      if (!L.googleClientId || !J.endpoint) { w.innerHTML = '<button type="button" class="sns-btn sns-google-fallback">구글로 로그인 (준비 중)</button>'; return; }
-      google.accounts.id.initialize({ client_id: L.googleClientId, callback: onGoogle, ux_mode: "popup", auto_select: false });
-      google.accounts.id.renderButton(w, { type: "standard", theme: "outline", size: "large", text: "signin_with", shape: "rectangular", logo_alignment: "center", locale: "ko",
-        width: Math.min(400, Math.max(240, document.getElementById("g-wrap").clientWidth || 320)) });
-    }
-    if (window.google && google.accounts && google.accounts.id) initGoogle();
-    else {
-      var gs = document.createElement("script"); gs.src = "https://accounts.google.com/gsi/client"; gs.async = true; gs.onload = initGoogle;
-      gs.onerror = function () { document.getElementById("g-btn").innerHTML = '<p class="hint">구글 로그인을 불러오지 못했습니다. 새로고침해 주세요.</p>'; };
-      document.head.appendChild(gs);
-    }
+
+    /* 구글: 구글 로그인 화면으로 이동 → login.html#id_token=… 로 돌아옴 → Apps Script 가 확인 (팝업·쿠키를 쓰지 않아 모든 브라우저에서 작동) */
+    document.getElementById("btn-google").addEventListener("click", function () {
+      if (needReq()) return;
+      if (!L.googleClientId || !J.endpoint) { msg.innerHTML = "구글 로그인은 준비 중입니다."; return; }
+      if (IN_APP && openOutside()) return;
+      var st = startState(), nonce = rand(); sset("st_login_nonce", nonce);
+      location.href = "https://accounts.google.com/o/oauth2/v2/auth?client_id=" + encodeURIComponent(L.googleClientId) +
+        "&redirect_uri=" + encodeURIComponent(LOGIN_URL) + "&response_type=id_token&scope=" + encodeURIComponent("openid email profile") +
+        "&nonce=" + nonce + "&state=" + st + "&prompt=select_account";
+    });
   });
 })();
