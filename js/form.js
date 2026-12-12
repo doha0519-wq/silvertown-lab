@@ -21,31 +21,21 @@ function sendLead(payload) {
     var A = window.App, SITE = A.SITE, F = A.FACILITIES || [], esc = A.esc, phone = SITE.contact.phone;
 
     /* ---------- 선택지 ---------- */
-    var UNDECIDED = "아직 못 정했어요 (추천 받고 싶어요)";
     var OPT = {
-      people: ["1인", "2인 (부부)", "2인 (부모님·형제 등)", "아직 모름"],
+      people: ["1명", "2명"],
       age: ["60대", "70대", "80대", "90대 이상"],
-      plan: ["입주 의사만 있다면 계약 후 6개월 이내 가능", "집을 정리해야 해서 1년 이내 가능", "1년 이후 · 천천히 알아보는 중"],
-      dep: ["1억 이하", "1억~3억", "3억~5억", "5억~8억", "8억~12억", "12억 이상", "상담 후 결정"],
-      mon: (SITE.monthlyBands || []).map(function (b) { return b.label; }).concat(["상담 후 결정"]),
-      house: [
-        "집을 팔아 보증금 마련 (매도 예정)",
-        "집을 전세·월세 놓고 그 보증금으로 마련",
-        "지금 전·월세로 살고 있어 보증금을 돌려받아 마련",
-        "이미 처분했거나 자금이 준비돼 있음",
-        "집은 그대로 두고 다른 자금으로 마련",
-        "아직 고민 중 (처분 방법도 상담 원함)"
-      ],
+      plan: ["1년 이내 입주", "1년 후 입주"],
+      dep: ["5억 이하", "5억~10억", "10억 이상", "상담 후 결정"],
       callTime: ["오전", "오후", "저녁", "언제나"]
     };
-    var DEP_MAP = { d1: "1억 이하", d2: "1억~3억", d3: "3억~5억" };
+    var DEP_MAP = { d1: "5억 이하", d2: "5억 이하", d3: "5억 이하" };
     var TIMES = []; for (var h = 10; h <= 17; h++) { TIMES.push(h + ":00"); TIMES.push(h + ":30"); }
 
     /* ---------- 주소창 값으로 미리 선택 (상세·목록 페이지에서 넘어올 때) ---------- */
     var p = new URLSearchParams(location.search);
     var preIds = (p.get("id") || "").split(",").filter(A.getFacility);
     var preDep = (p.get("dep") || "").split(",").map(function (k) { return DEP_MAP[k]; }).filter(Boolean).slice(0, 1);
-    var preMon = (p.get("mon") || "").split(",").map(function (k) { var b = A.bandOf(SITE.monthlyBands, k); return b ? b.label : ""; }).filter(Boolean).slice(0, 1);
+    var preFac = preIds.map(function (id) { return A.getFacility(id).name; }).join(", ");
 
     /* ---------- 작은 입력 부품 ---------- */
     function legend(text, req) { return text + (req ? '<span class="req">*</span><span class="sr-only">필수</span>' : '<span class="opt">(선택)</span>'); }
@@ -66,30 +56,12 @@ function sendLead(payload) {
     var tmr = new Date(); tmr.setDate(tmr.getDate() + 1);
     var minDate = tmr.getFullYear() + "-" + ("0" + (tmr.getMonth() + 1)).slice(-2) + "-" + ("0" + tmr.getDate()).slice(-2);
 
-    /* 실버타운 목록: 지역별로 묶기 */
-    var ORDER = ["서울", "경기", "인천", "부산"];
-    var groups = {};
-    F.forEach(function (f) { (groups[f.region] = groups[f.region] || []).push(f); });
-    var regionKeys = Object.keys(groups).sort(function (a, b) {
-      var ia = ORDER.indexOf(a), ib = ORDER.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
-    });
-    var facHtml = regionKeys.map(function (r) {
-      return '<p class="ap-group">' + esc(r) + "</p>" + groups[r].map(function (f) {
-        return '<label class="fac-opt"><input type="checkbox" name="facilities" value="' + esc(f.id) + '"' + (preIds.indexOf(f.id) > -1 ? " checked" : "") + "><span><b>" + esc(f.name) + "</b><small>" + esc(f.region + " " + (f.district || "") + " · " + f.type + (f.locationType ? " · " + f.locationType : "")) + "</small></span></label>";
-      }).join("");
-    }).join("") +
-      '<p class="ap-group">기타</p><label class="fac-opt"><input type="checkbox" name="facilities" value="undecided"><span><b>' + esc(UNDECIDED) + "</b><small>예산과 조건에 맞는 곳을 골라 드립니다</small></span></label>";
 
     /* ---------- 화면 ---------- */
     root.innerHTML =
       '<style>' +
-      '.ap-group{margin:.9rem 0 .35rem;font-weight:800;color:var(--c-primary,#1d5c4a)}' +
-      '.ap-group:first-child{margin-top:0}' +
       '.ap-sec{margin:2rem 0 .75rem;padding-top:1.25rem;border-top:1px solid #e3e8e5;font-size:1.15rem}' +
       '.ap-sec:first-of-type{border-top:0;padding-top:0;margin-top:.5rem}' +
-      '.ap-fac-scroll{max-height:360px;overflow:auto;padding:.5rem .75rem;border:1px solid #dfe6e2;border-radius:12px}' +
-      '.ap-types .chips{flex-direction:column;align-items:stretch}' +
-      '.ap-types .chip{display:block;text-align:left}' +
       '.ap-visit{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}' +
       '@media (max-width:560px){.ap-visit{grid-template-columns:1fr}}' +
       '</style>' +
@@ -104,9 +76,7 @@ function sendLead(payload) {
         input("phone", "상담자 연락처", "tel", true, ' inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13"', "숫자만 누르시면 하이픈(-)이 자동으로 들어갑니다.") +
 
         '<h2 class="ap-sec">2. 관심 실버타운</h2>' +
-        '<fieldset class="field" data-field="facilities"><legend>' + legend("관심 있는 실버타운 (여러 곳 선택 가능)", true) + '</legend>' +
-          '<div class="ap-fac-scroll fac-list">' + facHtml + '</div><p class="error-msg" id="err-facilities" role="alert"></p></fieldset>' +
-        '<div class="ap-types" id="type-box"></div>' +
+        input("fac", "관심 있는 실버타운", "text", true, ' maxlength="100" placeholder="예) VL르웨스트, 더 클래식 500 / 아직 못 정했으면 \'미정\'"', "여러 곳이면 쉼표로 이어서 적어 주세요.") +
 
         '<h2 class="ap-sec">3. 입주 정보</h2>' +
         chips("people", OPT.people, "radio", [], "입주 인원", true) +
@@ -114,25 +84,22 @@ function sendLead(payload) {
         input("home", "부모님(입주 예정자) 현재 거주지", "text", true, ' maxlength="60" placeholder="예) 서울 강서구, 경기 고양시"') +
         chips("plan", OPT.plan, "radio", [], "입주 계획", true) +
 
-        '<h2 class="ap-sec">4. 예산과 자금 계획</h2>' +
+        '<h2 class="ap-sec">4. 예산</h2>' +
         chips("dep", OPT.dep, "radio", preDep, "보증금 예산", true) +
-        chips("mon", OPT.mon, "radio", preMon, "월 생활비 예산", false) +
-        chips("house", OPT.house, "radio", [], "현재 집 처분 계획", true, "보증금 마련 방법에 따라 입주 시기와 추천 실버타운이 달라집니다.") +
 
-        '<h2 class="ap-sec">5. 방문 예약 · 문의</h2>' +
+        '<h2 class="ap-sec">5. 방문 예약 · 연락 시간</h2>' +
         '<div class="field" data-field="visit"><p class="hint" style="margin-top:0">투어 상담 및 식사 체험 예약은 최소 1일 전에 부탁드립니다. 상담사가 전화로 확정해 드립니다.</p><div class="ap-visit">' +
           '<div><label for="in-vdate">방문 희망일<span class="opt">(선택)</span></label><input class="input" type="date" id="in-vdate" name="vdate" min="' + minDate + '"></div>' +
           '<div><label for="in-vtime">방문 희망시간<span class="opt">(선택)</span></label><select class="select input" id="in-vtime" name="vtime"><option value="">시간 선택</option>' +
             TIMES.map(function (t) { return '<option value="' + t + '">' + t + "</option>"; }).join("") + "</select></div>" +
         "</div></div>" +
         chips("callTime", OPT.callTime, "radio", [], "연락 희망 시간", false) +
-        input("memo", "문의 내용", "textarea", false, ' rows="4" placeholder="궁금한 점이나 원하시는 조건을 자유롭게 적어 주세요"') +
         '<div class="hp" aria-hidden="true"><label>비워 두세요<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>' +
 
         '<h2 class="ap-sec">6. 개인정보 수집 및 이용 동의</h2>' +
         '<div class="consent"><label class="check"><input type="checkbox" name="c_required" id="c_required"><span><b>[필수]</b> 개인정보 수집·이용에 동의합니다</span></label>' +
           '<div class="table-wrap" style="margin-top:.5rem"><table class="table">' +
-            '<tr><th scope="row">항목</th><td>이름, 연락처, 입주 인원·나이대, 거주지, 입주 계획, 예산·자금 계획, 방문 희망 일정, 문의 내용</td></tr>' +
+            '<tr><th scope="row">항목</th><td>이름, 연락처, 관심 실버타운, 입주 인원·나이대, 거주지, 입주 계획, 보증금 예산, 방문 희망 일정</td></tr>' +
             '<tr><th scope="row">목적</th><td>입주 상담을 위한 전화 안내, 방문 예약 확인, 상담 자료 전달</td></tr>' +
             '<tr><th scope="row">보유 기간</th><td>' + esc(SITE.privacyRetention || "상담 신청 후 1년") + "</td></tr></table></div>" +
           '<p class="hint">동의하지 않으실 수 있으나, 이 경우 신청을 받을 수 없습니다. 전화(' + esc(phone) + ")로도 상담하실 수 있습니다.</p>" +
@@ -146,29 +113,8 @@ function sendLead(payload) {
     var form = root.querySelector("#lead-form");
     function vals(name) { return [].slice.call(form.querySelectorAll('[name="' + name + '"]:checked')).map(function (i) { return i.value; }); }
     function val(name) { var e = form.querySelector('[name="' + name + '"]'); return e ? e.value.trim() : ""; }
-    function facs() { return vals("facilities").map(A.getFacility).filter(Boolean); }
 
-    /* 고른 실버타운의 평형·타입 보여 주기 */
-    function shortArea(a) { return String(a || "").split(" · ")[0]; }
-    function refreshTypes() {
-      var box = root.querySelector("#type-box"), prev = vals("ftype"), opts = [];
-      facs().forEach(function (f) {
-        (f.prices || []).forEach(function (pr) {
-          if (!pr || !pr.area) return;
-          opts.push(f.name + " " + shortArea(pr.area) + (pr.deposit ? " (보증금 " + A.money(pr.deposit) + "~)" : ""));
-        });
-      });
-      box.innerHTML = opts.length ? chips("ftype", opts, "checkbox", prev, "희망 평형·타입 (여러 개 선택 가능)", false, "정하지 않으셨으면 비워 두셔도 됩니다.") : "";
-    }
-
-    form.addEventListener("change", function (e) {
-      if (e.target.name === "facilities") {
-        if (e.target.value === "undecided" && e.target.checked) form.querySelectorAll('[name="facilities"]').forEach(function (c) { if (c.value !== "undecided") c.checked = false; });
-        else if (e.target.checked) { var u = form.querySelector('[name="facilities"][value="undecided"]'); if (u) u.checked = false; }
-        refreshTypes();
-      }
-      clearErr(e.target.name);
-    });
+    form.addEventListener("change", function (e) { clearErr(e.target.name); });
     form.addEventListener("input", function (e) { clearErr(e.target.name); });
 
     // 휴대폰 자동 하이픈
@@ -192,12 +138,11 @@ function sendLead(payload) {
       function need(cond, name, msg) { if (!cond) { setErr(name, msg); ok = false; } }
       need(val("name").length >= 2, "name", "성함을 적어 주세요.");
       need(/^01[016789]-?\d{3,4}-?\d{4}$/.test(val("phone")) || /^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(val("phone")), "phone", "연락처를 확인해 주세요. 예) 010-1234-5678");
-      need(vals("facilities").length, "facilities", "관심 있는 실버타운을 골라 주세요. 아직 못 정하셨으면 '" + UNDECIDED + "'를 골라 주세요.");
+      need(val("fac").length >= 1, "fac", "관심 있는 실버타운을 적어 주세요. 아직 못 정하셨으면 '미정'이라고 적어 주세요.");
       need(vals("people").length, "people", "입주 인원을 골라 주세요.");
       need(val("home").length >= 2, "home", "현재 거주지를 적어 주세요. 예) 서울 강서구");
       need(vals("plan").length, "plan", "입주 계획을 골라 주세요.");
       need(vals("dep").length, "dep", "보증금 예산을 골라 주세요.");
-      need(vals("house").length, "house", "현재 집 처분 계획을 골라 주세요.");
       need(form.querySelector("#c_required").checked, "c_required", "개인정보 수집·이용에 동의해 주셔야 신청할 수 있습니다.");
       if (!ok) {
         var first = form.querySelector(".error-msg:not(:empty)");
@@ -226,27 +171,21 @@ function sendLead(payload) {
     });
 
     function buildPayload() {
-      var fl = facs(), utm = (A.getUtm && A.getUtm()) || {};
-      var names = fl.map(function (f) { return f.name; });
-      if (vals("facilities").indexOf("undecided") > -1) names.push("미정(추천 희망)");
+      var utm = (A.getUtm && A.getUtm()) || {};
       return {
         website: val("website"),
         fields: {
           "이름": val("name"),
           "연락처": val("phone"),
-          "관심 실버타운": names.join(", "),
+          "관심 실버타운": val("fac"),
           "입주 인원": vals("people").join(""),
           "입주 예정자 나이대": vals("age").join(""),
           "현재 거주지": val("home"),
           "입주 계획": vals("plan").join(""),
-          "희망 평형·타입": vals("ftype").join(", "),
           "보증금 예산": vals("dep").join(""),
-          "월 생활비 예산": vals("mon").join(""),
-          "현재 집 처분 계획": vals("house").join(""),
           "방문 희망일": val("vdate"),
           "방문 희망시간": val("vtime"),
           "연락 희망시간": vals("callTime").join(""),
-          "문의 내용": val("memo"),
           "신청 페이지": location.href,
           "유입 경로": [utm.source, utm.medium, utm.campaign].filter(Boolean).join(" / ") || utm.referrer || document.referrer || "",
           "기기": /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "모바일" : "PC"
@@ -270,6 +209,6 @@ function sendLead(payload) {
       d.querySelector("#done-title").focus();
     }
 
-    refreshTypes();
+    if (preFac) form.querySelector("#in-fac").value = preFac;
   });
 })();
