@@ -282,6 +282,73 @@
       (navigator.share ? '<button type="button" class="btn" id="share-page">↗ 이 페이지 공유하기</button>' : "") + "</div>" +
       "</section>";
 
+
+    // 생활비 계산기 (단위: 만원) — 타입 · 인원 · 추가 항목만 고르면 한 달 예상 생활비 표시
+    var CALC_EXTRAS = { // 시설별 추가 선택 항목 (같은 group 은 하나만 선택). perMonth: 1인 월 금액(만원)
+      "seoul-005": [
+        { k: "well", name: "헬스 + 사우나", sub: "1인 연 120만원", perMonth: 120 / 12, group: "w" },
+        { k: "golf", name: "골프 + 헬스 + 사우나", sub: "1인 연 170만원", perMonth: 170 / 12, group: "w" }
+      ]
+    };
+    var calcRows = (f.prices || []).filter(function (p) { return p.mon1 > 0 || p.mon2 > 0; });
+    function calcName(p) { return String(p.area || "").split(/ · | \(|\(/)[0].trim() || "기본형"; }
+    function calcHtml() {
+      if (!calcRows.length) return "";
+      var mm = f.meal || {}, per = mm.perMeal > 0 ? mm.perMeal : 0, ex = CALC_EXTRAS[f.id] || [];
+      return '<h3 id="d-calc">생활비 계산기</h3><div class="sc-calc" id="sc-calc">' +
+        '<div class="sc-form"><p class="sc-q"><i>1</i>타입을 고르세요</p><div class="sc-seg sc-types">' +
+        calcRows.map(function (p, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === 0) + '"><b>' + esc(calcName(p)) + "</b><span class=\"sc-d\">보증금</span><span>" + esc(A.money(p.deposit)) + "</span></button>"; }).join("") + "</div>" +
+        '<p class="sc-q"><i>2</i>몇 분이 사시나요?</p><div class="sc-seg sc-ppl"><button type="button" data-p="1" aria-pressed="true"><b>1인</b><span data-pp="1"></span></button><button type="button" data-p="2" aria-pressed="false"><b>2인 (부부)</b><span data-pp="2"></span></button></div>' +
+        (per || ex.length ? '<p class="sc-q"><i>+</i>추가하실 것만 누르세요</p><div class="sc-adds">' +
+          (per ? '<button type="button" data-k="meal" aria-pressed="false"><span class="sc-ck" aria-hidden="true"></span><span class="sc-nm">하루 한 끼 더<small>1식 ' + per.toLocaleString("ko-KR") + "원 · 월 30식</small></span><b data-a=\"meal\"></b></button>" : "") +
+          ex.map(function (x) { return '<button type="button" data-k="' + esc(x.k) + '" aria-pressed="false"><span class="sc-ck" aria-hidden="true"></span><span class="sc-nm">' + esc(x.name) + "<small>" + esc(x.sub || "") + '</small></span><b data-a="' + esc(x.k) + '"></b></button>'; }).join("") + "</div>" : "") +
+        "</div>" +
+        '<div class="sc-out" aria-live="polite"><p class="sc-sel"></p><p class="sc-total"><small>한 달 예상 생활비</small><strong><span class="sc-num"></span>만원</strong></p>' +
+        '<ul class="sc-rows"></ul><p class="sc-dep"><small>보증금</small><b></b></p>' +
+        '<div class="sc-acts"><a class="btn btn--fill" href="' + applyBase + 'consult">이 조건으로 상담 신청</a><a class="btn btn--call" href="' + A.telHref(phone) + '">📞 ' + esc(phone) + "</a></div>" +
+        '<p class="sc-note">공개 자료 기준 참고 금액 · 전기·수도·냉난방 실비와 부가세는 별도 · 실제 금액은 상담·계약서로 확인</p></div></div>';
+    }
+    function initCalc() {
+      var box = root.querySelector("#sc-calc"); if (!box) return;
+      var mm = f.meal || {}, per = mm.perMeal > 0 ? mm.perMeal / 10000 : 0, ex = CALC_EXTRAS[f.id] || [], s = { i: 0, p: 1, add: {} };
+      function man(v) { return (Math.round(v * 10) / 10).toLocaleString("ko-KR") + "만원"; }
+      function $(sel) { return Array.prototype.slice.call(box.querySelectorAll(sel)); }
+      function base(r, p) { return p === 2 ? r.mon2 : r.mon1; }
+      function calc() {
+        var r = calcRows[s.i];
+        if (!(base(r, s.p) > 0)) s.p = base(r, 1) > 0 ? 1 : 2;
+        $(".sc-ppl button").forEach(function (b) { var p = +b.getAttribute("data-p"), v = base(r, p); b.disabled = !(v > 0); b.setAttribute("aria-pressed", p === s.p); b.querySelector("[data-pp]").textContent = v > 0 ? man(v) : "해당 없음"; });
+        var b0 = base(r, s.p), sum = b0, rows = '<li><span>월 생활비 (' + s.p + '인)' + (mm.mandatory ? "<em>의무식 포함</em>" : "") + "</span><b>" + man(b0) + "</b></li>";
+        if (per) { var mv = per * 30 * s.p; $('[data-a="meal"]').forEach(function (e) { e.textContent = "+ " + man(mv); }); if (s.add.meal) { sum += mv; rows += "<li><span>하루 한 끼 더<em>월 " + 30 * s.p + "식</em></span><b>+ " + man(mv) + "</b></li>"; } }
+        ex.forEach(function (x) { var v = x.perMonth * s.p; $('[data-a="' + x.k + '"]').forEach(function (e) { e.textContent = "+ " + man(v); }); if (s.add[x.k]) { sum += v; rows += "<li><span>" + esc(x.name) + "</span><b>+ " + man(v) + "</b></li>"; } });
+        rows += '<li class="sc-extra"><span>전기·수도·냉난방</span><b>실비 별도</b></li>';
+        box.querySelector(".sc-sel").textContent = calcName(r) + " · " + s.p + "인";
+        box.querySelector(".sc-num").textContent = (Math.round(sum * 10) / 10).toLocaleString("ko-KR");
+        box.querySelector(".sc-rows").innerHTML = rows;
+        box.querySelector(".sc-dep b").textContent = A.money(r.deposit);
+      }
+      $(".sc-types button").forEach(function (b) { b.addEventListener("click", function () { s.i = +b.getAttribute("data-i"); $(".sc-types button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); calc(); }); });
+      $(".sc-ppl button").forEach(function (b) { b.addEventListener("click", function () { if (b.disabled) return; s.p = +b.getAttribute("data-p"); calc(); }); });
+      $(".sc-adds button").forEach(function (b) { b.addEventListener("click", function () {
+        var k = b.getAttribute("data-k"), on = !s.add[k], g = (ex.filter(function (x) { return x.k === k; })[0] || {}).group;
+        if (on && g) ex.forEach(function (x) { if (x.group === g) s.add[x.k] = false; });
+        s.add[k] = on; $(".sc-adds button").forEach(function (x) { x.setAttribute("aria-pressed", !!s.add[x.getAttribute("data-k")]); }); calc();
+      }); });
+      var css = document.createElement("style");
+      css.textContent = ".sc-calc{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--gap-lg);margin:var(--gap-md) 0 var(--gap-xl);padding:var(--gap-lg);border:1px solid var(--c-line-light);border-radius:var(--radius-lg);background:var(--c-surface)}" +
+        ".sc-q{display:flex;align-items:center;gap:.5rem;margin:1.25rem 0 .6rem;font-weight:700;font-size:var(--fs-lg)}.sc-q:first-child{margin-top:0}.sc-q i{font-style:normal;display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--c-point);color:#fff;font-size:.8em}" +
+        ".sc-seg{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.5rem}.sc-seg button,.sc-adds button{font:inherit;cursor:pointer;min-height:var(--touch);padding:.7rem .8rem;border:1.5px solid var(--c-line);border-radius:var(--radius);background:#fff;color:var(--c-text);text-align:left;display:flex;flex-direction:column;gap:.15rem}" +
+        ".sc-seg button b{font-size:var(--fs-body)}.sc-seg button span{font-size:var(--fs-caption);color:var(--c-sub);white-space:nowrap}.sc-seg .sc-d{font-size:.8em;margin-bottom:-.2rem}.sc-seg button[aria-pressed=true],.sc-adds button[aria-pressed=true]{border-color:var(--c-point);background:var(--c-point-soft);box-shadow:inset 0 0 0 1px var(--c-point)}.sc-seg button:disabled{opacity:.45;cursor:not-allowed}" +
+        ".sc-adds{display:grid;gap:.5rem}.sc-adds button{flex-direction:row;align-items:center;gap:.75rem}.sc-nm{flex:1;display:flex;flex-direction:column;font-weight:600}.sc-nm small{font-weight:400;font-size:var(--fs-caption);color:var(--c-sub)}.sc-adds button b{color:var(--c-point);white-space:nowrap}" +
+        ".sc-ck{width:1.4em;height:1.4em;border:1.5px solid var(--c-line);border-radius:.3em;flex:none;display:grid;place-items:center;background:#fff}[aria-pressed=true] .sc-ck{background:var(--c-point);border-color:var(--c-point)}[aria-pressed=true] .sc-ck::after{content:'';width:.4em;height:.7em;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-.08em) rotate(45deg)}" +
+        ".sc-out{background:#fff;border-radius:var(--radius-lg);padding:var(--gap-lg);box-shadow:var(--shadow);align-self:start;position:sticky;top:6rem}.sc-sel{font-weight:700;color:var(--c-point)}.sc-total{margin:.4rem 0 1rem;padding-bottom:1rem;border-bottom:1px solid var(--c-line-light)}.sc-total small{display:block;color:var(--c-sub)}.sc-total strong{font-size:var(--fs-h3)}.sc-num{font-size:2.6rem;color:var(--c-point);margin-right:.15rem;letter-spacing:-.02em}" +
+        ".sc-rows{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.5rem}.sc-rows li{display:flex;justify-content:space-between;gap:1rem}.sc-rows em{font-style:normal;color:var(--c-sub);font-size:var(--fs-caption);margin-left:.4rem}.sc-extra{color:var(--c-sub)}.sc-rows b{white-space:nowrap}" +
+        ".sc-dep{display:flex;justify-content:space-between;align-items:baseline;padding:.75rem 1rem;border-radius:var(--radius);background:var(--c-surface);margin-bottom:1rem}.sc-dep b{font-size:var(--fs-lg)}.sc-acts{display:grid;gap:.5rem}.sc-acts .btn{width:100%;justify-content:center}.sc-note{margin-top:.75rem;font-size:var(--fs-caption);color:var(--c-sub)}" +
+        "@media (max-width:767px){.sc-calc{grid-template-columns:1fr;padding:var(--gap-md)}.sc-out{position:static;padding:var(--gap-md)}.sc-seg{grid-template-columns:repeat(2,1fr)}}";
+      document.head.appendChild(css);
+      calc();
+    }
+
     // 4. 비용 상세
     html += '<section class="d-sec" aria-labelledby="d-price"><h2 id="d-price">비용 상세</h2>' +
       ((f.priceTables || []).length ? tables(f.priceTables) + (f.contractDocs ? '<p class="d-note">📝 ' + esc(f.contractDocs) + "</p>" : "") + '<p class="d-note">출처: ' + esc(((f.sources || [])[0] || {}).label || "공개 자료") + ". 금액은 바뀔 수 있으니 상담으로 꼭 확인해 주세요.</p>" : (
@@ -289,6 +356,7 @@
       (f.prices || []).map(function (p) {
         return '<tr><th scope="row">' + esc(p.area) + "</th><td>" + A.money(p.deposit) + "</td><td>" + A.moneyMonthly(p.monthly) + "</td><td>" + A.moneyMonthly(p.meal) + "</td><td>" + esc((p.includes || []).join(", ")) + "</td><td>" + esc(p.note || "") + "</td></tr>";
       }).join("") + "</tbody></table></div>")) +
+      calcHtml() +
       "<h3>식사</h3>" +
       '<dl class="dl-grid"><dt>의무식</dt><dd>' + (m.mandatoryWon && !m.mandatory ? A.mealLabel(f) + " · " + A.mealPer(f) : m.mandatory == null ? st("확인중") : m.mandatory === 0 ? "없음 (원하는 만큼 이용)" : "월 " + m.mandatory + "식" + (m.perMeal ? " · " + A.mealPer(f) + " (월 " + A.mealWon(m.perMeal * m.mandatory) + ")" : "")) + menuBtn("dl-menu") + "</dd>" +
         "<dt>1식 가격</dt><dd>" + (m.perMeal ? m.perMeal.toLocaleString("ko-KR") + "원" + (m.perMealNote ? " (" + esc(m.perMealNote) + ")" : "") : m.perMeal === 0 ? "생활비에 포함" : st("확인중")) + "</dd>" +
@@ -394,6 +462,7 @@
     function markWide() { root.querySelectorAll(".table-wrap").forEach(function (w) { w.classList.toggle("is-wide", w.scrollWidth > w.clientWidth + 4); }); }
     markWide(); addEventListener("resize", markWide);
     initMap();
+    initCalc();
 
     // 갤러리 (손가락으로 밀어 넘기는 슬라이드 + 자동 넘김)
     (function () {
