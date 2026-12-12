@@ -66,6 +66,7 @@ window.SITE = {
 
   contact: {
     phone: "1666-9389",                     // ★ 대표 상담 전화번호
+    kakaoChannel: "",                       // ★ 실버타운연구소 카카오톡 채널 주소 (예: https://pf.kakao.com/_xxxxx). 넣으면 가입 환영 화면에 '채널 추가' 버튼이 나옵니다.
     applyUrl: "",   // ★ 비워 두면 모든 "상담 신청" 버튼이 홈페이지 자체 신청 폼(apply.html)으로 연결 (예전 네이버폼: https://naver.me/GB3C3xUA)
     recommendIds: ["seoul-005", "seoul-001", "gyeonggi-001", "seoul-004", "incheon-001", "seoul-102", "busan-002"],   // ★ 대표 사진에 '추천' 표시 (VL르웨스트·더 클래식 500·노블카운티·시그넘하우스 강남·청라·파크로쉬)
     newIds: ["seoul-005", "seoul-101"],   // ★ 대표 사진에 'NEW' 표시 (오픈 예정 시설과 문을 연 지 2년 미만 시설은 자동으로 NEW)

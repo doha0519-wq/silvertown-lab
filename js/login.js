@@ -36,6 +36,8 @@
       '.inapp-box .btn{margin-top:.5rem}' +
       '.login-social .sns-btn+.sns-btn{margin-top:.75rem}' +
       '.lg-step2 .field{margin-bottom:1rem}' +
+      '.wc-ch{background:#fffbe0;border:1px solid #f3e08a;border-radius:.875rem;padding:1rem 1.25rem;margin:1.25rem auto 0;max-width:460px;text-align:left}' +
+      '.wc-ch .sns-btn{margin-top:.5rem}' +
       '</style>';
 
     /* ---------- 2단계: 이름·휴대폰 받기 ---------- */
@@ -64,12 +66,24 @@
         post({ action: "socialProfile", no: m.no, tk: m.tk, name: n, phone: ph.value, consent: { required: true, marketing: !!m.mkt, version: CONSENT_VER } }).then(function (res) {
           if (!res || !res.ok) throw new Error((res && res.error) || "fail");
           A.setMember({ at: Date.now(), name: n, phone: ph.value, no: m.no, via: m.via });
-          goNext();
+          welcome(n);
         }).catch(function () {
           btn.disabled = false; btn.textContent = "저장하고 시작하기";
           err.textContent = "저장하지 못했습니다. 잠시 후 다시 눌러 주시거나 " + phoneNo + "로 전화 주세요.";
         });
       });
+    }
+    /* ---------- 가입 환영 화면 (처음 가입한 분만) ---------- */
+    function welcome(n) {
+      var ch = (SITE.contact && SITE.contact.kakaoChannel) || "";
+      root.innerHTML = CSS + '<div class="container section"><div class="done box">' +
+        '<p class="big" tabindex="-1" id="wc-title">' + esc(n) + "님, 가입을 환영합니다 🎉</p>" +
+        "<p>이제 실버타운 비교, 『100문 100답』 전체 보기, Q&amp;A 도우미를 모두 이용하실 수 있어요.</p>" +
+        (ch ? '<div class="wc-ch"><p><b>카카오톡 채널을 추가하시면</b> 새로 문을 여는 실버타운, 입주 혜택, 비용 정리 소식을 카톡으로 받아 보실 수 있어요.</p>' +
+          '<a class="sns-btn sns-kakao" href="' + esc(ch) + '" target="_blank" rel="noopener" style="text-decoration:none">💬 카카오톡 채널 추가하고 소식 받기</a></div>' : "") +
+        '<div class="btn-row" style="justify-content:center;margin-top:1rem"><a class="btn btn--fill btn--lg" href="' + esc(next || "list.html") + '">' + (next ? "보던 화면으로 가기" : "실버타운 찾아보기") + "</a>" +
+        '<a class="btn btn--call btn--lg" href="tel:' + esc(digits(phoneNo)) + '">📞 ' + esc(phoneNo) + "</a></div></div></div>";
+      var t = document.getElementById("wc-title"); if (t) { t.scrollIntoView({ block: "center" }); t.focus(); }
     }
     function afterLogin(m) {
       if (m.hasPhone) { A.setMember({ at: Date.now(), name: m.name, no: m.no, via: m.via }); return goNext(); }
