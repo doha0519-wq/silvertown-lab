@@ -38,8 +38,13 @@
   --fs-price: 1.375rem;    /* 22 */
   --fs-lg: 1.25rem;        /* 20 */
   --fs-body: 1.125rem;     /* 18 본문 */
-  --fs-min: 1rem;          /* 16 최소 */
-  --fs-caption: 0.9375rem; /* 15 푸터·캡션 최소 */
+  --fs-min: max(1rem, calc(15.3px * var(--scale)));          /* 16 최소 (PC 축소 화면에서도 15px 아래로 내려가지 않게) */
+  --fs-caption: max(0.9375rem, calc(15px * var(--scale))); /* 15 푸터·캡션 최소 */
+  /* 작은 글자 하한선 (2026-12-13): PC 90% 축소 화면에서도 어르신이 읽을 수 있는 크기 유지 */
+  --fs-s14: max(0.875rem, calc(14.5px * var(--scale)));
+  --fs-s13: max(0.8125rem, calc(14px * var(--scale)));
+  --fs-s12: max(0.75rem, calc(13.5px * var(--scale)));
+  --fs-s11: max(0.6875rem, calc(12.5px * var(--scale)));
 
   /* 여백 */
   --gap-xs: 0.5rem;
