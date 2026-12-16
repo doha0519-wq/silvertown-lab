@@ -207,7 +207,7 @@
       var nQ = encodeURIComponent((f.address || "").trim() || f.name);
       var mapImg = f.map && f.map.img;
       return '<h3 class="d2-title">' + esc(C.loc.title) + "</h3>" +
-        '<figure class="d2-map">' + (mapImg ? '<a href="' + kMap + '" target="_blank" rel="noopener" aria-label="' + esc(f.name) + ' 위치를 카카오맵에서 보기 (새 창)"><img src="' + esc(mapImg) + '" alt="" width="960" height="540" loading="lazy"><span class="d2-pin">' + esc(f.name) + "</span></a>" : "") +
+        '<figure class="d2-map">' + (mapImg ? '<a href="' + kMap + '" target="_blank" rel="noopener" aria-label="' + esc(f.name) + ' 위치를 카카오맵에서 보기 (새 창)"><img src="' + esc(mapImg) + '" alt="" width="960" height="540" loading="lazy"><span class="d2-pin">' + esc(f.name) + '</span><i class="d2-dot" aria-hidden="true"></i></a>' : "") +
         "<figcaption>" + esc(f.address || "") + "</figcaption></figure>" +
         '<div class="d2-btnrow"><a class="d2-btn d2-btn--line" href="' + kTo + '" target="_blank" rel="noopener">카카오맵 길찾기</a>' +
         '<a class="d2-btn d2-btn--line" href="https://map.naver.com/p/search/' + nQ + '" target="_blank" rel="noopener">네이버 지도</a></div>' +
