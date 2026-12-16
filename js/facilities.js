@@ -2150,8 +2150,8 @@ window.FACILITIES = [
       "perMealNote": "한상차림·샐러드바·식사 후 커피&티 제공",
       "menu": {
         "img": "images/menu-vl-20261214.jpg",
-        "w": 2800,
-        "h": 2420,
+        "w": 2160,
+        "h": 2754,
         "label": "주간 식단표",
         "period": "2026. 12. 14 (월) ~ 12. 20 (일)"
       }
