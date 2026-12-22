@@ -66,7 +66,7 @@ function sendLead(payload) {
       '@media (max-width:560px){.ap-visit{grid-template-columns:1fr}}' +
       '</style>' +
       '<div class="page-head"><div class="container"><nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">처음</a> › 상담 신청</nav><h1>실버타운 입주 상담 신청</h1>' +
-      "<p>성함과 연락처를 남겨 주시면 확인 후 빠르게 연락드립니다.<br>더 정확한 상담을 위해 아래 항목을 자세히 적어 주세요.</p></div></div>" +
+      "<p>성함과 연락처를 남겨 주시면 확인 후 빠르게 연락드립니다.<br>성함과 연락처를 적고 맨 아래 동의에 표시하시면 신청할 수 있어요. 나머지는 아시는 만큼만 적어 주세요.</p></div></div>" +
       '<div class="container section" style="padding-top:2rem"><div class="form-wrap">' +
       '<div class="form-call"><span>작성이 어려우시면 전화 주세요</span><a class="btn btn--call" href="' + A.telHref(phone) + '">📞 ' + esc(phone) + "</a></div>" +
       '<form id="lead-form" novalidate>' +
@@ -76,16 +76,16 @@ function sendLead(payload) {
         input("phone", "상담자 연락처", "tel", true, ' inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13"', "숫자만 누르시면 하이픈(-)이 자동으로 들어갑니다.") +
 
         '<h2 class="ap-sec">2. 관심 실버타운</h2>' +
-        input("fac", "관심 있는 실버타운", "text", true, ' maxlength="100" placeholder="예) VL르웨스트, 더 클래식 500 / 아직 못 정했으면 \'미정\'"', "여러 곳이면 쉼표로 이어서 적어 주세요.") +
+        input("fac", "관심 있는 실버타운", "text", false, ' maxlength="100" placeholder="예) VL르웨스트, 더 클래식 500 / 아직 못 정했으면 \'미정\'"', "여러 곳이면 쉼표로 이어서 적어 주세요.") +
 
         '<h2 class="ap-sec">3. 입주 정보</h2>' +
-        chips("people", OPT.people, "radio", [], "입주 인원", true) +
+        chips("people", OPT.people, "radio", [], "입주 인원", false) +
         chips("age", OPT.age, "radio", [], "입주 예정자 나이대", false) +
-        input("home", "부모님(입주 예정자) 현재 거주지", "text", true, ' maxlength="60" placeholder="예) 서울 강서구, 경기 고양시"') +
-        chips("plan", OPT.plan, "radio", [], "입주 계획", true) +
+        input("home", "부모님(입주 예정자) 현재 거주지", "text", false, ' maxlength="60" placeholder="예) 서울 강서구, 경기 고양시"') +
+        chips("plan", OPT.plan, "radio", [], "입주 계획", false) +
 
         '<h2 class="ap-sec">4. 예산</h2>' +
-        chips("dep", OPT.dep, "radio", preDep, "보증금 예산", true) +
+        chips("dep", OPT.dep, "radio", preDep, "보증금 예산", false) +
 
         '<h2 class="ap-sec">5. 방문 예약 · 연락 시간</h2>' +
         '<div class="field" data-field="visit"><p class="hint" style="margin-top:0">투어 상담 및 식사 체험 예약은 최소 1일 전에 부탁드립니다. 상담사가 전화로 확정해 드립니다.</p><div class="ap-visit">' +
@@ -99,7 +99,7 @@ function sendLead(payload) {
         '<h2 class="ap-sec">6. 개인정보 수집 및 이용 동의</h2>' +
         '<div class="consent"><label class="check"><input type="checkbox" name="c_required" id="c_required"><span><b>[필수]</b> 개인정보 수집·이용에 동의합니다</span></label>' +
           '<div class="table-wrap" style="margin-top:.5rem"><table class="table">' +
-            '<tr><th scope="row">항목</th><td>이름, 연락처, 관심 실버타운, 입주 인원·나이대, 거주지, 입주 계획, 보증금 예산, 방문 희망 일정</td></tr>' +
+            '<tr><th scope="row">항목</th><td>필수: 이름, 연락처<br>선택: 관심 실버타운, 입주 인원·나이대, 거주지, 입주 계획, 보증금 예산, 방문 희망 일정, 연락 희망 시간</td></tr>' +
             '<tr><th scope="row">목적</th><td>입주 상담을 위한 전화 안내, 방문 예약 확인, 상담 자료 전달</td></tr>' +
             '<tr><th scope="row">보유 기간</th><td>' + esc(SITE.privacyRetention || "상담 신청 후 1년") + "</td></tr></table></div>" +
           '<p class="hint">동의하지 않으실 수 있으나, 이 경우 신청을 받을 수 없습니다. 전화(' + esc(phone) + ")로도 상담하실 수 있습니다.</p>" +
@@ -138,11 +138,6 @@ function sendLead(payload) {
       function need(cond, name, msg) { if (!cond) { setErr(name, msg); ok = false; } }
       need(val("name").length >= 2, "name", "성함을 적어 주세요.");
       need(/^01[016789]-?\d{3,4}-?\d{4}$/.test(val("phone")) || /^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(val("phone")), "phone", "연락처를 확인해 주세요. 예) 010-1234-5678");
-      need(val("fac").length >= 1, "fac", "관심 있는 실버타운을 적어 주세요. 아직 못 정하셨으면 '미정'이라고 적어 주세요.");
-      need(vals("people").length, "people", "입주 인원을 골라 주세요.");
-      need(val("home").length >= 2, "home", "현재 거주지를 적어 주세요. 예) 서울 강서구");
-      need(vals("plan").length, "plan", "입주 계획을 골라 주세요.");
-      need(vals("dep").length, "dep", "보증금 예산을 골라 주세요.");
       need(form.querySelector("#c_required").checked, "c_required", "개인정보 수집·이용에 동의해 주셔야 신청할 수 있습니다.");
       if (!ok) {
         var first = form.querySelector(".error-msg:not(:empty)");
@@ -201,7 +196,7 @@ function sendLead(payload) {
         "<p>" + esc(SITE.contact.replyPromise || "영업일 기준 1일") + " 안에 전화드리겠습니다.</p>" +
         (res.receiptNo ? '<p class="receipt">접수번호 ' + esc(res.receiptNo) + "</p>" : "") +
         '<dl class="dl-grid">' +
-        "<dt>관심 실버타운</dt><dd>" + esc(f["관심 실버타운"]) + "</dd>" +
+        (f["관심 실버타운"] ? "<dt>관심 실버타운</dt><dd>" + esc(f["관심 실버타운"]) + "</dd>" : "") +
         (f["방문 희망일"] ? "<dt>방문 희망</dt><dd>" + esc(f["방문 희망일"] + " " + f["방문 희망시간"]) + "</dd>" : "") +
         "<dt>연락처</dt><dd>" + esc(f["이름"] + " · " + f["연락처"]) + "</dd></dl>" +
         '<div class="btn-row" style="justify-content:center"><a class="btn btn--lg" href="list.html">다른 실버타운 더 보기</a><a class="btn btn--call btn--lg" href="' + A.telHref(phone) + '">📞 ' + esc(phone) + "</a></div></div>";
