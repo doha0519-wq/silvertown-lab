@@ -525,7 +525,7 @@
       '<div class="footer-cols">' +
         F.columns.map(function (c) {
           return '<div class="footer-col"><h3>' + esc(c.title) + "</h3><ul>" + c.links.map(function (l) {
-            return '<li><a href="' + esc(l.href) + '"' + (l.bold ? ' class="is-key"' : l.strong ? ' class="is-strong"' : "") + ">" + esc(l.label) + "</a></li>";
+            return '<li><a href="' + esc(l.href) + '"' + (/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : "") + (l.bold ? ' class="is-key"' : l.strong ? ' class="is-strong"' : "") + ">" + esc(l.label) + "</a></li>";
           }).join("") + "</ul></div>";
         }).join("") +
         '<div class="footer-call"><strong>상담 전화</strong><a class="num" href="' + telHref(SITE.contact.phone) + '">' + esc(SITE.contact.phone) + "</a>" +
@@ -910,6 +910,7 @@
         '<div class="profile-text">' +
           '<h2 class="profile-headline" id="pf-title">' + esc(P.headline) + "</h2>" +
           (P.youtube ? '<a class="pf-more" href="' + esc((P.youtube || "").replace(/\/$/, "") + "/videos") + '" target="_blank" rel="noopener">' + YT_LOGO + "<span>영상 전체 보기</span><i aria-hidden=\"true\">↗</i></a>" : "") +
+          (P.cafe ? '<a class="pf-more" href="' + esc(P.cafe) + '" target="_blank" rel="noopener"><span>네이버 카페에서 묻고 답하기</span><i aria-hidden="true">↗</i></a>' : "") +
           (stats.length ? '<dl class="profile-stats">' + stats.map(function (x) { return "<div><dt>" + esc(x.label) + "</dt><dd>" + esc(x.num) + "</dd></div>"; }).join("") + "</dl>" : "") +
           // (이력·대표 직통·버튼 영역은 대표님 요청으로 제거)
         "</div>" +

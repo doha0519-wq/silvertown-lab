@@ -97,6 +97,7 @@ window.SITE = {
       "{{언론 출연·강연 등}}"
     ],
     youtube: "https://www.youtube.com/@SILVERTOWN00",
+    cafe: "https://cafe.naver.com/silvertown100",   // 네이버 카페 (비우면 첫 화면 버튼이 숨습니다)
     links: [                                     // 프로필 아래 추가 버튼
       { label: "VL르웨스트 안내 홈페이지", url: "https://xn--vl-rc2iu0tyug3sbwqg18c16iby4a.com/" }
     ],
@@ -310,6 +311,7 @@ window.SITE = {
       { title: "안내", links: [
         { label: "보증금 안전 가이드", href: "guide.html" },
         { label: "100문 100답", href: "qna.html" },
+        { label: "네이버 카페", href: "https://cafe.naver.com/silvertown100" },
         { label: "입주 후기", href: "index.html#stories" },
         { label: "부가 서비스", href: "index.html#services" } ] },
       { title: "회원", links: [
