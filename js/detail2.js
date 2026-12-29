@@ -195,7 +195,7 @@
           C.compare.rows.map(function (r) { return "<tr>" + r.map(function (c, i) { return i ? "<td>" + esc(c) + "</td>" : '<th scope="row">' + esc(c) + "</th>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
       }
       if ((C.faq || []).length) {
-        h += '<div class="d2-faq">' + C.faq.map(function (q) { return "<details><summary>" + esc(q[0]) + "</summary><p>" + esc(q[1]) + "</p></details>"; }).join("") + "</div>";
+        h += '<div class="d2-faq d2-faqm"><h4 class="d2-sub">자주 묻는 질문</h4><div class="d2-faq-btns">' + C.faq.map(function (q, k) { return '<button type="button" data-faq="' + k + '" aria-pressed="false">' + esc(q[0]) + "</button>"; }).join("") + '</div><div class="d2-faq-ans" hidden></div></div>';
       }
       return h;
     }
@@ -243,13 +243,13 @@
       { key: "vid", tab: "영상·체험", acc: "영상 · 체험", body: vidHtml }
     ];
     function tabsHtml() {
-      return '<div class="d2-tabs-anchor" aria-hidden="true"></div><div class="d2-tabs" role="tablist" aria-label="' + esc(f.name) + ' 상세 정보">' + TABS.map(function (t, i) {
-        return '<button type="button" role="tab" id="d2-tab-' + t.key + '" aria-controls="d2-panel-' + t.key + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + ' data-tab="' + i + '">' + esc((C.tabs || [])[i] || t.tab) + "</button>";
+      return '<div class="d2-tabs-anchor" aria-hidden="true"></div><p class="d2-menu-t">보고 싶은 곳을 눌러 주세요</p><div class="d2-tabs d2-menu" role="tablist" aria-label="' + esc(f.name) + ' 상세 정보">' + TABS.map(function (t, i) {
+        return '<button type="button" role="tab" id="d2-tab-' + t.key + '" aria-controls="d2-panel-' + t.key + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + ' data-tab="' + i + '"><b>' + esc((C.tabs || [])[i] || t.tab) + "</b><small>" + esc((C.closed || [])[i] || "") + "</small></button>";
       }).join("") + "</div>" +
         '<div class="d2-panels">' + TABS.map(function (t, i) {
           return '<section class="d2-sec' + (i === 0 ? " is-open" : "") + '" data-sec="' + i + '" id="' + t.key + '">' +
             '<h2 class="d2-acc"><button type="button" aria-expanded="' + (i === 0) + '" aria-controls="d2-panel-' + t.key + '" data-acc="' + i + '"><span class="d2-acc-t">' + esc((C.tabs || [])[i] || t.acc) + '</span><small>' + esc((C.closed || [])[i] || "") + '</small><i aria-hidden="true"></i></button></h2>' +
-            '<div class="d2-panel" id="d2-panel-' + t.key + '" role="tabpanel" aria-labelledby="d2-tab-' + t.key + '" tabindex="-1">' + t.body() + "</div></section>";
+            '<div class="d2-panel" id="d2-panel-' + t.key + '" role="tabpanel" aria-labelledby="d2-tab-' + t.key + '" tabindex="-1">' + t.body() + '<button type="button" class="d2-back" data-menu-top>↑ 다른 메뉴 보기</button></div></section>';
         }).join("") + "</div>";
     }
 
@@ -274,7 +274,8 @@
     }
 
     root.innerHTML = '<div class="d2-wrap">' + headHtml() + photosHtml() + mobSumHtml() +
-      '<div class="d2-layout"><div class="d2-main">' + glanceHtml() + tabsHtml() + "</div>" + asideHtml() + "</div>" + footHtml() + "</div>" +
+      '<div class="d2-layout"><div class="d2-main">' + glanceHtml() + tabsHtml() +
+      (C.site ? '<a class="d2-btn d2-btn--line d2-site d2-site--mo" href="' + esc(C.site.url) + '" target="_blank" rel="noopener">' + esc(C.site.label) + "<small>" + esc(C.site.text) + "</small></a>" : "") + "</div>" + asideHtml() + "</div>" + footHtml() + "</div>" +
       '<div class="d2-bar"><a class="d2-btn d2-btn--tel" href="' + tel + '">전화하기</a><a class="d2-btn d2-btn--main" href="' + applyBase + 'consult">상담 신청</a></div>' +
       '<dialog class="d2-lb" id="d2-lb" aria-label="' + esc(f.name) + ' 사진"><div class="d2-lb-bar"><span class="d2-lb-count" aria-live="polite"></span><button type="button" class="d2-lb-x" data-lb-close>닫기</button></div>' +
       '<figure class="d2-lb-fig"><img alt=""><figcaption></figcaption></figure>' +
@@ -300,7 +301,18 @@
       }
       if (opts.hash) history.replaceState(null, "", "#" + TABS[i].key);
     }
-    tabs.forEach(function (t, i) { t.addEventListener("click", function () { show(i, { scroll: true, hash: true }); }); });
+    tabs.forEach(function (t, i) { t.addEventListener("click", function () {
+      show(i, { hash: true });
+      var y = secs[i].getBoundingClientRect().top + pageYOffset - headerH() - 12; scrollTo(y);
+    }); });
+    root.addEventListener("click", function (e) {
+      if (e.target.closest("[data-menu-top]")) { var m = root.querySelector(".d2-menu-t"); scrollTo(m.getBoundingClientRect().top + pageYOffset - headerH() - 12); }
+      var q = e.target.closest("[data-faq]"); if (q) {
+        var box = q.closest(".d2-faq"), ans = box.querySelector(".d2-faq-ans"), k = +q.getAttribute("data-faq"), on = q.getAttribute("aria-pressed") !== "true";
+        [].forEach.call(box.querySelectorAll("[data-faq]"), function (b) { b.setAttribute("aria-pressed", "false"); });
+        if (on) { q.setAttribute("aria-pressed", "true"); ans.innerHTML = "<b>" + esc(C.faq[k][0]) + "</b><p>" + esc(C.faq[k][1]) + "</p>"; ans.hidden = false; } else ans.hidden = true;
+      }
+    });
     tabbar.addEventListener("keydown", function (e) {
       var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key], n = tabs.length;
       if (k) { e.preventDefault(); show((cur + k + n) % n, { focus: true, hash: true }); }
