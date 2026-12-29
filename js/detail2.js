@@ -11,7 +11,7 @@
   var COPY = {
     "seoul-005": {
       metaBuilt: "2025년 10월 준공",
-      tabs: ["입주비용", "입주조건", "의료·요양", "식사·부대시설", "오시는길", "영상·체험"],
+      tabs: ["입주비용·조건", "주거공간", "의료·요양", "식사·부대시설", "오시는길·주변", "영상·체험"],
       site: { label: "VL르웨스트 대표 홈페이지", sub: "평면도 · 부대시설 · 식단표 · 프로그램을 한곳에서",  text: "마곡롯데vl르웨스트.com", url: "https://xn--vl-rc2iu0tyug3sbwqg18c16iby4a.com/" },
       hero: [0, 1, 3, 4, 5], // 큰 사진: 중정 정원 야경 / 작은 사진: 살롱 드 VL, VL 레스토랑, 피트니스센터, 스파 대욕장
       glance: [
@@ -100,7 +100,11 @@
           ["방문 상담", "가능 (전화 상담: 평일 09:00~18:00, 토요일 10:00~15:00)"]
         ]
       },
-      closed: ["타입을 누르면 월 생활비 계산", "만 60세 이상, 1순위 전세권 설정", "간호사 24시간, 1층 보바스의원", "월 30식 포함, 스파와 피트니스", "마곡역 도보 6분, 서울식물원 옆", "체험 입주 가능"]
+      closed: ["월 생활비 계산, 입주 조건", "타입별 평면도와 실내 사진", "간호사 24시간, 1층 보바스의원", "월 30식 포함, 스파와 피트니스", "약도와 주변 생활 인프라", "체험 입주 가능"],
+      layout: "vl",
+      mapImg: "images/vl/yakdo.jpg",
+      infraImg: "images/vl/infra.jpg",
+      plans: [["51타입", "images/vl/plan-51.jpg"], ["79A타입", "images/vl/plan-79a.jpg"], ["97A타입", "images/vl/plan-97a.jpg"], ["97B타입", "images/vl/plan-97b.jpg"], ["103타입", "images/vl/plan-103.jpg"], ["149타입", "images/vl/plan-149.jpg"]]
     }
   };
 
@@ -118,7 +122,8 @@
     med: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>',
     nurse: '<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',
     train: '<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9.5" cy="14" r=".6"/><circle cx="14.5" cy="14" r=".6"/>',
-    home: '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>'
+    home: '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>',
+    room: '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 12h8V4M11 16v4M15 12h6"/>'
   };
   function ico(k) { return '<span class="d2-ico" aria-hidden="true"><svg viewBox="0 0 24 24">' + (ICON[k] || "") + "</svg></span>"; }
   var GLANCE_ICO = ["dep", "mon", "meal", "med", "nurse", "train"];
@@ -158,6 +163,11 @@
     /* ---------- 사진 ---------- */
     var pics = (f.images || []).map(function (i) { return { src: i.src, alt: i.alt || f.name }; });
     var hero = (C.hero || [0, 1, 2, 3, 4]).filter(function (k) { return pics[k]; });
+    var nPhotos = pics.length, extra = {};
+    function addPic(key, src, alt) { extra[key] = pics.length; pics.push({ src: src, alt: alt }); }
+    (C.plans || []).forEach(function (p) { addPic("plan-" + p[0], p[1], f.name + " " + p[0] + " 평면도"); });
+    if (C.mapImg) addPic("map", C.mapImg, f.name + " 약도");
+    if (C.infraImg) addPic("infra", C.infraImg, f.name + " 주변 생활 인프라");
     function photosHtml() {
       if (!pics.length) return "";
       var big = pics[hero[0]], small = hero.slice(1, 5);
@@ -166,7 +176,7 @@
         (small.length ? '<div class="d2-ph-grid">' + small.map(function (k) {
           return '<button type="button" class="d2-ph" data-photo="' + k + '" aria-label="' + esc(pics[k].alt) + ' 크게 보기">' + A.img(pics[k].src, 600, 400, pics[k].alt) + "</button>";
         }).join("") + "</div>" : "") +
-        '<button type="button" class="d2-ph-all" data-photo="0">사진 ' + pics.length + "장 모두 보기</button></section>";
+        '<button type="button" class="d2-ph-all" data-photo="0">사진 ' + nPhotos + "장 모두 보기</button></section>";
     }
 
     /* ---------- 제목 ---------- */
@@ -232,12 +242,30 @@
       if (pg && pg.img) btns += '<button type="button" class="d2-btn d2-btn--line" data-menu-open="program" aria-haspopup="dialog">' + esc(pg.label || "이달 프로그램") + " 보기</button>";
       return '<h3 class="d2-title">' + esc(C.life.title) + "</h3>" + (btns ? '<div class="d2-btnrow">' + btns + "</div>" : "") + rowsTable(C.life.rows);
     }
+    function roomHtml() {
+      var inside = []; pics.slice(0, nPhotos).forEach(function (p, k) { if (/세대 내부/.test(p.alt)) inside.push(k); });
+      return '<h3 class="d2-title">타입별 평면도</h3><p class="d2-lead">그림을 누르면 크게 볼 수 있습니다.</p>' +
+        '<div class="d2-gal d2-gal--plan">' + (C.plans || []).map(function (p) {
+          return '<button type="button" class="d2-gi" data-photo="' + extra["plan-" + p[0]] + '"><img src="' + esc(p[1]) + '" alt="' + esc(p[0]) + ' 평면도" loading="lazy" width="600" height="450"><span>' + esc(p[0]) + "</span></button>";
+        }).join("") + "</div>" +
+        (inside.length ? '<h4 class="d2-sub">실내 사진</h4><div class="d2-gal">' + inside.map(function (k) {
+          return '<button type="button" class="d2-gi" data-photo="' + k + '">' + A.img(pics[k].src, 600, 400, pics[k].alt) + "<span>" + esc(pics[k].alt.replace(/^.*?·\s*/, "")) + "</span></button>";
+        }).join("") + "</div>" : "");
+    }
     function locHtml() {
       var nm = encodeURIComponent(f.name), g = f.geo || {};
       var kTo = g.lat ? "https://map.kakao.com/link/to/" + nm + "," + g.lat + "," + g.lng : "https://map.kakao.com/link/search/" + nm;
       var kMap = g.lat ? "https://map.kakao.com/link/map/" + nm + "," + g.lat + "," + g.lng : kTo;
       var nQ = encodeURIComponent((f.address || "").trim() || f.name);
       var mapImg = f.map && f.map.img;
+      if (C.mapImg) {
+        return '<h3 class="d2-title">' + esc(C.loc.title) + "</h3>" +
+          '<button type="button" class="d2-gi d2-gi--wide" data-photo="' + extra.map + '"><img src="' + esc(C.mapImg) + '" alt="' + esc(f.name) + ' 약도" loading="lazy" width="1600" height="1200"><span>약도 크게 보기</span></button>' +
+          '<div class="d2-btnrow"><a class="d2-btn d2-btn--line" href="' + kTo + '" target="_blank" rel="noopener">카카오맵 길찾기</a>' +
+          '<a class="d2-btn d2-btn--line" href="https://map.naver.com/p/search/' + nQ + '" target="_blank" rel="noopener">네이버 지도</a></div>' +
+          rowsTable(C.loc.rows) +
+          (C.infraImg ? '<h4 class="d2-sub">주변 생활 인프라</h4><button type="button" class="d2-gi d2-gi--wide" data-photo="' + extra.infra + '"><img src="' + esc(C.infraImg) + '" alt="' + esc(f.name) + ' 주변 생활 인프라" loading="lazy" width="1200" height="888"></button>' : "");
+      }
       return '<h3 class="d2-title">' + esc(C.loc.title) + "</h3>" +
         '<figure class="d2-map">' + (mapImg ? '<a href="' + kMap + '" target="_blank" rel="noopener" aria-label="' + esc(f.name) + ' 위치를 카카오맵에서 보기 (새 창)"><img src="' + esc(mapImg) + '" alt="" width="960" height="540" loading="lazy"><span class="d2-pin">' + esc(f.name) + "</span></a>" : "") +
         "<figcaption>" + esc(tidy(f.address || "")) + "</figcaption></figure>" +
@@ -261,6 +289,10 @@
       { key: "loc", tab: "위치·교통", acc: "위치 · 교통", body: locHtml },
       { key: "vid", tab: "영상·체험", acc: "영상 · 체험", body: vidHtml }
     ];
+    if (C.layout === "vl") {
+      TABS[0] = { key: "cost", tab: "입주비용·조건", acc: "입주비용·조건", body: function () { return costHtml() + '<div class="d2-gap"></div>' + moveHtml(); } };
+      TABS[1] = { key: "room", tab: "주거공간", acc: "주거공간", body: roomHtml };
+    }
     function tabsHtml() {
       return '<div class="d2-tabs-anchor" aria-hidden="true"></div><p class="d2-menu-t">보고 싶은 곳을 눌러 주세요</p><div class="d2-tabs d2-menu" role="tablist" aria-label="' + esc(f.name) + ' 상세 정보">' + TABS.map(function (t, i) {
         return '<button type="button" role="tab" id="d2-tab-' + t.key + '" aria-controls="d2-panel-' + t.key + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + ' data-tab="' + i + '">' + ico(t.key) + '<b>' + esc((C.tabs || [])[i] || t.tab) + "</b><small>" + esc((C.closed || [])[i] || "") + "</small></button>";
