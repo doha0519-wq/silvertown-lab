@@ -15,7 +15,7 @@
       site: { label: "VL르웨스트 안내 홈페이지", text: "마곡롯데vl르웨스트.com", url: "https://xn--vl-rc2iu0tyug3sbwqg18c16iby4a.com/" },
       hero: [0, 1, 3, 4, 5], // 큰 사진: 중정 정원 야경 / 작은 사진: 살롱 드 VL, VL 레스토랑, 피트니스센터, 스파 대욕장
       glance: [
-        ["보증금", "7억 5,800만원부터", "1순위 전세권 설정 가능"],
+        ["보증금", "7억 5,800만~", "1순위 전세권 설정 가능"],
         ["월 생활비", "215만~500만원", "임대료·관리비·의무식 포함"],
         ["식사", "월 30식 포함", "1인 기준, 1식 15,000원"],
         ["의료", "간호사 24시간", "1층 보바스의원 입점"],
@@ -29,12 +29,12 @@
       compare: {
         head: ["타입", "실사용", "보증금", "월 1인", "월 부부"],
         rows: [
-          ["51타입", "18.77평", "7억 5,800만~7억 8,300만원", "215만원", "290만원"],
-          ["79타입", "28.61평", "11억 7,200만~11억 9,900만원", "315만원", "390만원"],
-          ["81타입", "전용 24.65평", "12억 1,000만~12억 2,200만원", "320만원", "395만원"],
-          ["97타입", "33~35평", "14억 5,100만~14억 9,500만원", "350만원", "425만원"],
-          ["103타입", "36.70평", "15억 5,500만~15억 7,200만원", "360만원", "435만원"],
-          ["149타입", "56.25평", "22억 5,300만~22억 8,700만원", "425만원", "500만원"]
+          ["51타입", "18.77평", "7억 5,800만~", "215만원", "290만원", "7억 5,800만~7억 8,300만원"],
+          ["79타입", "28.61평", "11억 7,200만~", "315만원", "390만원", "11억 7,200만~11억 9,900만원"],
+          ["81타입", "전용 24.65평", "12억 1,000만~", "320만원", "395만원", "12억 1,000만~12억 2,200만원"],
+          ["97타입", "33~35평", "14억 5,100만~", "350만원", "425만원", "14억 5,100만~14억 9,500만원"],
+          ["103타입", "36.70평", "15억 5,500만~", "360만원", "435만원", "15억 5,500만~15억 7,200만원"],
+          ["149타입", "56.25평", "22억 5,300만~", "425만원", "500만원", "22억 5,300만~22억 8,700만원"]
         ]
       },
       faq: [
@@ -192,7 +192,7 @@
       if (C.compare) {
         h += '<h4 class="d2-sub">전체 타입 비교</h4><div class="d2-scroll" tabindex="0" role="region" aria-label="전체 타입 비교 표"><table class="d2-tbl d2-tbl--cmp"><thead><tr>' +
           C.compare.head.map(function (x) { return '<th scope="col">' + esc(x) + "</th>"; }).join("") + "</tr></thead><tbody>" +
-          C.compare.rows.map(function (r) { return "<tr>" + r.map(function (c, i) { return i ? "<td>" + esc(c) + "</td>" : '<th scope="row">' + esc(c) + "</th>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
+          C.compare.rows.map(function (r) { return "<tr>" + r.slice(0, 5).map(function (c, i) { return i ? "<td>" + esc(c) + "</td>" : '<th scope="row">' + esc(c) + "</th>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
       }
       if ((C.faq || []).length) {
         h += '<div class="d2-faq d2-faqm"><h4 class="d2-sub">자주 묻는 질문</h4><div class="d2-faq-btns">' + C.faq.map(function (q, k) { return '<button type="button" data-faq="' + k + '" aria-pressed="false">' + esc(q[0]) + "</button>"; }).join("") + '</div><div class="d2-faq-ans" hidden></div></div>';
@@ -446,7 +446,7 @@
     return {
       metaBuilt: f.built && f.built.when ? f.built.when + " " + (f.built.kind || "준공") : "",
       glance: [
-        ["보증금", dep ? A.money(dep) + "부터" : "문의", (d.leaseRight || {}).status && d.leaseRight.status !== "확인중" ? "전세권 설정 " + d.leaseRight.status : "보증금 보호 상담 시 확인"],
+        ["보증금", dep ? A.money(dep).replace(/원$/, "") + "~" : "문의", (d.leaseRight || {}).status && d.leaseRight.status !== "확인중" ? "전세권 설정 " + d.leaseRight.status : "보증금 보호 상담 시 확인"],
         ["월 생활비", lo ? (hi > lo ? lo.toLocaleString("ko-KR") + "만~" + hi.toLocaleString("ko-KR") + "만원" : lo.toLocaleString("ko-KR") + "만원") : "문의", "임대료·관리비·의무식 포함"],
         ["식사", m.mandatory ? "월 " + m.mandatory + "식 포함" : m.mandatory === 0 ? "자율 선택식" : "확인 중", m.perMeal ? "1식 " + m.perMeal.toLocaleString("ko-KR") + "원" : ""],
         ["의료", med.nurse24 ? "간호사 24시간" : "상담 시 확인", med.clinic ? med.clinic : ""],
