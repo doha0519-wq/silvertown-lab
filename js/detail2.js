@@ -122,7 +122,8 @@
     function tidy(v) { // 출처·확인 표시를 빼고, 너무 긴 나열은 앞부분만
       v = String(v).replace(/\s*\([^()]*(?:보도|기사|공지|확인|출처|자료|기준)[^()]*\)/g, "").replace(/\s*—\s*[^·,]*(?:보도|기사|확인)[^·,]*/g, "").trim();
       var dot = v.split(" · "); if (dot.length > 3) v = dot.slice(0, 3).join(" · ");
-      var com = v.split(", "); if (com.length > 8) v = com.slice(0, 8).join(", ") + " 등";
+      var com = v.split(", ").filter(function (p) { return !/보도|확인 중/.test(p); }); v = com.join(", ");
+      if (com.length > 8) v = com.slice(0, 8).join(", ") + " 등";
       return v;
     }
     function rowsTable(rows, cap) {
@@ -153,7 +154,7 @@
     function headHtml() {
       return '<header class="d2-head"><nav class="d2-crumb" aria-label="현재 위치"><a href="index.html">처음</a> › <a href="list.html">실버타운 찾기</a> › <span aria-current="page">' + esc(f.name) + "</span></nav>" +
         '<h1 class="d2-name">' + esc(f.name) + "</h1>" +
-        '<p class="d2-meta">' + meta.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + "</p>" +
+        '<p class="d2-meta">' + meta.map(function (m) { return "<span>" + esc(tidy(m)) + "</span>"; }).join("") + "</p>" +
         '<div class="d2-head-acts"><button type="button" class="d2-btn d2-btn--line" id="d2-share">가족에게 공유</button>' +
         '<button type="button" class="d2-btn d2-btn--line" id="d2-card">요약 카드 저장</button></div></header>';
     }
@@ -219,7 +220,7 @@
       var mapImg = f.map && f.map.img;
       return '<h3 class="d2-title">' + esc(C.loc.title) + "</h3>" +
         '<figure class="d2-map">' + (mapImg ? '<a href="' + kMap + '" target="_blank" rel="noopener" aria-label="' + esc(f.name) + ' 위치를 카카오맵에서 보기 (새 창)"><img src="' + esc(mapImg) + '" alt="" width="960" height="540" loading="lazy"><span class="d2-pin">' + esc(f.name) + "</span></a>" : "") +
-        "<figcaption>" + esc(f.address || "") + "</figcaption></figure>" +
+        "<figcaption>" + esc(tidy(f.address || "")) + "</figcaption></figure>" +
         '<div class="d2-btnrow"><a class="d2-btn d2-btn--line" href="' + kTo + '" target="_blank" rel="noopener">카카오맵 길찾기</a>' +
         '<a class="d2-btn d2-btn--line" href="https://map.naver.com/p/search/' + nQ + '" target="_blank" rel="noopener">네이버 지도</a></div>' +
         rowsTable(C.loc.rows);

@@ -763,6 +763,12 @@
     if (max && max < 3 && f.trial && f.trial.available) out.push(out.shift()); // 좁은 카드: 요양·의무식을 먼저, 체험숙박은 뒤로
     return out.length ? '<span class="qbs">' + out.slice(0, max || 3).join("") + "</span>" : "";
   }
+  /* 카드 소개는 첫 문장만 (괄호 속 설명·금액 반복 없이) — 2026-12-30 간소화 */
+  function shortSum(f) {
+    var s = String(f.summary || "").replace(/\s*\([^()]*\)/g, "").replace(/\s*\([^()]*\)/g, "");
+    var m = s.match(/^.*?\.(?=\s|$)/);
+    return (m ? m[0] : s).trim();
+  }
   function facilityCard(f, opts) {
     opts = opts || {};
     var im = (f.images && f.images[0]) || {};
@@ -776,12 +782,10 @@
           (f.locationType ? '<span class="loc-badge">' + esc(f.locationType) + "</span>" : "") + "</p>" +
         '<p class="fcard-region">' + esc(f.region + " " + (f.district || "")) + (households(f) ? " · " + households(f) + "세대" : "") + (builtShort(f) ? " · " + esc(builtShort(f)) : "") + "</p>" +
         '<h3 class="fcard-name"><a href="' + url + '">' + esc(f.name) + "</a></h3>" +
-        (f.summary ? '<p class="fcard-summary">' + esc(f.summary) + "</p>" : "") +
-        (f.notice ? '<p class="fcard-notice">' + esc(f.notice) + "</p>" : "") +
+        (f.summary ? '<p class="fcard-summary">' + esc(shortSum(f)) + "</p>" : "") +
         '<dl class="fcard-prices"><dt>보증금</dt><dd>' + nw(priceFrom(f, "deposit")) + "</dd><dt>월 생활비</dt><dd>" + nw(priceFrom(f, "monthly")) + "</dd></dl>" +
         (window.Hex && SITE.showHexagon !== false ? '<div class="fcard-hexrow"><figure class="fcard-hex" aria-label="' + esc(f.name + " 6개 항목: " + Hex.summary(f)) + '">' + Hex.svg([f], { compact: true }).replace('role="img"', 'aria-hidden="true"') + "</figure></div>" : "") +
-        quickBadges(f, 3) + '<div class="fcard-tags">' + (f.tags || []).slice(0, 3).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
-        '<p class="fcard-protect">' + (hasProtectInfo(f) ? "🛡 보증금 보호 정보 공개" : '<span class="status status--pending">보증금 보호 정보 확인 중</span>') + "</p>" +
+        quickBadges(f, 3) +
       "</div>" +
       (opts.compare ? '<label class="fcard-compare"><input type="checkbox" data-compare value="' + esc(f.id) + '"> 비교하기에 담기</label>' : "") +
       '<div class="fcard-actions">' +
@@ -890,7 +894,7 @@
           return '<a class="rcard" href="' + detailUrl(f) + '"><div class="rcard-img">' + img(im.src, 680, 680, f.name) + '<span class="rc-sweep" aria-hidden="true"></span>' + imgBadges(f) + "</div>" +
             '<div class="rcard-head"><h3 class="rcard-title">' + esc(f.name) + "</h3>" +
               '<span class="rcard-meta">' + [esc(f.region + " " + (f.district || "")), households(f) ? households(f) + "세대" : "", esc(builtShort(f) || "")].filter(Boolean).map(function (x) { return '<span class="nw">' + x + "</span>"; }).join('<i aria-hidden="true">·</i>') + "</span></div>" +
-            '<p class="rcard-desc">' + esc(f.summary || "") + "</p>" +
+            '<p class="rcard-desc">' + esc(shortSum(f)) + "</p>" +
             '<div class="rcard-foot"><p class="rcard-price"><span>보증금</span><b>' + priceFrom(f, "deposit") + "</b><span>월 생활비</span><b>" + priceFrom(f, "monthly").replace(/^월 /, "") + "</b></p>" + quickBadges(f, 3) + "</div></a>";
         }).join(""), SITE.recommendTitle, { auto: 4000, delay: 300 }) +
       "</div></section>";
