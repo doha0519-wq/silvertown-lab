@@ -359,3 +359,16 @@
   .d2 a.d2-hp > .d2-ico { display: none; }
   .d2-menu-t { text-align: left; }
 }
+
+/* 2026-12-30 주거공간(평면도·실내 사진), 약도, 주변 인프라 */
+.d2-gal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.d2-gi { display: block; padding: 0; border: 1.5px solid #E3D5AE; border-radius: 16px; overflow: hidden; background: #fff; cursor: zoom-in; font: inherit; text-align: left; }
+.d2-gi img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.d2-gal--plan .d2-gi img { object-fit: contain; background: #fff; }
+.d2-gi span { display: block; padding: 10px 12px; font-size: var(--d2-fs-sm); font-weight: 700; color: var(--d2-text); }
+.d2-gi:hover { border-color: var(--d2-main); }
+.d2-gi--wide { width: 100%; margin: 4px 0 16px; }
+.d2-gi--wide img { aspect-ratio: auto; object-fit: contain; }
+.d2-gi--wide span { text-align: center; background: #FBF8F0; }
+.d2-gap { height: 40px; }
+@media (max-width: 767px) { .d2-gal { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
