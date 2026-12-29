@@ -1,6 +1,7 @@
 /* =========================================================================
    실버타운 상세 — 개편 시안 (요약 1개 + 탭 6개)
-   시험 페이지(st-seoul-005-new.html)에서만 쓰입니다. <div id="detail2"> 가 있을 때만 그립니다.
+   모든 실버타운 상세(st-*.html, detail.html)에서 쓰입니다. <div id="detail2"> 가 있을 때만 그립니다.
+   2026-12-30 간소화: 확인 안 된 항목은 숨기고, 확인일·자료 출처는 화면에 보이지 않게 함.
    내용은 js/facilities.js 데이터에서 만들고, 시설별로 다듬은 문구는 아래 COPY 에 둡니다.
    ========================================================================= */
 (function () {
@@ -10,6 +11,8 @@
   var COPY = {
     "seoul-005": {
       metaBuilt: "2025년 10월 준공",
+      tabs: ["입주비용", "입주조건", "의료·요양", "식사·부대시설", "오시는길", "영상·체험"],
+      site: { label: "VL르웨스트 안내 홈페이지", text: "마곡롯데vl르웨스트.com", url: "https://xn--vl-rc2iu0tyug3sbwqg18c16iby4a.com/" },
       hero: [0, 1, 3, 4, 5], // 큰 사진: 중정 정원 야경 / 작은 사진: 살롱 드 VL, VL 레스토랑, 피트니스센터, 스파 대욕장
       glance: [
         ["보증금", "7억 5,800만원부터", "1순위 전세권 설정 가능"],
@@ -44,7 +47,8 @@
         rows: [
           ["나이", "만 60세 이상 (부부는 1인만 60세 이상이면 동반 입주)"],
           ["건강 상태", "혼자 생활할 수 있는 분 (입주 후 건강이 나빠져도 방문요양 이용 가능)"],
-          ["반려동물", "가능"]
+          ["반려동물", "가능"],
+          ["계약 기간", "2년 (2년마다 연장)"]
         ],
         safe: [
           ["계약 유형", "임대형"],
@@ -74,7 +78,7 @@
           ["운동 · 휴식", "피트니스, GX, 필라테스, 사우나, 스파, 골프연습장 (웰니스클럽 안에 수영장은 없음)"],
           ["문화 · 취미", "북라운지, 영화관, 노래연습실, 당구장, 아뜰리에, IT스튜디오"],
           ["배우는 즐거움", "인문학, 일본어·영어, IT 교육, 수채화, 캘리그라피, 클래식 기타, 노래교실, 라인댄스"],
-          ["생활 서비스", "컨시어지, 침실·거실·주방 청소, 24시간 보안, 게스트룸, 공유창고, 방문주차"]
+          ["생활 서비스", "주 2회 청소 포함, 컨시어지, 24시간 보안, 게스트룸, 공유창고"]
         ]
       },
       loc: {
@@ -117,7 +121,7 @@
     }
     function rowsTable(rows, cap) {
       return '<table class="d2-tbl">' + (cap ? '<caption class="d2-cap">' + esc(cap) + "</caption>" : "") + "<tbody>" +
-        rows.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + "</th><td>" + cellHtml(r[1]) + "</td></tr>"; }).join("") + "</tbody></table>";
+        rows.filter(function (r) { return r[1] && String(r[1]).charAt(0) !== "@"; }).map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + "</th><td>" + cellHtml(r[1]) + "</td></tr>"; }).join("") + "</tbody></table>";
     }
     function man(v) { return (Math.round(v * 10) / 10).toLocaleString("ko-KR") + "만원"; }
     function calcName(p) { return String(p.area || "").split(/ · | \(|\(/)[0].trim() || "기본형"; }
@@ -190,8 +194,7 @@
     function moveHtml() {
       return '<h3 class="d2-title">' + esc(C.move.title) + "</h3>" + rowsTable(C.move.rows) +
         '<h4 class="d2-sub">보증금 안전 정보</h4>' + rowsTable(C.move.safe) +
-        '<p class="d2-note">안전 여부를 판정하지 않고 확인된 사실만 보여 드립니다. 계약 전 계약서·등기사항증명서·보증서 원본을 직접 확인하세요.</p>' +
-        '<p class="d2-links"><a href="guide.html">보증금 안전 가이드 보기</a></p>';
+        '<p class="d2-note">계약 전 계약서와 등기부등본을 꼭 확인하세요. <a href="guide.html">보증금 안전 가이드</a></p>';
     }
     function careHtml() { return '<h3 class="d2-title">' + esc(C.care.title) + "</h3>" + rowsTable(C.care.rows); }
     function lifeHtml() {
@@ -231,11 +234,11 @@
     ];
     function tabsHtml() {
       return '<div class="d2-tabs-anchor" aria-hidden="true"></div><div class="d2-tabs" role="tablist" aria-label="' + esc(f.name) + ' 상세 정보">' + TABS.map(function (t, i) {
-        return '<button type="button" role="tab" id="d2-tab-' + t.key + '" aria-controls="d2-panel-' + t.key + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + ' data-tab="' + i + '">' + esc(t.tab) + "</button>";
+        return '<button type="button" role="tab" id="d2-tab-' + t.key + '" aria-controls="d2-panel-' + t.key + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + ' data-tab="' + i + '">' + esc((C.tabs || [])[i] || t.tab) + "</button>";
       }).join("") + "</div>" +
         '<div class="d2-panels">' + TABS.map(function (t, i) {
           return '<section class="d2-sec' + (i === 0 ? " is-open" : "") + '" data-sec="' + i + '" id="' + t.key + '">' +
-            '<h2 class="d2-acc"><button type="button" aria-expanded="' + (i === 0) + '" aria-controls="d2-panel-' + t.key + '" data-acc="' + i + '"><span class="d2-acc-t">' + esc(t.acc) + '</span><small>' + esc((C.closed || [])[i] || "") + '</small><i aria-hidden="true"></i></button></h2>' +
+            '<h2 class="d2-acc"><button type="button" aria-expanded="' + (i === 0) + '" aria-controls="d2-panel-' + t.key + '" data-acc="' + i + '"><span class="d2-acc-t">' + esc((C.tabs || [])[i] || t.acc) + '</span><small>' + esc((C.closed || [])[i] || "") + '</small><i aria-hidden="true"></i></button></h2>' +
             '<div class="d2-panel" id="d2-panel-' + t.key + '" role="tabpanel" aria-labelledby="d2-tab-' + t.key + '" tabindex="-1">' + t.body() + "</div></section>";
         }).join("") + "</div>";
     }
@@ -249,16 +252,15 @@
         '<a class="d2-btn d2-btn--main d2-btn--xl" href="' + applyBase + 'consult">상담 신청</a>' +
         '<a class="d2-btn d2-btn--tel" href="' + tel + '">' + esc(phone) + "</a>" +
         '<p class="d2-hours">' + esc(String(SITE.contact.hours || "").replace(" · ", " / ")) + "</p>" +
+        (C.site ? '<a class="d2-btn d2-btn--line d2-site" href="' + esc(C.site.url) + '" target="_blank" rel="noopener">' + esc(C.site.label) + "<small>" + esc(C.site.text) + "</small></a>" : "") +
         '<ul class="d2-mini">' + links.map(function (l) { return '<li><a href="' + applyBase + l[0] + '">' + l[1] + "</a></li>"; }).join("") + "</ul></div></aside>";
     }
 
     /* ---------- 하단 ---------- */
     var checked = (f.deposit || {}).checkedAt || f.updatedAt || "";
+    var baseYm = /^(\d{4})-(\d{2})/.test(checked) ? checked.replace(/^(\d{4})-(\d{2}).*/, function (m, y, mo) { return y + "년 " + (+mo) + "월"; }) : "최근";
     function footHtml() {
-      return '<footer class="d2-foot"><p><b>정보 확인일 ' + esc(checked) + "</b></p>" +
-        "<p>비용·조건은 공개 자료와 시설 자료를 기준으로 정리했으며 바뀔 수 있습니다. 계약 전 최신 자료와 계약서로 꼭 확인해 주세요.</p>" +
-        ((f.sources || []).length ? '<details class="d2-src"><summary>자료 출처 보기</summary><ul>' + f.sources.map(function (s) { return "<li>" + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + "</a>" : esc(s.label)) + "</li>"; }).join("") + "</ul></details>" : "") +
-        "</footer>";
+      return '<footer class="d2-foot"><p>' + esc(baseYm) + " 기준이며 비용·조건은 바뀔 수 있습니다. 정확한 금액은 상담으로 안내해 드립니다.</p></footer>";
     }
 
     root.innerHTML = '<div class="d2-wrap">' + headHtml() + photosHtml() + mobSumHtml() +
@@ -404,7 +406,7 @@
       });
       s += '<line x1="60" x2="1020" y1="1150" y2="1150" stroke="#DFE4E1" stroke-width="2"/>';
       s += t(60, 1220, SITE.brand.name + "  ·  상담 " + phone, 40, 900, "#A63A09");
-      s += t(60, 1280, "정보 확인일 " + checked + " 기준 · 비용·조건은 바뀔 수 있으니 계약 전 꼭 확인하세요.", 26, 500, "#59625D");
+      s += t(60, 1280, baseYm + " 기준 · 비용·조건은 바뀔 수 있습니다.", 26, 500, "#59625D");
       return s + "</svg>";
     }
   });
