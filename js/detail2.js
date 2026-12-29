@@ -104,6 +104,25 @@
     }
   };
 
+  /* 아이콘 (VL 홈페이지처럼 선 아이콘, 2026-12-30) */
+  var ICON = {
+    cost: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2M16 15v3"/>',
+    move: '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
+    care: '<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path d="M12 10v5M9.5 12.5h5"/>',
+    life: '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 3c-2 2-2 6 0 8v10"/>',
+    loc: '<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
+    vid: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+    dep: '<path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+    mon: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    meal: '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 3c-2 2-2 6 0 8v10"/>',
+    med: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>',
+    nurse: '<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',
+    train: '<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9.5" cy="14" r=".6"/><circle cx="14.5" cy="14" r=".6"/>',
+    home: '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>'
+  };
+  function ico(k) { return '<span class="d2-ico" aria-hidden="true"><svg viewBox="0 0 24 24">' + (ICON[k] || "") + "</svg></span>"; }
+  var GLANCE_ICO = ["dep", "mon", "meal", "med", "nurse", "train"];
+
   document.addEventListener("app:ready", function () {
     var root = document.getElementById("detail2"); if (!root) return;
     var A = window.App, SITE = A.SITE, esc = A.esc;
@@ -163,10 +182,10 @@
     /* ---------- 한눈에 보기 ---------- */
     function glanceHtml() {
       return '<section class="d2-glance" aria-labelledby="d2-glance-t"><h2 class="d2-sr" id="d2-glance-t">한눈에 보기</h2><dl>' +
-        C.glance.map(function (g) { return "<div><dt>" + esc(g[0]) + "</dt><dd><b>" + esc(g[1]) + "</b><small>" + esc(g[2]) + "</small></dd></div>"; }).join("") + "</dl></section>";
+        C.glance.map(function (g, k) { return "<div><dt>" + ico(GLANCE_ICO[k]) + esc(g[0]) + "</dt><dd><b>" + esc(g[1]) + "</b><small>" + esc(g[2]) + "</small></dd></div>"; }).join("") + "</dl></section>";
     }
     function mobSumHtml() { // 휴대폰: 보증금 · 월 생활비 요약 상자
-      return '<div class="d2-mobsum">' + C.glance.slice(0, 2).map(function (g) { return "<div><span>" + esc(g[0]) + "</span><b>" + esc(g[1]) + "</b><small>" + esc(g[2]) + "</small></div>"; }).join("") + "</div>";
+      return '<div class="d2-mobsum">' + C.glance.slice(0, 2).map(function (g, k) { return "<div><span>" + ico(GLANCE_ICO[k]) + esc(g[0]) + "</span><b>" + esc(g[1]) + "</b><small>" + esc(g[2]) + "</small></div>"; }).join("") + "</div>";
     }
 
     /* ---------- 탭 1. 비용 ---------- */
@@ -244,7 +263,7 @@
     ];
     function tabsHtml() {
       return '<div class="d2-tabs-anchor" aria-hidden="true"></div><p class="d2-menu-t">보고 싶은 곳을 눌러 주세요</p><div class="d2-tabs d2-menu" role="tablist" aria-label="' + esc(f.name) + ' 상세 정보">' + TABS.map(function (t, i) {
-        return '<button type="button" role="tab" id="d2-tab-' + t.key + '" aria-controls="d2-panel-' + t.key + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + ' data-tab="' + i + '"><b>' + esc((C.tabs || [])[i] || t.tab) + "</b><small>" + esc((C.closed || [])[i] || "") + "</small></button>";
+        return '<button type="button" role="tab" id="d2-tab-' + t.key + '" aria-controls="d2-panel-' + t.key + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + ' data-tab="' + i + '">' + ico(t.key) + '<b>' + esc((C.tabs || [])[i] || t.tab) + "</b><small>" + esc((C.closed || [])[i] || "") + "</small></button>";
       }).join("") + "</div>" +
         '<div class="d2-panels">' + TABS.map(function (t, i) {
           return '<section class="d2-sec' + (i === 0 ? " is-open" : "") + '" data-sec="' + i + '" id="' + t.key + '">' +
@@ -275,7 +294,7 @@
 
     root.innerHTML = '<div class="d2-wrap">' + headHtml() + photosHtml() + mobSumHtml() +
       '<div class="d2-layout"><div class="d2-main">' + glanceHtml() +
-      (C.site ? '<a class="d2-hp" href="' + esc(C.site.url) + '" target="_blank" rel="noopener"><span class="d2-hp-tx"><b>' + esc(C.site.label) + "</b><small>" + esc(C.site.sub || "") + '</small><em>' + esc(C.site.text) + '</em></span><span class="d2-hp-go">바로가기 ›</span></a>' : "") +
+      (C.site ? '<a class="d2-hp" href="' + esc(C.site.url) + '" target="_blank" rel="noopener">' + ico("home") + '<span class="d2-hp-tx"><b>' + esc(C.site.label) + "</b><small>" + esc(C.site.sub || "") + '</small><em>' + esc(C.site.text) + '</em></span><span class="d2-hp-go">바로가기 ›</span></a>' : "") +
       tabsHtml() +
       "</div>" + asideHtml() + "</div>" + footHtml() + "</div>" +
       '<div class="d2-bar"><a class="d2-btn d2-btn--tel" href="' + tel + '">전화하기</a><a class="d2-btn d2-btn--main" href="' + applyBase + 'consult">상담 신청</a></div>' +
