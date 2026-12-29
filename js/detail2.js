@@ -12,7 +12,7 @@
     "seoul-005": {
       metaBuilt: "2025년 10월 준공",
       tabs: ["입주비용", "입주조건", "의료·요양", "식사·부대시설", "오시는길", "영상·체험"],
-      site: { label: "VL르웨스트 안내 홈페이지", text: "마곡롯데vl르웨스트.com", url: "https://xn--vl-rc2iu0tyug3sbwqg18c16iby4a.com/" },
+      site: { label: "VL르웨스트 대표 홈페이지", sub: "평면도 · 부대시설 · 식단표 · 프로그램을 한곳에서",  text: "마곡롯데vl르웨스트.com", url: "https://xn--vl-rc2iu0tyug3sbwqg18c16iby4a.com/" },
       hero: [0, 1, 3, 4, 5], // 큰 사진: 중정 정원 야경 / 작은 사진: 살롱 드 VL, VL 레스토랑, 피트니스센터, 스파 대욕장
       glance: [
         ["보증금", "7억 5,800만~", "1순위 전세권 설정 가능"],
@@ -274,8 +274,10 @@
     }
 
     root.innerHTML = '<div class="d2-wrap">' + headHtml() + photosHtml() + mobSumHtml() +
-      '<div class="d2-layout"><div class="d2-main">' + glanceHtml() + tabsHtml() +
-      (C.site ? '<a class="d2-btn d2-btn--line d2-site d2-site--mo" href="' + esc(C.site.url) + '" target="_blank" rel="noopener">' + esc(C.site.label) + "<small>" + esc(C.site.text) + "</small></a>" : "") + "</div>" + asideHtml() + "</div>" + footHtml() + "</div>" +
+      '<div class="d2-layout"><div class="d2-main">' + glanceHtml() +
+      (C.site ? '<a class="d2-hp" href="' + esc(C.site.url) + '" target="_blank" rel="noopener"><span class="d2-hp-tx"><b>' + esc(C.site.label) + "</b><small>" + esc(C.site.sub || "") + '</small><em>' + esc(C.site.text) + '</em></span><span class="d2-hp-go">바로가기 ›</span></a>' : "") +
+      tabsHtml() +
+      "</div>" + asideHtml() + "</div>" + footHtml() + "</div>" +
       '<div class="d2-bar"><a class="d2-btn d2-btn--tel" href="' + tel + '">전화하기</a><a class="d2-btn d2-btn--main" href="' + applyBase + 'consult">상담 신청</a></div>' +
       '<dialog class="d2-lb" id="d2-lb" aria-label="' + esc(f.name) + ' 사진"><div class="d2-lb-bar"><span class="d2-lb-count" aria-live="polite"></span><button type="button" class="d2-lb-x" data-lb-close>닫기</button></div>' +
       '<figure class="d2-lb-fig"><img alt=""><figcaption></figcaption></figure>' +
