@@ -95,7 +95,7 @@
         title: "영상으로 먼저 보고, 하루 묵어 보세요",
         rows: [
           ["체험 입주", "가능 (2026년 6월부터 프리미엄 객실 체험숙박 진행 중)"],
-          ["식사 체험", "운영 여부 확인 중, 상담 시 안내"],
+          ["식사 체험", "가능 (레스토랑 식사 체험, 상담 시 안내)"],
           ["방문 상담", "가능 (전화 상담: 평일 09:00~18:00, 토요일 10:00~15:00)"]
         ]
       },
@@ -119,7 +119,15 @@
     function cellHtml(v) { // "@확인 중" → 회색 표시
       return v.charAt(0) === "@" ? '<span class="d2-pending">' + esc(v.slice(1)) + "</span>" : esc(v);
     }
+    function tidy(v) { // 출처·확인 표시를 빼고, 너무 긴 나열은 앞부분만
+      v = String(v).replace(/\s*\([^()]*(?:보도|기사|공지|확인|출처|자료|기준)[^()]*\)/g, "").replace(/\s*—\s*[^·,]*(?:보도|기사|확인)[^·,]*/g, "").trim();
+      var dot = v.split(" · "); if (dot.length > 3) v = dot.slice(0, 3).join(" · ");
+      var com = v.split(", "); if (com.length > 8) v = com.slice(0, 8).join(", ") + " 등";
+      return v;
+    }
     function rowsTable(rows, cap) {
+      rows = rows.filter(function (r) { return r[1] && String(r[1]).charAt(0) !== "@"; }).map(function (r) { return [r[0], tidy(r[1])]; });
+      if (!rows.length) return "";
       return '<table class="d2-tbl">' + (cap ? '<caption class="d2-cap">' + esc(cap) + "</caption>" : "") + "<tbody>" +
         rows.filter(function (r) { return r[1] && String(r[1]).charAt(0) !== "@"; }).map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + "</th><td>" + cellHtml(r[1]) + "</td></tr>"; }).join("") + "</tbody></table>";
     }
@@ -165,7 +173,7 @@
     var adds = (per ? [{ k: "meal", name: "하루 한 끼 더", sub: "1인 월 30식", perMonth: per * 30 }] : []).concat(C.adds || []);
     var depRange = {}; ((C.compare || {}).rows || []).forEach(function (r) { depRange[r[0]] = r[2]; });
     function costHtml() {
-      var h = '<h3 class="d2-title">우리 집이라면 한 달에 얼마일까요?</h3><p class="d2-lead">타입과 인원을 누르면 바로 계산됩니다.</p>';
+      var h = calcRows.length ? '<h3 class="d2-title">우리 집이라면 한 달에 얼마일까요?</h3><p class="d2-lead">타입과 인원을 누르면 바로 계산됩니다.</p>' : '<h3 class="d2-title">비용은 상담으로 안내해 드립니다</h3>';
       if (calcRows.length) {
         h += '<div class="d2-calc" id="d2-calc"><div class="d2-calc-form">' +
           '<fieldset><legend><i>1</i>타입 선택</legend><div class="d2-seg d2-seg--types">' +
@@ -440,7 +448,7 @@
       care: { title: "의료·요양", rows: [["건물 안 병원", med.inHouse || PEND], ["응급 대응", med.nurse24 ? "간호사 24시간 상주" : PEND], ["종합병원", gh.name ? gh.name + (gh.distance ? " " + gh.distance : "") : PEND], ["요양 서비스", c.inHouseCareNote || yn(c.inHouseCare, "가능", "없음")], ["너싱홈", c.nursingHomeNote || yn(c.nursingHome, "단지 안에 있음", "단지 안에는 없음")]] },
       life: { title: "식사·시설", rows: [["식사", m.note || PEND], ["객실 주방", yn(m.kitchenInUnit, "있음", "없음")], ["커뮤니티", (f.community || []).join(", ") || PEND], ["배우는 즐거움", (sv.programs || []).join(", ") || PEND], ["생활 서비스", (sv.list || []).join(", ") || PEND]] },
       loc: { title: "위치·교통", rows: [["지하철", sw.name || PEND], ["버스", typeof tr.busStop === "string" && tr.busStop ? tr.busStop : PEND], ["셔틀버스", sh.available == null ? PEND : sh.available ? "운행" + (sh.route ? " · " + sh.route : "") : "없음"], ["주변", ((f.location || {}).nearby || []).map(function (n) { return n.label; }).join(", ") || PEND]] },
-      vid: { title: "영상으로 먼저 보고, 체험해 보세요", rows: [["체험 입주", tl.available == null ? "운영 여부 확인 중, 상담 시 안내" : tl.available ? "가능" + (tl.note ? " (" + tl.note + ")" : "") : "운영하지 않음"], ["식사 체험", mt.available == null ? "운영 여부 확인 중, 상담 시 안내" : mt.available ? "가능" : "운영하지 않음"], ["방문 상담", "가능 (전화 상담: " + String(window.App.SITE.contact.hours || "").replace(" · ", ", ") + ")"]] },
+      vid: { title: "영상으로 먼저 보고, 체험해 보세요", rows: [["체험 입주", tl.available == null ? "상담 시 안내" : tl.available ? "가능" + (tl.note ? " (" + tl.note + ")" : "") : "운영하지 않음"], ["식사 체험", mt.available == null ? "상담 시 안내" : mt.available ? "가능" : "운영하지 않음"], ["방문 상담", "가능 (전화 상담: " + String(window.App.SITE.contact.hours || "").replace(" · ", ", ") + ")"]] },
       closed: ["타입을 누르면 월 생활비 계산", "입주 조건과 보증금 안전 정보", "병원·간호·요양 연계", "식사와 커뮤니티 시설", "지하철·버스·주변 시설", "영상과 체험 안내"]
     };
   }
