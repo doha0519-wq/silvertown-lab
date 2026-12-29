@@ -301,8 +301,8 @@
 .d2-faq-ans p { margin: 6px 0 0; }
 .d2-site--mo { display: none; }
 @media (max-width: 767px) {
-  .d2-menu-t { margin: 8px 16px 12px; }
-  .d2 .d2-tabs.d2-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 16px; }
+  .d2-menu-t { margin: 8px 0 12px; }
+  .d2 .d2-tabs.d2-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0; }
   .d2 .d2-menu [role="tab"] { min-height: 88px; padding: 14px; }
   .d2-panels { border-top: 0; margin-top: 8px; }
   .d2-sec { display: none; border-bottom: 0; }
@@ -310,5 +310,5 @@
   .d2-acc { display: none; }
   .d2-panel, .d2-sec.is-open .d2-panel { display: block; padding: 24px 0 24px; }
   .d2-faq-btns { grid-template-columns: minmax(0, 1fr); }
-  .d2-site--mo { display: flex; margin: 16px 16px 0; }
+  .d2-site--mo { display: flex; margin: 16px 0 0; }
 }
