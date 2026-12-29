@@ -317,3 +317,8 @@
   .d2-tbl--cmp th:nth-child(2), .d2-tbl--cmp td:nth-child(2) { display: none; }
   .d2-tbl--cmp th, .d2-tbl--cmp td { padding-left: 8px; padding-right: 8px; white-space: nowrap; }
 }
+
+@media (max-width: 767px) {
+  .d2 .d2-tbl--cmp { min-width: 0; width: 100%; }
+  .d2 .d2-tbl--cmp th, .d2 .d2-tbl--cmp td { padding-left: 6px; padding-right: 6px; }
+}
