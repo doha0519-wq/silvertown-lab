@@ -1896,7 +1896,7 @@ window.FACILITIES = [
         "mon2": 390
       },
       {
-        "area": "81타입 · 룸2 (전용 24.65평)",
+        "area": "81타입 (30평)",
         "deposit": 121000,
         "monthly": 320,
         "meal": 0,
