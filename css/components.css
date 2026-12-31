@@ -409,3 +409,6 @@ details.rules ul { display: grid; gap: .375rem; padding-left: 1.25rem; list-styl
 .local-region .section-title .hint { font-size: var(--fs-body); font-weight: 600; }
 .call-sheet .cs-num { margin: .75rem 0 1rem; font-size: 2rem; font-weight: 900; letter-spacing: .02em; color: var(--c-call); user-select: all; -webkit-user-select: all; }
 .call-sheet .modal-panel { width: min(26rem, 100%); }
+
+/* 월 생활비 확인 중 표시 (2027-01-01) */
+.cost-check, .fcard-prices dd.cost-check, .rcard-price span.cost-check { display: block; grid-column: 1 / -1; font-size: var(--fs-s13) !important; font-weight: 700; line-height: 1.4; color: var(--c-call-dark); white-space: normal !important; }
