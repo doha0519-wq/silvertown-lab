@@ -203,7 +203,7 @@
               '<details><summary>내용 보기</summary><table class="table lg-table"><tbody>' +
                 '<tr><th scope="row">수집 목적</th><td>회원 확인 및 서비스(실버타운 찾기·상세 정보·100문 100답·Q&amp;A 도우미) 제공, 실버타운 입주 상담·안내 연락</td></tr>' +
                 '<tr><th scope="row">수집 항목</th><td>이름, 휴대폰 번호, 카카오·구글 회원 식별값과 동의하신 프로필 정보(닉네임·이메일), 접속 기기·유입 경로</td></tr>' +
-                '<tr><th scope="row">보유 기간</th><td><b>동의 철회 또는 회원 탈퇴 시까지 (최대 2년)</b>, 이후 지체 없이 파기</td></tr>' +
+                '<tr><th scope="row">보유 기간</th><td><b>회원 탈퇴(동의 철회) 시 또는 마지막 로그인 후 2년까지</b>, 이후 지체 없이 파기</td></tr>' +
                 '<tr><th scope="row">거부 권리</th><td>동의를 거부하실 수 있으며, 거부하시면 로그인 서비스는 이용하실 수 없습니다. 전화 상담·상담 신청은 동의 없이 가능합니다.</td></tr>' +
               "</tbody></table></details></div>" +
             '<div class="lg-c"><label class="check"><input type="checkbox" id="lg-mkt"><span><b class="opt-t">[선택]</b> 새 실버타운 소식·입주 혜택 안내 수신 (문자·전화)</span></label>' +

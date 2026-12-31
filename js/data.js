@@ -44,7 +44,7 @@ window.SITE = {
   },
 
   join: {
-    required: true,                              // false 로 바꾸면 가입 없이 누구나 이용
+    required: false,                             // true 면 로그인해야 이용 (2027-01-01 잠금 해제)
     endpoint: "https://script.google.com/macros/s/AKfycbyHVCSRHlSx9-Hzk-iGX9P0Bl9viIdFVWCtJlkmunHZ5XwWyDklFpnDTW6fTo_vuOfi/exec",
     benefits: ["『실버타운 100문 100답』 답변 전체 보기", "Q&A 도우미에게 무엇이든 묻기", "부모님 조건에 맞는 실버타운 맞춤 안내", "오픈 예정 실버타운 소식 먼저 받기"],
     residences: ["서울", "경기", "인천", "부산", "대구", "대전", "광주", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주", "해외"],
@@ -242,7 +242,13 @@ window.SITE = {
   ],
 
   /* 동의 문구 버전 (문구를 바꾸면 버전도 꼭 바꿔 주세요. 신청 DB에 함께 저장됩니다) */
-  consentVersion: "v1.0-2026-11-30",
+  consentVersion: "v1.1-2027-01-01",
+
+  /* 방문 분석(구글 애널리틱스). 측정 ID(G-로 시작)를 넣으면 켜지고, 비워 두면 아무것도 불러오지 않습니다 */
+  analytics: { ga4: "" },
+
+  /* 월 생활비를 전화로 다시 확인할 시설. 확인이 끝나면 여기서 id를 지웁니다 (2027-01-01) */
+  costCheckIds: ["seoul-002","seoul-003","gyeonggi-001","gyeonggi-004","gyeonggi-005","incheon-001","incheon-002","seoul-101","seoul-007","seoul-008","seoul-009","gyeonggi-007","gyeonggi-008","gyeonggi-103","jeonbuk-001"],
   privacyRetention: "상담 종료 후 1년 (단, 관계 법령에 따라 보존이 필요한 경우 해당 기간)",
 
   /* 어려운 용어 풀이 ( (?) 버튼 ) */

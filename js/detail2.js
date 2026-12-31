@@ -500,7 +500,7 @@
       metaBuilt: f.built && f.built.when ? f.built.when + " " + (f.built.kind || "준공") : "",
       glance: [
         ["보증금", dep ? A.money(dep).replace(/원$/, "") + "~" : "문의", (d.leaseRight || {}).status && d.leaseRight.status !== "확인중" ? "전세권 설정 " + d.leaseRight.status : "보증금 보호 상담 시 확인"],
-        ["월 생활비", lo ? (hi > lo ? lo.toLocaleString("ko-KR") + "만~" + hi.toLocaleString("ko-KR") + "만원" : lo.toLocaleString("ko-KR") + "만원") : "문의", "임대료·관리비·의무식 포함"],
+        ["월 생활비", lo ? (hi > lo ? lo.toLocaleString("ko-KR") + "만~" + hi.toLocaleString("ko-KR") + "만원" : lo.toLocaleString("ko-KR") + "만원") : "문의", A.costCheck(f) ? "조사 금액, 전화로 확인 중" : "임대료·관리비·의무식 포함"],
         ["식사", m.mandatory ? "월 " + m.mandatory + "식 포함" : m.mandatory === 0 ? "자율 선택식" : "확인 중", m.perMeal ? "1식 " + m.perMeal.toLocaleString("ko-KR") + "원" : ""],
         ["의료", med.nurse24 ? "간호사 24시간" : "상담 시 확인", med.clinic ? med.clinic : ""],
         ["요양", c.nursingHome ? "단지 내 너싱홈" : c.inHouseCare ? "방문요양 가능" : "상담 시 확인", c.nursingHome === false ? "단지 내 너싱홈은 없음" : ""],

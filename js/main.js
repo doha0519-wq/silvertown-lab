@@ -254,6 +254,9 @@
     var vals = (f.prices || []).map(function (p) { return key !== "monthly" ? p[key] : (p.mon1 != null || p.mon2 != null) ? Math.max(p.mon1 || 0, p.mon2 || 0) : p.monthly; }).filter(function (v) { return v > 0; });
     return vals.length ? Math.max.apply(null, vals) : 0;
   }
+  /* 월 생활비를 전화로 다시 확인 중인 시설 표시 (data.js costCheckIds) */
+  function costCheck(f) { return !!f && (SITE.costCheckIds || []).indexOf(f.id) > -1 && minOf(f, "monthly") > 0; }
+  function costNote(f, tag) { tag = tag || "span"; return costCheck(f) ? "<" + tag + ' class="cost-check">조사 금액, 전화로 확인 중</' + tag + ">" : ""; }
   /** 월 생활비는 최소~최대(타입별)로, 보증금은 최소부터 */
   function priceFrom(f, key) {
     var v = minOf(f, key); if (!v) return "문의";
@@ -694,6 +697,7 @@
   }
   function carousel(id, itemsHtml, label, opt) {
     opt = opt || {};
+    if (SITE.carouselAuto === false) opt = { pages: opt.pages };   // 자동 넘김 끄기
     return '<div class="carousel' + (opt.auto ? " carousel--auto" : "") + (opt.pages ? " carousel--pages" : "") + '" data-carousel id="' + id + '" role="region" aria-label="' + esc(label) + '"' +
       (opt.auto ? ' data-auto="' + opt.auto + '" data-delay="' + (opt.delay || 0) + '" style="--auto:' + opt.auto + 'ms"' : "") + ">" +
       (opt.auto ? '<div class="carousel-prog" aria-hidden="true"><i></i></div>' : "") +
@@ -783,7 +787,7 @@
         '<p class="fcard-region">' + esc(f.region + " " + (f.district || "")) + (households(f) ? " · " + households(f) + "세대" : "") + (builtShort(f) ? " · " + esc(builtShort(f)) : "") + "</p>" +
         '<h3 class="fcard-name"><a href="' + url + '">' + esc(f.name) + "</a></h3>" +
         (f.summary ? '<p class="fcard-summary">' + esc(shortSum(f)) + "</p>" : "") +
-        '<dl class="fcard-prices"><dt>보증금</dt><dd>' + nw(priceFrom(f, "deposit")) + "</dd><dt>월 생활비</dt><dd>" + nw(priceFrom(f, "monthly")) + "</dd></dl>" +
+        '<dl class="fcard-prices"><dt>보증금</dt><dd>' + nw(priceFrom(f, "deposit")) + "</dd><dt>월 생활비</dt><dd>" + nw(priceFrom(f, "monthly")) + "</dd>" + costNote(f, "dd") + "</dl>" +
         (window.Hex && SITE.showHexagon !== false ? '<div class="fcard-hexrow"><figure class="fcard-hex" aria-label="' + esc(f.name + " 6개 항목: " + Hex.summary(f)) + '">' + Hex.svg([f], { compact: true }).replace('role="img"', 'aria-hidden="true"') + "</figure></div>" : "") +
         quickBadges(f, 3) +
       "</div>" +
@@ -802,7 +806,7 @@
             [f.type && f.type !== "확인중" ? f.type : "", f.locationType || ""].filter(Boolean).map(function (x) { return '<span class="tbub">' + esc(x) + "</span>"; }).join("") + "</span>" +
           quickBadges(f, 2) +
           '<span class="ftile-price"><span>보증금</span><b>' + (dep ? nw(moneyShort(dep) + "원~") : "문의") + "</b></span>" +
-          '<span class="ftile-price"><span>월 생활비</span><b>' + (mon ? nw(priceFrom(f, "monthly").replace(/^월 /, "")) : "문의") + "</b></span>" +
+          '<span class="ftile-price"><span>월 생활비</span><b>' + (mon ? nw(priceFrom(f, "monthly").replace(/^월 /, "")) : "문의") + "</b></span>" + costNote(f) +
           '<span class="ftile-go">자세히 보기 →</span>' +
         "</span>" +
       "</a>" +
@@ -895,7 +899,7 @@
             '<div class="rcard-head"><h3 class="rcard-title">' + esc(f.name) + "</h3>" +
               '<span class="rcard-meta">' + [esc(f.region + " " + (f.district || "")), households(f) ? households(f) + "세대" : "", esc(builtShort(f) || "")].filter(Boolean).map(function (x) { return '<span class="nw">' + x + "</span>"; }).join('<i aria-hidden="true">·</i>') + "</span></div>" +
             '<p class="rcard-desc">' + esc(shortSum(f)) + "</p>" +
-            '<div class="rcard-foot"><p class="rcard-price"><span>보증금</span><b>' + priceFrom(f, "deposit") + "</b><span>월 생활비</span><b>" + priceFrom(f, "monthly").replace(/^월 /, "") + "</b></p>" + quickBadges(f, 3) + "</div></a>";
+            '<div class="rcard-foot"><p class="rcard-price"><span>보증금</span><b>' + priceFrom(f, "deposit") + "</b><span>월 생활비</span><b>" + priceFrom(f, "monthly").replace(/^월 /, "") + "</b>" + costNote(f) + "</p>" + quickBadges(f, 3) + "</div></a>";
         }).join(""), SITE.recommendTitle, { auto: 4000, delay: 300 }) +
       "</div></section>";
     }
@@ -1041,6 +1045,19 @@
     initReveal();
     initMotion();
     initApp();
+    initAnalytics();
+  }
+
+  /* 방문 분석: data.js analytics.ga4 에 측정 ID가 있을 때만 불러옴 */
+  function initAnalytics() {
+    var gid = (SITE.analytics || {}).ga4;
+    if (!/^G-[A-Z0-9]+$/.test(gid || "") || window.gtag || location.hostname === "localhost") return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", gid, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + gid;
+    document.head.appendChild(s);
   }
 
   /* ---------- 앱(PWA·안드로이드) ----------
@@ -1209,7 +1226,7 @@
   window.App = {
     SITE: SITE, FACILITIES: FACILITIES, ALL: ALL, LOCAL: LOCAL, isPlanned: isPlanned, statusBadge: statusBadge, store: store, esc: esc, qs: qs, telHref: telHref,
     money: money, moneyMonthly: moneyMonthly, nw: nw, typeLabel: typeLabel, img: img, imgSrc: imgSrc,
-    getFacility: getFacility, regionGroup: regionGroup, minOf: minOf, maxOf: maxOf, monthlyInBand: monthlyInBand, priceFrom: priceFrom,
+    getFacility: getFacility, regionGroup: regionGroup, minOf: minOf, maxOf: maxOf, costCheck: costCheck, costNote: costNote, monthlyInBand: monthlyInBand, priceFrom: priceFrom,
     hasProtectInfo: hasProtectInfo, moneyShort: moneyShort, matches: matches, filterGroups: filterGroups, bandOf: bandOf, households: households, initTabs: initTabs, statusHtml: statusHtml, term: term,
     facilityCard: facilityCard, pushLayer: pushLayer, popLayer: popLayer, imgBadges: imgBadges, badgeRank: badgeRank, ytId: ytId, YT_LOGO: YT_LOGO, mealPer: mealPer, mealLabel: mealLabel, mealWon: mealWon, carousel: carousel, initCarousels: initCarousels, initReveal: initReveal,
     detailUrl: detailUrl, getUtm: getUtm, currentFs: currentFs, isMember: isMember, setMember: setMember, goJoin: goJoin, route: route, fixLinks: fixLinks

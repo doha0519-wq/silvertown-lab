@@ -166,7 +166,7 @@
         ["입지", function (f) { return esc(f.locationType || "") + "<br>" + esc(f.region + " " + (f.district || "")); }],
         ["규모", function (f) { return A.households(f) ? A.households(f) + "세대" : A.statusHtml("확인중"); }],
         [A.term("보증금"), function (f) { return A.priceFrom(f, "deposit"); }],
-        [A.term("월 생활비"), function (f) { return A.priceFrom(f, "monthly"); }],
+        [A.term("월 생활비"), function (f) { return A.priceFrom(f, "monthly") + A.costNote(f); }],
         [A.term("식비"), function (f) { return A.priceFrom(f, "meal"); }],
         ["의무식", function (f) { var m = f.meal || {}; if (m.mandatoryWon && !m.mandatory) return A.mealLabel(f) + "<br><small>" + A.mealPer(f) + "</small>"; return m.mandatory == null ? A.statusHtml("확인중") : m.mandatory === 0 ? "없음" : "월 " + m.mandatory + "식" + (A.mealPer(f) ? "<br><small>" + A.mealPer(f) + "</small>" : ""); }],
         ["입점 병원", function (f) { return f.medical && f.medical.inHouse ? esc(f.medical.inHouse) : "없음 또는 확인 중"; }],

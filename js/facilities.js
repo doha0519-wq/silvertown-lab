@@ -8870,7 +8870,7 @@ window.FACILITIES = [
       "lat": 0,
       "lng": 0
     },
-    "type": "분양형",
+    "type": "임대형",
     "category": [],
     "phone": "",
     "images": [

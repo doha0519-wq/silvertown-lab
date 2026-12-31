@@ -259,7 +259,7 @@
       (f.summary ? '<p style="margin-top:.5rem;font-size:var(--fs-lg)">' + esc(f.summary) + "</p>" : "") +
       mapHtml() + videoHtml() +
       '<dl class="d-keyprices"><div><dt>' + term("보증금") + "</dt><dd>" + A.priceFrom(f, "deposit") + "</dd></div>" +
-        "<div><dt>" + term("월 생활비") + "</dt><dd>" + A.nw(A.priceFrom(f, "monthly")) + (A.minOf(f, "monthly") ? '<small class="d-kp-note"><span>임대료·관리비·의무식 등 모두 합산</span><span>' + ((f.prices || []).some(function (p) { return p.mon2; }) ? "최소 1인 ~ 최대 2인" : "1인") + " 기준</span></small>" : "") + "</dd></div>" +
+        "<div><dt>" + term("월 생활비") + "</dt><dd>" + A.nw(A.priceFrom(f, "monthly")) + A.costNote(f) + (A.minOf(f, "monthly") ? '<small class="d-kp-note"><span>임대료·관리비·의무식 등 모두 합산</span><span>' + ((f.prices || []).some(function (p) { return p.mon2; }) ? "최소 1인 ~ 최대 2인" : "1인") + " 기준</span></small>" : "") + "</dd></div>" +
         "<div><dt>" + term("식비", "식 비") + "</dt><dd>" + (A.minOf(f, "meal") ? A.nw(A.priceFrom(f, "meal")) + '<small class="d-kp-note">월 생활비에 이미 포함</small>' : (f.prices || []).some(function (p) { return (p.includes || []).some(function (x) { return /식대|식사/.test(x); }); }) ? "월 생활비에 포함" : "문의") + "</dd></div></dl>" + quickChips() + promoBtn("pm-main") +
       '<div class="btn-row"><a class="btn btn--call btn--lg" href="' + A.telHref(phone) + '">📞 ' + esc(phone) + " 전화 문의</a>" +
       "</div>" +

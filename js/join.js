@@ -59,7 +59,7 @@
             '<details><summary>자세히 보기</summary><div class="table-wrap" style="margin-top:.5rem"><table class="table"><tbody>' +
               '<tr><th scope="row">목적</th><td>회원 서비스(100문 100답·Q&amp;A 도우미) 제공, 조건에 맞는 실버타운 안내 및 상담 연락</td></tr>' +
               '<tr><th scope="row">항목</th><td>이름, 휴대폰 번호, 입주 인원, 입주하실 분 연령, 현재 거주지, 희망 보증금, 가능한 월 생활비, 희망 지역</td></tr>' +
-              '<tr><th scope="row">보유 기간</th><td>회원 탈퇴 요청 시까지 (탈퇴 요청: ' + esc(phone) + ")</td></tr></tbody></table></div>" +
+              '<tr><th scope="row">보유 기간</th><td>회원 탈퇴 시 또는 마지막 로그인 후 2년까지 (탈퇴 요청: ' + esc(phone) + ")</td></tr></tbody></table></div>" +
             '<p class="hint">동의하지 않으실 수 있으나, 이 경우 회원 서비스를 이용할 수 없습니다. 상담 신청은 가입 없이 가능합니다.</p></details>' +
             '<p class="error-msg" id="err-required" role="alert"></p></div>' +
           '<div class="consent"><span class="check" style="cursor:default"><span><b>[선택]</b> 실버타운 소식·이벤트 안내 수신 동의</span></span>' +

@@ -65,7 +65,7 @@
       var dep = A.priceFrom(f, "deposit"), mon = A.priceFrom(f, "monthly"), m = f.meal || {}, c = f.care || {};
       var lines = [
         "<b>" + esc(f.name) + "</b> (" + esc(f.region + " " + (f.district || "")) + " · " + esc(f.type) + (f.locationType ? " · " + esc(f.locationType) : "") + ")",
-        "보증금 " + dep + " / 월 생활비 " + mon + (m.mandatory != null ? " / 의무식 " + (m.mandatory ? "월 " + m.mandatory + "식" : "없음") : "")
+        "보증금 " + dep + " / 월 생활비 " + mon + (A.costCheck(f) ? " (조사 금액, 전화로 확인 중)" : "") + (m.mandatory != null ? " / 의무식 " + (m.mandatory ? "월 " + m.mandatory + "식" : "없음") : "")
       ];
       if (f.summary) lines.push(esc(f.summary));
       if (c.inHouseCare) lines.push("요양: " + esc(c.inHouseCareNote || "시설 내 요양 서비스 이용 가능"));
