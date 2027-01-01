@@ -486,3 +486,15 @@
   .d2-evs { grid-template-columns: minmax(0, 1fr); }
   .d2-vids { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* ---------- 선 아이콘 (2027-01, VL르웨스트처럼 베이지 원 + 먹색 선) ---------- */
+.d2 .ic { display: inline-block; width: 1.15em; height: 1.15em; flex: none; vertical-align: -.2em; stroke: currentColor; }
+.d2 .d2-emo { background: #eadbb9 !important; color: #1a1714; }
+.d2 .d2-emo .ic { width: 34px; height: 34px; vertical-align: 0; }
+.d2 .d2-gemo { color: #b08d57; }
+.d2 .d2-gemo .ic { width: 24px; height: 24px; }
+.d2 .d2-pg-ic { display: inline-grid; place-items: center; width: 1.45em; height: 1.45em; margin-right: .3em; border-radius: 50%; background: #eadbb9; color: #1a1714; vertical-align: -.3em; }
+.d2 .d2-pg-ic .ic { width: 60%; height: 60%; vertical-align: 0; }
+.d2 .d2-type-grid h5 .ic, .d2 .d2-sub .ic { color: #b08d57; }
+@media (max-width: 767px) { .d2 .d2-emo .ic { width: 30px; height: 30px; } }

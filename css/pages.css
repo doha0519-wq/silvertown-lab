@@ -2046,7 +2046,7 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
 /* 카드: 짧은 주소 + 임대형·전원형 말풍선 */
 .ftile-meta { display: flex !important; flex-wrap: wrap; align-items: center; gap: .3125rem; }
 .ftile-loc { font-weight: 700; color: var(--c-text, #1f2a24); margin-right: .125rem; }
-.ftile-loc::before { content: "📍"; font-size: .8em; margin-right: .1em; }
+.ftile-loc::before { content: ""; display: inline-block; width: .95em; height: .95em; margin-right: .15em; vertical-align: -.12em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z'/%3E%3Ccircle cx='12' cy='10' r='2.2'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z'/%3E%3Ccircle cx='12' cy='10' r='2.2'/%3E%3C/svg%3E") center / contain no-repeat; }
 .tbub { position: relative; display: inline-block; padding: .0625rem .5rem; margin-bottom: .25rem; border-radius: .5rem; background: #eaf4ef; color: #14523f; font-size: var(--fs-s13); font-weight: 800; line-height: 1.5; box-shadow: inset 0 0 0 1px #e6d5b3; white-space: nowrap; }
 .tbub::after { content: ""; position: absolute; left: .5rem; bottom: -.3125rem; border: .3125rem solid transparent; border-bottom: 0; border-top-color: #e6d5b3; }
 .tbub::before { content: ""; position: absolute; left: calc(.5rem + 1px); bottom: calc(-.3125rem + 1.5px); border: calc(.3125rem - 1px) solid transparent; border-bottom: 0; border-top-color: #eaf4ef; z-index: 1; }
@@ -2139,3 +2139,20 @@ html.menu-lock .float-bar, html.menu-lock .bottom-cta, html.menu-lock .site-head
   .area-table td:nth-child(5)::before { content: "월 "; font-weight: 400; color: var(--c-sub); }
   .area-cta .btn { flex: 1 1 100%; }
 }
+
+
+/* ---------- 선 아이콘 (2027-01, VL르웨스트 홈페이지처럼 베이지 원 + 먹색 선. 컬러 이모지 대신 js/main.js ICO) ---------- */
+.ic { display: inline-block; width: 1.15em; height: 1.15em; flex: none; vertical-align: -.2em; stroke: currentColor; }
+.qf-tile .ico, .apply-tile .ico, .qf-btn .ico, .svc .ico, .hq-e, .hq-mi:nth-child(2) .hq-e, .hq-mi:nth-child(3) .hq-e, span.chat-banner-img {
+  display: inline-grid; place-items: center; border-radius: 50%; background: #eadbb9 !important; color: #1a1714; border: 0; box-shadow: none; filter: none;
+}
+.qf-btn .ico, .svc .ico { width: 3rem; height: 3rem; font-size: 1rem; }
+.qf-tile .ico .ic, .apply-tile .ico .ic, .qf-btn .ico .ic, .svc .ico .ic { width: 1.6rem; height: 1.6rem; vertical-align: 0; }
+.hq-e .ic { width: 22px; height: 22px; vertical-align: 0; }
+span.chat-banner-img .ic { width: 1.8rem; height: 1.8rem; vertical-align: 0; }
+@media (max-width: 767px) { .qf-tile .ico .ic, .apply-tile .ico .ic { width: 1.4rem; height: 1.4rem; } }
+#finder-title .ft-ico, #finder-title .ft-ico:not(#x) { display: inline-grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 50%; background: #eadbb9; color: #1a1714; box-shadow: none; filter: none; font-size: 1rem; }
+#finder-title .ft-ico .ic { width: 1.6rem; height: 1.6rem; vertical-align: 0; }
+.fab-e .ic, .bcta .ic { width: 1.2em; height: 1.2em; }
+.qb .ic { width: 1.05em; height: 1.05em; margin-right: .1em; }
+.section-title > .ic { color: #b08d57; width: 1.05em; height: 1.05em; margin-right: .2em; }
