@@ -118,10 +118,13 @@ window.SITE = {
   shortsBanner: { img: "images/shorts-vl-lewest.jpg", url: "https://youtube.com/shorts/Vz25jbHCsdo?si=C-kMQP3iV0GXlLNQ", alt: "VL르웨스트 실버타운의 모든 정보 - 평형대와 보증금? 쇼츠 보기" },
 
   /* 상단 메뉴 (5개 권장) */
+  /* 첫 화면 메뉴 아래 얇은 띠 배너. 끄려면 on을 false로 */
+  band: { on: true, t: "여러 곳의 혜택 한 번에 받기", s: "실버타운별 혜택 자료를 받아보세요", icon: "won", href: "benefit.html#apply" },
+
   gnb: [
     { label: "실버타운 찾기", href: "list.html" },
     { label: "지역별 보기", href: "list.html", dropdown: "regions" },
-    { label: "입주 혜택", href: "benefit.html", mark: true },
+    { label: "특별 혜택", href: "benefit.html", mark: true },
     { label: "새소식", href: "news.html" },
     { label: "소식 받기", href: "alarm.html" },
     { label: "보증금 안전 가이드", href: "guide.html" },
@@ -322,7 +325,7 @@ window.SITE = {
         { label: "입주 혜택 자료 받아보기", href: "benefit.html#apply" },
         { label: "관심 실버타운 소식 받기", href: "alarm.html" } ] },
       { title: "안내", links: [
-        { label: "실버타운별 입주 혜택", href: "benefit.html" },
+        { label: "실버타운 특별 혜택", href: "benefit.html" },
         { label: "실버타운 새소식", href: "news.html" },
         { label: "보증금 안전 가이드", href: "guide.html" },
         { label: "100문 100답", href: "qna.html" },
@@ -332,7 +335,8 @@ window.SITE = {
         { label: "부가 서비스", href: "index.html#services" } ] },
       { title: "회사", links: [
         { label: "개인정보처리방침", href: "privacy.html", strong: true },
-        { label: "제휴 문의", href: "apply.html?type=service" } ] }
+        { label: "제휴 문의", href: "apply.html?type=service" },
+        { label: "관리자", href: "admin.html" } ] }
     ],
     company: [
       "상호 케이디에이치컴퍼니 · 대표 김대한 · 사업자등록번호 714-24-01759",

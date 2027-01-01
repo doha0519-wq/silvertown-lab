@@ -115,11 +115,17 @@
   function benNote() { return window.App.esc(BEN.note || "") + " (" + dateKo(BEN.checked, true) + " 확인)"; }
   function benItems(b) { // 혜택 이름만. 자세한 내용은 자료로 안내한다
     var esc = window.App.esc; return '<ul class="nben-u">' + b.p.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"; }
-  function benBand() { // 첫 화면과 입주 혜택 쪽 맨 위의 크고 눈에 띄는 칸
-    var l = benList(), esc = window.App.esc; if (!l.length) return "";
-    return '<section class="nben" aria-labelledby="nben-t"><div class="container"><div class="nben-w"><div class="nben-x"><p class="nben-k"><span aria-hidden="true">' + STICO("won") + '</span>입주 혜택</p><h2 id="nben-t">실버타운 입주 혜택<br>한눈에</h2><p>입주 비용 할인부터 체험입주까지 알아보세요.</p></div>' +
-      '<ul class="nben-s">' + l.slice(0, 3).map(function (b) { return '<li><a href="benefit.html#b-' + b.ids[0] + '"><small>' + esc(b.name.replace(/^KB골든라이프케어 /, "")) + "</small><b>" + esc(b.h) + "</b>" + ARW + "</a></li>"; }).join("") + "</ul>" +
-      '<div class="nben-b"><a class="nben-go" href="' + benHref() + '">자료 받아보기' + ARW + '</a><a class="nben-all" href="benefit.html">혜택 ' + l.length + "곳 모두 보기</a></div></div></div></section>";
+  var BPIC = { "seoul-101": 3, "seoul-005": 2, "gyeonggi-104": 3 };   // 슬라이드에 쓸 사진 번호(없으면 첫 사진)
+  function benSlides() { // 첫 화면 맨 위: 혜택 이름만 보여 주는 사진 슬라이드
+    var A = window.App, l = benList(), esc = A.esc; if (!l.length) return "";
+    return '<section class="nbn nsb" aria-label="특별 혜택" aria-roledescription="넘겨 보는 배너" data-bn><div class="nbn-w"><div class="nbn-t" tabindex="0" role="region" aria-label="특별 혜택 ' + l.length + '장">' + l.map(function (b, i) {
+      var f = A.getFacility(b.ids[0]), P = f && f.images || [], im = P[(BPIC[b.ids[0]] || 1) - 1] || P[0] || {};
+      return '<a class="nbn-i" href="' + benHref(b.ids[0]) + '">' + A.img(im.src, 701, 480, "", !i) + '<span class="nsb-x"><i>특별 혜택</i><small>' + esc(b.name) + "</small><b>" + esc(b.h) + "</b><em>자료 받아보기" + ARW + "</em></span></a>";
+    }).join("") + '</div><div class="nbn-c"><span class="nbn-n" aria-hidden="true">1 / ' + l.length + '</span><button type="button" class="nbn-s" aria-label="배너 자동 넘김 멈추기"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M9 6v12M15 6v12"/><path class="pl" d="M8.5 6l9 6-9 6z"/></svg></button></div></div></section>';
+  }
+  function band() { // 메뉴 아래 얇은 띠 배너. 글과 주소는 data.js의 band에서 바꾼다
+    var A = window.App, d = A.SITE.band; if (!d || !d.on) return "";
+    return '<div class="container"><a class="nband" href="' + A.esc(d.href) + '"><span><b>' + A.esc(d.t) + "</b><small>" + A.esc(d.s) + '</small></span><i aria-hidden="true">' + STICO(d.icon) + "</i></a></div>";
   }
 
   /* ---------- 카드·가로줄 부품 ---------- */
@@ -163,8 +169,7 @@
       return '<a class="nbn-i" href="' + themeHref(t) + '">' + A.img(b.im, i ? 680 : 701, 480, "", !i) + '<span class="nbn-x"><b>' + b.h + "</b><span>" + b.s.replace("%", themeList(t).length) + "</span><em>" + b.b + ARW + "</em></span></a>";
     }).join("") + '</div><div class="nbn-c"><span class="nbn-n" aria-hidden="true">1 / ' + B.length + '</span><button type="button" class="nbn-s" aria-label="배너 자동 넘김 멈추기"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M9 6v12M15 6v12"/><path class="pl" d="M8.5 6l9 6-9 6z"/></svg></button></div></div></div></section>';
   }
-  function initBanner(root) {
-    var w = root.querySelector("[data-bn]"); if (!w) return;
+  function initBanner(w) {
     var t = w.querySelector(".nbn-t"), n = w.querySelector(".nbn-n"), s = w.querySelector(".nbn-s"), on = !calm, hold = 0, seen = true, N = t.children.length;
     function step() { var a = t.children[0], b = t.children[1]; return b ? b.offsetLeft - a.offsetLeft : t.clientWidth; }
     function at() { return Math.round(t.scrollLeft / step()); }
@@ -192,13 +197,13 @@
       l.slice(0, 3).map(function (f) { var m = A.minOf(f, "monthly"); return '<a href="' + A.detailUrl(f) + '">' + A.img(((f.images || [])[0] || {}).src, 320, 320, "") + "<b>" + A.esc(f.name.replace(/\s*\(.*\)$/, "")) + "</b><span>" + (m ? "월 " + wm(m) + "~" : "상담 확인") + "</span></a>"; }).join("") + "</div></section>";
   }
   function homeHtml() {
-    var A = window.App, S = A.SITE, esc = A.esc, F = A.FACILITIES, h = "";
-    h += '<section class="ntop" aria-labelledby="ntop-h"><div class="container"><h1 id="ntop-h">어떤 실버타운을 찾으세요?</h1><p>원하는 조건을 눌러 보세요. 이름이나 지역은 위에서 검색할 수 있습니다.</p>' +
+    var A = window.App, S = A.SITE, esc = A.esc, F = A.FACILITIES, h = benSlides();
+    h += '<section class="ntop" aria-labelledby="ntop-h"><div class="container"><h1 id="ntop-h">어떤 실버타운을 찾으세요?</h1>' +
       '<nav class="ngrid" aria-label="테마별 실버타운">' + THEMES.map(function (t) { return '<a href="' + themeHref(t) + '"><span class="ngi" aria-hidden="true">' + STICO(t.icon) + "</span><b>" + t.label + '</b><small class="sr-only">' + t.desc + " " + themeList(t).length + "곳</small></a>"; }).join("") + "</nav></div></section>";
-    h += benBand();
-    h += bannerHtml();
+    h += band();
     h += '<div id="nmine"></div>';
     h += sec("ncost", "실버타운 비용 비교", "보증금과 월 생활비를 비교해 보세요.", chipTabs("실버타운 종류", ["전체", "도심형", "도심근교형", "전원형", "개원 예정"]) + '<div id="ncost-l"></div>', ["전체보기", "list.html"]);
+    h += bannerHtml();
     h += sec("nnews", "실버타운 새소식", "행사, 입주 모집, 새로운 소식을 확인하세요.", '<div class="nnews-l">' + pickNews(6).map(function (x) { return newsRow(x); }).join("") + "</div>", ["새소식 " + NEWS.items.length + "개 전체보기", "news.html"]).replace("</section>", '<div class="container">' + alarmBand() + "</div></section>");
     h += '<section class="nsec" aria-label="생활 모습으로 찾기"><div class="container nbigs">' + bigCard("nurse", "의료와 건강관리", "간호사, 병원, 요양시설을 확인해 보세요.", "images/ai-story-nurse.jpg") + bigCard("trial", "미리 체험해 보세요", "숙박과 식사 체험이 가능한 곳을 찾아보세요.", "images/ai-story-meal.jpg") + "</div></section>";
     var rec = (S.recommendPick || []).map(A.getFacility).filter(Boolean);
@@ -252,7 +257,7 @@
       out.innerHTML = '<p class="ncalc-s"><b>' + hit.length + "곳</b>이 예산 안에 있습니다. " + (two ? "부부" : "1인") + "이 가장 작은 집에 사는 기준이고, 보증금은 따로입니다.</p>" +
         (hit.length ? "<ul>" + hit.map(function (x) { return '<li><a href="' + A.detailUrl(x.f) + '"><b>' + A.esc(x.f.name) + "</b><span>월 " + wm(x.c) + "~ · 보증금 " + A.priceFrom(x.f, "deposit") + "</span>" + A.costNote(x.f) + "</a></li>"; }).join("") + "</ul>" : "") + (none ? '<p class="nhint">금액을 아직 확인하지 못한 ' + none + "곳은 뺐습니다.</p>" : "");
     });
-    initBanner(root); initHs(root);
+    root.querySelectorAll("[data-bn]").forEach(initBanner); initHs(root);
   }
 
   /* ---------- 머리 검색창 ---------- */
@@ -336,7 +341,7 @@
     var root = document.getElementById("benefit-page"); if (!root) return;
     var A = window.App, S = A.SITE, esc = A.esc, phone = S.contact.phone, L = benList(), pre = (A.qs("id") || "").split(",");
     function has(b) { return b.ids.some(function (i) { return pre.indexOf(i) > -1; }); }
-    root.innerHTML = '<div class="container npage nbp"><h1>실버타운별 입주 혜택 안내</h1><p class="npage-d">시설별 입주 혜택과 체험 프로그램을 살펴보고 자세한 안내 자료를 받아보세요.</p>' +
+    root.innerHTML = '<div class="container npage nbp"><h1>실버타운 특별 혜택 모아보기</h1><p class="npage-d">시설별 입주 혜택과 체험 프로그램을 살펴보고 자세한 안내 자료를 받아보세요.</p>' +
       '<p class="nbp-d">매주 공식 글을 다시 확인합니다. 마지막 확인 ' + dateKo(BEN.checked, true) + "</p>" +
       '<a class="nben-go nbp-go" href="#apply">자료 받아보기' + ARW + "</a>" +
       '<div class="nbp-g"><div class="nbp-l">' + L.map(function (b) {
@@ -474,7 +479,7 @@
     var html = '<section class="nd2" aria-labelledby="nd2-t"><h2 id="nd2-t">이 실버타운 새소식</h2>' + (l.length ? '<div class="nnews-l">' + l.map(function (x) { return newsRow(x, { noName: true }); }).join("") + "</div>" : '<p class="nhint">아직 등록된 소식이 없습니다. 새소식이 확인되면 알려 드리겠습니다.</p>') +
       '<div class="nact"><a class="nbtn nbtn--dark" href="alarm.html?id=' + id + '">소식 받기</a>' + (newsOf([id]).length > 3 ? '<a class="nbtn" href="news.html?id=' + id + '">소식 모두 보기</a>' : "") + "</div></section>";
     var bn = benList().filter(function (b) { return b.ids.indexOf(id) > -1; });
-    if (bn.length) html = '<section class="nd2 nd2--b" aria-labelledby="nd2-b"><h2 class="nben-k" id="nd2-b"><span aria-hidden="true">' + STICO("won") + '</span>입주 혜택</h2>' + bn.map(benItems).join("") + '<a class="nben-go" href="' + benHref(id) + '">자료 받아보기' + ARW + '</a><p class="nhint">' + benNote() + "</p></section>" + html;
+    if (bn.length) html = '<section class="nd2 nd2--b" aria-labelledby="nd2-b"><h2 class="nben-k" id="nd2-b"><span aria-hidden="true">' + STICO("won") + '</span>특별 혜택</h2>' + bn.map(benItems).join("") + '<a class="nben-go" href="' + benHref(id) + '">자료 받아보기' + ARW + '</a><p class="nhint">' + benNote() + "</p></section>" + html;
     if (menu) menu.insertAdjacentHTML("afterend", html); else root.insertAdjacentHTML("beforeend", html);
     var bar = root.querySelector(".d2-bar");
     if (bar) {
