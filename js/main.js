@@ -430,7 +430,7 @@
         return '<li class="gnb-item"><button type="button" class="gnb-link" aria-expanded="false" aria-controls="drop-' + i + '">' + esc(g.label) + ' <span aria-hidden="true">▾</span></button>' +
           '<ul class="gnb-drop" id="drop-' + i + '"><li><a href="list.html">전체 (수도권·부산)</a></li>' + regionLinks + '<li><a href="list.html?x=planned">개원 예정지</a></li><li><a href="local.html">지방 실버타운 (별도)</a></li></ul></li>';
       }
-      return '<li class="gnb-item"><a class="gnb-link' + (g.primary ? " gnb-link--primary" : "") + '" href="' + esc(g.href) + '"' + cur + ">" + (g.primary ? '<span class="gb-ico" aria-hidden="true">' + ICO("✍") + '</span>' : "") + esc(g.label) + "</a></li>";
+      return '<li class="gnb-item"><a class="gnb-link' + (g.primary ? " gnb-link--primary" : g.mark ? " gnb-link--mark" : "") + '" href="' + esc(g.href) + '"' + cur + ">" + (g.primary ? '<span class="gb-ico" aria-hidden="true">' + ICO("✍") + '</span>' : "") + esc(g.label) + "</a></li>";
     }).join("");
     /* 로고 글자: 한 글자씩 나눠 물결·빛 모션 (읽기 프로그램은 통째로 읽음) */
     function logoMain(t) {
@@ -456,7 +456,7 @@
       '<div class="m-menu" id="m-menu" role="dialog" aria-modal="true" aria-label="전체 메뉴">' +
         '<div class="m-menu-head"><span class="logo">' + logo + '</span><button type="button" class="close-btn" data-close-menu>닫기 ✕</button></div>' +
         SITE.gnb.map(function (g) {
-          var s = '<a class="m-link" href="' + esc(g.href) + '">' + esc(g.label) + "</a>";
+          var s = '<a class="m-link' + (g.mark ? " m-link--mark" : "") + '" href="' + esc(g.href) + '">' + esc(g.label) + "</a>";
           if (g.dropdown === "regions") s += '<div class="m-sub">' + (SITE.regions || []).map(function (r) { return '<a href="list.html?region=' + encodeURIComponent(r.key) + '">' + esc(r.key) + "</a>"; }).join("") + '<a href="list.html?x=planned">개원 예정지</a><a href="local.html">지방 (별도)</a></div>';
           return s;
         }).join("") +
@@ -526,7 +526,7 @@
       '<button type="button" class="hq-tab" aria-controls="hqForm" aria-expanded="false" aria-label="빠른 상담 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg><i>빠른</i><i>상담</i></button>';
     // 휴대폰·태블릿: 화면 맨 아래 고정 메뉴 5개 (2027-01-02, 상담을 누르면 상담 상자가 아래에서 올라옴)
     var here = location.pathname.split("/").pop() || "index.html";
-    var TABS = [["index.html", "home", "홈", /^index/], ["list.html", "search", "찾아보기", /^(list|area-|local)/], ["news.html", "spark", "새소식", /^(news|alarm)/], ["saved.html", "heart", "찜한 곳", /^saved/]];
+    var TABS = [["index.html", "home", "홈", /^index/], ["list.html", "search", "찾아보기", /^(list|area-|local)/], ["benefit.html", "won", "입주 혜택", /^benefit/], ["saved.html", "heart", "찜한 곳", /^saved/]];
     var dim = document.createElement("div"); dim.className = "hq-dim"; wrap.appendChild(dim);
     var cta = document.createElement("nav");
     cta.className = "ntab"; cta.setAttribute("aria-label", "아래 메뉴");

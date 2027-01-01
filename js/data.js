@@ -121,6 +121,7 @@ window.SITE = {
   gnb: [
     { label: "실버타운 찾기", href: "list.html" },
     { label: "지역별 보기", href: "list.html", dropdown: "regions" },
+    { label: "입주 혜택", href: "benefit.html", mark: true },
     { label: "새소식", href: "news.html" },
     { label: "소식 받기", href: "alarm.html" },
     { label: "보증금 안전 가이드", href: "guide.html" },
@@ -246,7 +247,7 @@ window.SITE = {
   ],
 
   /* 동의 문구 버전 (문구를 바꾸면 버전도 꼭 바꿔 주세요. 신청 DB에 함께 저장됩니다) */
-  consentVersion: "v1.2-2027-01-02",
+  consentVersion: "v1.3-2027-01-02",
 
   /* 방문 분석(구글 애널리틱스). 측정 ID(G-로 시작)를 넣으면 켜지고, 비워 두면 아무것도 불러오지 않습니다 */
   analytics: { ga4: "" },
@@ -318,8 +319,10 @@ window.SITE = {
         { label: "방문 상담", href: "apply.html?type=visit" },
         { label: "체험 입주", href: "apply.html?type=trial" },
         { label: "식사 체험", href: "apply.html?type=meal" },
+        { label: "입주 혜택 자료 받아보기", href: "benefit.html#apply" },
         { label: "관심 실버타운 소식 받기", href: "alarm.html" } ] },
       { title: "안내", links: [
+        { label: "실버타운별 입주 혜택", href: "benefit.html" },
         { label: "실버타운 새소식", href: "news.html" },
         { label: "보증금 안전 가이드", href: "guide.html" },
         { label: "100문 100답", href: "qna.html" },

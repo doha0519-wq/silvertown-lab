@@ -108,6 +108,19 @@
       '<span class="nd">' + dateKo(x.d) + " · " + esc(x.src) + "</span></span></a>";
   }
 
+  /* ---------- 입주 혜택 (benefit.js) ---------- */
+  var BEN = window.BENEFITS || { checked: "", items: [] }, BK = { cost: "비용 할인", trial: "체험", life: "생활 혜택" };
+  function benList() { var t = new Date(Date.now() + 324e5).toISOString().slice(0, 10); return BEN.items.filter(function (b) { return !b.end || b.end >= t; }); }
+  function benHref(id) { return "benefit.html" + (id ? "?id=" + id : "") + "#apply"; }
+  function benNote() { return "입주 혜택과 적용 조건은 달라질 수 있습니다. (" + dateKo(BEN.checked, true) + " 확인 기준)"; }
+  function benItems(b) { var esc = window.App.esc; return '<ul class="nben-u">' + b.p.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" + (b.c ? '<p class="nben-c">' + esc(b.c) + "</p>" : ""); }
+  function benBand() { // 첫 화면과 입주 혜택 쪽 맨 위의 크고 눈에 띄는 칸
+    var l = benList(), esc = window.App.esc; if (!l.length) return "";
+    return '<section class="nben" aria-labelledby="nben-t"><div class="container"><div class="nben-w"><div class="nben-x"><p class="nben-k"><span aria-hidden="true">' + STICO("won") + '</span>입주 혜택</p><h2 id="nben-t">실버타운 입주 혜택<br>한눈에</h2><p>입주 비용 할인부터 체험입주까지 알아보세요.</p></div>' +
+      '<ul class="nben-s">' + l.slice(0, 3).map(function (b) { return '<li><a href="benefit.html#b-' + b.ids[0] + '"><small>' + esc(b.name.replace(/^KB골든라이프케어 /, "")) + "</small><b>" + esc(b.h) + "</b>" + ARW + "</a></li>"; }).join("") + "</ul>" +
+      '<div class="nben-b"><a class="nben-go" href="' + benHref() + '">자료 받아보기' + ARW + '</a><a class="nben-all" href="benefit.html">혜택 ' + l.length + "곳 모두 보기</a></div></div></div></section>";
+  }
+
   /* ---------- 카드·가로줄 부품 ---------- */
   function card(f) {
     var A = window.App, esc = A.esc, im = (f.images || [])[0] || {}, d = A.minOf(f, "deposit"), m = A.minOf(f, "monthly");
@@ -181,6 +194,7 @@
     var A = window.App, S = A.SITE, esc = A.esc, F = A.FACILITIES, h = "";
     h += '<section class="ntop" aria-labelledby="ntop-h"><div class="container"><h1 id="ntop-h">어떤 실버타운을 찾으세요?</h1><p>원하는 조건을 눌러 보세요. 이름이나 지역은 위에서 검색할 수 있습니다.</p>' +
       '<nav class="ngrid" aria-label="테마별 실버타운">' + THEMES.map(function (t) { return '<a href="' + themeHref(t) + '"><span class="ngi" aria-hidden="true">' + STICO(t.icon) + "</span><b>" + t.label + '</b><small class="sr-only">' + t.desc + " " + themeList(t).length + "곳</small></a>"; }).join("") + "</nav></div></section>";
+    h += benBand();
     h += bannerHtml();
     h += '<div id="nmine"></div>';
     h += sec("ncost", "실버타운 비용 비교", "보증금과 월 생활비를 비교해 보세요.", chipTabs("실버타운 종류", ["전체", "도심형", "도심근교형", "전원형", "개원 예정"]) + '<div id="ncost-l"></div>', ["전체보기", "list.html"]);
@@ -309,6 +323,75 @@
     draw(); document.addEventListener("nol:fav", draw);
   }
 
+  /* ---------- 신청 양식 공통 (소식 알림, 입주 혜택) ---------- */
+  function phoneFmt(ph) { var d = ph.value.replace(/\D/g, "").slice(0, 11); ph.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + "-" + d.slice(3) : d.slice(0, 3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4); }
+  function nck(name, v, label, on, type) { var esc = window.App.esc; return '<label class="nck"><input type="' + (type || "checkbox") + '" name="' + name + '" value="' + esc(v) + '"' + (on ? " checked" : "") + "><span>" + esc(label) + "</span></label>"; }
+  function vals(form, n) { return [].filter.call(form.querySelectorAll('[name="' + n + '"]'), function (i) { return i.checked; }).map(function (i) { return i.value; }); }
+  function fromInfo() { var utm = window.App.getUtm() || {}; return { "신청 페이지": location.href, "유입 경로": [utm.source, utm.medium, utm.campaign].filter(Boolean).join(" / ") || utm.referrer || document.referrer || "", "기기": /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "모바일" : "PC" }; }
+  function send(pl) { return fetch(ALARM_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(pl) }).then(function (r) { return r.json(); }).then(function (j) { if (!j || !j.ok || j.kind !== pl.kind) throw 0; }); }
+
+  /* ---------- 입주 혜택 쪽 ---------- */
+  function pageBenefit() {
+    var root = document.getElementById("benefit-page"); if (!root) return;
+    var A = window.App, S = A.SITE, esc = A.esc, phone = S.contact.phone, L = benList(), pre = (A.qs("id") || "").split(",");
+    function has(b) { return b.ids.some(function (i) { return pre.indexOf(i) > -1; }); }
+    root.innerHTML = '<div class="container npage nbp"><h1>실버타운별 입주 혜택 안내</h1><p class="npage-d">실버타운마다 입주 비용과 생활 혜택이 다릅니다. 관심 있는 곳의 혜택을 비교해 보세요.</p>' +
+      '<p class="nbp-d">매주 공식 글을 다시 확인합니다. 마지막 확인 ' + dateKo(BEN.checked, true) + "</p>" +
+      '<a class="nben-go nbp-go" href="#apply">자료 받아보기' + ARW + "</a>" +
+      '<div class="nbp-g"><div class="nbp-l">' + L.map(function (b) {
+        var f = A.getFacility(b.ids[0]), im = (f && f.images || [])[0] || {};
+        return '<article class="nbc" id="b-' + b.ids[0] + '"><div class="nbc-h">' + (im.src ? A.img(im.src, 320, 320, "") : "") + '<div><span class="nbc-k">' + esc(BK[b.k] || "혜택") + "</span><h2>" + esc(b.name) + '</h2></div></div><p class="nbc-t">' + esc(b.h) + "</p>" + benItems(b) +
+          '<div class="nbc-b"><button type="button" class="nbtn nbtn--dark" data-ben="' + b.ids[0] + '">이곳 자료 받아보기</button>' + b.ids.map(function (i) { var g = A.getFacility(i); return g ? '<a class="nbtn" href="' + A.detailUrl(g) + '">' + (b.ids.length > 1 ? esc(g.district ? g.name.replace(/^케어닥 케어홈 /, "") : g.name) : "시설 보기") + "</a>" : ""; }).join("") + "</div>" +
+          '<a class="nbc-s" href="' + esc(b.u) + '" target="_blank" rel="noopener">출처: ' + esc(b.src) + (b.d ? " (" + dateKo(b.d, true) + ")" : "") + "</a></article>";
+      }).join("") + '<p class="nhint">' + benNote() + '</p></div><div class="nbp-f" id="apply" tabindex="-1"><div class="nbf">' +
+      '<div class="nbf-h"><span aria-hidden="true">' + STICO("doc") + "</span><h2>입주 혜택 자료 신청</h2><p>실버타운연구소에서 신청 내용을 확인한 뒤 문자나 카카오톡으로 자료를 보내 드립니다.</p></div>" +
+      '<form class="nform" novalidate><div class="nf"><label class="nf-l" for="bn-ph">휴대폰 번호 <em>필수</em></label><input class="input" id="bn-ph" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="13" placeholder="010-0000-0000" aria-describedby="bn-e1"><p class="nerr" id="bn-e1" role="alert"></p></div>' +
+      '<fieldset class="nf"><legend class="nf-l">관심 실버타운 <em>여러 곳 선택</em></legend><div class="ncks ncks--1">' + nck("fac", "all", "전체 혜택 자료", !L.some(has)) + L.map(function (b) { return nck("fac", b.ids.join("+"), b.name, has(b)); }).join("") + '</div><p class="nerr" id="bn-e0" role="alert"></p></fieldset>' +
+      '<fieldset class="nf"><legend class="nf-l">받을 방법</legend><div class="ncks ncks--2">' + nck("way", "문자", "문자", true, "radio") + nck("way", "카카오톡", "카카오톡", false, "radio") + "</div></fieldset>" +
+      '<div class="nf"><label class="nf-l" for="bn-nm">성함 <em>선택</em></label><input class="input" id="bn-nm" name="name" type="text" autocomplete="name" maxlength="30"></div>' +
+      '<div class="nf nagree"><label class="nck nck--a"><input type="checkbox" name="a1" aria-describedby="bn-e2"><span>개인정보 수집 및 이용에 동의합니다 <em>필수</em></span></label>' +
+      '<label class="nck nck--a"><input type="checkbox" name="a2" aria-describedby="bn-e2"><span>신청한 입주 혜택 자료(광고성 정보)를 문자나 카카오톡으로 받는 데 동의합니다 <em>필수</em></span></label>' +
+      '<label class="nck nck--a"><input type="checkbox" name="a3"><span>앞으로 새로운 입주 혜택(광고성 정보)을 문자나 카카오톡으로 받는 데 동의합니다 <em>선택</em></span></label><p class="nerr" id="bn-e2" role="alert"></p>' +
+      "<details><summary>자세히 보기</summary><p>입주 혜택 자료를 보내 드리기 위해 휴대폰 번호, 관심 실버타운, 받을 방법, 성함(적으신 경우)을 수집하고 이용합니다. 신청한 날부터 최대 2년간 보관하며, 그만 받기를 신청하시면 지체 없이 삭제합니다.</p><p>입주 혜택 자료는 광고성 정보 수신에 동의하신 분께만 보내 드립니다. 필수 동의를 하지 않으시면 자료를 보내 드릴 수 없습니다. 선택 동의는 하지 않으셔도 이번에 신청한 자료를 받으실 수 있습니다. 동의는 언제든지 거두실 수 있습니다.</p></details></div>" +
+      '<input class="nhp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="nerr" id="bn-es" role="alert"></p><button class="nben-go" type="submit">자료 받아보기</button>' +
+      '<p class="nhint nhint--c">전화로 물어보셔도 됩니다. <a href="' + A.telHref(phone) + '">' + esc(phone) + '</a></p><p class="nhint nhint--c"><a href="alarm.html?stop=1">그만 받기</a></p></form></div></div></div></div>';
+    var box = root.querySelector(".nbp-f"), form = root.querySelector("form"), ph = form.elements.phone, busy = false;
+    function toForm() { box.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); setTimeout(function () { ph.focus({ preventScroll: true }); }, calm ? 0 : 350); }
+    function err(id, t, el) { root.querySelector(id).innerHTML = t || ""; if (t && el) { el.focus({ preventScroll: true }); (el.closest(".nf") || el).scrollIntoView({ block: "center" }); } return !!t; }
+    function facs() { return [].slice.call(form.querySelectorAll('[name="fac"]')); }
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-ben]"), g = e.target.closest('a[href="#apply"]');
+      if (!b && !g) return; e.preventDefault();
+      if (form.hidden) { box.scrollIntoView({ block: "start" }); return; }
+      if (b) facs().forEach(function (i) { if (i.value === "all") i.checked = false; if (i.value.split("+")[0] === b.dataset.ben) i.checked = true; });
+      toForm();
+    });
+    ph.addEventListener("input", function () { phoneFmt(ph); err("#bn-e1", ""); });
+    form.addEventListener("change", function (e) {
+      var t = e.target; if (/^a[12]$/.test(t.name)) err("#bn-e2", "");
+      if (t.name === "fac") { err("#bn-e0", ""); if (t.checked) facs().forEach(function (i) { if (i !== t && (t.value === "all" || i.value === "all")) i.checked = false; }); }
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault(); if (busy || form.elements.website.value) return;
+      var v = vals(form, "fac"), all = v.indexOf("all") > -1, btn = form.querySelector("[type=submit]"), F = form.elements;
+      if (err("#bn-e1", /^01[016789]-\d{3,4}-\d{4}$/.test(ph.value) ? "" : "휴대폰 번호를 확인해 주세요. 예) 010-1234-5678", ph)) return;
+      if (err("#bn-e0", v.length ? "" : "자료를 받을 곳을 하나 이상 골라 주세요.", facs()[0])) return;
+      if (err("#bn-e2", F.a1.checked && F.a2.checked ? "" : "필수 동의 두 가지를 눌러 주셔야 자료를 보내 드릴 수 있습니다.", F.a1.checked ? F.a2 : F.a1)) return;
+      var pick = all ? L : L.filter(function (b) { return v.indexOf(b.ids.join("+")) > -1; }), pl = { website: "", kind: "benefit", fields: fromInfo() }, o = pl.fields;
+      o["이름"] = F.name.value.trim(); o["휴대폰"] = ph.value; o["관심 실버타운"] = all ? "전체" : pick.map(function (b) { return b.name; }).join(", ");
+      o["시설 ID"] = all ? "all" : pick.map(function (b) { return b.ids.join(","); }).join(","); o["받을 방법"] = vals(form, "way").join("");
+      o["개인정보 동의"] = "동의"; o["광고성 정보 동의"] = "동의"; o["새 혜택 계속 받기"] = F.a3.checked ? "동의" : "동의 안 함"; o["동의 문구 버전"] = S.consentVersion;
+      busy = true; btn.disabled = true; btn.textContent = "보내는 중"; err("#bn-es", "");
+      send(pl).then(function () {
+        form.hidden = true; root.querySelector(".nbf-h").hidden = true;
+        form.insertAdjacentHTML("afterend", '<div class="ndone-b"><span class="ngi" aria-hidden="true">' + STICO("doc") + '</span><h2 tabindex="-1">자료 신청이 완료되었습니다</h2><p>실버타운연구소에서 신청 내용을 확인한 뒤 ' + (o["받을 방법"] === "문자" ? "문자로" : "카카오톡으로") + " 자료를 보내 드리겠습니다.</p><dl><dt>관심 실버타운</dt><dd>" + esc(o["관심 실버타운"]) + "</dd><dt>받으실 번호</dt><dd>" + esc(ph.value) + '</dd></dl><a class="nbtn nbtn--dark nbtn--xl" href="' + A.telHref(phone) + '">바로 물어보기 ' + esc(phone) + '</a><a class="nbtn nbtn--xl" href="index.html">처음 화면으로</a></div>');
+        box.querySelector(".ndone-b h2").focus({ preventScroll: true }); box.scrollIntoView({ block: "start" });
+      }).catch(function () { err("#bn-es", '신청을 보내지 못했습니다. 잠시 뒤 다시 눌러 주시거나 <a href="' + A.telHref(phone) + '">' + esc(phone) + "</a>로 전화 주세요."); }).then(function () { busy = false; btn.disabled = false; btn.textContent = "자료 받아보기"; });
+    });
+    var h = location.hash.slice(1);
+    if (h) setTimeout(function () { var t = document.getElementById(h); if (t) t.scrollIntoView({ block: "start" }); }, 250);
+  }
+
   /* ---------- 소식 알림 신청 쪽 ---------- */
   var KINDS = ["입주 모집", "행사 및 생활 프로그램", "식사 및 숙박 체험", "새 영상 및 기사", "노후 생활 및 요양 제도"];
   function pageAlarm() {
@@ -317,11 +400,11 @@
     if (!pre.length && !stop) pre = favs();
     var REG = [["서울", "서울"], ["경기", "경기"], ["인천", "인천"], ["부산", "부산"]].map(function (r) { return { n: r[0], l: A.FACILITIES.filter(function (f) { return f.region === r[1]; }) }; });
     REG.push({ n: "지방", l: A.LOCAL });
-    function ck(name, v, label, on, type) { return '<label class="nck"><input type="' + (type || "checkbox") + '" name="' + name + '" value="' + esc(v) + '"' + (on ? " checked" : "") + "><span>" + esc(label) + "</span></label>"; }
+    var ck = nck;
     var hp = '<input class="nhp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">';
     var phoneF = '<div class="nf"><label class="nf-l" for="al-ph">휴대폰 번호 <em>필수</em></label><input class="input" id="al-ph" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="13" placeholder="010-0000-0000" aria-describedby="al-e1"><p class="nerr" id="al-e1" role="alert"></p></div>';
     if (stop) {
-      root.innerHTML = '<div class="container npage npage--s"><h1>소식 그만 받기</h1><p class="npage-d">신청하신 휴대폰 번호를 적어 주시면 더 이상 보내지 않겠습니다. 전화 <a href="' + A.telHref(phone) + '">' + esc(phone) + '</a>로 말씀하셔도 됩니다.</p><form class="nform" novalidate>' + phoneF + hp + '<p class="nerr" id="al-es" role="alert"></p><button class="nbtn nbtn--dark nbtn--xl" type="submit">그만 받기 신청</button></form></div>';
+      root.innerHTML = '<div class="container npage npage--s"><h1>소식 그만 받기</h1><p class="npage-d">신청하신 휴대폰 번호를 적어 주시면 더 이상 보내지 않겠습니다. 전화 <a href="' + A.telHref(phone) + '">' + esc(phone) + '</a>로 말씀하셔도 됩니다. 입주 혜택 자료도 함께 멈춥니다.</p><form class="nform" novalidate>' + phoneF + hp + '<p class="nerr" id="al-es" role="alert"></p><button class="nbtn nbtn--dark nbtn--xl" type="submit">그만 받기 신청</button></form></div>';
     } else {
       root.innerHTML = '<div class="container npage npage--s"><h1>관심 실버타운 소식 받기</h1><p class="npage-d">관심 있는 실버타운의 새로운 소식을 받아보세요. 확인된 새소식이 있으면 문자나 카카오톡으로 안내해 드립니다.</p>' +
         '<form class="nform" novalidate><fieldset class="nf"><legend class="nf-l">관심 실버타운 <em>여러 곳 선택</em></legend><div class="nchips" role="group" aria-label="지역">' + REG.map(function (r, i) { return '<button type="button" class="nchip" data-r="' + i + '" aria-pressed="' + (!i) + '">' + r.n + "</button>"; }).join("") + "</div>" +
@@ -335,17 +418,17 @@
         hp + '<p class="nerr" id="al-es" role="alert"></p><button class="nbtn nbtn--dark nbtn--xl" type="submit">소식 받기 신청</button><p class="nhint nhint--c"><a href="alarm.html?stop=1">소식 그만 받기</a></p></form><div class="ndone" hidden></div></div>';
     }
     var form = root.querySelector("form"), ph = form.elements.phone, busy = false;
-    function vals(n) { return [].filter.call(form.querySelectorAll('[name="' + n + '"]'), function (i) { return i.checked; }).map(function (i) { return i.value; }); }
+    function vals1(n) { return vals(form, n); }
     function err(id, t, el) { root.querySelector(id).innerHTML = t || ""; if (t && el) { el.focus({ preventScroll: true }); (el.closest(".nf") || el).scrollIntoView({ block: "center" }); } return !!t; }
-    function picked() { var p = root.querySelector(".npicked"); if (!p) return; var v = vals("fac"); p.textContent = v.indexOf("all") > -1 ? "전체 소식을 받습니다" : v.length ? "고른 곳: " + v.map(function (i) { return A.getFacility(i).name.replace(/\s*\(.*\)$/, ""); }).join(", ") : ""; }
-    ph.addEventListener("input", function () { var d = ph.value.replace(/\D/g, "").slice(0, 11); ph.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + "-" + d.slice(3) : d.slice(0, 3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4); err("#al-e1", ""); });
+    function picked() { var p = root.querySelector(".npicked"); if (!p) return; var v = vals1("fac"); p.textContent = v.indexOf("all") > -1 ? "전체 소식을 받습니다" : v.length ? "고른 곳: " + v.map(function (i) { return A.getFacility(i).name.replace(/\s*\(.*\)$/, ""); }).join(", ") : ""; }
+    ph.addEventListener("input", function () { phoneFmt(ph); err("#al-e1", ""); });
     form.addEventListener("change", function (e) { if (e.target.name === "fac") { picked(); err("#al-e0", ""); } if (e.target.name === "a1") err("#al-e3", ""); if (e.target.name === "kind") err("#al-e2", ""); });
     form.addEventListener("click", function (e) { var b = e.target.closest("[data-r]"); if (!b) return; form.querySelectorAll("[data-r]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); form.querySelectorAll("[data-rp]").forEach(function (x) { x.hidden = x.dataset.rp !== b.dataset.r; }); });
     if (pre.length) { var ri = REG.map(function (r) { return r.l.some(function (f) { return f.id === pre[0]; }); }).indexOf(true); var rb = form.querySelector('[data-r="' + ri + '"]'); if (rb) rb.click(); }
     picked();
     form.addEventListener("submit", function (e) {
       e.preventDefault(); if (busy || form.elements.website.value) return;
-      var fac = vals("fac"), kind = vals("kind");
+      var fac = vals1("fac"), kind = vals1("kind");
       if (!stop && err("#al-e0", fac.length ? "" : "관심 실버타운을 하나 이상 골라 주세요.", form.querySelector("[data-r]"))) return;
       if (!stop && err("#al-e2", kind.length ? "" : "받고 싶은 소식을 하나 이상 골라 주세요.", form.querySelector('[name="kind"]'))) return;
       if (err("#al-e1", /^01[016789]-\d{3,4}-\d{4}$/.test(ph.value) ? "" : "휴대폰 번호를 확인해 주세요. 예) 010-1234-5678", ph)) return;
@@ -354,7 +437,7 @@
       var pl = { website: "", kind: stop ? "alarm-stop" : "alarm", fields: {
         "이름": stop ? "" : form.elements.name.value.trim(), "휴대폰": ph.value,
         "관심 실버타운": stop ? "" : all ? "전체" : fac.map(function (i) { return A.getFacility(i).name; }).join(", "), "시설 ID": stop ? "" : all ? "all" : fac.join(","),
-        "받을 소식": kind.join(", "), "받을 방법": vals("way").join(""),
+        "받을 소식": kind.join(", "), "받을 방법": vals1("way").join(""),
         "개인정보 동의": stop ? "" : "동의", "광고성 정보 동의": stop ? "" : form.elements.a2.checked ? "동의" : "동의 안 함", "동의 문구 버전": S.consentVersion,
         "신청 페이지": location.href, "유입 경로": [utm.source, utm.medium, utm.campaign].filter(Boolean).join(" / ") || utm.referrer || document.referrer || "", "기기": /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "모바일" : "PC" } };
       busy = true; btn.disabled = true; btn.textContent = "보내는 중"; err("#al-es", "");
@@ -385,6 +468,8 @@
     var l = newsOf([id], 3), menu = root.querySelector("nav.d2-menu"), esc = A.esc;
     var html = '<section class="nd2" aria-labelledby="nd2-t"><h2 id="nd2-t">이 실버타운 새소식</h2>' + (l.length ? '<div class="nnews-l">' + l.map(function (x) { return newsRow(x, { noName: true }); }).join("") + "</div>" : '<p class="nhint">아직 등록된 소식이 없습니다. 새소식이 확인되면 알려 드리겠습니다.</p>') +
       '<div class="nact"><a class="nbtn nbtn--dark" href="alarm.html?id=' + id + '">소식 받기</a>' + (newsOf([id]).length > 3 ? '<a class="nbtn" href="news.html?id=' + id + '">소식 모두 보기</a>' : "") + "</div></section>";
+    var bn = benList().filter(function (b) { return b.ids.indexOf(id) > -1; });
+    if (bn.length) html = '<section class="nd2 nd2--b" aria-labelledby="nd2-b"><p class="nben-k"><span aria-hidden="true">' + STICO("won") + '</span>입주 혜택</p><h2 id="nd2-b">이곳의 입주 혜택을 알아보세요</h2>' + bn.map(function (b) { return '<p class="nbc-t">' + esc(b.h) + "</p>" + benItems(b); }).join("") + '<p class="nhint">입주 혜택과 자세한 적용 조건을 자료로 확인해 보세요.</p><a class="nben-go" href="' + benHref(id) + '">자료 받아보기' + ARW + '</a><p class="nhint">' + benNote() + "</p></section>" + html;
     if (menu) menu.insertAdjacentHTML("afterend", html); else root.insertAdjacentHTML("beforeend", html);
     var bar = root.querySelector(".d2-bar");
     if (bar) {
@@ -394,6 +479,6 @@
   }
 
   window.NOL = { THEMES: THEMES, EXTRA: EXTRA, themeHref: themeHref, themeList: themeList, qMatch: qMatch, search: search, favBtn: favBtn, favs: favs, paintFav: paintFav, homeHtml: homeHtml, initHome: initHome, newsRow: newsRow, initHs: initHs, card: card };
-  document.addEventListener("app:ready", function () { initSearch(); pageNews(); pageSaved(); pageAlarm(); paintFav(); });
+  document.addEventListener("app:ready", function () { initSearch(); pageNews(); pageSaved(); pageAlarm(); pageBenefit(); paintFav(); });
   document.addEventListener("st:copy", function () { setTimeout(initDetail, 0); });
 })();
