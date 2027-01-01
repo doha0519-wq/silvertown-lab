@@ -372,3 +372,23 @@
 .d2-gi--wide span { text-align: center; background: #FBF8F0; }
 .d2-gap { height: 40px; }
 @media (max-width: 767px) { .d2-gal { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+
+/* 2027-01 타입별 카드 (평면도 · 평형 · 금액을 자세히) */
+.d2-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.d2-type { display: flex; flex-direction: column; border: 1.5px solid #E3D5AE; border-radius: 18px; overflow: hidden; background: #fff; }
+.d2-type-img { position: relative; display: block; width: 100%; padding: 0; border: 0; border-bottom: 1px solid #EFE5C8; background: #fff; cursor: zoom-in; }
+.d2-type-img img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.d2-type-img span { position: absolute; right: 10px; bottom: 10px; padding: 6px 12px; border-radius: 999px; background: rgba(20,64,47,.88); color: #fff; font-size: 15px; font-weight: 700; }
+.d2-type-img--none { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: #FBF8F0; cursor: default; }
+.d2-type-img--none span { position: static; background: none; color: var(--d2-sub); }
+.d2-type-body { padding: 18px 20px 20px; display: grid; gap: 10px; }
+.d2-type-body h4 { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.d2-type-body h4 b { font-size: calc(26px * var(--scale, 1)); font-weight: 900; color: var(--d2-deep, #14402F); }
+.d2-type-body h4 em { font-style: normal; font-size: calc(20px * var(--scale, 1)); font-weight: 800; color: #9A7B2F; }
+.d2-type-meta { margin: 0; font-size: var(--d2-fs-sm); color: var(--d2-sub); line-height: 1.6; }
+.d2-type-price { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--d2-div); }
+.d2-type-price > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--d2-div); }
+.d2-type-price dt { font-size: var(--d2-fs-sm); color: var(--d2-sub); font-weight: 600; white-space: nowrap; }
+.d2-type-price dd { margin: 0; font-size: calc(19px * var(--scale, 1)); font-weight: 800; color: var(--d2-text); text-align: right; word-break: keep-all; }
+.d2-type-price > div:first-child dd { color: var(--d2-deep, #14402F); }
+@media (max-width: 767px) { .d2-types { grid-template-columns: minmax(0, 1fr); } }
