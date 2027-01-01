@@ -102,6 +102,15 @@
       },
       closed: ["월 생활비 계산, 입주 조건", "타입별 평면도와 실내 사진", "간호사 24시간, 1층 보바스의원", "월 30식 포함, 스파와 피트니스", "약도와 주변 생활 인프라", "체험 입주 가능"],
       layout: "vl",
+      types: [
+        { name: "51타입", plan: "51타입", real: "18.77평", area: "전용 51.80㎡ · 공급 78.27㎡", rooms: "방 1 · 드레스룸 1 (1~2인)", units: "446실", dep: "7억 5,800만 ~ 7억 8,300만원", m1: "215만원", m2: "290만원" },
+        { name: "79타입", plan: "79A타입", real: "28.61평", area: "전용 79.17~79.94㎡ · 공급 119.62~120.79㎡", rooms: "방 2 · 욕실 2", units: "112실 (A·B·C)", dep: "11억 7,200만 ~ 11억 9,900만원", m1: "315만원", m2: "390만원" },
+        { name: "81타입", plan: "", real: "약 30평", area: "전용 81.49㎡ · 공급 123.13㎡", rooms: "", units: "14실", dep: "12억 1,000만 ~ 12억 2,200만원", m1: "320만원", m2: "395만원" },
+        { name: "97타입", plan: "97A타입", real: "33.38~35.26평", area: "전용 97.53~97.98㎡ · 공급 147.37~148.05㎡", rooms: "방 2 · 알파룸 1", units: "196실 (A·B·C)", dep: "14억 5,100만 ~ 14억 9,500만원", m1: "350만원", m2: "425만원" },
+        { name: "103타입", plan: "103타입", real: "36.70평", area: "전용 103.12㎡ · 공급 155.81㎡", rooms: "방 2 · 알파룸 1 · 드레스룸 1", units: "14실", dep: "15억 5,500만 ~ 15억 7,200만원", m1: "360만원", m2: "435만원" },
+        { name: "149타입", plan: "149타입", real: "56.25평", area: "전용 149.27㎡ · 공급 225.54㎡", rooms: "방 2 · 알파룸 1 · 드레스룸 1", units: "28실", dep: "22억 5,300만 ~ 22억 8,700만원", m1: "425만원", m2: "500만원" }
+      ],
+      typesNote: "월 이용료에 1인 월 30식 식사와 주 2회 청소가 들어 있습니다. 실사용 평수는 발코니를 포함한 넓이입니다.",
       mapImg: "images/vl/yakdo.jpg",
       infraImg: "images/vl/infra.jpg",
       plans: [["51타입", "images/vl/plan-51.jpg"], ["79A타입", "images/vl/plan-79a.jpg"], ["97A타입", "images/vl/plan-97a.jpg"], ["97B타입", "images/vl/plan-97b.jpg"], ["103타입", "images/vl/plan-103.jpg"], ["149타입", "images/vl/plan-149.jpg"]]
@@ -203,8 +212,31 @@
     var per = (f.meal || {}).perMeal > 0 ? f.meal.perMeal / 10000 : 0;
     var adds = (per ? [{ k: "meal", name: "하루 한 끼 더", sub: "1인 월 30식", perMonth: per * 30 }] : []).concat(C.adds || []);
     var depRange = {}; ((C.compare || {}).rows || []).forEach(function (r) { depRange[r[0]] = r[2]; });
+    (C.types || []).forEach(function (t) { depRange[t.name] = t.dep; });
+    function typeList() {
+      if (C.types) return C.types;
+      return (f.prices || []).filter(function (p) { return p.deposit || p.mon1 || p.monthly; }).map(function (p) {
+        var m1 = p.mon1 || p.monthly || 0, m2 = p.mon2 || p.monthly2 || 0;
+        return { name: tidy(p.area || "기본형"), plan: "", real: "", area: "", rooms: "", units: "", dep: p.deposit ? A.money(p.deposit) + "부터" : "문의", m1: m1 ? m1.toLocaleString("ko-KR") + "만원" : "문의", m2: m2 ? m2.toLocaleString("ko-KR") + "만원" : "" };
+      });
+    }
+    function typesHtml() {
+      var ts = typeList(); if (!ts.length) return "";
+      return '<h3 class="d2-title">타입별 넓이와 비용</h3>' + (C.typesNote ? '<p class="d2-lead">' + esc(C.typesNote) + "</p>" : "") +
+        '<div class="d2-types">' + ts.map(function (t) {
+          var pi = t.plan && extra["plan-" + t.plan];
+          return '<article class="d2-type">' +
+            (pi != null && pi !== "" && pi !== undefined ? '<button type="button" class="d2-type-img" data-photo="' + pi + '" aria-label="' + esc(t.name) + ' 평면도 크게 보기"><img src="' + esc(pics[pi].src) + '" alt="" loading="lazy" width="600" height="450"><span>평면도 크게 보기</span></button>'
+              : (C.types ? '<div class="d2-type-img d2-type-img--none"><span>평면도 준비 중</span></div>' : "")) +
+            '<div class="d2-type-body"><h4><b>' + esc(t.name) + "</b>" + (t.real ? "<em>실사용 " + esc(t.real) + "</em>" : "") + "</h4>" +
+            (t.area || t.rooms || t.units ? '<p class="d2-type-meta">' + [t.rooms, t.area, t.units].filter(Boolean).map(esc).join("<br>") + "</p>" : "") +
+            '<dl class="d2-type-price"><div><dt>보증금</dt><dd>' + esc(t.dep) + "</dd></div>" +
+            '<div><dt>월 이용료 1인</dt><dd>' + esc(t.m1) + "</dd></div>" +
+            (t.m2 ? '<div><dt>월 이용료 부부</dt><dd>' + esc(t.m2) + "</dd></div>" : "") + "</dl></div></article>";
+        }).join("") + "</div>";
+    }
     function costHtml() {
-      var h = calcRows.length ? '<h3 class="d2-title">우리 집이라면 한 달에 얼마일까요?</h3><p class="d2-lead">타입과 인원을 누르면 바로 계산됩니다.</p>' : '<h3 class="d2-title">비용은 상담으로 안내해 드립니다</h3>';
+      var h = typesHtml() + '<div class="d2-gap"></div>' + (calcRows.length ? '<h3 class="d2-title">우리 집이라면 한 달에 얼마일까요?</h3><p class="d2-lead">타입과 인원을 누르면 바로 계산됩니다.</p>' : '<h3 class="d2-title">비용은 상담으로 안내해 드립니다</h3>');
       if (calcRows.length) {
         h += '<div class="d2-calc" id="d2-calc"><div class="d2-calc-form">' +
           '<fieldset><legend><i>1</i>타입 선택</legend><div class="d2-seg d2-seg--types">' +
@@ -218,7 +250,7 @@
           '<ul class="d2-out-rows"></ul><p class="d2-out-dep"><small>보증금</small><b></b></p></div></div>' +
           '<p class="d2-note">전기·수도·냉난방 실비와 부가세는 별도입니다. 실제 금액은 상담과 계약서로 확인해 주세요.</p>';
       }
-      if (C.compare) {
+      if (C.compare && !C.types) {
         h += '<h4 class="d2-sub">전체 타입 비교</h4><div class="d2-scroll" tabindex="0" role="region" aria-label="전체 타입 비교 표"><table class="d2-tbl d2-tbl--cmp"><thead><tr>' +
           C.compare.head.map(function (x) { return '<th scope="col">' + esc(x) + "</th>"; }).join("") + "</tr></thead><tbody>" +
           C.compare.rows.map(function (r) { return "<tr>" + r.slice(0, 5).map(function (c, i) { return i ? "<td>" + esc(c) + "</td>" : '<th scope="row">' + esc(c) + "</th>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
