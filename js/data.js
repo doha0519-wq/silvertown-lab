@@ -214,16 +214,13 @@ window.SITE = {
     ]
   },
 
-  /* 입주 후기·칼럼 (스토리 캐러셀) */
+  /* 고르는 법 칼럼 (스토리 캐러셀). 실제 후기가 아닌 글은 넣지 않는다 */
   stories: {
-    title: "입주 후기와 고르는 법",
+    title: "실버타운 고르는 법",
     items: [
-      { title: "\"어머니가 식사 체험 후 바로 마음을 정하셨어요\"", label: "입주 후기 · 자녀", img: "images/ai-story-meal.jpg", href: "#" },
-      { title: "\"부부가 함께 들어가니 걱정이 줄었습니다\"", label: "입주 후기 · 본인", img: "images/ai-story-couple.jpg", href: "#" },
       { title: "실버타운 vs 요양원, 무엇이 다를까요?", label: "고르는 법", img: "images/ai-story-nurse.jpg", href: "#" },
       { title: "보증금 반환 조건, 계약서 어디를 봐야 할까요?", label: "고르는 법", img: "images/ai-story-contract.jpg", href: "guide.html" },
       { title: "도심형·근교형·전원형, 우리 부모님께 맞는 곳은?", label: "고르는 법", img: "images/ai-story-bench.jpg", href: "#" },
-      { title: "\"체험 입주 3박으로 생활이 그려졌어요\"", label: "입주 후기 · 자녀", img: "images/ai-story-trial.jpg", href: "#" }
     ]
   },
 
@@ -331,7 +328,7 @@ window.SITE = {
         { label: "100문 100답", href: "qna.html" },
         { label: "Q&A 도우미", href: "index.html#chat" },
         { label: "네이버 카페", href: "https://cafe.naver.com/silvertown100" },
-        { label: "입주 후기", href: "index.html#stories" },
+        { label: "실버타운 고르는 법", href: "index.html#stories" },
         { label: "부가 서비스", href: "index.html#services" } ] },
       { title: "회사", links: [
         { label: "개인정보처리방침", href: "privacy.html", strong: true },
