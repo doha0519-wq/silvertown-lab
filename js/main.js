@@ -51,6 +51,15 @@
   }, true);
 
   /* ---------- 도구 ---------- */
+
+  /* ---------- 선 아이콘 (VL르웨스트 홈페이지처럼, 2027-01: 컬러 이모지 대신) ---------- */
+  var IC_P = {"home":"<path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10\"/><path d=\"M10 20v-6h4v6\"/>","won":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M7.5 8.5l1.8 7 2.7-6.2 2.7 6.2 1.8-7M7 12.3h10\"/>","calc":"<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M8 18h.01M12 18h.01M16 15v3\"/>","care":"<path d=\"M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z\"/><path d=\"M12 11v4M10 13h4\"/>","heart":"<path d=\"M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z\"/>","meal":"<path d=\"M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10\"/><path d=\"M17 21V3c-2 1.5-3 4-3 7h3\"/>","bowl":"<path d=\"M4 11h16a8 8 0 0 1-16 0z\"/><path d=\"M9 7.5c0-1.5 1-2 1-3.5M13.5 7.5c0-1.5 1-2 1-3.5\"/>","spark":"<path d=\"M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z\"/><path d=\"M18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z\"/>","photo":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"1.6\"/><path d=\"M21 16l-5-5-8 8\"/>","pin":"<path d=\"M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.2\"/>","doc":"<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5M9 13h6M9 17h6\"/>","video":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M10 9l5 3-5 3z\"/>","camera":"<path d=\"M4 8h3l1.5-2h7L17 8h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.2\"/>","phone":"<path d=\"M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3A2.5 2.5 0 0 1 18.5 20C10.5 20 4 13.5 4 5.5A2.5 2.5 0 0 1 6.5 3z\"/>","pen":"<path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"M13.5 6.5l4 4\"/>","chat":"<path d=\"M20 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.2A8 8 0 1 1 20 12z\"/><path d=\"M8.5 12h.01M12 12h.01M15.5 12h.01\"/>","book":"<path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z\"/><path d=\"M4 20.5V5.5M8.5 7.5h6\"/>","search":"<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M20 20l-4.2-4.2\"/>","bed":"<path d=\"M3 18V6M3 14h18v4M21 14v-1.5A2.5 2.5 0 0 0 18.5 10H11v4\"/><circle cx=\"7\" cy=\"11\" r=\"1.8\"/>","shield":"<path d=\"M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z\"/><path d=\"M9 12l2 2 4-4\"/>","building":"<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1\"/><path d=\"M9 7h.01M12 7h.01M15 7h.01M9 11h.01M12 11h.01M15 11h.01M9 15h.01M15 15h.01M11 21v-4h2v4\"/>","city":"<path d=\"M3 21h18M4 21V10l5-3v14M9 21V4h7v17M16 21V9h4v12\"/><path d=\"M12 8h1M12 12h1M12 16h1\"/>","tree":"<path d=\"M12 3l6 8h-3l4 5H5l4-5H6z\"/><path d=\"M12 16v5\"/>","truck":"<path d=\"M3 6h11v10H3zM14 10h4l3 3v3h-7\"/><circle cx=\"7\" cy=\"17.5\" r=\"1.8\"/><circle cx=\"17\" cy=\"17.5\" r=\"1.8\"/>","scale":"<path d=\"M12 4v16M8 20h8M5 7h14\"/><path d=\"M5 7l-2.5 5.5a2.5 2.5 0 0 0 5 0zM19 7l-2.5 5.5a2.5 2.5 0 0 0 5 0z\"/>","car":"<path d=\"M4 16v-4l2.2-5h11.6L20 12v4z\"/><path d=\"M4 12h16\"/><circle cx=\"8\" cy=\"16.5\" r=\"1.6\"/><circle cx=\"16\" cy=\"16.5\" r=\"1.6\"/>","calendar":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>","train":"<rect x=\"6\" y=\"3\" width=\"12\" height=\"14\" rx=\"3\"/><path d=\"M6 11h12M9 21l1.5-4M15 21l-1.5-4\"/>","receipt":"<path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2z\"/><path d=\"M9 8h6M9 12h6\"/>","app":"<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2\"/><path d=\"M12 7v6.5M9.5 11L12 13.5 14.5 11M11 18.5h2\"/>","lock":"<rect x=\"5\" y=\"10\" width=\"14\" height=\"11\" rx=\"2\"/><path d=\"M8 10V7a4 4 0 0 1 8 0v3\"/>"};
+  var IC_E = {"🏠":"home","🏡":"home","💰":"won","🧮":"calc","🏥":"care","🤝":"heart","🍽":"meal","🍚":"bowl","🎉":"spark","🖼":"photo","📍":"pin","📝":"doc","📄":"doc","🎬":"video","📸":"camera","📞":"phone","✍":"pen","💬":"chat","📖":"book","🔍":"search","🛏":"bed","🛡":"shield","🏢":"building","🏙":"city","🌳":"tree","🚚":"truck","⚖":"scale","🚘":"car","📅":"calendar","🚇":"train","🧾":"receipt","📲":"app","🔒":"lock"};
+  function ICO(x, cls) {
+    var k = String(x || "").replace(/\uFE0F/g, ""), n = IC_E[k] || k, p = IC_P[n];
+    return p ? '<svg class="ic' + (cls ? " " + cls : "") + '" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + p + "</svg>" : esc(x);
+  }
+  window.STICO = ICO;
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -420,7 +429,7 @@
         return '<li class="gnb-item"><button type="button" class="gnb-link" aria-expanded="false" aria-controls="drop-' + i + '">' + esc(g.label) + ' <span aria-hidden="true">▾</span></button>' +
           '<ul class="gnb-drop" id="drop-' + i + '"><li><a href="list.html">전체 (수도권·부산)</a></li>' + regionLinks + '<li><a href="list.html?x=planned">오픈 예정지</a></li><li><a href="local.html">지방 실버타운 (별도)</a></li></ul></li>';
       }
-      return '<li class="gnb-item"><a class="gnb-link' + (g.primary ? " gnb-link--primary" : "") + '" href="' + esc(g.href) + '"' + cur + ">" + (g.primary ? '<span class="gb-ico" aria-hidden="true">✍️</span>' : "") + esc(g.label) + "</a></li>";
+      return '<li class="gnb-item"><a class="gnb-link' + (g.primary ? " gnb-link--primary" : "") + '" href="' + esc(g.href) + '"' + cur + ">" + (g.primary ? '<span class="gb-ico" aria-hidden="true">' + ICO("✍") + '</span>' : "") + esc(g.label) + "</a></li>";
     }).join("");
     /* 로고 글자: 한 글자씩 나눠 물결·빛 모션 (읽기 프로그램은 통째로 읽음) */
     function logoMain(t) {
@@ -439,7 +448,7 @@
         '<nav class="gnb" aria-label="주 메뉴"><ul class="gnb-list">' + gnb + "</ul></nav>" +
         '<div class="header-actions">' +
           '<button type="button" class="fs-toggle" data-fs-toggle></button>' +
-          '<a class="call-btn" href="' + telHref(phone) + '" aria-label="전화 상담 ' + esc(phone) + '"><span aria-hidden="true">📞</span><span class="call-num">' + esc(phone) + "</span><span class=\"sr-only\">전화 상담</span></a>" +
+          '<a class="call-btn" href="' + telHref(phone) + '" aria-label="전화 상담 ' + esc(phone) + '"><span aria-hidden="true">' + ICO("📞") + '</span><span class="call-num">' + esc(phone) + "</span><span class=\"sr-only\">전화 상담</span></a>" +
           '<button type="button" class="menu-btn" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="m-menu">☰</button>' +
         "</div>" +
       "</div>" +
@@ -450,8 +459,8 @@
           if (g.dropdown === "regions") s += '<div class="m-sub">' + (SITE.regions || []).map(function (r) { return '<a href="list.html?region=' + encodeURIComponent(r.key) + '">' + esc(r.key) + "</a>"; }).join("") + '<a href="list.html?x=planned">오픈 예정지</a><a href="local.html">지방 (별도)</a></div>';
           return s;
         }).join("") +
-        '<div class="m-menu-foot"><button type="button" class="btn btn--block btn--app" data-app-install hidden>📲 실버타운연구소 앱 설치</button><button type="button" class="btn btn--block" data-fs-toggle></button>' +
-        '<a class="btn btn--call btn--lg btn--block" href="' + telHref(phone) + '">📞 ' + esc(phone) + " 전화 상담</a>" +
+        '<div class="m-menu-foot"><button type="button" class="btn btn--block btn--app" data-app-install hidden>' + ICO("📲") + ' 실버타운연구소 앱 설치</button><button type="button" class="btn btn--block" data-fs-toggle></button>' +
+        '<a class="btn btn--call btn--lg btn--block" href="' + telHref(phone) + '">' + ICO("📞") + ' ' + esc(phone) + " 전화 상담</a>" +
         '<p class="hint">' + esc(SITE.contact.hours) + "</p></div>" +
       "</div>";
 
@@ -494,9 +503,9 @@
       '<form class="hq-card" id="hqForm" novalidate aria-label="빠른 상담과 바로가기">' +
         '<button type="button" class="hq-x" aria-label="빠른 상담 접기" title="접기">' + arrow + '</button>' +
         '<nav class="hq-menu" aria-label="바로가기">' +
-          '<button type="button" class="hq-mi" data-open-chat><span class="hq-e" aria-hidden="true">💬</span><b>Q&amp;A</b></button>' +
-          '<a class="hq-mi" href="qna.html"><span class="hq-e" aria-hidden="true">📖</span><b>100문답</b></a>' +
-          '<button type="button" class="hq-mi" data-find-open aria-haspopup="dialog"><span class="hq-e" aria-hidden="true">🔍</span><b>내집찾기</b></button>' +
+          '<button type="button" class="hq-mi" data-open-chat><span class="hq-e" aria-hidden="true">' + ICO("💬") + '</span><b>Q&amp;A</b></button>' +
+          '<a class="hq-mi" href="qna.html"><span class="hq-e" aria-hidden="true">' + ICO("📖") + '</span><b>100문답</b></a>' +
+          '<button type="button" class="hq-mi" data-find-open aria-haspopup="dialog"><span class="hq-e" aria-hidden="true">' + ICO("🔍") + '</span><b>내집찾기</b></button>' +
         '</nav>' +
         '<label class="hq-l" for="hqPhone"><b>빠른 상담</b>전화번호만 남겨 주세요</label>' +
         '<div class="hq-r"><input id="hqPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="13" placeholder="휴대폰 번호 입력" aria-describedby="hqMsg"></div>' +
@@ -510,8 +519,8 @@
     // 휴대폰·태블릿: 전화 상담·상담 신청은 화면 맨 아래 고정 막대로
     var cta = document.createElement("nav");
     cta.className = "bottom-cta"; cta.setAttribute("aria-label", "빠른 상담");
-    cta.innerHTML = '<a class="bcta bcta--call" href="' + telHref(phone) + '" aria-label="전화 상담 ' + esc(phone) + '"><span aria-hidden="true">📞</span>전화 상담</a>' +
-      '<a class="bcta bcta--apply" href="apply.html"><span aria-hidden="true">✍️</span>상담 신청</a>';
+    cta.innerHTML = '<a class="bcta bcta--call" href="' + telHref(phone) + '" aria-label="전화 상담 ' + esc(phone) + '"><span aria-hidden="true">' + ICO("📞") + '</span>전화 상담</a>' +
+      '<a class="bcta bcta--apply" href="apply.html"><span aria-hidden="true">' + ICO("✍") + '</span>상담 신청</a>';
     wrap.appendChild(cta);
     document.body.appendChild(wrap);
     document.documentElement.classList.add("has-bcta");
@@ -586,7 +595,7 @@
         }).join("") +
         '<div class="footer-call"><strong>상담 전화</strong><a class="num" href="' + telHref(SITE.contact.phone) + '">' + esc(SITE.contact.phone) + "</a>" +
         "<span>" + esc(SITE.contact.hours) + "</span>" +
-        '<button type="button" class="btn btn--app" data-app-install hidden>📲 앱 설치하기</button></div>' +
+        '<button type="button" class="btn btn--app" data-app-install hidden>' + ICO("📲") + ' 앱 설치하기</button></div>' +
       "</div>" +
       '<div class="footer-company">' + F.company.filter(function (c) { return c.indexOf("{{") < 0; }).map(function (c) { return "<p>" + esc(c) + "</p>"; }).join("") +
         '<p class="footer-copy">' + esc(F.copyright.indexOf("{{") < 0 ? F.copyright : "© " + SITE.brand.name) + "</p></div>" +
@@ -806,17 +815,17 @@
   /* 카드용 핵심 배지: 체험숙박 · 너싱홈 · 의무식 */
   function quickBadges(f, max) {
     var out = [], m = f.meal || {}, c = f.care || {};
-    if (f.trial && f.trial.available) out.push(['<span class="qb qb--trial">🛏 체험숙박</span>']);
+    if (f.trial && f.trial.available) out.push(['<span class="qb qb--trial">' + ICO("🛏") + ' 체험숙박</span>']);
     // 요양: 항상 표시 (단지 내 너싱홈 / 요양 연계 / 없음 / 확인 중)
-    if (c.nursingHome) out.push(['<span class="qb qb--care">🏥 너싱홈</span>']);
-    else if (c.inHouseCare || (c.nearby || []).length) out.push(['<span class="qb qb--care2">🤝 요양 연계</span>']);
-    else if (c.nursingHome === false) out.push(['<span class="qb qb--na">🏥 요양시설 없음</span>']);
-    else out.push(['<span class="qb qb--na">🏥 요양 상담 확인</span>']);
+    if (c.nursingHome) out.push(['<span class="qb qb--care">' + ICO("🏥") + ' 너싱홈</span>']);
+    else if (c.inHouseCare || (c.nearby || []).length) out.push(['<span class="qb qb--care2">' + ICO("🤝") + ' 요양 연계</span>']);
+    else if (c.nursingHome === false) out.push(['<span class="qb qb--na">' + ICO("🏥") + ' 요양시설 없음</span>']);
+    else out.push(['<span class="qb qb--na">' + ICO("🏥") + ' 요양 상담 확인</span>']);
     // 의무식: 항상 표시
-    if (m.mandatory || m.mandatoryWon) out.push(['<span class="qb qb--meal">🍚 ' + mealLabel(f) + (mealPer(f) ? '<em class="qb-per">' + mealPer(f) + "</em>" : "") + "</span>"]);
-    else if (m.mandatory === 0) out.push(['<span class="qb qb--meal">🍚 자율식</span>']);
-    else if (mealPer(f)) out.push(['<span class="qb qb--meal">🍚 ' + (m.perMeal ? mealPer(f) : "식사 생활비 포함") + "</span>"]);
-    else out.push(['<span class="qb qb--na">🍚 의무식 상담 확인</span>']);
+    if (m.mandatory || m.mandatoryWon) out.push(['<span class="qb qb--meal">' + ICO("🍚") + ' ' + mealLabel(f) + (mealPer(f) ? '<em class="qb-per">' + mealPer(f) + "</em>" : "") + "</span>"]);
+    else if (m.mandatory === 0) out.push(['<span class="qb qb--meal">' + ICO("🍚") + ' 자율식</span>']);
+    else if (mealPer(f)) out.push(['<span class="qb qb--meal">' + ICO("🍚") + ' ' + (m.perMeal ? mealPer(f) : "식사 생활비 포함") + "</span>"]);
+    else out.push(['<span class="qb qb--na">' + ICO("🍚") + ' 의무식 상담 확인</span>']);
     if (max && max < 3 && f.trial && f.trial.available) out.push(out.shift()); // 좁은 카드: 요양·의무식을 먼저, 체험숙박은 뒤로
     return out.length ? '<span class="qbs">' + out.slice(0, max || 3).join("") + "</span>" : "";
   }
@@ -913,10 +922,10 @@
             var n = countFor(g.param, o.value);
             var ico = o.icon || g.icon || "🔍", href = "list.html?" + g.param + "=" + encodeURIComponent(o.value);
             return '<a class="qf-btn pc-only" href="' + href + '">' +
-              (o.icon ? '<span class="ico" aria-hidden="true">' + o.icon + "</span>" : "") +
+              (o.icon ? '<span class="ico" aria-hidden="true">' + ICO(o.icon) + "</span>" : "") +
               "<b>" + esc(o.label) + ' <span class="qf-n">(' + n + ")</span></b>" + (o.desc ? "<span>" + esc(o.desc) + "</span>" : "") + "</a>" +
               '<a class="qf-tile mo-only" href="' + href + '">' +
-              '<span class="ico" aria-hidden="true">' + ico + "</span>" +
+              '<span class="ico" aria-hidden="true">' + ICO(ico) + "</span>" +
               "<b>" + esc(o.label) + "</b>" +
               "<span>" + (o.desc ? esc(o.desc) : "등록 " + n + "곳") + "</span>" +
               '<span class="go">' + (o.desc ? n + "곳 보기 →" : "보기 →") + "</span></a>";
@@ -926,7 +935,7 @@
 
     html += '<section class="finder-band" aria-labelledby="finder-title"><div class="container">' +
       '<form class="finder" action="list.html" method="get">' +
-        '<h2 id="finder-title"><span class="ft-ico" aria-hidden="true">🔍</span><span class="ft-txt">실버타운 <br>간단 찾기</span></h2>' +
+        '<h2 id="finder-title"><span class="ft-ico" aria-hidden="true">' + ICO("🔍") + '</span><span class="ft-txt">실버타운 <br>간단 찾기</span></h2>' +
         '<div class="finder-fields">' +
           '<div class="field"><label for="f-region">지역</label><select class="select" id="f-region" name="region"><option value="">전체 지역</option>' + regionOpts + "</select></div>" +
           '<div class="field"><label for="f-loc">도심·근교·전원</label><select class="select" id="f-loc" name="loc"><option value="">상관없음</option>' +
@@ -1033,17 +1042,17 @@
     if (KN && KN.items && KN.items.length) {
       var picks = ["의무식이란?", "100% 반환이 보장되나요?", "건강이 나빠지면 나가야 하나요?", "몇 살쯤 입주가 좋나요?", "부부 입주 시 얼마나 오르나요?", "실버타운은 요양원·요양병원과 어떻게 다른가요?"];
       html += '<section class="section" aria-labelledby="qa-title" data-reveal><div class="container"><div class="box">' +
-        '<div class="section-head"><h2 class="section-title" id="qa-title">💬 실버타운, 무엇이든 물어보세요</h2><a class="link-u qa-all" href="qna.html">100문 100답 전체 보기 →</a></div>' +
+        '<div class="section-head"><h2 class="section-title" id="qa-title">' + ICO("💬") + ' 실버타운, 무엇이든 물어보세요</h2><a class="link-u qa-all" href="qna.html">100문 100답 전체 보기 →</a></div>' +
         '<p class="section-desc">『실버타운 100문 100답』 자료를 바탕으로 Q&amp;A 도우미가 바로 답해 드립니다. 아래 질문을 눌러 보세요.</p>' +
         '<div class="chips">' + picks.map(function (q) { return '<button type="button" class="chip" data-open-chat data-q="' + esc(q) + '">' + esc(q) + "</button>"; }).join("") + "</div>" +
-        '<div class="btn-row" style="margin-top:1.25rem"><button type="button" class="btn btn--fill btn--lg" data-open-chat>💬 Q&amp;A 도우미 열기</button><a class="btn btn--lg" href="qna.html">100문 100답 보기</a></div>' +
+        '<div class="btn-row" style="margin-top:1.25rem"><button type="button" class="btn btn--fill btn--lg" data-open-chat>' + ICO("💬") + ' Q&amp;A 도우미 열기</button><a class="btn btn--lg" href="qna.html">100문 100답 보기</a></div>' +
         "</div></div></section>";
     }
 
     // 보증금 안전 요약
     var D = SITE.depositSummary;
     html += '<section class="section" aria-labelledby="dep-title" data-reveal><div class="container"><div class="box box--point">' +
-      '<h2 class="section-title" id="dep-title">🛡 ' + esc(D.title) + "</h2>" +
+      '<h2 class="section-title" id="dep-title">' + ICO("🛡") + ' ' + esc(D.title) + "</h2>" +
       '<ul class="check-list" style="margin:1.25rem 0 1.75rem">' + D.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" +
       '<div class="btn-row"><a class="btn btn--fill btn--lg" href="guide.html">보증금 안전 가이드 보기</a><a class="btn btn--lg" href="apply.html?type=deposit">보증금 안전 상담 신청</a></div>' +
       "</div></div></section>";
@@ -1065,7 +1074,7 @@
       '<div class="svc-grid">' + SITE.services.map(function (s) {
         return '<div class="box svc svc--' + esc(s.color || "green") + '">' +
           '<div class="svc-top">' +
-            (s.img ? '<div class="svc-art svc-art--' + esc(s.fx || "float") + '" aria-hidden="true"><img src="' + esc(s.img) + '" alt="" width="640" height="640" loading="lazy"><i class="svc-spark"></i></div>' : '<span class="ico" aria-hidden="true">' + s.icon + "</span>") +
+            (s.img ? '<div class="svc-art svc-art--' + esc(s.fx || "float") + '" aria-hidden="true"><img src="' + esc(s.img) + '" alt="" width="640" height="640" loading="lazy"><i class="svc-spark"></i></div>' : '<span class="ico" aria-hidden="true">' + ICO(s.icon) + "</span>") +
             '<div class="svc-txt">' + (s.badge ? '<span class="svc-badge">' + esc(s.badge) + "</span>" : "") + "<h3>" + esc(s.title) + "</h3>" +
               (s.points ? '<ul class="svc-points">' + s.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" : "") + "</div>" +
           "</div>" +
@@ -1196,8 +1205,8 @@
           "<p>새로 문을 여는 실버타운·입주 혜택 소식을 알림으로 받고, 홈 화면에서 바로 열어 보세요. (무료)</p></div></div>" + how +
           '<div class="ap-btns">' +
             (isIOS ? '<button type="button" class="ap-go ap-ok">알겠어요</button>'
-                   : (canPrompt && !inApp ? '<button type="button" class="ap-go ap-install">📲 앱 설치하기</button>'
-                                          : '<a class="ap-go" href="app.html">📲 앱 설치하기</a>')) +
+                   : (canPrompt && !inApp ? '<button type="button" class="ap-go ap-install">' + ICO("📲") + ' 앱 설치하기</button>'
+                                          : '<a class="ap-go" href="app.html">' + ICO("📲") + ' 앱 설치하기</a>')) +
             '<button type="button" class="ap-later">다음에</button></div>' +
           '<button type="button" class="ap-never">다시 보지 않기</button></div>';
       document.body.appendChild(box);
@@ -1305,7 +1314,7 @@
     modal.className = "find-modal st-app"; modal.hidden = true;
     modal.innerHTML = '<div class="fm-backdrop" data-find-close></div>' +
       '<div class="fm-box" role="dialog" aria-modal="true" aria-labelledby="fm-title">' +
-        '<div class="fm-head"><h2 id="fm-title"><span aria-hidden="true">🔍</span> 실버타운 찾기</h2><button type="button" class="fm-x" data-find-close aria-label="닫기">✕</button></div>' +
+        '<div class="fm-head"><h2 id="fm-title"><span aria-hidden="true">' + ICO("🔍") + '</span> 실버타운 찾기</h2><button type="button" class="fm-x" data-find-close aria-label="닫기">✕</button></div>' +
         '<div class="fm-body"></div></div>';
     modal.querySelector(".fm-body").appendChild(panel);
     panel.hidden = false;

@@ -68,7 +68,7 @@ function sendLead(payload) {
       '<div class="page-head"><div class="container"><nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">처음</a> › 상담 신청</nav><h1>실버타운 입주 상담 신청</h1>' +
       "<p>성함과 연락처를 남겨 주시면 확인 후 빠르게 연락드립니다.<br>성함과 연락처를 적고 맨 아래 동의에 표시하시면 신청할 수 있어요. 나머지는 아시는 만큼만 적어 주세요.</p></div></div>" +
       '<div class="container section" style="padding-top:2rem"><div class="form-wrap">' +
-      '<div class="form-call"><span>작성이 어려우시면 전화 주세요</span><a class="btn btn--call" href="' + A.telHref(phone) + '">📞 ' + esc(phone) + "</a></div>" +
+      '<div class="form-call"><span>작성이 어려우시면 전화 주세요</span><a class="btn btn--call" href="' + A.telHref(phone) + '">' + window.STICO("📞") + ' ' + esc(phone) + "</a></div>" +
       '<form id="lead-form" novalidate>' +
 
         '<h2 class="ap-sec">1. 연락처</h2>' +
@@ -199,7 +199,7 @@ function sendLead(payload) {
         (f["관심 실버타운"] ? "<dt>관심 실버타운</dt><dd>" + esc(f["관심 실버타운"]) + "</dd>" : "") +
         (f["방문 희망일"] ? "<dt>방문 희망</dt><dd>" + esc(f["방문 희망일"] + " " + f["방문 희망시간"]) + "</dd>" : "") +
         "<dt>연락처</dt><dd>" + esc(f["이름"] + " · " + f["연락처"]) + "</dd></dl>" +
-        '<div class="btn-row" style="justify-content:center"><a class="btn btn--lg" href="list.html">다른 실버타운 더 보기</a><a class="btn btn--call btn--lg" href="' + A.telHref(phone) + '">📞 ' + esc(phone) + "</a></div></div>";
+        '<div class="btn-row" style="justify-content:center"><a class="btn btn--lg" href="list.html">다른 실버타운 더 보기</a><a class="btn btn--call btn--lg" href="' + A.telHref(phone) + '">' + window.STICO("📞") + ' ' + esc(phone) + "</a></div></div>";
       d.scrollIntoView({ block: "start" });
       d.querySelector("#done-title").focus();
     }

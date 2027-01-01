@@ -120,7 +120,7 @@
     wrap.innerHTML =
       '<div class="chat-panel" id="st-chat" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>' +
         '<div class="chat-head chat-banner">' +
-          (P.photo ? '<img class="chat-banner-img" src="' + esc(P.photo) + '" alt="" width="56" height="56">' : '<span class="chat-banner-img" aria-hidden="true">📖</span>') +
+          (P.photo ? '<img class="chat-banner-img" src="' + esc(P.photo) + '" alt="" width="56" height="56">' : '<span class="chat-banner-img" aria-hidden="true">' + window.STICO("📖") + '</span>') +
           '<div class="chat-banner-txt"><small>실버타운연구소</small><b id="chat-title">실버타운 Q&amp;A 도우미</b><span>100문 100답 자료로 바로 답해 드려요</span></div>' +
           '<button type="button" class="close-btn" data-chat-close aria-label="도우미 닫기">✕</button></div>' +
         '<div class="chat-log" aria-live="polite"></div>' +
@@ -139,7 +139,7 @@
       openBtn = document.createElement("button");
       openBtn.type = "button"; openBtn.className = "float-btn float-btn--chat chat-solo";
       openBtn.setAttribute("aria-controls", "st-chat"); openBtn.setAttribute("aria-expanded", "false");
-      openBtn.innerHTML = '<span class="fab-e" aria-hidden="true">💬</span><span class="fab-t">AI 상담</span>';
+      openBtn.innerHTML = '<span class="fab-e" aria-hidden="true">' + window.STICO("💬") + '</span><span class="fab-t">AI 상담</span>';
       // 떠 있는 AI 상담 버튼은 사용하지 않음 (페이지 안의 "질문하기" 링크로만 열림)
     }
     openBtn.removeAttribute("data-open-chat");
@@ -155,7 +155,7 @@
       return '<div class="chat-chips">' + list.map(function (s) { return '<button type="button" class="chip" data-ask="' + esc(s) + '">' + esc(s) + "</button>"; }).join("") + "</div>";
     }
     function cta() {
-      return '<div class="chat-actions"><a class="btn btn--call" href="' + A.telHref(phone) + '">📞 ' + esc(phone) + '</a><a class="btn btn--fill" href="apply.html">✍ 상담 신청</a></div>';
+      return '<div class="chat-actions"><a class="btn btn--call" href="' + A.telHref(phone) + '">' + window.STICO("📞") + ' ' + esc(phone) + '</a><a class="btn btn--fill" href="apply.html">' + window.STICO("✍") + ' 상담 신청</a></div>';
     }
     var started = false, lockY = 0, mobile = function () { return innerWidth <= 767; };
     // 휴대폰: 창이 열린 동안 뒤 페이지를 고정하고, 창 크기는 연 순간의 화면 높이로 고정 (스크롤해도 창이 움직이지 않게)

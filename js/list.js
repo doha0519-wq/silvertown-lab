@@ -123,7 +123,7 @@
         box.innerHTML = '<div class="empty" style="grid-column:1/-1"><h2>조건에 맞는 곳을 상담사가 찾아 드릴게요</h2>' +
           "<p>지금 등록된 곳 중에는 없지만, 고르신 조건을 그대로 상담사에게 전달해 맞는 곳을 알아봐 드립니다.</p>" +
           '<div class="btn-row" style="justify-content:center"><a class="btn btn--fill btn--lg" href="apply.html?' + q + '">이 조건으로 상담 신청</a>' +
-          '<a class="btn btn--call btn--lg" href="' + A.telHref(SITE.contact.phone) + '">📞 ' + esc(SITE.contact.phone) + "</a></div></div>";
+          '<a class="btn btn--call btn--lg" href="' + A.telHref(SITE.contact.phone) + '">' + window.STICO("📞") + ' ' + esc(SITE.contact.phone) + "</a></div></div>";
       } else {
         box.innerHTML = list.map(function (f) { return A.facilityCard(f, { compare: true }); }).join("");
         box.querySelectorAll("[data-compare]").forEach(function (c) { c.checked = compare.indexOf(c.value) > -1; });

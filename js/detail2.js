@@ -137,7 +137,7 @@
   function ico(k) { return '<span class="d2-ico" aria-hidden="true"><svg viewBox="0 0 24 24">' + (ICON[k] || "") + "</svg></span>"; }
   var GLANCE_ICO = ["dep", "mon", "meal", "med", "nurse", "train"];
   var GLANCE_EMO = ["💰", "📅", "🍽️", "🏥", "🤝", "🚇"];
-  function emo(k) { return '<span class="d2-gemo" aria-hidden="true">' + GLANCE_EMO[k] + "</span>"; }
+  function emo(k) { return '<span class="d2-gemo" aria-hidden="true">' + window.STICO(GLANCE_EMO[k]) + "</span>"; }
 
   /* 시설별 문구는 js/copy/<시설id>.js 에 따로 둡니다 (2027-01). 파일을 먼저 불러온 뒤 그립니다. 없으면 아래 COPY 또는 자동 문구 */
   document.addEventListener("app:ready", function () { loadCopy(function () { document.dispatchEvent(new Event("st:copy")); }); });
@@ -244,12 +244,12 @@
           var nm = String(t.name).match(/^(\d+)타입$/);
           var dep = String(t.dep).split(" ~ ");
           return '<article class="d2-type"><header class="d2-type-h"><b>' + (nm ? nm[1] + "<small>타입</small>" : esc(t.name)) + "</b>" + (t.real ? "<em>" + esc(t.realLabel || "실사용") + " " + esc(t.real) + "</em>" : "") + "</header>" +
-            (pi !== undefined ? '<button type="button" class="d2-type-img" data-photo="' + pi + '" aria-label="' + esc(t.name) + ' 평면도 크게 보기"><img src="' + esc(pics[pi].src) + '" alt="" loading="lazy" width="600" height="450"><span>🔍 평면도 크게 보기</span></button>'
+            (pi !== undefined ? '<button type="button" class="d2-type-img" data-photo="' + pi + '" aria-label="' + esc(t.name) + ' 평면도 크게 보기"><img src="' + esc(pics[pi].src) + '" alt="" loading="lazy" width="600" height="450"><span>' + window.STICO("🔍") + ' 평면도 크게 보기</span></button>'
               : (C.types ? '<div class="d2-type-img d2-type-img--none"><span>평면도 준비 중</span></div>' : "")) +
             (t.rooms ? '<p class="d2-type-row"><span>구성</span>' + esc(t.rooms) + "</p>" : "") +
             (t.area || t.units ? '<p class="d2-type-meta">' + [t.area, t.units].filter(Boolean).map(esc).join(" · ") + "</p>" : "") +
-            '<div class="d2-type-grid"><div><h5>💰 보증금</h5>' + (dep.length > 1 ? "<p>최저 <b>" + esc(dep[0]) + "원</b></p><p class=\"hi\">최고 <b>" + esc(dep[1]) + "</b></p>" : "<p><b>" + esc(t.dep) + "</b></p>") + "</div>" +
-            '<div><h5>📅 월 이용료</h5><p>1인 <b>' + esc(t.m1) + "</b></p>" + (t.m2 ? "<p>2인 <b>" + esc(t.m2) + "</b></p>" : "") + "</div></div></article>";
+            '<div class="d2-type-grid"><div><h5>' + window.STICO("💰") + ' 보증금</h5>' + (dep.length > 1 ? "<p>최저 <b>" + esc(dep[0]) + "원</b></p><p class=\"hi\">최고 <b>" + esc(dep[1]) + "</b></p>" : "<p><b>" + esc(t.dep) + "</b></p>") + "</div>" +
+            '<div><h5>' + window.STICO("📅") + ' 월 이용료</h5><p>1인 <b>' + esc(t.m1) + "</b></p>" + (t.m2 ? "<p>2인 <b>" + esc(t.m2) + "</b></p>" : "") + "</div></div></article>";
         }).join("") + "</div>";
     }
     function costHtml() {
@@ -307,8 +307,8 @@
     function eventHtml() {
       var E = C.event;
       return '<h3 class="d2-title">일상에 활력을 더하는 프로그램</h3>' + rowsTable(E.rows) +
-        (E.video ? '<h4 class="d2-sub">🎬 행사 영상</h4>' + ytBox(E.video, true) : "") +
-        '<h4 class="d2-sub">📸 최근 행사</h4><div class="d2-evs">' + E.list.map(function (e, i) {
+        (E.video ? '<h4 class="d2-sub">' + window.STICO("🎬") + ' 행사 영상</h4>' + ytBox(E.video, true) : "") +
+        '<h4 class="d2-sub">' + window.STICO("📸") + ' 최근 행사</h4><div class="d2-evs">' + E.list.map(function (e, i) {
           return '<article class="d2-ev"><button type="button" class="d2-ev-img" data-photo="' + extra["ev-" + i] + '" aria-label="' + esc(e.t) + ' 사진 크게 보기"><img src="' + esc(e.img) + '" alt="" loading="lazy" width="600" height="450"></button>' +
             '<div class="d2-ev-tx"><small>' + esc(e.when) + "</small><b>" + esc(e.t) + "</b><p>" + esc(e.tx) + '</p><a href="' + esc(e.url) + '" target="_blank" rel="noopener">행사 이야기 보기 ›</a></div></article>';
         }).join("") + '</div><p class="d2-note">사진과 행사 이야기는 시설 공식 블로그에서 가져왔습니다. 프로그램은 입주민 의견에 따라 바뀝니다.</p>';
@@ -392,16 +392,16 @@
     var TINT = { room: "#F3E3C8", price: "#F7DDCB", calc: "#E3E7F4", care: "#F7DCE0", life: "#F4E6C6", photo: "#E8E0F2", loc: "#DCEBE1", move: "#E9E2F3", vid: "#DDE8F4", event: "#F7E0EA" };
     function tabsHtml() {
       return '<p class="d2-menu-t">보고 싶은 곳을 눌러 주세요</p><nav class="d2-menu" aria-label="' + esc(f.name) + ' 상세 메뉴">' + PAGES.map(function (p) {
-        return '<a class="d2-mi" href="#' + p.key + '" data-go="' + p.key + '"><span class="d2-emo" style="background:' + TINT[p.key] + '" aria-hidden="true">' + p.emo + "</span><b>" + esc(p.tab) + "</b><small>" + esc(p.sub) + "</small></a>";
+        return '<a class="d2-mi" href="#' + p.key + '" data-go="' + p.key + '"><span class="d2-emo" aria-hidden="true">' + window.STICO(p.emo) + "</span><b>" + esc(p.tab) + "</b><small>" + esc(p.sub) + "</small></a>";
       }).join("") + "</nav>" +
         '<div class="d2-pages">' + PAGES.map(function (p, i) {
           var nx = PAGES[(i + 1) % PAGES.length];
           return '<section class="d2-pg" id="' + p.key + '" data-pg="' + p.key + '" hidden>' +
             '<button type="button" class="d2-pg-back" data-go-menu>‹ 메뉴로</button>' +
-            '<p class="d2-eyebrow">' + p.en + '</p><h2 class="d2-pg-t"><span aria-hidden="true">' + p.emo + "</span> " + esc(p.title) + "</h2>" + (p.lead ? '<p class="d2-pg-lead">' + esc(p.lead) + "</p>" : "") +
+            '<p class="d2-eyebrow">' + p.en + '</p><h2 class="d2-pg-t"><span class="d2-pg-ic" aria-hidden="true">' + window.STICO(p.emo) + "</span>" + esc(p.title) + "</h2>" + (p.lead ? '<p class="d2-pg-lead">' + esc(p.lead) + "</p>" : "") +
             '<div class="d2-pg-body">' + p.body() + "</div>" +
-            '<a class="d2-pg-next" href="#' + nx.key + '" data-go="' + nx.key + '"><small>다음 쪽 보기</small><b>' + nx.emo + " " + esc(nx.tab) + " ›</b></a>" +
-            '<div class="d2-pg-cta"><a class="d2-btn d2-btn--main" href="' + applyBase + 'visit">🏠 방문 상담 신청</a><a class="d2-btn d2-btn--tel" href="' + tel + '">📞 전화 ' + esc(phone) + "</a></div>" +
+            '<a class="d2-pg-next" href="#' + nx.key + '" data-go="' + nx.key + '"><small>다음 쪽 보기</small><b>' + esc(nx.tab) + " ›</b></a>" +
+            '<div class="d2-pg-cta"><a class="d2-btn d2-btn--main" href="' + applyBase + 'visit">' + window.STICO("🏠") + ' 방문 상담 신청</a><a class="d2-btn d2-btn--tel" href="' + tel + '">' + window.STICO("📞") + ' 전화 ' + esc(phone) + "</a></div>" +
             '<button type="button" class="d2-back" data-go-menu>☰ 전체 메뉴 보기</button></section>';
         }).join("") + "</div>";
     }

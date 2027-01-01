@@ -13,11 +13,11 @@
     root.innerHTML =
       '<div class="page-head"><div class="container"><nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">처음</a> › 100문 100답</nav>' +
       "<h1>실버타운 100문 100답</h1><p>실버타운을 알아볼 때 가장 많이 묻는 질문을 쉽게 정리했습니다. 궁금한 것을 찾아보시거나 Q&amp;A 도우미에게 물어보세요.</p>" +
-      (member ? "" : '<div class="qna-lock-bar"><span>🔒 질문은 누구나 볼 수 있고, <b>답변은 무료 회원가입 후</b> 바로 보실 수 있어요.</span><a class="btn btn--gold" href="' + joinUrl + '">무료 가입하고 답 보기</a></div>') +
+      (member ? "" : '<div class="qna-lock-bar"><span>' + window.STICO("🔒") + ' 질문은 누구나 볼 수 있고, <b>답변은 무료 회원가입 후</b> 바로 보실 수 있어요.</span><a class="btn btn--gold" href="' + joinUrl + '">무료 가입하고 답 보기</a></div>') +
       "</div></div>" +
       '<div class="container section" style="padding-top:1rem;max-width:62rem">' +
         '<div class="qna-search" role="search"><label class="sr-only" for="qna-q">질문 찾기</label><input class="input" id="qna-q" type="search" placeholder="예: 의무식, 보증금, 반려동물">' +
-        '<button type="button" class="btn btn--fill" data-open-chat>💬 도우미에게 물어보기</button></div>' +
+        '<button type="button" class="btn btn--fill" data-open-chat>' + window.STICO("💬") + ' 도우미에게 물어보기</button></div>' +
         '<p class="hint" id="qna-count" aria-live="polite"></p>' +
         '<nav class="chips" aria-label="장 바로가기" style="margin-top:.75rem">' + chapters.map(function (c, i) { return '<a class="chip" href="#ch-' + (i + 1) + '">' + (i + 1) + ". " + esc(c) + "</a>"; }).join("") + "</nav>" +
         '<div id="qna-list"></div>' +
@@ -33,9 +33,9 @@
         return '<section class="qna-chapter" id="ch-' + (i + 1) + '"><h2>' + (i + 1) + ". " + esc(c) + "</h2>" + its.map(function (it) {
           return '<details class="qna-item"' + (q ? " open" : "") + "><summary>" + (it.no ? '<span class="chat-no">' + esc(it.no) + "</span>" : "") + "<span>" + hl(it.q, q) + "</span></summary>" +
             (member ? '<div class="qna-body">' + (it.a ? "<p><b>" + hl(it.a, q) + "</b></p>" : "") + (it.points.length ? "<ul>" + it.points.map(function (p) { return "<li>" + hl(p, q) + "</li>"; }).join("") + "</ul>" : "") + "</div>"
-              : '<div class="qna-body qna-locked"><p>🔒 이 질문의 답은 <b>무료 회원가입 후</b> 바로 보실 수 있어요.</p><a class="btn btn--gold" href="' + joinUrl + '">가입하고 답 보기</a></div>') + "</details>";
+              : '<div class="qna-body qna-locked"><p>' + window.STICO("🔒") + ' 이 질문의 답은 <b>무료 회원가입 후</b> 바로 보실 수 있어요.</p><a class="btn btn--gold" href="' + joinUrl + '">가입하고 답 보기</a></div>') + "</details>";
         }).join("") + "</section>";
-      }).join("") || '<div class="empty"><h2>찾는 질문이 없어요</h2><p>도우미에게 물어보시거나 상담을 신청해 주세요.</p><button type="button" class="btn btn--fill" data-open-chat>💬 도우미에게 물어보기</button></div>';
+      }).join("") || '<div class="empty"><h2>찾는 질문이 없어요</h2><p>도우미에게 물어보시거나 상담을 신청해 주세요.</p><button type="button" class="btn btn--fill" data-open-chat>' + window.STICO("💬") + ' 도우미에게 물어보기</button></div>';
       root.querySelector("#qna-count").textContent = q ? "‘" + q + "’ 관련 질문 " + n + "개" : "전체 " + KN.items.length + "개 질문";
     }
     qi.addEventListener("input", render);
