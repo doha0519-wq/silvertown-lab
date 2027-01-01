@@ -16,12 +16,12 @@
       { value: "meal",    label: "식사 체험 가능", test: function (f) { return f.mealTrial && f.mealTrial.available; } },
       { value: "nomeal",  label: "의무식 30식 이하", test: function (f) { return f.meal && f.meal.mandatory != null && f.meal.mandatory <= 30; } },
       { value: "shuttle", label: "셔틀버스 운행", test: function (f) { return f.transport && f.transport.shuttle && f.transport.shuttle.available; } },
-      { value: "planned", label: "오픈 예정지", test: function (f) { return A.isPlanned(f); } },
+      { value: "planned", label: "개원 예정지", test: function (f) { return A.isPlanned(f); } },
       { value: "open", label: "운영 중", test: function (f) { return !A.isPlanned(f); } }
-    ];
+    ].concat(window.NOL ? window.NOL.EXTRA : []);
     var groups = A.filterGroups().concat([{ param: "x", title: "추가 조건", options: EXTRA }]);
     var SORTS = [
-      { value: "rec", label: "추천순" },
+      { value: "rec", label: "기본순" },
       { value: "dep", label: "보증금 낮은 순" },
       { value: "mon", label: "월 생활비 낮은 순" }
     ];
@@ -31,40 +31,47 @@
     groups.forEach(function (g) { state[g.param] = (p.get(g.param) || "").split(",").filter(Boolean); });
     if (p.get("cat") === "의료특화형" && state.x.indexOf("medical") < 0) state.x.push("medical");
     state.sort = p.get("sort") || "rec";
+    state.q = (p.get("q") || "").trim();   // 머리 검색창에서 넘어온 낱말
+    var THEMES = window.NOL ? window.NOL.THEMES : [];
     var compare = [];
 
     function writeUrl() {
       var q = new URLSearchParams();
       groups.forEach(function (g) { if (state[g.param].length) q.set(g.param, state[g.param].join(",")); });
+      if (state.q) q.set("q", state.q);
       if (state.sort !== "rec") q.set("sort", state.sort);
       history.replaceState(null, "", A.route("list.html") + (q.toString() ? "?" + q : "") + location.hash);
     }
 
-    var title = "실버타운 찾기";
-    if (state.region.length === 1) title = state.region[0] + " 실버타운";
-    if (state.loc.length === 1) title = state.loc[0] + " 실버타운";
-    if (state.x.length === 1 && state.x[0] === "planned") title = "오픈 예정 실버타운";
+    /* 테마 칩: 지금 조건이 테마와 똑같을 때만 켜짐 */
+    function curTheme() {
+      var used = groups.filter(function (g) { return state[g.param].length; });
+      return THEMES.filter(function (t) { var k = Object.keys(t.q); return used.length === k.length && k.every(function (x) { return state[x].slice().sort().join() === t.q[x].slice().sort().join(); }); })[0];
+    }
+    function titleOf() {
+      var t = curTheme(), one = groups.reduce(function (n, g) { return n + state[g.param].length; }, 0) === 1;
+      if (state.q) return "‘" + state.q + "’ 찾은 결과";
+      if (t) return t.desc;
+      if (one && state.region.length) return state.region[0] + " 실버타운";
+      if (one && state.loc.length) return state.loc[0] + " 실버타운";
+      return "실버타운 찾아보기";
+    }
 
     root.innerHTML =
-      '<div class="page-head"><div class="container"><nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">처음</a> › 실버타운 찾기</nav>' +
-      '<h1 id="list-title">' + esc(title) + "</h1><p>원하시는 조건을 누르세요. 여러 개를 함께 고를 수 있습니다.</p></div></div>" +
-      '<div class="container section" style="padding-top:2rem">' +
-        '<form class="filters collapsed" id="filters" aria-label="찾기 조건" onsubmit="return false">' +
-          groups.map(function (g, gi) {
-            return '<fieldset class="filter-group' + (gi > 2 ? " more" : "") + '"><legend class="fg-title">' + esc(g.title) + '</legend><div class="chips">' +
+      '<div class="container nlist"><h1 id="list-title"></h1>' +
+        '<div class="nchips nthemes" role="group" aria-label="테마">' + '<button type="button" class="nchip" data-th="">전체</button>' + THEMES.map(function (t) { return '<button type="button" class="nchip" data-th="' + t.key + '">' + window.STICO(t.icon) + esc(t.label) + "</button>"; }).join("") + "</div>" +
+        '<div class="nlist-b"><p class="result-count" id="count" aria-live="polite"></p><div class="nlist-o"><button type="button" class="nbtn nfil" aria-expanded="false" aria-controls="filters">조건 고르기<i hidden></i></button>' +
+          '<label><span class="sr-only">정렬</span><select class="select" id="nsort">' + SORTS.map(function (s) { return '<option value="' + s.value + '"' + (state.sort === s.value ? " selected" : "") + ">" + esc(s.label) + "</option>"; }).join("") + "</select></label></div></div>" +
+        '<form class="filters" id="filters" aria-label="찾기 조건" onsubmit="return false" hidden>' +
+          groups.map(function (g) {
+            return '<fieldset class="filter-group"><legend class="fg-title">' + esc(g.title) + '</legend><div class="chips">' +
               g.options.map(function (o) {
                 var id = "fl-" + g.param + "-" + o.value;
-                return '<span><input class="chip-input" type="checkbox" id="' + esc(id) + '" data-param="' + g.param + '" value="' + esc(o.value) + '"' +
-                  (state[g.param].indexOf(o.value) > -1 ? " checked" : "") + '><label class="chip" for="' + esc(id) + '">' + esc(o.label) + "</label></span>";
+                return '<span><input class="chip-input" type="checkbox" id="' + esc(id) + '" data-param="' + g.param + '" value="' + esc(o.value) + '"><label class="chip" for="' + esc(id) + '">' + esc(o.label) + "</label></span>";
               }).join("") + "</div></fieldset>";
           }).join("") +
-          '<div class="filters-foot"><button type="button" class="btn filters-toggle" aria-expanded="false" aria-controls="filters">조건 더 보기 ▾</button>' +
-          '<button type="button" class="btn" id="reset">조건 모두 지우기</button></div>' +
+          '<div class="filters-foot"><button type="button" class="nbtn" id="reset">조건 모두 지우기</button><button type="button" class="nbtn nbtn--dark" id="fdone">결과 보기</button></div>' +
         "</form>" +
-        '<div class="result-bar"><p class="result-count" id="count" aria-live="polite"></p>' +
-          '<div class="chips" role="group" aria-label="정렬">' + SORTS.map(function (s) {
-            return '<button type="button" class="chip" data-sort="' + s.value + '" aria-pressed="' + (state.sort === s.value) + '">' + esc(s.label) + "</button>";
-          }).join("") + "</div></div>" +
         (SITE.showHexagon !== false ? '<p class="hint" style="margin-bottom:1rem">카드의 육각형은 비용·식사·의료요양·교통·녹지·시설 6가지를 한눈에 비교하는 그림입니다. 바깥쪽일수록 해당 항목이 좋습니다. ' +
           '<a href="#hex-rules" class="link-u" style="min-height:auto">점수 기준 보기</a></p>' : "") +
         '<div class="card-grid" id="results"></div>' +
@@ -80,29 +87,24 @@
       if (t.checked && i < 0) arr.push(t.value); if (!t.checked && i > -1) arr.splice(i, 1);
       render();
     });
-    var tog = root.querySelector(".filters-toggle");
-    tog.addEventListener("click", function () {
-      var c = form.classList.toggle("collapsed");
-      tog.setAttribute("aria-expanded", !c); tog.textContent = c ? "조건 더 보기 ▾" : "조건 접기 ▴";
-    });
-    // 숨겨진 조건이 선택돼 있으면 펼쳐 둠
-    if (groups.slice(3).some(function (g) { return state[g.param].length; })) tog.click();
-    root.querySelector("#reset").addEventListener("click", function () {
-      groups.forEach(function (g) { state[g.param] = []; });
-      form.querySelectorAll("input").forEach(function (i) { i.checked = false; });
+    var fil = root.querySelector(".nfil");
+    function openF(on) { form.hidden = !on; fil.setAttribute("aria-expanded", on ? "true" : "false"); }
+    fil.addEventListener("click", function () { openF(form.hidden); });
+    root.querySelector("#fdone").addEventListener("click", function () { openF(false); scrollTo({ top: 0 }); });
+    function clearAll() { groups.forEach(function (g) { state[g.param] = []; }); state.q = ""; var si = document.querySelector('.nh-s input[name="q"]'); if (si) si.value = ""; }
+    root.querySelector("#reset").addEventListener("click", function () { clearAll(); render(); });
+    root.querySelector(".nthemes").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-th]"); if (!b) return; clearAll();
+      var t = THEMES.filter(function (x) { return x.key === b.dataset.th; })[0];
+      if (t) Object.keys(t.q).forEach(function (k) { state[k] = t.q[k].slice(); });
       render();
     });
-    root.querySelectorAll("[data-sort]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        state.sort = b.dataset.sort;
-        root.querySelectorAll("[data-sort]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-        render();
-      });
-    });
+    root.querySelector("#nsort").addEventListener("change", function () { state.sort = this.value; render(); });
 
     function filtered() {
-      var list = F.filter(function (f) {
+      var list = (state.q ? A.ALL : F).filter(function (f) {   // 이름으로 찾을 때는 지방까지
         if (!A.matches(f, state)) return false;
+        if (state.q && window.NOL && !window.NOL.qMatch(f, state.q)) return false;
         return state.x.every(function (k) { var e = EXTRA.filter(function (x) { return x.value === k; })[0]; return !e || e.test(f); });
       });
       var key = state.sort === "dep" ? "deposit" : state.sort === "mon" ? "monthly" : null;
@@ -115,8 +117,12 @@
 
     function render() {
       writeUrl();
-      var list = filtered(), box = root.querySelector("#results");
-      root.querySelector("#count").textContent = "조건에 맞는 실버타운 " + list.length + "곳";
+      var list = filtered(), box = root.querySelector("#results"), t = curTheme(), n = groups.reduce(function (a, g) { return a + state[g.param].length; }, 0);
+      root.querySelector("#list-title").textContent = titleOf();
+      root.querySelector("#count").innerHTML = "<b>" + list.length + "곳</b>";
+      form.querySelectorAll("[data-param]").forEach(function (i) { i.checked = state[i.dataset.param].indexOf(i.value) > -1; });
+      root.querySelectorAll("[data-th]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.th ? !!t && t.key === b.dataset.th && !state.q : !n && !state.q); });
+      var fi = fil.querySelector("i"); fi.hidden = !n; fi.textContent = n || "";
       if (!list.length) {
         var q = new URLSearchParams({ type: "consult" });
         ["region", "dep", "mon", "loc", "size", "type"].forEach(function (k) { if (state[k].length) q.set(k, state[k].join(",")); });
@@ -190,6 +196,7 @@
 
     render();
     updateBar();
+    var on = root.querySelector('.nthemes [aria-pressed="true"]'); if (on) on.parentNode.scrollLeft = on.offsetLeft - 16;
   });
 
   /* 점수 기준 설명 (hexagon.js RULES 기준) */

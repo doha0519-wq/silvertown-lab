@@ -121,8 +121,11 @@ window.SITE = {
   gnb: [
     { label: "실버타운 찾기", href: "list.html" },
     { label: "지역별 보기", href: "list.html", dropdown: "regions" },
+    { label: "새소식", href: "news.html" },
+    { label: "소식 받기", href: "alarm.html" },
     { label: "보증금 안전 가이드", href: "guide.html" },
     { label: "100문 100답", href: "qna.html" },
+    { label: "찜한 곳", href: "saved.html" },
     { label: "상담 신청", href: "apply.html", primary: true }
   ],
 
@@ -185,7 +188,8 @@ window.SITE = {
       filter: { locationType: "전원형" }, more: { label: "전원형 모두 보기", href: "list.html?loc=전원형" } }
   ],
 
-  recommendTitle: "실버타운연구소 추천",
+  recommendTitle: "실버타운 둘러보기",
+  recommendBadge: false,   // 사진의 '★ 추천' 표시. true 로 바꾸면 다시 나옵니다 (2027-01-02 GPT 결정: 추천 기준을 공개하기 전까지 끔)
   recommendPick: ["seoul-005", "seoul-102", "busan-002", "gyeonggi-006", "seoul-001"],   // ★ '실버타운연구소 추천' 줄에 이 순서대로 표시 (VL르웨스트·파크로쉬 서울원·라우어 시니어타운·백운호수 푸르지오·더 클래식 500)
 
   /* 신청 유형 4칸 */
@@ -223,7 +227,7 @@ window.SITE = {
   /* 부가 서비스 카드 (img: 옆에 붙는 그림, fx: 움직임 — drive=차가 들어옴, float=둥실) */
   services: [
     { key: "move",  icon: "🚚", img: "images/svc-move.jpg",  fx: "drive", color: "green",
-      title: "이사 서비스", desc: "짐 줄이기부터 입주 당일 정리까지 실버타운 이사 경험이 많은 업체를 연결해 드립니다.",
+      title: "이사 서비스", desc: "짐 줄이기부터 입주 당일 정리까지 실버타운 입주에 필요한 이사 업체를 연결해 드립니다.",
       points: ["무료 견적 상담", "짐 줄이기·정리", "입주 당일 정돈"], cta: "이사 서비스 문의하기" },
     { key: "legal", icon: "⚖", img: "images/svc-legal.jpg", fx: "float", color: "gold",
       title: "상속·증여 상담 연계", desc: "주택 처분, 상속·증여 등 입주 전 정리할 법률·세무 문제를 전문가와 상담하실 수 있게 안내합니다.",
@@ -242,7 +246,7 @@ window.SITE = {
   ],
 
   /* 동의 문구 버전 (문구를 바꾸면 버전도 꼭 바꿔 주세요. 신청 DB에 함께 저장됩니다) */
-  consentVersion: "v1.1-2027-01-01",
+  consentVersion: "v1.2-2027-01-02",
 
   /* 방문 분석(구글 애널리틱스). 측정 ID(G-로 시작)를 넣으면 켜지고, 비워 두면 아무것도 불러오지 않습니다 */
   analytics: { ga4: "" },
@@ -296,7 +300,7 @@ window.SITE = {
 
   notice: [
     "* 비용·조건은 바뀔 수 있으니 계약 전 꼭 확인하세요.",
-    "* 이 사이트는 실버타운의 안전성을 판정하거나 보증하지 않습니다. 보증금 관련 항목은 확인된 사실만 표시하며, 확인되지 않은 항목은 '확인 중'으로 표시합니다."
+    "* 실버타운연구소는 케이디에이치컴퍼니가 운영하는 민간 실버타운 정보 서비스입니다.", "* 이 사이트는 실버타운의 안전성을 판정하거나 보증하지 않습니다. 보증금 관련 항목은 확인된 사실만 표시하며, 확인되지 않은 항목은 '확인 중'으로 표시합니다."
   ],
 
   footer: {
@@ -307,14 +311,16 @@ window.SITE = {
         { label: "경기 실버타운", href: "area-gyeonggi.html" },
         { label: "인천 실버타운", href: "area-incheon.html" },
         { label: "부산 실버타운", href: "area-busan.html" },
-        { label: "오픈 예정지", href: "list.html?x=planned" },
+        { label: "개원 예정지", href: "list.html?x=planned" },
         { label: "지방 실버타운 (별도)", href: "local.html" } ] },
       { title: "신청하기", links: [
         { label: "상담 신청", href: "apply.html?type=consult" },
         { label: "방문 상담", href: "apply.html?type=visit" },
         { label: "체험 입주", href: "apply.html?type=trial" },
-        { label: "식사 체험", href: "apply.html?type=meal" } ] },
+        { label: "식사 체험", href: "apply.html?type=meal" },
+        { label: "관심 실버타운 소식 받기", href: "alarm.html" } ] },
       { title: "안내", links: [
+        { label: "실버타운 새소식", href: "news.html" },
         { label: "보증금 안전 가이드", href: "guide.html" },
         { label: "100문 100답", href: "qna.html" },
         { label: "Q&A 도우미", href: "index.html#chat" },
