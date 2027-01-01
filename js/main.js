@@ -1133,7 +1133,7 @@
         '.app-pop p{margin:0;font-size:.95rem;line-height:1.55;color:#444}' +
         '.app-pop .ap-how{margin-top:.75rem;background:#f1f7f4;border-radius:.75rem;padding:.65rem .8rem;color:#1d3b31}' +
         '.app-pop .ap-btns{display:flex;gap:.5rem;margin-top:.85rem}' +
-        '.app-pop .ap-go{flex:1;min-height:3.1rem;border:0;border-radius:.85rem;background:#1d5c4a;color:#fff;font:inherit;font-weight:800;font-size:1.05rem;text-align:center;display:flex;align-items:center;justify-content:center;text-decoration:none}' +
+        '.app-pop .ap-go{flex:1;min-height:3.1rem;border:0;border-radius:.85rem;background:#262320;color:#fff;font:inherit;font-weight:800;font-size:1.05rem;text-align:center;display:flex;align-items:center;justify-content:center;text-decoration:none}' +
         '.app-pop .ap-later{min-height:3.1rem;padding:0 1rem;border:1px solid #d5ddd9;border-radius:.85rem;background:#fff;font:inherit;font-weight:700;color:#444}' +
         '.app-pop .ap-x{position:absolute;top:.4rem;right:.5rem;width:2.4rem;height:2.4rem;border:0;background:none;font-size:1.4rem;color:#888}' +
         '.app-pop .ap-never{display:block;margin:.6rem auto 0;border:0;background:none;color:#888;font:inherit;font-size:.85rem;text-decoration:underline}' +

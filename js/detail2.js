@@ -136,6 +136,8 @@
   };
   function ico(k) { return '<span class="d2-ico" aria-hidden="true"><svg viewBox="0 0 24 24">' + (ICON[k] || "") + "</svg></span>"; }
   var GLANCE_ICO = ["dep", "mon", "meal", "med", "nurse", "train"];
+  var GLANCE_EMO = ["💰", "📅", "🍽️", "🏥", "🤝", "🚇"];
+  function emo(k) { return '<span class="d2-gemo" aria-hidden="true">' + GLANCE_EMO[k] + "</span>"; }
 
   document.addEventListener("app:ready", function () {
     var root = document.getElementById("detail2"); if (!root) return;
@@ -201,10 +203,10 @@
     /* ---------- 한눈에 보기 ---------- */
     function glanceHtml() {
       return '<section class="d2-glance" aria-labelledby="d2-glance-t"><h2 class="d2-sr" id="d2-glance-t">한눈에 보기</h2><dl>' +
-        C.glance.map(function (g, k) { return "<div><dt>" + ico(GLANCE_ICO[k]) + esc(g[0]) + "</dt><dd><b>" + esc(g[1]) + "</b><small>" + esc(g[2]) + "</small></dd></div>"; }).join("") + "</dl></section>";
+        C.glance.map(function (g, k) { return "<div><dt>" + emo(k) + esc(g[0]) + "</dt><dd><b>" + esc(g[1]) + "</b><small>" + esc(g[2]) + "</small></dd></div>"; }).join("") + "</dl></section>";
     }
     function mobSumHtml() { // 휴대폰: 보증금 · 월 생활비 요약 상자
-      return '<div class="d2-mobsum">' + C.glance.slice(0, 2).map(function (g, k) { return "<div><span>" + ico(GLANCE_ICO[k]) + esc(g[0]) + "</span><b>" + esc(g[1]) + "</b><small>" + esc(g[2]) + "</small></div>"; }).join("") + "</div>";
+      return '<div class="d2-mobsum">' + C.glance.slice(0, 2).map(function (g, k) { return "<div><span>" + emo(k) + esc(g[0]) + "</span><b>" + esc(g[1]) + "</b><small>" + esc(g[2]) + "</small></div>"; }).join("") + "</div>";
     }
 
     /* ---------- 탭 1. 비용 ---------- */
@@ -222,21 +224,22 @@
     }
     function typesHtml() {
       var ts = typeList(); if (!ts.length) return "";
-      return '<h3 class="d2-title">타입별 넓이와 비용</h3>' + (C.typesNote ? '<p class="d2-lead">' + esc(C.typesNote) + "</p>" : "") +
+      return (C.typesNote ? '<p class="d2-lead">' + esc(C.typesNote) + "</p>" : "") +
         '<div class="d2-types">' + ts.map(function (t) {
-          var pi = t.plan && extra["plan-" + t.plan];
-          return '<article class="d2-type">' +
-            (pi != null && pi !== "" && pi !== undefined ? '<button type="button" class="d2-type-img" data-photo="' + pi + '" aria-label="' + esc(t.name) + ' 평면도 크게 보기"><img src="' + esc(pics[pi].src) + '" alt="" loading="lazy" width="600" height="450"><span>평면도 크게 보기</span></button>'
+          var pi = t.plan ? extra["plan-" + t.plan] : undefined;
+          var nm = String(t.name).match(/^(\d+)타입$/);
+          var dep = String(t.dep).split(" ~ ");
+          return '<article class="d2-type"><header class="d2-type-h"><b>' + (nm ? nm[1] + "<small>타입</small>" : esc(t.name)) + "</b>" + (t.real ? "<em>실사용 " + esc(t.real) + "</em>" : "") + "</header>" +
+            (pi !== undefined ? '<button type="button" class="d2-type-img" data-photo="' + pi + '" aria-label="' + esc(t.name) + ' 평면도 크게 보기"><img src="' + esc(pics[pi].src) + '" alt="" loading="lazy" width="600" height="450"><span>🔍 평면도 크게 보기</span></button>'
               : (C.types ? '<div class="d2-type-img d2-type-img--none"><span>평면도 준비 중</span></div>' : "")) +
-            '<div class="d2-type-body"><h4><b>' + esc(t.name) + "</b>" + (t.real ? "<em>실사용 " + esc(t.real) + "</em>" : "") + "</h4>" +
-            (t.area || t.rooms || t.units ? '<p class="d2-type-meta">' + [t.rooms, t.area, t.units].filter(Boolean).map(esc).join("<br>") + "</p>" : "") +
-            '<dl class="d2-type-price"><div><dt>보증금</dt><dd>' + esc(t.dep) + "</dd></div>" +
-            '<div><dt>월 이용료 1인</dt><dd>' + esc(t.m1) + "</dd></div>" +
-            (t.m2 ? '<div><dt>월 이용료 부부</dt><dd>' + esc(t.m2) + "</dd></div>" : "") + "</dl></div></article>";
+            (t.rooms ? '<p class="d2-type-row"><span>구성</span>' + esc(t.rooms) + "</p>" : "") +
+            (t.area || t.units ? '<p class="d2-type-meta">' + [t.area, t.units].filter(Boolean).map(esc).join(" · ") + "</p>" : "") +
+            '<div class="d2-type-grid"><div><h5>💰 보증금</h5>' + (dep.length > 1 ? "<p>최저 <b>" + esc(dep[0]) + "원</b></p><p class=\"hi\">최고 <b>" + esc(dep[1]) + "</b></p>" : "<p><b>" + esc(t.dep) + "</b></p>") + "</div>" +
+            '<div><h5>📅 월 이용료</h5><p>1인 <b>' + esc(t.m1) + "</b></p>" + (t.m2 ? "<p>2인 <b>" + esc(t.m2) + "</b></p>" : "") + "</div></div></article>";
         }).join("") + "</div>";
     }
     function costHtml() {
-      var h = typesHtml() + '<div class="d2-gap"></div>' + (calcRows.length ? '<h3 class="d2-title">우리 집이라면 한 달에 얼마일까요?</h3><p class="d2-lead">타입과 인원을 누르면 바로 계산됩니다.</p>' : '<h3 class="d2-title">비용은 상담으로 안내해 드립니다</h3>');
+      var h = (calcRows.length ? '<h3 class="d2-title">우리 집이라면 한 달에 얼마일까요?</h3><p class="d2-lead">타입과 인원을 누르면 바로 계산됩니다.</p>' : '<h3 class="d2-title">비용은 상담으로 안내해 드립니다</h3>');
       if (calcRows.length) {
         h += '<div class="d2-calc" id="d2-calc"><div class="d2-calc-form">' +
           '<fieldset><legend><i>1</i>타입 선택</legend><div class="d2-seg d2-seg--types">' +
@@ -255,6 +258,10 @@
           C.compare.head.map(function (x) { return '<th scope="col">' + esc(x) + "</th>"; }).join("") + "</tr></thead><tbody>" +
           C.compare.rows.map(function (r) { return "<tr>" + r.slice(0, 5).map(function (c, i) { return i ? "<td>" + esc(c) + "</td>" : '<th scope="row">' + esc(c) + "</th>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
       }
+      return h;
+    }
+    function faqHtml() {
+      var h = "";
       if ((C.faq || []).length) {
         h += '<div class="d2-faq d2-faqm"><h4 class="d2-sub">자주 묻는 질문</h4><div class="d2-faq-btns">' + C.faq.map(function (q, k) { return '<button type="button" data-faq="' + k + '" aria-pressed="false">' + esc(q[0]) + "</button>"; }).join("") + '</div><div class="d2-faq-ans" hidden></div></div>';
       }
@@ -283,6 +290,11 @@
         (inside.length ? '<h4 class="d2-sub">실내 사진</h4><div class="d2-gal">' + inside.map(function (k) {
           return '<button type="button" class="d2-gi" data-photo="' + k + '">' + A.img(pics[k].src, 600, 400, pics[k].alt) + "<span>" + esc(pics[k].alt.replace(/^.*?·\s*/, "")) + "</span></button>";
         }).join("") + "</div>" : "");
+    }
+    function photoHtml() {
+      return '<div class="d2-gal">' + pics.slice(0, nPhotos).map(function (p, k) {
+        return '<button type="button" class="d2-gi" data-photo="' + k + '">' + A.img(p.src, 600, 400, p.alt) + "<span>" + esc(p.alt.replace(new RegExp("^" + f.name + "\\s*"), "")) + "</span></button>";
+      }).join("") + "</div>";
     }
     function locHtml() {
       var nm = encodeURIComponent(f.name), g = f.geo || {};
@@ -313,26 +325,33 @@
         rowsTable(C.vid.rows);
     }
 
-    var TABS = [
-      { key: "cost", tab: "비용", acc: "비용", body: costHtml },
-      { key: "move", tab: "입주·보증금 안전", acc: "입주 조건 · 보증금 안전", body: moveHtml },
-      { key: "care", tab: "의료·요양", acc: "의료 · 요양", body: careHtml },
-      { key: "life", tab: "식사·시설", acc: "식사 · 시설", body: lifeHtml },
-      { key: "loc", tab: "위치·교통", acc: "위치 · 교통", body: locHtml },
-      { key: "vid", tab: "영상·체험", acc: "영상 · 체험", body: vidHtml }
-    ];
-    if (C.layout === "vl") {
-      TABS[0] = { key: "cost", tab: "입주비용·조건", acc: "입주비용·조건", body: function () { return costHtml() + '<div class="d2-gap"></div>' + moveHtml(); } };
-      TABS[1] = { key: "room", tab: "주거공간", acc: "주거공간", body: roomHtml };
-    }
+    /* ---------- 메뉴 + 원페이지 (VL르웨스트 홈페이지 구성, 2027-01) ---------- */
+    var PAGES = [];
+    function addP(key, emo, tab, sub, en, title, lead, body) { PAGES.push({ key: key, emo: emo, tab: tab, sub: sub, en: en, title: title, lead: lead, body: body }); }
+    var VLX = C.layout === "vl";
+    if (C.plans) addP("room", "🏠", "주거공간", "타입별 평면도 · 실내", "ROOMS", "주거공간", "타입별 평면도와 실내 사진입니다. 누르면 크게 보입니다.", roomHtml);
+    addP("price", "💰", "입주비용", "보증금 · 월 이용료", "PRICE", "보증금 & 월 이용료", "타입별 넓이와 금액을 한눈에 보세요.", function () { return typesHtml() + (C.compare && !C.types ? "" : "") + faqHtml(); });
+    if (calcRows.length) addP("calc", "🧮", "생활비 계산", "타입·인원별 한 달 비용", "CALCULATOR", "한 달 생활비 계산", "타입과 인원을 누르면 바로 계산됩니다.", costHtml);
+    addP("care", "🏥", "의료·요양", VLX ? "24시간 간호 · 보바스의원" : "병원 · 간호 · 요양", "CARE", "의료 · 요양", "건강이 나빠졌을 때 어떻게 되는지 확인하세요.", careHtml);
+    addP("life", "🍽️", VLX ? "식사·부대시설" : "식사·시설", VLX ? "레스토랑 · 스파 · 피트니스" : "식사 · 커뮤니티", "LIFE", VLX ? "식사 · 부대시설 · 생활서비스" : "식사 · 시설 · 서비스", "식사와 함께 쓰는 시설, 생활 서비스입니다.", lifeHtml);
+    if (!C.plans && nPhotos > 2) addP("photo", "🖼️", "시설 사진", "사진 " + nPhotos + "장", "PHOTO", "시설 사진", "누르면 크게 볼 수 있습니다.", photoHtml);
+    addP("loc", "📍", "오시는길", VLX ? "약도 · 주변 생활" : "지하철 · 버스 · 주변", "LOCATION", "오시는길", VLX ? "약도와 주변 생활 인프라입니다." : "", locHtml);
+    addP("move", "📝", "입주조건·계약", "나이 · 보증금 안전", "CONTRACT", "입주 조건 · 계약", "", moveHtml);
+    addP("vid", "🎬", "영상·체험", "영상 · 체험 입주", "VIDEO", "영상 · 체험", "", vidHtml);
+    var TINT = { room: "#F3E3C8", price: "#F7DDCB", calc: "#E3E7F4", care: "#F7DCE0", life: "#F4E6C6", photo: "#E8E0F2", loc: "#DCEBE1", move: "#E9E2F3", vid: "#DDE8F4" };
     function tabsHtml() {
-      return '<div class="d2-tabs-anchor" aria-hidden="true"></div><p class="d2-menu-t">보고 싶은 곳을 눌러 주세요</p><div class="d2-tabs d2-menu" role="tablist" aria-label="' + esc(f.name) + ' 상세 정보">' + TABS.map(function (t, i) {
-        return '<button type="button" role="tab" id="d2-tab-' + t.key + '" aria-controls="d2-panel-' + t.key + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + ' data-tab="' + i + '">' + ico(t.key) + '<b>' + esc((C.tabs || [])[i] || t.tab) + "</b><small>" + esc((C.closed || [])[i] || "") + "</small></button>";
-      }).join("") + "</div>" +
-        '<div class="d2-panels">' + TABS.map(function (t, i) {
-          return '<section class="d2-sec' + (i === 0 ? " is-open" : "") + '" data-sec="' + i + '" id="' + t.key + '">' +
-            '<h2 class="d2-acc"><button type="button" aria-expanded="' + (i === 0) + '" aria-controls="d2-panel-' + t.key + '" data-acc="' + i + '"><span class="d2-acc-t">' + esc((C.tabs || [])[i] || t.acc) + '</span><small>' + esc((C.closed || [])[i] || "") + '</small><i aria-hidden="true"></i></button></h2>' +
-            '<div class="d2-panel" id="d2-panel-' + t.key + '" role="tabpanel" aria-labelledby="d2-tab-' + t.key + '" tabindex="-1">' + t.body() + '<button type="button" class="d2-back" data-menu-top>↑ 다른 메뉴 보기</button></div></section>';
+      return '<p class="d2-menu-t">보고 싶은 곳을 눌러 주세요</p><nav class="d2-menu" aria-label="' + esc(f.name) + ' 상세 메뉴">' + PAGES.map(function (p) {
+        return '<a class="d2-mi" href="#' + p.key + '" data-go="' + p.key + '"><span class="d2-emo" style="background:' + TINT[p.key] + '" aria-hidden="true">' + p.emo + "</span><b>" + esc(p.tab) + "</b><small>" + esc(p.sub) + "</small></a>";
+      }).join("") + "</nav>" +
+        '<div class="d2-pages">' + PAGES.map(function (p, i) {
+          var nx = PAGES[(i + 1) % PAGES.length];
+          return '<section class="d2-pg" id="' + p.key + '" data-pg="' + p.key + '" hidden>' +
+            '<button type="button" class="d2-pg-back" data-go-menu>‹ 메뉴로</button>' +
+            '<p class="d2-eyebrow">' + p.en + '</p><h2 class="d2-pg-t"><span aria-hidden="true">' + p.emo + "</span> " + esc(p.title) + "</h2>" + (p.lead ? '<p class="d2-pg-lead">' + esc(p.lead) + "</p>" : "") +
+            '<div class="d2-pg-body">' + p.body() + "</div>" +
+            '<a class="d2-pg-next" href="#' + nx.key + '" data-go="' + nx.key + '"><small>다음 쪽 보기</small><b>' + nx.emo + " " + esc(nx.tab) + " ›</b></a>" +
+            '<div class="d2-pg-cta"><a class="d2-btn d2-btn--main" href="' + applyBase + 'visit">🏠 방문 상담 신청</a><a class="d2-btn d2-btn--tel" href="' + tel + '">📞 전화 ' + esc(phone) + "</a></div>" +
+            '<button type="button" class="d2-back" data-go-menu>☰ 전체 메뉴 보기</button></section>';
         }).join("") + "</div>";
     }
 
@@ -366,57 +385,39 @@
       '<figure class="d2-lb-fig"><img alt=""><figcaption></figcaption></figure>' +
       '<button type="button" class="d2-lb-nav d2-lb-prev" data-lb-step="-1" aria-label="이전 사진">‹</button><button type="button" class="d2-lb-nav d2-lb-next" data-lb-step="1" aria-label="다음 사진">›</button></dialog>';
 
-    /* ---------- 탭 / 펼침 ---------- */
-    var cur = 0;
-    var tabs = [].slice.call(root.querySelectorAll("[data-tab]")), secs = [].slice.call(root.querySelectorAll("[data-sec]"));
-    var tabbar = root.querySelector(".d2-tabs"), anchor = root.querySelector(".d2-tabs-anchor");
+    /* ---------- 메뉴 / 원페이지 ---------- */
     function headerH() { var h = document.querySelector(".site-header"); return h ? h.offsetHeight : 0; }
     function setTop() { root.style.setProperty("--d2-top", headerH() + "px"); }
     setTop(); addEventListener("resize", setTop);
-    function scrollTo(y) { window.scrollTo({ top: y, behavior: reduce.matches ? "auto" : "smooth" }); }
-    function show(i, opts) { // PC 탭: 하나는 항상 보임
-      opts = opts || {};
-      cur = i;
-      tabs.forEach(function (t, k) { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; });
-      secs.forEach(function (s, k) { s.classList.toggle("is-open", k === i); s.querySelector("[data-acc]").setAttribute("aria-expanded", k === i); });
-      if (opts.focus) tabs[i].focus();
-      if (opts.scroll && !mobile.matches) { // 탭이 화면 위에 붙어 있으면 내용 첫 줄이 보이게
-        var y = anchor.getBoundingClientRect().top + pageYOffset - headerH();
-        if (pageYOffset > y + 2) scrollTo(y);
-      }
-      if (opts.hash) history.replaceState(null, "", "#" + TABS[i].key);
+    function scrollTo(y) { window.scrollTo({ top: y, behavior: "auto" }); }
+    var OLD = { cost: "price", room: "room" };
+    function render() {
+      var h = (location.hash || "").slice(1); h = OLD[h] || h;
+      var hit = PAGES.some(function (p) { return p.key === h; }) ? h : "";
+      root.classList.toggle("d2-is-page", !!hit);
+      [].forEach.call(root.querySelectorAll("[data-pg]"), function (s) { s.hidden = s.getAttribute("data-pg") !== hit; });
+      return hit;
     }
-    tabs.forEach(function (t, i) { t.addEventListener("click", function () {
-      show(i, { hash: true });
-      var y = secs[i].getBoundingClientRect().top + pageYOffset - headerH() - 12; scrollTo(y);
-    }); });
+    function go(key) {
+      if (("#" + key) !== location.hash) history.pushState({ d2: 1 }, "", "#" + key);
+      render(); scrollTo(Math.max(0, root.getBoundingClientRect().top + pageYOffset - headerH()));
+    }
+    function goMenu() {
+      if (history.state && history.state.d2) history.back();
+      else { history.replaceState(null, "", location.pathname + location.search); render(); }
+      setTimeout(function () { var m = root.querySelector(".d2-menu-t"); if (m) scrollTo(m.getBoundingClientRect().top + pageYOffset - headerH() - 12); }, 30);
+    }
+    addEventListener("popstate", render); addEventListener("hashchange", render);
     root.addEventListener("click", function (e) {
-      if (e.target.closest("[data-menu-top]")) { var m = root.querySelector(".d2-menu-t"); scrollTo(m.getBoundingClientRect().top + pageYOffset - headerH() - 12); }
+      var g = e.target.closest("[data-go]"); if (g) { e.preventDefault(); go(g.getAttribute("data-go")); return; }
+      if (e.target.closest("[data-go-menu]")) { e.preventDefault(); goMenu(); return; }
       var q = e.target.closest("[data-faq]"); if (q) {
         var box = q.closest(".d2-faq"), ans = box.querySelector(".d2-faq-ans"), k = +q.getAttribute("data-faq"), on = q.getAttribute("aria-pressed") !== "true";
         [].forEach.call(box.querySelectorAll("[data-faq]"), function (b) { b.setAttribute("aria-pressed", "false"); });
         if (on) { q.setAttribute("aria-pressed", "true"); ans.innerHTML = "<b>" + esc(C.faq[k][0]) + "</b><p>" + esc(C.faq[k][1]) + "</p>"; ans.hidden = false; } else ans.hidden = true;
       }
     });
-    tabbar.addEventListener("keydown", function (e) {
-      var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key], n = tabs.length;
-      if (k) { e.preventDefault(); show((cur + k + n) % n, { focus: true, hash: true }); }
-      else if (e.key === "Home") { e.preventDefault(); show(0, { focus: true, hash: true }); }
-      else if (e.key === "End") { e.preventDefault(); show(n - 1, { focus: true, hash: true }); }
-    });
-    secs.forEach(function (s, i) { // 휴대폰 펼침: 한 번에 하나만
-      s.querySelector("[data-acc]").addEventListener("click", function () {
-        var open = !s.classList.contains("is-open");
-        secs.forEach(function (x, k) { var on = open && k === i; x.classList.toggle("is-open", on); x.querySelector("[data-acc]").setAttribute("aria-expanded", on); });
-        if (open) { cur = i; tabs.forEach(function (t, k) { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; }); history.replaceState(null, "", "#" + TABS[i].key); }
-        if (open) { var y = s.getBoundingClientRect().top + pageYOffset - headerH() - 8; if (y < pageYOffset) scrollTo(y); else if (s.getBoundingClientRect().top > innerHeight * .5) scrollTo(y); }
-      });
-    });
-    mobile.addEventListener("change", function () { if (!mobile.matches) show(cur); }); // PC로 넓어지면 닫힌 상태 없이 탭 하나 보이기
-    (function () { // 주소 끝 #loc 처럼 들어오면 그 탭 열기
-      var h = (location.hash || "").slice(1);
-      for (var i = 0; i < TABS.length; i++) if (TABS[i].key === h) { show(i); setTimeout(function () { secs[cur].scrollIntoView(); }, 0); break; }
-    })();
+    if (render()) setTimeout(function () { scrollTo(Math.max(0, root.getBoundingClientRect().top + pageYOffset - headerH())); }, 0);
 
     /* ---------- 계산기 ---------- */
     (function () {
