@@ -483,37 +483,90 @@
 
   /* ---------- 고정 상담 바 + 고지문 + 푸터 ---------- */
   function renderFloating() {
-    if (document.querySelector(".float-bar") || document.body.hasAttribute("data-no-float")) return;
+    if (document.querySelector(".hq-card") || document.body.hasAttribute("data-no-float")) return;
     var phone = SITE.contact.phone;
-    var bar = document.createElement("div");
-    bar.className = "float-bar";
-    bar.innerHTML =
-      '<a class="float-btn float-btn--core" href="qna.html" aria-label="실버타운 핵심질문 100문답 바로가기"><span class="fab-e" aria-hidden="true">📖</span><span class="fab-t">핵심 100문답</span></a>' +
-      '<a class="float-btn float-btn--call" href="' + telHref(phone) + '" aria-label="전화 상담 ' + esc(phone) + '"><span class="fab-e" aria-hidden="true">📞</span><span class="fab-t">전화 상담</span></a>' +
-      '<button type="button" class="float-btn float-btn--qna" aria-controls="st-chat" aria-expanded="false"><span class="fab-e" aria-hidden="true">💬</span><span class="fab-t">Q&amp;A</span></button>' +
-      '<button type="button" class="float-btn float-btn--find" data-find-open aria-haspopup="dialog"><span class="fb-rim" aria-hidden="true"></span><span class="fb-shine" aria-hidden="true"></span><span class="fab-e" aria-hidden="true">🔍</span><span class="fab-t">실버타운 찾기</span></button>' +
-      '<a class="float-btn float-btn--apply" href="apply.html"><span class="fab-e" aria-hidden="true">✍️</span><span class="fab-t">상담 신청</span></a>';
+    var LEAD_URL = "https://script.google.com/macros/s/AKfycbx8gzEyEjfLuAbD-nRq1D0ml3DLJqyA5wLPVcUoQ3UWLz5PB7y69LBiI7RHoSarYFy6/exec"; // 상담 신청 폼(form.js)과 같은 주소
     var wrap = document.createElement("div");
-    wrap.className = "st-app st-float-wrap"; // 아임웹용 스타일 범위
-    wrap.appendChild(bar);
-    document.body.appendChild(wrap);
+    wrap.className = "st-app st-float-wrap";
+    /* 2027-01 VL르웨스트 홈페이지처럼: 오른쪽 끝에 붙은 흰 카드(위: Q&A·100문답·내집찾기 / 아래: 전화번호만 남기는 빠른 상담), 화살표로 오른쪽으로 접힘 */
+    var arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>';
+    wrap.innerHTML =
+      '<form class="hq-card" id="hqForm" novalidate aria-label="빠른 상담과 바로가기">' +
+        '<button type="button" class="hq-x" aria-label="빠른 상담 접기" title="접기">' + arrow + '</button>' +
+        '<nav class="hq-menu" aria-label="바로가기">' +
+          '<button type="button" class="hq-mi" data-open-chat><span class="hq-e" aria-hidden="true">💬</span><b>Q&amp;A</b></button>' +
+          '<a class="hq-mi" href="qna.html"><span class="hq-e" aria-hidden="true">📖</span><b>100문답</b></a>' +
+          '<button type="button" class="hq-mi" data-find-open aria-haspopup="dialog"><span class="hq-e" aria-hidden="true">🔍</span><b>내집찾기</b></button>' +
+        '</nav>' +
+        '<label class="hq-l" for="hqPhone"><b>빠른 상담</b>전화번호만 남겨 주세요</label>' +
+        '<div class="hq-r"><input id="hqPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="13" placeholder="휴대폰 번호 입력" aria-describedby="hqMsg"></div>' +
+        '<label class="hq-a"><input id="hqAgree" name="agree" type="checkbox" aria-describedby="hqMsg"><span>상담 전화를 위한 전화번호 수집에 동의합니다</span></label>' +
+        '<details class="hq-p"><summary><u>자세히 보기</u></summary><p>수집 항목: 전화번호 · 목적: 상담 전화 · 보유기간: ' + esc(SITE.privacyRetention || "상담 신청 후 1년") + '. 동의하지 않으셔도 ' + esc(phone) + '로 상담받으실 수 있습니다.</p></details>' +
+        '<p class="hq-m" id="hqMsg" role="status" hidden></p>' +
+        '<button type="submit" class="hq-go" id="hqGo">전화 받기</button>' +
+        '<input class="hq-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '</form>' +
+      '<button type="button" class="hq-tab" aria-controls="hqForm" aria-expanded="false" aria-label="빠른 상담 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg><i>빠른</i><i>상담</i></button>';
     // 휴대폰·태블릿: 전화 상담·상담 신청은 화면 맨 아래 고정 막대로
     var cta = document.createElement("nav");
     cta.className = "bottom-cta"; cta.setAttribute("aria-label", "빠른 상담");
     cta.innerHTML = '<a class="bcta bcta--call" href="' + telHref(phone) + '" aria-label="전화 상담 ' + esc(phone) + '"><span aria-hidden="true">📞</span>전화 상담</a>' +
       '<a class="bcta bcta--apply" href="apply.html"><span aria-hidden="true">✍️</span>상담 신청</a>';
     wrap.appendChild(cta);
+    document.body.appendChild(wrap);
     document.documentElement.classList.add("has-bcta");
-    // 스크롤하는 동안 오른쪽 버튼을 투명도 80%로 흐리게, 멈추면 다시 선명하게
-    var lastY = scrollY, idle = 0;
-    setTimeout(function () { bar.classList.add("fb-ready"); }, 2200); // 처음 등장 효과가 끝난 뒤부터
-    function fade() {
-      if (!bar.classList.contains("fb-ready") || document.documentElement.classList.contains("chat-open")) return;
-      bar.classList.add("fb-fade");
-      clearTimeout(idle); idle = setTimeout(function () { bar.classList.remove("fb-fade"); }, 2000); // 멈추고 2초 뒤 다시 선명하게
+
+    var f = wrap.querySelector(".hq-card"), tab = wrap.querySelector(".hq-tab"), x = f.querySelector(".hq-x"),
+      ph = f.querySelector("#hqPhone"), ag = f.querySelector("#hqAgree"), go = f.querySelector("#hqGo"), m = f.querySelector("#hqMsg"), busy = false;
+    var home = /^(index\.html)?$/i.test(location.pathname.split("/").pop() || ""), pick = null;
+    try { var sp = sessionStorage.getItem("hqPick"); if (sp) pick = sp === "1"; } catch (e) {}
+    function say(t, bad) { m.innerHTML = t; m.classList.toggle("bad", !!bad); m.hidden = !t; }
+    function draw() {
+      var foc = f.contains(document.activeElement) && document.activeElement !== x;
+      var open = foc || (pick !== null ? pick : (home && (scrollY || 0) < innerHeight * 0.4));
+      f.classList.toggle("hq-off", !open); tab.classList.toggle("on", !open);
+      tab.setAttribute("aria-expanded", open ? "true" : "false");
+      f.setAttribute("aria-hidden", open ? "false" : "true");
+      if ("inert" in f) f.inert = !open;
     }
-    addEventListener("scroll", function () { var y = scrollY; if (Math.abs(y - lastY) > 2) fade(); lastY = y; }, { passive: true });
-    addEventListener("touchmove", function (e) { if (!bar.contains(e.target)) fade(); }, { passive: true });
+    function setPick(v) { pick = v; try { sessionStorage.setItem("hqPick", v ? "1" : "0"); } catch (e) {} draw(); }
+    x.addEventListener("click", function () { setPick(false); try { tab.focus({ preventScroll: true }); } catch (e) {} });
+    tab.addEventListener("click", function () { setPick(true); try { x.focus({ preventScroll: true }); } catch (e) {} });
+    addEventListener("scroll", function () { if (pick === null) draw(); }, { passive: true });
+    addEventListener("resize", draw);
+    ph.addEventListener("input", function () {
+      var d = ph.value.replace(/\D/g, "").slice(0, 11);
+      ph.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + "-" + d.slice(3) : d.length < 11 ? d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6) : d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+      say("");
+    });
+    ag.addEventListener("change", function () { say(""); });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault(); if (busy) return;
+      if (!/^01[016789]-\d{3,4}-\d{4}$/.test(ph.value)) { say("휴대폰 번호를 다시 확인해 주세요", true); ph.focus(); return; }
+      if (!ag.checked) { say("동의 칸을 눌러 체크해 주세요", true); ag.focus(); return; }
+      if (f.elements.website.value) return; // 스팸 방지
+      var utm = getUtm() || {};
+      var fac = (document.querySelector("h1") || {}).textContent || "";
+      var payload = { website: "", fields: {
+        "이름": "빠른상담(전화 요청)", "연락처": ph.value,
+        "관심 실버타운": /^st-|^detail\.html/.test(location.pathname.split("/").pop() || "") ? fac.trim().slice(0, 60) : "",
+        "입주 인원": "", "입주 예정자 나이대": "", "현재 거주지": "", "입주 계획": "", "보증금 예산": "", "방문 희망일": "", "방문 희망시간": "", "연락 희망시간": "",
+        "신청 페이지": location.href,
+        "유입 경로": [utm.source, utm.medium, utm.campaign].filter(Boolean).join(" / ") || utm.referrer || document.referrer || "",
+        "기기": /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "모바일" : "PC" } };
+      busy = true; go.disabled = true; go.textContent = "접수 중"; say("");
+      fetch(LEAD_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j || !j.ok) throw 0;
+          f.querySelector(".hq-r").hidden = true; f.querySelector(".hq-a").hidden = true; f.querySelector(".hq-p").hidden = true; go.hidden = true;
+          say("접수했습니다. " + esc(ph.value) + " 번호로 전화드리겠습니다.");
+        }).catch(function () {
+          say('접수가 되지 않았습니다. <a href="' + telHref(phone) + '">' + esc(phone) + "</a>로 전화 주세요.", true);
+        }).then(function () { busy = false; go.disabled = false; go.textContent = "전화 받기"; });
+    });
+    f.addEventListener("focusout", function () { setTimeout(draw, 0); });
+    draw();
   }
   function renderNotice() {
     var el = document.getElementById("site-notice"); if (!el) return;
