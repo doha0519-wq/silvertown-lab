@@ -467,3 +467,8 @@ html.chat-open .hq-card, html.chat-open .hq-tab { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .hq-card, .hq-card.hq-off { transition: none; } }
 @media print { .hq-card, .hq-tab { display: none !important; } }
 html.find-open .hq-card, html.find-open .hq-tab, html.menu-lock .hq-card, html.menu-lock .hq-tab { display: none !important; }
+
+/* 빠른 상담 카드 접기 화살표 작게 (2027-01-01 대표님 요청) */
+.hq-x { width: 32px; height: 32px; left: -20px; box-shadow: 0 3px 10px rgba(0,0,0,.22); }
+.hq-x svg { width: 17px; height: 17px; stroke-width: 2.2; }
+@media (max-width: 1024px) { .hq-x { left: -16px; } }
