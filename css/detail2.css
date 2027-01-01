@@ -455,3 +455,34 @@
 @media (max-width: 767px) { .d2-type-img img { max-height: 210px; } }
 
 @media (max-width: 767px) { .d2-type-grid > div { padding: 12px 6px 14px; } .d2-type-grid p { white-space: nowrap; } .d2-type-grid p b { font-size: calc(17px * var(--scale, 1)); } }
+
+
+/* 2027-01 시설별 상세 확장 (더 시그넘하우스 청라 등): 시설 사진 묶음, 입주 절차, 행사 카드, 영상 여러 개 */
+.d2-gal--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.d2-gal--wide .d2-gi img { aspect-ratio: 14 / 6; }
+.d2-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0 8px; padding: 0; counter-reset: st; }
+.d2-steps li { position: relative; padding: 14px 14px 14px 52px; border: 1.5px solid #e6d5b3; border-radius: 14px; background: #fbf8f2; counter-increment: st; }
+.d2-steps li::before { content: counter(st); position: absolute; left: 14px; top: 14px; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--d2-text); color: #f3dfb4; font-weight: 800; font-size: 15px; }
+.d2-steps b { display: block; font-weight: 800; }
+.d2-steps span { display: block; margin-top: 2px; font-size: var(--d2-fs-sm); color: var(--d2-sub); line-height: 1.4; }
+.d2-evs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+.d2-ev { display: flex; flex-direction: column; border: 1.5px solid #e6d5b3; border-radius: 16px; overflow: hidden; background: #fff; }
+.d2-ev-img { display: block; padding: 0; border: 0; background: #f4eee3; cursor: zoom-in; }
+.d2-ev-img img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.d2-ev-tx { padding: 12px 14px 14px; }
+.d2-ev-tx small { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #F7E0EA; color: #8a3a55; font-size: 14px; font-weight: 800; }
+.d2-ev-tx b { display: block; margin-top: 6px; font-size: calc(19px * var(--scale, 1)); font-weight: 900; }
+.d2-ev-tx p { margin: 4px 0 8px; font-size: var(--d2-fs-sm); color: var(--d2-sub); line-height: 1.45; }
+.d2-ev-tx a { font-size: var(--d2-fs-sm); font-weight: 800; color: #8a6420; }
+.d2-vids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.d2-video--sm { margin-bottom: 0; }
+.d2-video--sm .d2-play { width: 52px; height: 38px; border-radius: 10px; }
+.d2-video--sm .d2-play::after { left: 21px; top: 10px; border-width: 9px 0 9px 14px; }
+@media (max-width: 767px) {
+  .d2-gal--wide { grid-template-columns: minmax(0, 1fr); }
+  .d2-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .d2-steps li { padding: 12px 10px 12px 44px; }
+  .d2-steps li::before { left: 10px; top: 12px; }
+  .d2-evs { grid-template-columns: minmax(0, 1fr); }
+  .d2-vids { grid-template-columns: minmax(0, 1fr); }
+}
