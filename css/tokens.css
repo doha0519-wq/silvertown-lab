@@ -10,13 +10,14 @@
   --c-sub: #333;
   --c-white: #fff;
   --c-bg: #fff;
-  --c-surface: #f5f3ee;      /* 카드·이미지 배경 */
-  --c-surface-2: #ebe7df;
-  --c-line: #c9c4ba;
-  --c-line-light: #e2ddd3;
-  --c-point: #1d5c4a;        /* 브랜드 포인트 (진한 초록) */
-  --c-point-dark: #123d31;
-  --c-point-soft: #e4efea;
+  --c-surface: #f7f2e8;      /* 카드·이미지 배경 */
+  --c-surface-2: #efe7d8;
+  --c-line: #d9ccb6;
+  --c-line-light: #e8dfcf;
+  --c-point: #262320;        /* 브랜드 포인트 (VL 홈페이지 기준 먹색, 2027-01) */
+  --c-gold: #b08d57;
+  --c-point-dark: #1a1714;
+  --c-point-soft: #f4eee3;
   --c-call: #b4400b;         /* 전화 버튼 (흰 글자 명암비 5.6:1 이상) */
   --c-call-dark: #8f3208;
   --c-error: #b3141a;

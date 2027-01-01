@@ -30,7 +30,7 @@ input:focus-visible + .chip { outline: 3px solid var(--c-focus); outline-offset:
 .badge-sample { display: inline-flex; align-items: center; padding: .125rem .5rem; border-radius: 4px; background: #fff3cd; color: #5c4400; font-size: var(--fs-min); font-weight: 700; border: 1px solid #e0c36a; }
 
 /* 상태 표시 (판정하지 않음: 사실만, 확인 중은 회색) */
-.status { display: inline-flex; align-items: center; padding: .125rem .75rem; border-radius: 999px; font-size: var(--fs-min); font-weight: 700; background: var(--c-point-soft); color: var(--c-point-dark); border: 1px solid #b9d3c8; }
+.status { display: inline-flex; align-items: center; padding: .125rem .75rem; border-radius: 999px; font-size: var(--fs-min); font-weight: 700; background: var(--c-point-soft); color: var(--c-point-dark); border: 1px solid #e6d5b3; }
 .status--pending { background: var(--c-pending-bg); color: var(--c-pending); border-color: #cfcfcf; }
 
 /* ---------- 용어 풀이 (?) ---------- */
@@ -50,12 +50,12 @@ input:focus-visible + .chip { outline: 3px solid var(--c-focus); outline-offset:
 .hero { position: relative; overflow: hidden; background: var(--c-point-dark); color: #fff; }
 .hero-bg { position: absolute; inset: 0; }
 .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
-.hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,61,49,.96) 0%, rgba(18,61,49,.88) 45%, rgba(18,61,49,.72) 70%, rgba(18,61,49,.6) 100%); }
+.hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(26,23,20,.96) 0%, rgba(26,23,20,.88) 45%, rgba(26,23,20,.72) 70%, rgba(26,23,20,.6) 100%); }
 .hero-person::before { content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 120%; height: 85%; background: radial-gradient(closest-side, rgba(255,255,255,.18), rgba(255,255,255,0)); }
 .hero-person img { position: relative; }
-@media (max-width: 900px) { .hero-bg::after { background: linear-gradient(180deg, rgba(18,61,49,.9) 0%, rgba(18,61,49,.75) 50%, rgba(18,61,49,.9) 100%); } }
+@media (max-width: 900px) { .hero-bg::after { background: linear-gradient(180deg, rgba(26,23,20,.9) 0%, rgba(26,23,20,.75) 50%, rgba(26,23,20,.9) 100%); } }
 .hero-inner { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--gap-xl); align-items: center; padding-top: 5rem; padding-bottom: 5rem; }
-.hero-eyebrow { font-size: var(--fs-lg); font-weight: 600; margin-bottom: 1rem; color: #e8f3ee; }
+.hero-eyebrow { font-size: var(--fs-lg); font-weight: 600; margin-bottom: 1rem; color: #f4eee3; }
 .hero-title { font-size: var(--fs-display); line-height: 1.25; font-weight: 800; white-space: pre-line; }
 .hero-sub { margin-top: 1.5rem; font-size: var(--fs-lg); line-height: 1.6; white-space: pre-line; color: #f2f2f2; }
 .hero-cta { margin-top: 2rem; }
@@ -139,7 +139,7 @@ input:focus-visible + .chip { outline: 3px solid var(--c-focus); outline-offset:
 
 /* ---------- 안내 박스 / 체크 리스트 ---------- */
 .box { background: #fff; border: 1px solid var(--c-line-light); border-radius: var(--radius-lg); padding: 1.75rem; }
-.box--point { background: var(--c-point-soft); border-color: #b9d3c8; }
+.box--point { background: var(--c-point-soft); border-color: #e6d5b3; }
 .check-list { display: grid; gap: .875rem; }
 .check-list li { position: relative; padding-left: 2.25rem; font-size: var(--fs-body); }
 .check-list li::before { content: "✓"; position: absolute; left: 0; top: .05em; width: 1.625rem; height: 1.625rem; border-radius: 50%; background: var(--c-point); color: #fff; display: grid; place-items: center; font-size: var(--fs-s14); font-weight: 800; }
@@ -261,7 +261,7 @@ details.rules ul { display: grid; gap: .375rem; padding-left: 1.25rem; list-styl
 .logo-text small { font-size: .7em; font-weight: 700; color: var(--c-call); letter-spacing: .02em; }
 
 /* ---------- 대표 프로필 (브랜딩) ---------- */
-.profile { background: linear-gradient(135deg, #123d31 0%, #1d5c4a 60%, #24705a 100%); color: #fff; overflow: hidden; }
+.profile { background: linear-gradient(135deg, #1a1714 0%, #262320 60%, #24705a 100%); color: #fff; overflow: hidden; }
 .profile-inner { display: grid; grid-template-columns: minmax(0, 26rem) 1fr; gap: 3rem; align-items: end; padding-top: 3.5rem; }
 .profile-photo { align-self: end; display: flex; justify-content: center; min-height: 20rem; }
 .profile-photo img { width: 100%; max-width: 24rem; height: auto; object-fit: contain; object-position: bottom; filter: drop-shadow(0 10px 30px rgba(0,0,0,.35)); }
@@ -269,12 +269,12 @@ details.rules ul { display: grid; gap: .375rem; padding-left: 1.25rem; list-styl
 .profile-text { padding-bottom: 3.5rem; }
 .profile-channel { display: inline-flex; align-items: center; gap: .5rem; padding: .25rem .875rem; border-radius: 999px; background: #c4302b; font-weight: 800; font-size: var(--fs-min); }
 .profile-headline { margin-top: 1rem; font-size: var(--fs-h2); line-height: 1.3; font-weight: 800; white-space: pre-line; }
-.profile-name { margin-top: 1rem; font-size: var(--fs-lg); color: #e4efea; }
+.profile-name { margin-top: 1rem; font-size: var(--fs-lg); color: #f4eee3; }
 .profile-name b { color: #fff; font-size: 1.2em; margin-right: .25rem; }
 .profile-intro { margin-top: 1rem; color: #f3f3f3; max-width: 44rem; }
 .profile-stats { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
 .profile-stats > div { padding: .875rem 1.25rem; border-radius: var(--radius); background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); }
-.profile-stats dt { font-size: var(--fs-min); color: #e4efea; }
+.profile-stats dt { font-size: var(--fs-min); color: #f4eee3; }
 .profile-stats dd { font-size: var(--fs-h3); font-weight: 800; }
 .profile-career { margin: 1.5rem 0; display: grid; gap: .5rem; }
 .profile-career li { padding-left: 1.25rem; position: relative; }
@@ -307,7 +307,7 @@ details.rules ul { display: grid; gap: .375rem; padding-left: 1.25rem; list-styl
 }
 .chat-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .875rem 1rem; background: var(--c-point-dark); color: #fff; }
 .chat-head b { display: block; font-size: var(--fs-lg); }
-.chat-head small { display: block; font-size: var(--fs-caption); color: #e4efea; }
+.chat-head small { display: block; font-size: var(--fs-caption); color: #f4eee3; }
 .chat-head .close-btn { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
 .chat-log { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .75rem; background: var(--c-surface); }
 .chat-msg { max-width: 92%; padding: .875rem 1rem; border-radius: var(--radius-lg); line-height: 1.6; }
