@@ -453,3 +453,5 @@
 
 .d2-type-img img { max-height: 260px; }
 @media (max-width: 767px) { .d2-type-img img { max-height: 210px; } }
+
+@media (max-width: 767px) { .d2-type-grid > div { padding: 12px 6px 14px; } .d2-type-grid p { white-space: nowrap; } .d2-type-grid p b { font-size: calc(17px * var(--scale, 1)); } }
