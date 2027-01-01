@@ -9,6 +9,787 @@
 
   /* ---------- 시설별 문구 (개편 시안 문서 기준, 정보 확인일 2026-12-03) ---------- */
   var COPY = {
+    "incheon-001": {
+      "metaBuilt": "2024년 입주 시작",
+      "sub": {
+        "care": "건강센터 · 프리미엄 케어",
+        "life": "직영 식당 · 사우나 · 골프",
+        "loc": "셔틀 · 지하철 · 산책길",
+        "vid": "공식 영상 · 한 주 살기",
+        "event": "운동 · 음악 · 나들이"
+      },
+      "glance": [
+        [
+          "보증금",
+          "3억 3,500만~",
+          "A1타입, 저보증금도 가능"
+        ],
+        [
+          "월 생활비",
+          "218만~756만원",
+          "관리비 + 의무식 60식 (1인)"
+        ],
+        [
+          "식사",
+          "월 60식 의무",
+          "1식 12,000원, 직영 식당"
+        ],
+        [
+          "의료",
+          "건강센터 · 한의원",
+          "국제성모병원 차로 약 15분"
+        ],
+        [
+          "요양",
+          "프리미엄 케어 세대",
+          "1인 월 100만원 추가"
+        ],
+        [
+          "교통",
+          "셔틀 평일 4회",
+          "지하철역·병원·마트"
+        ]
+      ],
+      "adds": [
+        {
+          "k": "prem",
+          "name": "프리미엄 케어",
+          "sub": "1인 월 100만원 · 2인 150만원",
+          "perMonth": 100,
+          "per2": 150
+        }
+      ],
+      "types": [
+        {
+          "name": "A1타입",
+          "plan2": "images/signum/plan-a.jpg",
+          "realLabel": "전용",
+          "real": "11.5평",
+          "area": "계약 21.6평 · 전용 11.5평 · 발코니 1.9평",
+          "rooms": "침실 1 · 거실 · 욕실 1 (여유와 동선을 살린 실속형)",
+          "units": "",
+          "dep": "3억 3,500만원",
+          "m1": "약 218만원",
+          "m2": "약 320만원"
+        },
+        {
+          "name": "AA타입",
+          "plan2": "",
+          "realLabel": "전용",
+          "real": "23.2평",
+          "area": "계약 43.6평 · 전용 23.2평 · 발코니 3.9평",
+          "rooms": "",
+          "units": "",
+          "dep": "6억 7,000만원",
+          "m1": "약 359만원",
+          "m2": ""
+        },
+        {
+          "name": "B1타입",
+          "plan2": "images/signum/plan-b.jpg",
+          "realLabel": "전용",
+          "real": "14.2평",
+          "area": "계약 26.7평 · 전용 14.2평 · 발코니 2.3평",
+          "rooms": "침실 1 · 거실 · 욕실 1 (가변형 벽체로 1~2인 생활)",
+          "units": "",
+          "dep": "4억 3,400만원",
+          "m1": "약 251만원",
+          "m2": "약 353만원"
+        },
+        {
+          "name": "B2타입",
+          "plan2": "",
+          "realLabel": "전용",
+          "real": "15.5평",
+          "area": "계약 29.3평 · 전용 15.5평 · 발코니 5.7평",
+          "rooms": "",
+          "units": "",
+          "dep": "4억 8,200만원",
+          "m1": "약 267만원",
+          "m2": "약 369만원"
+        },
+        {
+          "name": "C타입",
+          "plan2": "images/signum/plan-c.jpg",
+          "realLabel": "전용",
+          "real": "16.1평",
+          "area": "계약 30.3평 · 전용 16.1평 · 발코니 3.4평",
+          "rooms": "침실 1 · 드레스룸 · 욕실 1 (부부를 위한 표준형)",
+          "units": "",
+          "dep": "4억 9,100만원",
+          "m1": "약 274만원",
+          "m2": "약 376만원"
+        },
+        {
+          "name": "D타입",
+          "plan2": "images/signum/plan-d.jpg",
+          "realLabel": "전용",
+          "real": "23.2평",
+          "area": "계약 43.7평 · 전용 23.2평 · 발코니 8.2평",
+          "rooms": "침실 2 · 욕실 1 (2면 발코니, 채광 좋은 큰 평형)",
+          "units": "",
+          "dep": "7억 3,200만원",
+          "m1": "약 392만원",
+          "m2": ""
+        },
+        {
+          "name": "E타입",
+          "plan2": "images/signum/plan-e.jpg",
+          "realLabel": "전용",
+          "real": "24.0평",
+          "area": "계약 45.2평 · 전용 24.0평 · 발코니 5.3평",
+          "rooms": "침실 2 · 욕실 2 (3Bay 구조)",
+          "units": "",
+          "dep": "7억 3,200만원",
+          "m1": "약 402만원",
+          "m2": ""
+        },
+        {
+          "name": "F타입",
+          "plan2": "images/signum/plan-f.jpg",
+          "realLabel": "전용",
+          "real": "31.0평",
+          "area": "계약 58.4평 · 전용 31.0평 · 발코니 9.2평",
+          "rooms": "침실 2 · 욕실 1 (넓은 테라스)",
+          "units": "",
+          "dep": "9억원",
+          "m1": "약 488만원",
+          "m2": ""
+        },
+        {
+          "name": "G타입",
+          "plan2": "images/signum/plan-g.jpg",
+          "realLabel": "전용",
+          "real": "16.0평",
+          "area": "계약 30.1평 · 전용 16.0평 · 발코니 2.3평",
+          "rooms": "침실 1 · 욕실 1 (가변형 벽체로 1~2인 생활)",
+          "units": "",
+          "dep": "4억 6,400만원",
+          "m1": "약 272만원",
+          "m2": "약 374만원"
+        },
+        {
+          "name": "H타입",
+          "plan2": "images/signum/plan-h.jpg",
+          "realLabel": "전용",
+          "real": "18.7평",
+          "area": "계약 35.2평 · 전용 18.7평 · 발코니 3.4평",
+          "rooms": "침실 1 · 욕실 1 (부부를 위한 표준형)",
+          "units": "",
+          "dep": "5억 4,300만원",
+          "m1": "약 305만원",
+          "m2": "약 407만원"
+        },
+        {
+          "name": "I타입",
+          "plan2": "images/signum/plan-i.jpg",
+          "realLabel": "전용",
+          "real": "17.3평",
+          "area": "계약 32.5평 · 전용 17.3평 · 발코니 6.2평",
+          "rooms": "침실 1 · 욕실 1 (부부를 위한 표준형)",
+          "units": "",
+          "dep": "5억 1,000만원",
+          "m1": "약 288만원",
+          "m2": "약 390만원"
+        },
+        {
+          "name": "J타입",
+          "plan2": "images/signum/plan-j.jpg",
+          "realLabel": "전용",
+          "real": "34.4평",
+          "area": "계약 64.8평 · 전용 34.4평 · 발코니 9.1평",
+          "rooms": "침실 2 · 욕실 2 (탁 트인 전망의 큰 평형)",
+          "units": "",
+          "dep": "9억 9,000만원",
+          "m1": "약 529만원",
+          "m2": ""
+        },
+        {
+          "name": "PH타입",
+          "plan2": "images/signum/plan-ph.jpg",
+          "realLabel": "전용",
+          "real": "46.5평",
+          "area": "계약 87.6평 · 전용 46.5평 · 발코니 23.6평",
+          "rooms": "복층 · 테라스 (펜트하우스)",
+          "units": "",
+          "dep": "17억 7,000만원",
+          "m1": "약 756만원",
+          "m2": ""
+        }
+      ],
+      "typesNote": "월 이용료는 일반관리비와 의무식 60식(1인 72만원, 1식 12,000원)을 더한 금액입니다. 수도광열비는 쓴 만큼 따로 냅니다. AA·D·E·F·J·PH타입은 공식 표에 관리비가 한 칸만 있어 1인 금액만 적었습니다. 2026년 기준.",
+      "tables": [
+        {
+          "title": "보증금을 낮추면 (1인 일반관리비, 식비 별도)",
+          "head": [
+            "타입",
+            "기준 보증금",
+            "보증금 5천만원",
+            "1억원",
+            "2억원"
+          ],
+          "rows": [
+            [
+              "A1타입",
+              "146.1만원",
+              "247만원",
+              "229.3만원",
+              "193.9만원"
+            ],
+            [
+              "AA타입",
+              "287.2만원",
+              "506.7만원",
+              "489만원",
+              "453.6만원"
+            ],
+            [
+              "B1타입",
+              "178.5만원",
+              "314.5만원",
+              "296.7만원",
+              "261.3만원"
+            ],
+            [
+              "B2타입",
+              "194.7만원",
+              "347.7만원",
+              "329.9만원",
+              "294.5만원"
+            ],
+            [
+              "C타입",
+              "201.5만원",
+              "357.6만원",
+              "339.9만원",
+              "304.5만원"
+            ],
+            [
+              "D타입",
+              "320.1만원",
+              "561.6만원",
+              "543.9만원",
+              "508.5만원"
+            ],
+            [
+              "E타입",
+              "329.7만원",
+              "571.2만원",
+              "553.5만원",
+              "518.1만원"
+            ],
+            [
+              "F타입",
+              "415.5만원",
+              "716.5만원",
+              "698.8만원",
+              "663.4만원"
+            ],
+            [
+              "G타입",
+              "200.2만원",
+              "346.8만원",
+              "329.1만원",
+              "293.7만원"
+            ],
+            [
+              "H타입",
+              "233.4만원",
+              "408만원",
+              "390.2만원",
+              "354.8만원"
+            ],
+            [
+              "I타입",
+              "215.8만원",
+              "378.7만원",
+              "378.7만원",
+              "325.5만원"
+            ],
+            [
+              "J타입",
+              "456.7만원",
+              "789.6만원",
+              "789.6만원",
+              "736.4만원"
+            ],
+            [
+              "PH타입",
+              "683.5만원",
+              "1292.6만원",
+              "1274.9만원",
+              "1239.5만원"
+            ]
+          ],
+          "note": "보증금을 낮추면 매달 내는 관리비가 올라갑니다. 표에 없는 보증금도 상담으로 맞출 수 있습니다."
+        }
+      ],
+      "faq": [
+        [
+          "보증금은 안전하게 보호되나요?",
+          "공식 안내에 따르면 확정일자, 임대차 신고, 전세권 설정으로 보증금을 보호받을 수 있습니다. 계약 전 등기부등본도 함께 확인하세요."
+        ],
+        [
+          "외출이나 외박은 자유로운가요?",
+          "자유롭습니다. 10일 이상 집을 비우면 그 기간의 식비를 빼 줍니다."
+        ],
+        [
+          "기본으로 들어 있는 가전은?",
+          "붙박이장, 냉장고, 세탁기, 인덕션, 비데가 기본입니다. 침대, TV, 소파는 직접 준비합니다."
+        ],
+        [
+          "시설·프로그램에 추가 비용이 있나요?",
+          "없습니다. 미술이나 서예처럼 재료가 필요한 경우 재료비만 냅니다."
+        ]
+      ],
+      "move": {
+        "title": "만 60세 이상, 부부는 한 분만 해당해도 됩니다",
+        "rows": [
+          [
+            "나이",
+            "만 60세 이상 (부부는 한 분만 60세 이상이면 가능)"
+          ],
+          [
+            "건강 상태",
+            "혼자 일상생활이 가능한 분. 입주 전 건강 평가로 일반세대 또는 프리미엄 세대를 정합니다"
+          ],
+          [
+            "함께 입주",
+            "부양하고 있는 24세 미만 자녀·손자녀도 가능"
+          ],
+          [
+            "계약 기간",
+            "4년 (의무 거주 2년)"
+          ],
+          [
+            "준비할 것",
+            "침대, TV, 소파 등 개인 가구와 가전"
+          ]
+        ],
+        "safe": [
+          [
+            "계약 유형",
+            "임대형"
+          ],
+          [
+            "보증금 보호",
+            "확정일자, 임대차 신고, 전세권 설정"
+          ],
+          [
+            "운영",
+            "㈜도타이 (LTS그룹 계열)"
+          ],
+          [
+            "설치 신고",
+            "있음 (임대형 노인복지주택)"
+          ],
+          [
+            "중도 퇴소",
+            "의무 거주 2년 안에 단순 변심으로 나가면 위약금, 건강상 사유나 2년이 지난 뒤에는 없음"
+          ]
+        ]
+      },
+      "steps": [
+        [
+          "입주 상담",
+          "상담 신청, 방문 일정 안내"
+        ],
+        [
+          "시설 방문",
+          "공간과 시설 둘러보기"
+        ],
+        [
+          "계약일 지정",
+          "원하는 조건과 호실 정하기"
+        ],
+        [
+          "건강 평가",
+          "입주 가능 여부 확인"
+        ],
+        [
+          "입주 계약",
+          "계약서 작성, 계약금 납부"
+        ],
+        [
+          "입주",
+          "잔금 납부 후 생활 시작"
+        ]
+      ],
+      "care": {
+        "title": "건물 안 건강센터, 필요하면 프리미엄 세대로",
+        "rows": [
+          [
+            "건물 안 의료",
+            "1층 건강센터 (건강·영양·운동 상담), 1층 청라한의원"
+          ],
+          [
+            "가까운 병원",
+            "가톨릭관동대 국제성모병원 차로 약 15분, 걸어서 약 10분 거리에 치과·내과 협력병원"
+          ],
+          [
+            "응급 대응",
+            "세대 안 응급벨, 밤에도 응급 상황 대응"
+          ],
+          [
+            "요양 연계",
+            "요양보호사 연계, 장기요양등급 신청 지원, 상담 후 프리미엄 세대로 옮길 수 있음"
+          ],
+          [
+            "너싱홈",
+            "건물 안에는 없음"
+          ]
+        ]
+      },
+      "premium": {
+        "title": "프리미엄 세대 (일반 세대 비용에 1인 월 100만원, 2인 150만원 추가)",
+        "lead": "혼자 생활하기 조금 힘들어진 분을 위한 단계입니다. 간호사와 사회복지사가 1:1로 돌봐 드립니다.",
+        "rows": [
+          [
+            "병원 연계",
+            "진료 일정 관리, 병원 진료 연계, 건강검진 송영, 예방접종"
+          ],
+          [
+            "장기요양등급",
+            "등급 신청과 의사소견서 발급 지원, 요양보호사·주간보호센터 연계"
+          ],
+          [
+            "건강관리",
+            "활력징후 확인, 투약·복약지도, 만성질환·상처 관리"
+          ],
+          [
+            "일상생활",
+            "식사 서빙·픽업, 간단한 세탁, 세대 청소 주 3회, 낙상 예방 교육"
+          ],
+          [
+            "영양",
+            "질환별 식이상담, 식사량 확인, 알레르기 식단 관리"
+          ],
+          [
+            "치매 예방",
+            "음악, 미술, 공예, 산책, 두뇌 활동, 나들이"
+          ]
+        ]
+      },
+      "life": {
+        "title": "직영 식당에서 하루 두 끼, 운동과 취미는 건물 안에서",
+        "rows": [
+          [
+            "식사",
+            "직영 식당, 1인 월 60식 의무 (1식 12,000원). 저염식, 화학조미료 쓰지 않음"
+          ],
+          [
+            "룸서비스",
+            "몸이 불편할 때 세대로 식사 배달·픽업"
+          ],
+          [
+            "객실 주방",
+            "있음 (인덕션, 냉장고, 세탁기, 붙박이장, 비데 기본)"
+          ],
+          [
+            "운동 · 휴식",
+            "사우나, 피트니스, 실내 골프연습장, 탁구장, 명상실"
+          ],
+          [
+            "취미 · 모임",
+            "당구장, 라운지, 세미나실, 강당, 텃밭"
+          ],
+          [
+            "생활 서비스",
+            "세대 청소 주 2회 (관리비 포함), 세대창고, 게스트룸, 공용 코인세탁기"
+          ],
+          [
+            "외출 · 외박",
+            "자유, 10일 이상 비우면 그 기간 식비를 빼 줌"
+          ]
+        ]
+      },
+      "lifePics": [
+        [
+          "images/signum/fac-dining.jpg",
+          "로비층 식당"
+        ],
+        [
+          "images/signum/fac-lounge.jpg",
+          "로비층 라운지"
+        ],
+        [
+          "images/signum/fac-sauna.jpg",
+          "지하 2층 사우나"
+        ],
+        [
+          "images/signum/fac-fitness.jpg",
+          "로비층 피트니스"
+        ],
+        [
+          "images/signum/fac-golf.jpg",
+          "지하 2층 실내 골프연습장"
+        ],
+        [
+          "images/signum/fac-pingpong.jpg",
+          "지하 2층 탁구장"
+        ],
+        [
+          "images/signum/fac-billiards.jpg",
+          "지하 2층 당구장"
+        ],
+        [
+          "images/signum/fac-hall.jpg",
+          "로비층 강당"
+        ],
+        [
+          "images/signum/fac-seminar.jpg",
+          "로비층 세미나실"
+        ],
+        [
+          "images/signum/fac-meditation.jpg",
+          "로비층 명상실"
+        ]
+      ],
+      "roomPics": [
+        [
+          "images/signum/room-a.jpg",
+          "세대 내부 · A타입"
+        ],
+        [
+          "images/signum/room-b.jpg",
+          "세대 내부 · B타입"
+        ],
+        [
+          "images/signum/room-d.jpg",
+          "세대 내부 · D타입"
+        ]
+      ],
+      "roomFeat": [
+        [
+          "바닥 난방",
+          "모든 공간 바닥 온돌 난방"
+        ],
+        [
+          "단차 없는 바닥",
+          "휠체어, 보행보조기로 다니기 편함"
+        ],
+        [
+          "자연채광 정원",
+          "햇빛과 바람이 드는 중정"
+        ],
+        [
+          "세대창고",
+          "계절용품 따로 보관"
+        ],
+        [
+          "발코니",
+          "모든 세대에 서비스 면적 제공"
+        ]
+      ],
+      "plans": [
+        [
+          "A타입",
+          "images/signum/plan-a-3d.jpg"
+        ],
+        [
+          "B타입",
+          "images/signum/plan-b-3d.jpg"
+        ],
+        [
+          "C타입",
+          "images/signum/plan-c-3d.jpg"
+        ],
+        [
+          "D타입",
+          "images/signum/plan-d-3d.jpg"
+        ],
+        [
+          "E타입",
+          "images/signum/plan-e-3d.jpg"
+        ],
+        [
+          "F타입",
+          "images/signum/plan-f-3d.jpg"
+        ],
+        [
+          "G타입",
+          "images/signum/plan-g-3d.jpg"
+        ],
+        [
+          "H타입",
+          "images/signum/plan-h-3d.jpg"
+        ],
+        [
+          "I타입",
+          "images/signum/plan-i-3d.jpg"
+        ],
+        [
+          "J타입",
+          "images/signum/plan-j-3d.jpg"
+        ],
+        [
+          "PH타입",
+          "images/signum/plan-ph-3d.jpg"
+        ]
+      ],
+      "plansLead": "11개 타입 입체 평면도입니다. 방 이름이 적힌 평면도는 입주비용 카드에 있습니다.",
+      "loc": {
+        "title": "청라국제도시, 용머리공원 바로 앞",
+        "rows": [
+          [
+            "주소",
+            "인천 서해구 담지로 60"
+          ],
+          [
+            "셔틀버스",
+            "평일 하루 4회, 가까운 지하철역·병원·마트까지"
+          ],
+          [
+            "공항철도",
+            "청라국제도시역 1번 출구에서 43번 버스, 청라고등학교 하차"
+          ],
+          [
+            "7호선",
+            "석남역 6번 출구에서 43번 버스, 청라고등학교 하차"
+          ],
+          [
+            "인천 2호선",
+            "가정역 4번 출구에서 702번 버스(청라초등학교 하차), 서구청역 3번 출구에서 간선 70번 버스(청라고등학교 하차)"
+          ],
+          [
+            "산책",
+            "용머리공원 그늘길, 심곡천 산책로, 연희공원, 커넬웨이 수변공원"
+          ],
+          [
+            "장보기 · 편의",
+            "길 건너 상가지구 (병의원, 마트)"
+          ]
+        ]
+      },
+      "event": {
+        "rows": [
+          [
+            "운동",
+            "탁구, 요가, 파크골프, 낙상 방지, 스트레칭, 슬로우조깅"
+          ],
+          [
+            "문화",
+            "미술, 영화, 호흡과 명상, 서예·캘리그라피"
+          ],
+          [
+            "음악",
+            "난타, 합창단, 노래교실, 라인댄스"
+          ],
+          [
+            "학습",
+            "두뇌체조, 스마트폰 활용"
+          ],
+          [
+            "동호회",
+            "당구, 바둑, 보드게임"
+          ],
+          [
+            "이벤트",
+            "카페 투어, 어린이집 원아와 함께하는 세대통합, 계절 나들이, 미니 뷔페"
+          ],
+          [
+            "특강",
+            "건강상식, 세무교육, 운동특강"
+          ],
+          [
+            "비용",
+            "시설과 프로그램은 추가 비용 없음 (재료가 필요한 수업은 재료비만)"
+          ]
+        ],
+        "video": {
+          "id": "cLL26uAB1p4",
+          "title": "2주년 기념 부여 여행 (2026년 7월)",
+          "channel": "더시그넘하우스 청라 공식 채널"
+        },
+        "list": [
+          {
+            "img": "images/signum/ev-tax.jpg",
+            "t": "자산관리·상속 세무특강",
+            "when": "2026년 12월",
+            "tx": "세무 전문가와 집 보유·처분, 상속·증여, 절세를 살펴본 특강",
+            "url": "https://blog.naver.com/dotai3/224522730447"
+          },
+          {
+            "img": "images/signum/ev-flower.jpg",
+            "t": "꽃 원데이 클래스",
+            "when": "2026년 11월",
+            "tx": "꽃말을 알아보고 나만의 꽃 작품 만들기",
+            "url": "https://blog.naver.com/dotai3/224488675139"
+          },
+          {
+            "img": "images/signum/ev-nanta.jpg",
+            "t": "난타 프로그램",
+            "when": "2026년 9월",
+            "tx": "음악에 맞춰 북을 두드리는 몸·두뇌 활동",
+            "url": "https://blog.naver.com/dotai3/224401073948"
+          },
+          {
+            "img": "images/signum/ev-sea.jpg",
+            "t": "신시모도 바다 나들이",
+            "when": "2026년 9월",
+            "tx": "세 섬을 잇는 드라이브와 바닷가 산책",
+            "url": "https://blog.naver.com/dotai3/224396984605"
+          },
+          {
+            "img": "images/signum/ev-blueberry.jpg",
+            "t": "블루베리 농장 체험",
+            "when": "2026년 7월",
+            "tx": "직접 열매를 따 보는 초여름 나들이",
+            "url": "https://blog.naver.com/dotai3/224337768583"
+          },
+          {
+            "img": "images/signum/ev-parents.jpg",
+            "t": "어버이날 행사",
+            "when": "2026년 5월",
+            "tx": "생화 카네이션 전달, 미니 뷔페와 바비큐",
+            "url": "https://blog.naver.com/dotai3/224281807620"
+          },
+          {
+            "img": "images/signum/ev-choir.jpg",
+            "t": "시그넘 합창단",
+            "when": "2026년 3월",
+            "tx": "저녁 6시 로비에서 전문 강사와 합창",
+            "url": "https://blog.naver.com/dotai3/224213451667"
+          }
+        ]
+      },
+      "vid": {
+        "title": "영상으로 먼저 보고, 일주일 살아 보세요",
+        "rows": [
+          [
+            "한 주 살기 체험",
+            "6박 7일, 의무식 14식 포함 (2027년)"
+          ],
+          [
+            "체험 비용",
+            "A타입 1인 79만원, B타입 1인 94만원, B타입 2인 118만원"
+          ],
+          [
+            "방문 상담",
+            "가능 (시설 투어 포함)"
+          ]
+        ]
+      },
+      "videos": [
+        {
+          "id": "Bh9VKDDmEYE",
+          "title": "더시그넘하우스 청라, 소개합니다"
+        },
+        {
+          "id": "g82fHuI1xJo",
+          "title": "시그넘 하루 탐방 (체험숙박자의 하루)"
+        },
+        {
+          "id": "Wenhhhqhp0s",
+          "title": "시그넘 신사분의 입주 후기"
+        },
+        {
+          "id": "5PdiGcAu6Oc",
+          "title": "한밤중의 응급상황, 어떻게 하죠?"
+        }
+      ],
+      "videoChannel": "더시그넘하우스 청라 공식 채널"
+    },
     "seoul-005": {
       metaBuilt: "2025년 10월 준공",
       tabs: ["입주비용·조건", "주거공간", "의료·요양", "식사·부대시설", "오시는길·주변", "영상·체험"],
@@ -177,6 +958,10 @@
     var nPhotos = pics.length, extra = {};
     function addPic(key, src, alt) { extra[key] = pics.length; pics.push({ src: src, alt: alt }); }
     (C.plans || []).forEach(function (p) { addPic("plan-" + p[0], p[1], f.name + " " + p[0] + " 평면도"); });
+    (C.types || []).forEach(function (t) { if (t.plan2) addPic("p2-" + t.name, t.plan2, f.name + " " + t.name + " 평면도"); });
+    (C.roomPics || []).forEach(function (p, i) { addPic("room-" + i, p[0], f.name + " " + p[1]); });
+    (C.lifePics || []).forEach(function (p, i) { addPic("life-" + i, p[0], f.name + " " + p[1]); });
+    ((C.event || {}).list || []).forEach(function (e, i) { addPic("ev-" + i, e.img, e.t + " (" + e.when + ")"); });
     if (C.mapImg) addPic("map", C.mapImg, f.name + " 약도");
     if (C.infraImg) addPic("infra", C.infraImg, f.name + " 주변 생활 인프라");
     function photosHtml() {
@@ -226,10 +1011,10 @@
       var ts = typeList(); if (!ts.length) return "";
       return (C.typesNote ? '<p class="d2-lead">' + esc(C.typesNote) + "</p>" : "") +
         '<div class="d2-types">' + ts.map(function (t) {
-          var pi = t.plan ? extra["plan-" + t.plan] : undefined;
+          var pi = t.plan2 ? extra["p2-" + t.name] : t.plan ? extra["plan-" + t.plan] : undefined;
           var nm = String(t.name).match(/^(\d+)타입$/);
           var dep = String(t.dep).split(" ~ ");
-          return '<article class="d2-type"><header class="d2-type-h"><b>' + (nm ? nm[1] + "<small>타입</small>" : esc(t.name)) + "</b>" + (t.real ? "<em>실사용 " + esc(t.real) + "</em>" : "") + "</header>" +
+          return '<article class="d2-type"><header class="d2-type-h"><b>' + (nm ? nm[1] + "<small>타입</small>" : esc(t.name)) + "</b>" + (t.real ? "<em>" + esc(t.realLabel || "실사용") + " " + esc(t.real) + "</em>" : "") + "</header>" +
             (pi !== undefined ? '<button type="button" class="d2-type-img" data-photo="' + pi + '" aria-label="' + esc(t.name) + ' 평면도 크게 보기"><img src="' + esc(pics[pi].src) + '" alt="" loading="lazy" width="600" height="450"><span>🔍 평면도 크게 보기</span></button>'
               : (C.types ? '<div class="d2-type-img d2-type-img--none"><span>평면도 준비 중</span></div>' : "")) +
             (t.rooms ? '<p class="d2-type-row"><span>구성</span>' + esc(t.rooms) + "</p>" : "") +
@@ -269,27 +1054,59 @@
     }
 
     /* ---------- 탭 2~6 ---------- */
+    function galHtml(key, list, wide) {
+      return '<div class="d2-gal' + (wide ? " d2-gal--wide" : "") + '">' + list.map(function (p, i) {
+        return '<button type="button" class="d2-gi" data-photo="' + extra[key + "-" + i] + '"><img src="' + esc(p[0]) + '" alt="' + esc(p[1]) + '" loading="lazy" width="600" height="400"><span>' + esc(p[1]) + "</span></button>";
+      }).join("") + "</div>";
+    }
+    function extraTables() {
+      return (C.tables || []).map(function (tb) {
+        return '<h4 class="d2-sub">' + esc(tb.title) + '</h4><div class="d2-scroll" tabindex="0" role="region" aria-label="' + esc(tb.title) + '"><table class="d2-tbl d2-tbl--cmp"><thead><tr>' +
+          tb.head.map(function (x) { return '<th scope="col">' + esc(x) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+          tb.rows.map(function (r) { return "<tr>" + r.map(function (c, i) { return i ? "<td>" + esc(c) + "</td>" : '<th scope="row">' + esc(c) + "</th>"; }).join("") + "</tr>"; }).join("") +
+          "</tbody></table></div>" + (tb.note ? '<p class="d2-note">' + esc(tb.note) + "</p>" : "");
+      }).join("");
+    }
+    function stepsHtml() {
+      if (!C.steps) return "";
+      return '<h4 class="d2-sub">입주 절차</h4><ol class="d2-steps">' + C.steps.map(function (s) { return "<li><b>" + esc(s[0]) + "</b><span>" + esc(s[1]) + "</span></li>"; }).join("") + "</ol>";
+    }
+    function ytBox(v, big) {
+      return '<div class="d2-video' + (big ? "" : " d2-video--sm") + '" data-yt="' + esc(v.id) + '"><button type="button" class="d2-video-btn" aria-label="' + esc(v.title) + ' 영상 재생"><img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" width="1280" height="720" loading="lazy"><span class="d2-play" aria-hidden="true"></span></button>' +
+        '<p class="d2-video-cap">' + esc(v.title) + (v.channel ? " · " + esc(v.channel) : "") + ' <a href="https://www.youtube.com/watch?v=' + esc(v.id) + '" target="_blank" rel="noopener">유튜브에서 보기</a></p></div>';
+    }
+    function eventHtml() {
+      var E = C.event;
+      return '<h3 class="d2-title">일상에 활력을 더하는 프로그램</h3>' + rowsTable(E.rows) +
+        (E.video ? '<h4 class="d2-sub">🎬 행사 영상</h4>' + ytBox(E.video, true) : "") +
+        '<h4 class="d2-sub">📸 최근 행사</h4><div class="d2-evs">' + E.list.map(function (e, i) {
+          return '<article class="d2-ev"><button type="button" class="d2-ev-img" data-photo="' + extra["ev-" + i] + '" aria-label="' + esc(e.t) + ' 사진 크게 보기"><img src="' + esc(e.img) + '" alt="" loading="lazy" width="600" height="450"></button>' +
+            '<div class="d2-ev-tx"><small>' + esc(e.when) + "</small><b>" + esc(e.t) + "</b><p>" + esc(e.tx) + '</p><a href="' + esc(e.url) + '" target="_blank" rel="noopener">행사 이야기 보기 ›</a></div></article>';
+        }).join("") + '</div><p class="d2-note">사진과 행사 이야기는 시설 공식 블로그에서 가져왔습니다. 프로그램은 입주민 의견에 따라 바뀝니다.</p>';
+    }
     function moveHtml() {
       return '<h3 class="d2-title">' + esc(C.move.title) + "</h3>" + rowsTable(C.move.rows) +
-        '<h4 class="d2-sub">보증금 안전 정보</h4>' + rowsTable(C.move.safe) +
+        stepsHtml() + '<h4 class="d2-sub">보증금 안전 정보</h4>' + rowsTable(C.move.safe) +
         '<p class="d2-note">계약 전 계약서와 등기부등본을 꼭 확인하세요. <a href="guide.html">보증금 안전 가이드</a></p>';
     }
-    function careHtml() { return '<h3 class="d2-title">' + esc(C.care.title) + "</h3>" + rowsTable(C.care.rows); }
+    function careHtml() { return '<h3 class="d2-title">' + esc(C.care.title) + "</h3>" + rowsTable(C.care.rows) + (C.premium ? '<h4 class="d2-sub">' + esc(C.premium.title) + "</h4>" + (C.premium.lead ? '<p class="d2-lead">' + esc(C.premium.lead) + "</p>" : "") + rowsTable(C.premium.rows) : ""); }
     function lifeHtml() {
       var mn = (f.meal || {}).menu, pg = f.program, btns = "";
       if (mn && mn.img) btns += '<button type="button" class="d2-btn d2-btn--line" data-menu-open aria-haspopup="dialog">' + esc(mn.label || "주간 식단표") + " 보기</button>";
       if (pg && pg.img) btns += '<button type="button" class="d2-btn d2-btn--line" data-menu-open="program" aria-haspopup="dialog">' + esc(pg.label || "이달 프로그램") + " 보기</button>";
-      return '<h3 class="d2-title">' + esc(C.life.title) + "</h3>" + (btns ? '<div class="d2-btnrow">' + btns + "</div>" : "") + rowsTable(C.life.rows);
+      return '<h3 class="d2-title">' + esc(C.life.title) + "</h3>" + (btns ? '<div class="d2-btnrow">' + btns + "</div>" : "") + rowsTable(C.life.rows) + (C.lifePics ? '<h4 class="d2-sub">함께 쓰는 공간</h4>' + galHtml("life", C.lifePics, true) : "");
     }
     function roomHtml() {
       var inside = []; pics.slice(0, nPhotos).forEach(function (p, k) { if (/세대 내부/.test(p.alt)) inside.push(k); });
-      return '<h3 class="d2-title">타입별 평면도</h3><p class="d2-lead">그림을 누르면 크게 볼 수 있습니다.</p>' +
+      return '<h3 class="d2-title">타입별 평면도</h3><p class="d2-lead">' + esc(C.plansLead || "그림을 누르면 크게 볼 수 있습니다.") + "</p>" +
         '<div class="d2-gal d2-gal--plan">' + (C.plans || []).map(function (p) {
           return '<button type="button" class="d2-gi" data-photo="' + extra["plan-" + p[0]] + '"><img src="' + esc(p[1]) + '" alt="' + esc(p[0]) + ' 평면도" loading="lazy" width="600" height="450"><span>' + esc(p[0]) + "</span></button>";
         }).join("") + "</div>" +
         (inside.length ? '<h4 class="d2-sub">실내 사진</h4><div class="d2-gal">' + inside.map(function (k) {
           return '<button type="button" class="d2-gi" data-photo="' + k + '">' + A.img(pics[k].src, 600, 400, pics[k].alt) + "<span>" + esc(pics[k].alt.replace(/^.*?·\s*/, "")) + "</span></button>";
-        }).join("") + "</div>" : "");
+        }).join("") + "</div>" : "") +
+        (C.roomPics ? '<h4 class="d2-sub">실내 사진</h4>' + galHtml("room", C.roomPics) : "") +
+        (C.roomFeat ? '<h4 class="d2-sub">세대 특징</h4>' + rowsTable(C.roomFeat) : "");
     }
     function photoHtml() {
       return '<div class="d2-gal">' + pics.slice(0, nPhotos).map(function (p, k) {
@@ -318,6 +1135,9 @@
         rowsTable(C.loc.rows);
     }
     function vidHtml() {
+      if (C.videos) return '<h3 class="d2-title">' + esc(C.vid.title) + "</h3>" + rowsTable(C.vid.rows) +
+        ytBox({ id: C.videos[0].id, title: C.videos[0].title, channel: C.videoChannel }, true) +
+        (C.videos.length > 1 ? '<h4 class="d2-sub">영상 더 보기</h4><div class="d2-vids">' + C.videos.slice(1).map(function (x) { return ytBox({ id: x.id, title: x.title }, false); }).join("") + "</div>" : "");
       var v = (f.videos || []).map(function (x) { var y = A.ytId(x.url); return y ? { id: y, url: x.url, title: x.title || f.name, img: x.img } : null; }).filter(Boolean)[0];
       return '<h3 class="d2-title">' + esc(C.vid.title) + "</h3>" +
         (v ? '<div class="d2-video" data-yt="' + v.id + '"><button type="button" class="d2-video-btn" aria-label="' + esc(v.title) + ' 영상 재생"><img src="' + esc(v.img || "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg") + '" alt="" width="1280" height="720" loading="lazy"><span class="d2-play" aria-hidden="true"></span></button>' +
@@ -330,15 +1150,17 @@
     function addP(key, emo, tab, sub, en, title, lead, body) { PAGES.push({ key: key, emo: emo, tab: tab, sub: sub, en: en, title: title, lead: lead, body: body }); }
     var VLX = C.layout === "vl";
     if (C.plans) addP("room", "🏠", "주거공간", "타입별 평면도 · 실내", "ROOMS", "주거공간", "타입별 평면도와 실내 사진입니다. 누르면 크게 보입니다.", roomHtml);
-    addP("price", "💰", "입주비용", "보증금 · 월 이용료", "PRICE", "보증금 & 월 이용료", "타입별 넓이와 금액을 한눈에 보세요.", function () { return typesHtml() + (C.compare && !C.types ? "" : "") + faqHtml(); });
+    addP("price", "💰", "입주비용", "보증금 · 월 이용료", "PRICE", "보증금 & 월 이용료", "타입별 넓이와 금액을 한눈에 보세요.", function () { return typesHtml() + extraTables() + faqHtml(); });
     if (calcRows.length) addP("calc", "🧮", "생활비 계산", "타입·인원별 한 달 비용", "CALCULATOR", "한 달 생활비 계산", "타입과 인원을 누르면 바로 계산됩니다.", costHtml);
-    addP("care", "🏥", "의료·요양", VLX ? "24시간 간호 · 보바스의원" : "병원 · 간호 · 요양", "CARE", "의료 · 요양", "건강이 나빠졌을 때 어떻게 되는지 확인하세요.", careHtml);
-    addP("life", "🍽️", VLX ? "식사·부대시설" : "식사·시설", VLX ? "레스토랑 · 스파 · 피트니스" : "식사 · 커뮤니티", "LIFE", VLX ? "식사 · 부대시설 · 생활서비스" : "식사 · 시설 · 서비스", "식사와 함께 쓰는 시설, 생활 서비스입니다.", lifeHtml);
+    var SB = C.sub || {};
+    addP("care", "🏥", "의료·요양", SB.care || (VLX ? "24시간 간호 · 보바스의원" : "병원 · 간호 · 요양"), "CARE", "의료 · 요양", "건강이 나빠졌을 때 어떻게 되는지 확인하세요.", careHtml);
+    addP("life", "🍽️", VLX || C.lifePics ? "식사·부대시설" : "식사·시설", SB.life || (VLX ? "레스토랑 · 스파 · 피트니스" : "식사 · 커뮤니티"), "LIFE", VLX || C.lifePics ? "식사 · 부대시설 · 생활서비스" : "식사 · 시설 · 서비스", "식사와 함께 쓰는 시설, 생활 서비스입니다.", lifeHtml);
+    if (C.event) addP("event", "🎉", "프로그램·행사", SB.event || "운동 · 문화 · 나들이", "PROGRAM", "프로그램 · 행사", "운동부터 나들이까지, 입주민이 함께하는 일상입니다.", eventHtml);
     if (!C.plans && nPhotos > 2) addP("photo", "🖼️", "시설 사진", "사진 " + nPhotos + "장", "PHOTO", "시설 사진", "누르면 크게 볼 수 있습니다.", photoHtml);
-    addP("loc", "📍", "오시는길", VLX ? "약도 · 주변 생활" : "지하철 · 버스 · 주변", "LOCATION", "오시는길", VLX ? "약도와 주변 생활 인프라입니다." : "", locHtml);
+    addP("loc", "📍", "오시는길", SB.loc || (VLX ? "약도 · 주변 생활" : "지하철 · 버스 · 주변"), "LOCATION", "오시는길", VLX ? "약도와 주변 생활 인프라입니다." : "", locHtml);
     addP("move", "📝", "입주조건·계약", "나이 · 보증금 안전", "CONTRACT", "입주 조건 · 계약", "", moveHtml);
-    addP("vid", "🎬", "영상·체험", "영상 · 체험 입주", "VIDEO", "영상 · 체험", "", vidHtml);
-    var TINT = { room: "#F3E3C8", price: "#F7DDCB", calc: "#E3E7F4", care: "#F7DCE0", life: "#F4E6C6", photo: "#E8E0F2", loc: "#DCEBE1", move: "#E9E2F3", vid: "#DDE8F4" };
+    addP("vid", "🎬", "영상·체험", SB.vid || "영상 · 체험 입주", "VIDEO", "영상 · 체험", "", vidHtml);
+    var TINT = { room: "#F3E3C8", price: "#F7DDCB", calc: "#E3E7F4", care: "#F7DCE0", life: "#F4E6C6", photo: "#E8E0F2", loc: "#DCEBE1", move: "#E9E2F3", vid: "#DDE8F4", event: "#F7E0EA" };
     function tabsHtml() {
       return '<p class="d2-menu-t">보고 싶은 곳을 눌러 주세요</p><nav class="d2-menu" aria-label="' + esc(f.name) + ' 상세 메뉴">' + PAGES.map(function (p) {
         return '<a class="d2-mi" href="#' + p.key + '" data-go="' + p.key + '"><span class="d2-emo" style="background:' + TINT[p.key] + '" aria-hidden="true">' + p.emo + "</span><b>" + esc(p.tab) + "</b><small>" + esc(p.sub) + "</small></a>";
@@ -431,7 +1253,7 @@
         $(".d2-seg--ppl button").forEach(function (b) { var p = +b.getAttribute("data-p"); b.disabled = !(base(r, p) > 0); b.setAttribute("aria-pressed", p === s.p); });
         var b0 = base(r, s.p), sum = b0, rows = "<li><span>월 생활비 (" + (s.p === 2 ? "부부 2인" : "1인") + ")</span><b>" + man(b0) + "</b></li>";
         adds.forEach(function (x) {
-          var v = x.perMonth * s.p;
+          var v = s.p === 2 && x.per2 ? x.per2 : x.perMonth * s.p;
           $('[data-a="' + x.k + '"]').forEach(function (e) { e.textContent = "+" + man(v); });
           if (useAdds && s.add[x.k]) { sum += v; rows += "<li><span>" + esc(x.name) + "</span><b>+" + man(v) + "</b></li>"; }
         });
