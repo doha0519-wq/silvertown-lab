@@ -12022,7 +12022,36 @@ window.FACILITIES = [
     "type": "임대형",
     "category": [],
     "phone": "033-534-6600",
-    "images": [],
+    "images": [
+      {
+        "src": "images/fac/gangwon-001-1.jpg",
+        "alt": "동해약천온천실버타운 앞마당 조형물 쪽에서 본 건물 전경"
+      },
+      {
+        "src": "images/fac/gangwon-001-2.jpg",
+        "alt": "동해약천온천실버타운 진입로에서 올려다본 건물 옆모습"
+      },
+      {
+        "src": "images/fac/gangwon-001-3.jpg",
+        "alt": "동해약천온천실버타운 큰 창이 있는 세대 침실"
+      },
+      {
+        "src": "images/fac/gangwon-001-4.jpg",
+        "alt": "동해약천온천실버타운 세대 주방과 식탁"
+      },
+      {
+        "src": "images/fac/gangwon-001-5.jpg",
+        "alt": "동해약천온천실버타운 실내 온천탕 온탕과 열탕"
+      },
+      {
+        "src": "images/fac/gangwon-001-6.jpg",
+        "alt": "동해약천온천실버타운 드럼과 악기가 있는 음악실"
+      },
+      {
+        "src": "images/fac/gangwon-001-7.jpg",
+        "alt": "동해약천온천실버타운 벤치가 놓인 건물 앞 테라스"
+      }
+    ],
     "summary": "동해 망상 바닷가 근처, 지하 온천탕이 있는 지상 10층 노인복지주택(2005년 입주 시작). 1~2년 단위로 계약합니다.",
     "tags": [
       "온천"
@@ -12235,7 +12264,8 @@ window.FACILITIES = [
     "built": {
       "when": "2004년",
       "kind": "개원"
-    }
+    },
+    "imagesNote": "사진: 시설 공식 홈페이지 (2027-01 수집)"
   },
   {
     "id": "daejeon-001",
@@ -12250,7 +12280,36 @@ window.FACILITIES = [
     "type": "임대형",
     "category": [],
     "phone": "",
-    "images": [],
+    "images": [
+      {
+        "src": "images/fac/daejeon-001-1.jpg",
+        "alt": "사이언스빌리지 파라솔과 의자가 놓인 건물 사이 야외 정원"
+      },
+      {
+        "src": "images/fac/daejeon-001-2.jpg",
+        "alt": "사이언스빌리지 밝은 창이 있는 세대 거실"
+      },
+      {
+        "src": "images/fac/daejeon-001-3.jpg",
+        "alt": "사이언스빌리지 세대 침실"
+      },
+      {
+        "src": "images/fac/daejeon-001-4.jpg",
+        "alt": "사이언스빌리지 넓은 입주민 식당"
+      },
+      {
+        "src": "images/fac/daejeon-001-5.jpg",
+        "alt": "사이언스빌리지 운동기구가 갖춰진 헬스장"
+      },
+      {
+        "src": "images/fac/daejeon-001-6.jpg",
+        "alt": "사이언스빌리지 송년의 밤 특별 만찬 한 상 (2026년 12월)"
+      },
+      {
+        "src": "images/fac/daejeon-001-7.jpg",
+        "alt": "사이언스빌리지 입주민이 함께 담근 김장김치 (2026년 11월)"
+      }
+    ],
     "summary": "과학기술인공제회가 설립·운영하는 과학기술인 특화형 실버타운. 2019년 7월 완공, 240세대(언론 보도).",
     "tags": [
       "임대형",
@@ -12457,7 +12516,8 @@ window.FACILITIES = [
     "built": {
       "when": "2019년",
       "kind": "준공"
-    }
+    },
+    "imagesNote": "사진: 시설 공식 홈페이지 (2027-01 수집)"
   },
   {
     "id": "chungbuk-001",
@@ -12659,7 +12719,20 @@ window.FACILITIES = [
     "type": "임대형",
     "category": [],
     "phone": "",
-    "images": [],
+    "images": [
+      {
+        "src": "images/fac/busan-001-1.jpg",
+        "alt": "흰돌실버타운 정자와 나무 너머로 본 건물과 뒷산"
+      },
+      {
+        "src": "images/fac/busan-001-2.jpg",
+        "alt": "흰돌실버타운 입주민 성탄 선물 상자 (2026년 12월)"
+      },
+      {
+        "src": "images/fac/busan-001-3.jpg",
+        "alt": "흰돌실버타운 숟가락 난타 수업 (2026년 12월)"
+      }
+    ],
     "summary": "사회복지법인 로사사회봉사회 운영, 291세대(17·20·25·34평형). 단지 내 복지관·요양센터·의원(언론 보도).",
     "tags": [
       "임대형",
@@ -12754,7 +12827,7 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2027-01-02",
     "location": {
       "nearby": [
         {
@@ -12765,6 +12838,10 @@ window.FACILITIES = [
       "note": "입지 유형 판단 근거: 부산 수영구, 배산역 도보 5분 이내(보도)"
     },
     "sources": [
+      {
+        "label": "흰돌실버타운 공식 홈페이지",
+        "url": "http://www.rosa.or.kr/"
+      },
       {
         "label": "헬스케어헤럴드 '전호재의 노인복지주택 이야기 13. 흰돌실버타운'(2025-08-13)",
         "url": "https://www.healthcareherald.co.kr/news/articleView.html?idxno=54636"
@@ -12837,7 +12914,8 @@ window.FACILITIES = [
     "built": {
       "when": "2017년 10월",
       "kind": "사용승인 (건축물 정보 기준)"
-    }
+    },
+    "imagesNote": "사진: 시설 공식 홈페이지(로사사회봉사회) (2027-01 수집)"
   },
   {
     "id": "busan-002",
@@ -13944,7 +14022,40 @@ window.FACILITIES = [
     "type": "임대형",
     "category": [],
     "phone": "",
-    "images": [],
+    "images": [
+      {
+        "src": "images/fac/gyeongnam-001-1.jpg",
+        "alt": "에코뷰실버타운 산자락 아래 4층 건물 바깥 모습"
+      },
+      {
+        "src": "images/fac/gyeongnam-001-2.jpg",
+        "alt": "에코뷰실버타운 배내골 계곡 사이 실버타운을 하늘에서 본 모습"
+      },
+      {
+        "src": "images/fac/gyeongnam-001-3.jpg",
+        "alt": "에코뷰실버타운 산으로 둘러싸인 배추밭"
+      },
+      {
+        "src": "images/fac/gyeongnam-001-4.jpg",
+        "alt": "에코뷰실버타운 수목원 숲속 흙길 산책로"
+      },
+      {
+        "src": "images/fac/gyeongnam-001-5.jpg",
+        "alt": "에코뷰실버타운 장작불에 올린 가마솥"
+      },
+      {
+        "src": "images/fac/gyeongnam-001-6.jpg",
+        "alt": "에코뷰실버타운 전망 난간에서 산을 바라보는 뒷모습"
+      },
+      {
+        "src": "images/fac/gyeongnam-001-7.jpg",
+        "alt": "에코뷰실버타운 건물 앞 화분을 가꾸는 입주민"
+      },
+      {
+        "src": "images/fac/gyeongnam-001-8.jpg",
+        "alt": "에코뷰실버타운 산책로 옆을 흐르는 계곡물"
+      }
+    ],
     "summary": "양산 원동면 수목원 안에 있는 지하 1층·지상 4층 전원형 임대 실버타운. 텃밭을 가꾸는 영농작목반과 수목원 산책을 즐길 수 있습니다.",
     "tags": [
       "임대형",
@@ -14045,6 +14156,10 @@ window.FACILITIES = [
     },
     "sources": [
       {
+        "label": "에코뷰실버타운 공식 블로그",
+        "url": "https://blog.naver.com/ecoview589"
+      },
+      {
         "label": "에코뷰실버타운 공식 홈페이지",
         "url": "http://ecoview.co.kr/"
       },
@@ -14110,7 +14225,8 @@ window.FACILITIES = [
     "built": {
       "when": "",
       "kind": "확인 중"
-    }
+    },
+    "imagesNote": "사진: 시설 공식 블로그 (2027-01 수집)"
   },
   {
     "id": "gyeongnam-002",
@@ -14125,7 +14241,40 @@ window.FACILITIES = [
     "type": "임대형",
     "category": [],
     "phone": "",
-    "images": [],
+    "images": [
+      {
+        "src": "images/fac/gyeongnam-002-1.jpg",
+        "alt": "일붕실버랜드 침대와 옷장이 있는 밝은 세대 방"
+      },
+      {
+        "src": "images/fac/gyeongnam-002-2.jpg",
+        "alt": "일붕실버랜드 싱크대가 있는 세대 부엌과 방"
+      },
+      {
+        "src": "images/fac/gyeongnam-002-3.jpg",
+        "alt": "일붕실버랜드 식탁이 줄지어 놓인 넓은 식당"
+      },
+      {
+        "src": "images/fac/gyeongnam-002-4.jpg",
+        "alt": "일붕실버랜드 탁구대와 소파가 있는 공용 운동실"
+      },
+      {
+        "src": "images/fac/gyeongnam-002-5.jpg",
+        "alt": "일붕실버랜드 운동기구가 놓인 실내 체력단련실"
+      },
+      {
+        "src": "images/fac/gyeongnam-002-6.jpg",
+        "alt": "일붕실버랜드 논밭 옆 터널형 산책로"
+      },
+      {
+        "src": "images/fac/gyeongnam-002-7.jpg",
+        "alt": "일붕실버랜드 산 아래 텃밭을 일구는 입주민"
+      },
+      {
+        "src": "images/fac/gyeongnam-002-8.jpg",
+        "alt": "일붕실버랜드 가을 나들이 돌계단"
+      }
+    ],
     "summary": "사회복지법인 일붕복지관이 운영하는 전원형 유료양로시설. 보증금 없이 2년 선납제 또는 평생보장제로 입주하며 하루 3식과 관리비가 포함됩니다.",
     "tags": [
       "보증금 없음",
@@ -14328,7 +14477,8 @@ window.FACILITIES = [
       "when": "",
       "kind": "확인 중"
     },
-    "priceBasis": "2024년 7월 기준(공식 입주안내)"
+    "priceBasis": "2024년 7월 기준(공식 입주안내)",
+    "imagesNote": "사진: 시설 공식 홈페이지 (2027-01 수집)"
   },
   {
     "id": "gyeongbuk-001",
@@ -14519,7 +14669,40 @@ window.FACILITIES = [
     "type": "임대형",
     "category": [],
     "phone": "",
-    "images": [],
+    "images": [
+      {
+        "src": "images/fac/chungnam-001-1.jpg",
+        "alt": "공주원로원 산자락 아래 공주원로원 단지를 하늘에서 본 모습"
+      },
+      {
+        "src": "images/fac/chungnam-001-2.jpg",
+        "alt": "공주원로원 단지 건물과 주변 들판 항공 사진"
+      },
+      {
+        "src": "images/fac/chungnam-001-3.jpg",
+        "alt": "공주원로원 소나무와 데크 산책길이 있는 하늘공원"
+      },
+      {
+        "src": "images/fac/chungnam-001-4.jpg",
+        "alt": "공주원로원 바위 폭포가 흐르는 연못 정원"
+      },
+      {
+        "src": "images/fac/chungnam-001-5.jpg",
+        "alt": "공주원로원 나무 사이로 이어지는 산책로"
+      },
+      {
+        "src": "images/fac/chungnam-001-6.jpg",
+        "alt": "공주원로원 소파와 탁자가 놓인 단지 1층 로비"
+      },
+      {
+        "src": "images/fac/chungnam-001-7.jpg",
+        "alt": "공주원로원 소파와 원목 탁자가 놓인 면회실"
+      },
+      {
+        "src": "images/fac/chungnam-001-8.jpg",
+        "alt": "공주원로원 단지 안 예배당"
+      }
+    ],
     "summary": "한국장로교복지재단이 1996년에 연 전원형 노인복지주택. 같은 부지에서 요양원과 주간보호센터도 운영합니다.",
     "tags": [
       "임대형",
@@ -14619,6 +14802,10 @@ window.FACILITIES = [
     },
     "sources": [
       {
+        "label": "공주원로원 공식 홈페이지",
+        "url": "https://xn--ob0b79seulba19y.com/"
+      },
+      {
         "label": "충청남도 노인주거복지시설 현황",
         "url": "https://www.chungnam.go.kr/welfare/main/contents.do?menuNo=2100073"
       }
@@ -14680,7 +14867,8 @@ window.FACILITIES = [
     "built": {
       "when": "",
       "kind": "확인 중"
-    }
+    },
+    "imagesNote": "사진: 시설 공식 홈페이지(공주원로원) (2027-01 수집)"
   },
   {
     "id": "chungnam-002",
@@ -14695,7 +14883,28 @@ window.FACILITIES = [
     "type": "임대형",
     "category": [],
     "phone": "",
-    "images": [],
+    "images": [
+      {
+        "src": "images/fac/chungnam-002-1.jpg",
+        "alt": "뉴천안실버타운 눈 덮인 들판 너머 단층 건물"
+      },
+      {
+        "src": "images/fac/chungnam-002-2.jpg",
+        "alt": "뉴천안실버타운 건물 앞 나무 데크 테라스"
+      },
+      {
+        "src": "images/fac/chungnam-002-3.jpg",
+        "alt": "뉴천안실버타운 나무 식탁이 놓인 식당"
+      },
+      {
+        "src": "images/fac/chungnam-002-4.jpg",
+        "alt": "뉴천안실버타운 화분이 놓인 밝은 단층 복도"
+      },
+      {
+        "src": "images/fac/chungnam-002-5.jpg",
+        "alt": "뉴천안실버타운 건물 옆 텃밭"
+      }
+    ],
     "summary": "장기요양등급이 없는 어르신을 위한 단층 자립형 유료양로시설. 1인실·2인실이 있고 월 이용료에 식대가 포함됩니다.",
     "tags": [
       "1인실·2인실",
@@ -14801,6 +15010,10 @@ window.FACILITIES = [
     },
     "sources": [
       {
+        "label": "천안실버타운 공식 블로그",
+        "url": "https://blog.naver.com/gml3032"
+      },
+      {
         "label": "천안실버타운 공식 입소안내",
         "url": "http://cmedi.or.kr/s3_1.php"
       }
@@ -14862,7 +15075,8 @@ window.FACILITIES = [
     "built": {
       "when": "",
       "kind": "확인 중"
-    }
+    },
+    "imagesNote": "사진: 시설 공식 홈페이지 (2027-01 수집)"
   },
   {
     "id": "chungnam-003",
@@ -14877,7 +15091,28 @@ window.FACILITIES = [
     "type": "임대형",
     "category": [],
     "phone": "",
-    "images": [],
+    "images": [
+      {
+        "src": "images/fac/chungnam-002-1.jpg",
+        "alt": "천안실버타운·뉴천안실버타운 단지 눈 덮인 들판 너머 단층 건물"
+      },
+      {
+        "src": "images/fac/chungnam-002-2.jpg",
+        "alt": "천안실버타운·뉴천안실버타운 단지 건물 앞 나무 데크 테라스"
+      },
+      {
+        "src": "images/fac/chungnam-002-3.jpg",
+        "alt": "천안실버타운·뉴천안실버타운 단지 나무 식탁이 놓인 식당"
+      },
+      {
+        "src": "images/fac/chungnam-002-4.jpg",
+        "alt": "천안실버타운·뉴천안실버타운 단지 화분이 놓인 밝은 단층 복도"
+      },
+      {
+        "src": "images/fac/chungnam-002-5.jpg",
+        "alt": "천안실버타운·뉴천안실버타운 단지 건물 옆 텃밭"
+      }
+    ],
     "summary": "뉴천안실버타운 바로 옆 단층 유료양로시설. 일반실과 돌봄이 필요한 분을 위한 케어홈이 있고 주간보호센터를 함께 운영합니다.",
     "tags": [
       "케어홈",
@@ -14994,6 +15229,10 @@ window.FACILITIES = [
     },
     "sources": [
       {
+        "label": "천안실버타운 공식 블로그",
+        "url": "https://blog.naver.com/gml3032"
+      },
+      {
         "label": "천안실버타운 공식 입소안내",
         "url": "http://cmedi.or.kr/s3_1.php"
       }
@@ -15055,7 +15294,8 @@ window.FACILITIES = [
     "built": {
       "when": "",
       "kind": "확인 중"
-    }
+    },
+    "imagesNote": "사진: 시설 공식 홈페이지, 뉴천안실버타운과 같은 단지 (2027-01 수집)"
   },
   {
     "id": "jeonbuk-002",
