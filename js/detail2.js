@@ -207,7 +207,7 @@
     var nPhotos = pics.length, extra = {};
     function addPic(key, src, alt) { extra[key] = pics.length; pics.push({ src: src, alt: alt }); }
     (C.plans || []).forEach(function (p) { addPic("plan-" + p[0], p[1], f.name + " " + p[0] + " 평면도"); });
-    (C.types || []).forEach(function (t) { if (t.plan2) addPic("p2-" + t.name, t.plan2, f.name + " " + t.name + " 평면도"); });
+    (C.types || []).forEach(function (t) { if (t.plan2) addPic("p2-" + t.name, t.plan2, f.name + " " + t.name + " 평면도"); else if (t.pic) addPic("tp-" + t.name, t.pic, f.name + " " + (t.picAlt || t.name)); });
     (C.roomPics || []).forEach(function (p, i) { addPic("room-" + i, p[0], f.name + " " + p[1]); });
     (C.lifePics || []).forEach(function (p, i) { addPic("life-" + i, p[0], f.name + " " + p[1]); });
     ((C.event || {}).list || []).forEach(function (e, i) { addPic("ev-" + i, e.img, e.t + " (" + e.when + ")"); });
@@ -289,6 +289,7 @@
           var dep = String(t.dep).split(" ~ ");
           return '<article class="d2-type"><header class="d2-type-h"><b>' + (nm ? nm[1] + "<small>타입</small>" : esc(t.name)) + "</b>" + (t.real ? "<em>" + esc(t.realLabel || "실사용") + " " + esc(t.real) + "</em>" : "") + "</header>" +
             (pi !== undefined ? '<button type="button" class="d2-type-img" data-photo="' + pi + '" aria-label="' + esc(t.name) + ' 평면도 크게 보기"><img src="' + esc(pics[pi].src) + '" alt="" loading="lazy" width="600" height="450"><span>' + window.STICO("🔍") + ' 평면도 크게 보기</span></button>'
+              : t.pic ? '<button type="button" class="d2-type-img" data-photo="' + extra["tp-" + t.name] + '" aria-label="' + esc(t.name) + ' 방 예시 사진 크게 보기"><img src="' + esc(t.pic) + '" alt="" loading="lazy" width="600" height="450" style="object-fit:cover"><span>' + window.STICO("🔍") + ' 방 예시 사진 크게 보기</span></button>'
               : (C.types ? '<div class="d2-type-img d2-type-img--none"><span>평면도 준비 중</span></div>' : "")) +
             (t.rooms ? '<p class="d2-type-row"><span>구성</span>' + esc(t.rooms) + "</p>" : "") +
             (t.area || t.units ? '<p class="d2-type-meta">' + [t.area, t.units].filter(Boolean).map(esc).join(" · ") + "</p>" : "") +
@@ -383,10 +384,10 @@
     function roomHtml() {
       var inside = []; pics.slice(0, nPhotos).forEach(function (p, k) { if (/세대 내부/.test(p.alt)) inside.push(k); });
       return (C.vr ? '<h3 class="d2-title">집 안을 360도로 둘러보세요</h3><p class="d2-lead">' + esc(C.vrLead || "사진을 누르면 열립니다. 손가락으로 밀면 방향이 바뀌고, 방 이름을 누르면 옮겨 갑니다.") + "</p>" + C.vr.map(function (x) { return ytBox({ title: x.title, src: x.src, img: x.img, vr: 1 }, true); }).join("") : "") +
-        '<h3 class="d2-title">타입별 평면도</h3><p class="d2-lead">' + esc(C.plansLead || "그림을 누르면 크게 볼 수 있습니다.") + "</p>" +
-        '<div class="d2-gal d2-gal--plan">' + (C.plans || []).map(function (p) {
+        (!C.plans ? "" : '<h3 class="d2-title">타입별 평면도</h3><p class="d2-lead">' + esc(C.plansLead || "그림을 누르면 크게 볼 수 있습니다.") + "</p>" +
+        '<div class="d2-gal d2-gal--plan">' + C.plans.map(function (p) {
           return '<button type="button" class="d2-gi" data-photo="' + extra["plan-" + p[0]] + '"><img src="' + esc(p[1]) + '" alt="' + esc(p[0]) + ' 평면도" loading="lazy" width="600" height="450"><span>' + esc(p[0]) + "</span></button>";
-        }).join("") + "</div>" +
+        }).join("") + "</div>") +
         (inside.length ? '<h4 class="d2-sub">실내 사진</h4><div class="d2-gal">' + inside.map(function (k) {
           return '<button type="button" class="d2-gi" data-photo="' + k + '">' + A.img(pics[k].src, 600, 400, pics[k].alt) + "<span>" + esc(pics[k].alt.replace(/^.*?·\s*/, "")) + "</span></button>";
         }).join("") + "</div>" : "") +
@@ -436,14 +437,14 @@
     var VLX = C.layout === "vl";
     var PL = C.plan || autoPlan(f);
     if (PL) addP("plan", "📅", PL.tab || (/분양형/.test(f.type || "") ? "분양 일정" : "진행 일정"), PL.sub || "지금 상황 · 앞으로 일정", "SCHEDULE", PL.tab || (/분양형/.test(f.type || "") ? "분양 일정" : "진행 일정"), "", planHtml);
-    if (C.plans) addP("room", "🏠", "주거공간", (C.sub || {}).room || (C.vr ? "평면도 · 집 안 둘러보기" : "타입별 평면도 · 실내"), "ROOMS", "주거공간", C.roomLead || "타입별 평면도와 실내 사진입니다. 누르면 크게 보입니다.", roomHtml);
+    if (C.plans || C.roomPics) addP("room", "🏠", "주거공간", (C.sub || {}).room || (C.vr ? "평면도 · 집 안 둘러보기" : "타입별 평면도 · 실내"), "ROOMS", "주거공간", C.roomLead || "타입별 평면도와 실내 사진입니다. 누르면 크게 보입니다.", roomHtml);
     addP("price", "💰", "입주비용", "보증금 · 월 이용료", "PRICE", "보증금 & 월 이용료", typeList().length ? "타입별 넓이와 금액을 한눈에 보세요." : "아직 공개된 금액이 없습니다. 나오면 바로 반영합니다.", function () { return typesHtml() + extraTables() + faqHtml(); });
     if (calcRows.length) addP("calc", "🧮", "생활비 계산", "타입·인원별 한 달 비용", "CALCULATOR", "한 달 생활비 계산", "타입과 인원을 누르면 바로 계산됩니다.", costHtml);
     var SB = C.sub || {};
     addP("care", "🏥", "의료·요양", SB.care || (VLX ? "24시간 간호 · 보바스의원" : "병원 · 간호 · 요양"), "CARE", "의료 · 요양", "건강이 나빠졌을 때 어떻게 되는지 확인하세요.", careHtml);
     addP("life", "🍽️", VLX || C.lifePics ? "식사·부대시설" : "식사·시설", SB.life || (VLX ? "레스토랑 · 스파 · 피트니스" : "식사 · 커뮤니티"), "LIFE", VLX || C.lifePics ? "식사 · 부대시설 · 생활서비스" : "식사 · 시설 · 서비스", "식사와 함께 쓰는 시설, 생활 서비스입니다.", lifeHtml);
     if (C.event) addP("event", "🎉", "프로그램·행사", SB.event || "운동 · 문화 · 나들이", "PROGRAM", "프로그램 · 행사", "운동부터 나들이까지, 입주민이 함께하는 일상입니다.", eventHtml);
-    if (!C.plans && nPhotos > 2) addP("photo", "🖼️", "시설 사진", "사진 " + nPhotos + "장", "PHOTO", "시설 사진", "누르면 크게 볼 수 있습니다.", photoHtml);
+    if (!C.plans && !C.roomPics && nPhotos > 2) addP("photo", "🖼️", "시설 사진", "사진 " + nPhotos + "장", "PHOTO", "시설 사진", "누르면 크게 볼 수 있습니다.", photoHtml);
     addP("loc", "📍", "오시는길", SB.loc || (VLX ? "약도 · 주변 생활" : "지하철 · 버스 · 주변"), "LOCATION", "오시는길", VLX ? "약도와 주변 생활 인프라입니다." : "", locHtml);
     addP("move", "📝", "입주조건·계약", "나이 · 보증금 안전", "CONTRACT", "입주 조건 · 계약", "", moveHtml);
     addP("vid", "🎬", "영상·체험", SB.vid || "영상 · 체험 입주", "VIDEO", "영상 · 체험", "", vidHtml);
