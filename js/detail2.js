@@ -494,7 +494,14 @@
     function headerH() { var h = document.querySelector(".site-header"); return h ? h.offsetHeight + (parseFloat(getComputedStyle(h).top) || 0) : 0; }
     function setTop() { root.style.setProperty("--d2-top", headerH() + "px"); }
     setTop(); addEventListener("resize", setTop);
-    function scrollTo(y) { window.scrollTo({ top: y, behavior: "auto" }); }
+    function scrollTo(y) { window.scrollTo({ top: y, left: 0, behavior: "instant" }); }   // 움직이는 효과 없이 바로 바뀜 (2027-01-02 대표님 지시)
+    var cur = "";
+    function place() {
+      var m = cur ? null : root.querySelector(".d2-menu-t");
+      if (m) scrollTo(Math.max(0, m.getBoundingClientRect().top + pageYOffset - headerH() - 12));
+      else scrollTo(Math.max(0, root.getBoundingClientRect().top + pageYOffset - headerH()));
+    }
+    function nav() { var was = cur; cur = render(); if (cur !== was) { place(); requestAnimationFrame(place); } }
     var OLD = { cost: "price", room: "room" };
     function render() {
       var h = (location.hash || "").slice(1); h = OLD[h] || h;
@@ -505,14 +512,13 @@
     }
     function go(key) {
       if (("#" + key) !== location.hash) history.pushState({ d2: 1 }, "", "#" + key);
-      render(); scrollTo(Math.max(0, root.getBoundingClientRect().top + pageYOffset - headerH()));
+      cur = render(); place();
     }
     function goMenu() {
       if (history.state && history.state.d2) history.back();
-      else { history.replaceState(null, "", location.pathname + location.search); render(); }
-      setTimeout(function () { var m = root.querySelector(".d2-menu-t"); if (m) scrollTo(m.getBoundingClientRect().top + pageYOffset - headerH() - 12); }, 30);
+      else { history.replaceState(null, "", location.pathname + location.search); cur = render(); place(); }
     }
-    addEventListener("popstate", render); addEventListener("hashchange", render);
+    addEventListener("popstate", nav); addEventListener("hashchange", nav);
     root.addEventListener("click", function (e) {
       var g = e.target.closest("[data-go]"); if (g) { e.preventDefault(); go(g.getAttribute("data-go")); return; }
       if (e.target.closest("[data-go-menu]")) { e.preventDefault(); goMenu(); return; }
@@ -522,7 +528,7 @@
         if (on) { q.setAttribute("aria-pressed", "true"); ans.innerHTML = "<b>" + esc(C.faq[k][0]) + "</b><p>" + esc(C.faq[k][1]) + "</p>"; ans.hidden = false; } else ans.hidden = true;
       }
     });
-    if (render()) setTimeout(function () { scrollTo(Math.max(0, root.getBoundingClientRect().top + pageYOffset - headerH())); }, 0);
+    cur = render(); if (cur) setTimeout(place, 0);
 
     /* ---------- 계산기 ---------- */
     (function () {

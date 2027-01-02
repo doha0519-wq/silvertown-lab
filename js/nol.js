@@ -389,7 +389,7 @@
       '<input class="nhp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="nerr" id="bn-es" role="alert"></p><button class="nben-go" type="submit">자료 받아보기</button>' +
       '<p class="nhint nhint--c">전화로 물어보셔도 됩니다. <a href="' + A.telHref(phone) + '">' + esc(phone) + '</a></p><p class="nhint nhint--c"><a href="alarm.html?stop=1">그만 받기</a></p></form></div></div></div></div>';
     var box = root.querySelector(".nbp-f"), form = root.querySelector("form"), ph = form.elements.phone, busy = false;
-    function toForm() { box.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); setTimeout(function () { ph.focus({ preventScroll: true }); }, calm ? 0 : 350); }
+    function toForm() { box.scrollIntoView({ block: "start", behavior: "instant" }); setTimeout(function () { ph.focus({ preventScroll: true }); }, 0); }
     function err(id, t, el) { root.querySelector(id).innerHTML = t || ""; if (t && el) { el.focus({ preventScroll: true }); (el.closest(".nf") || el).scrollIntoView({ block: "center" }); } return !!t; }
     function facs() { return [].slice.call(form.querySelectorAll('[name="fac"]')); }
     root.addEventListener("click", function (e) {
