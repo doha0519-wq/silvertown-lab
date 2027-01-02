@@ -261,7 +261,7 @@ details.rules ul { display: grid; gap: .375rem; padding-left: 1.25rem; list-styl
 .logo-text small { font-size: .7em; font-weight: 700; color: var(--c-call); letter-spacing: .02em; }
 
 /* ---------- 대표 프로필 (브랜딩) ---------- */
-.profile { background: linear-gradient(135deg, #1a1714 0%, #262320 60%, #24705a 100%); color: #fff; overflow: hidden; }
+.profile { background: linear-gradient(135deg, #1a1714 0%, #262320 60%, #3a332c 100%); color: #fff; overflow: hidden; }
 .profile-inner { display: grid; grid-template-columns: minmax(0, 26rem) 1fr; gap: 3rem; align-items: end; padding-top: 3.5rem; }
 .profile-photo { align-self: end; display: flex; justify-content: center; min-height: 20rem; }
 .profile-photo img { width: 100%; max-width: 24rem; height: auto; object-fit: contain; object-position: bottom; filter: drop-shadow(0 10px 30px rgba(0,0,0,.35)); }
