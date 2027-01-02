@@ -618,6 +618,7 @@
       '<nav class="ft2-links" aria-label="하단 메뉴">' + links.map(function (l) {
         return '<a href="' + esc(l.href) + '"' + (/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : "") + (l.strong ? ' class="is-strong"' : "") + ">" + esc(l.label) + "</a>";
       }).join("") + "</nav>" +
+      (F.rule ? '<p class="ft2-rule"><b>' + esc(F.rule.title) + "</b><span>" + esc(F.rule.text) + "</span></p>" : "") +
       '<div class="footer-company">' + F.company.filter(function (c) { return c.indexOf("{{") < 0; }).map(function (c) { return "<p>" + esc(c) + "</p>"; }).join("") +
         '<p class="footer-copy">' + esc(F.copyright.indexOf("{{") < 0 ? F.copyright : "© " + SITE.brand.name) + "</p></div>" +
     "</div>";

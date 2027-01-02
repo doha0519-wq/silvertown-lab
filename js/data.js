@@ -314,6 +314,7 @@ window.SITE = {
       { label: "100문 100답", href: "qna.html" },
       { label: "상담 신청", href: "apply.html" },
       { label: "네이버 카페", href: "https://cafe.naver.com/silvertown100" },
+      { label: "자료 이용 안내", href: "terms.html", strong: true },
       { label: "개인정보처리방침", href: "privacy.html", strong: true },
       { label: "관리자", href: "admin.html" }
     ],
@@ -322,6 +323,8 @@ window.SITE = {
       "주소 서울특별시 강서구 공항대로58가길 46-2, 204호(등촌동, 션밸리)",
       "대표전화 1666-9389 · 이메일 doha00@naver.com · 개인정보보호책임자 김대한"
     ],
+    /* 모든 쪽 맨 아래 이용 제한 표시 (2027-01-03 대표님 지시). 자세한 내용은 terms.html, AI 로봇 차단은 robots.txt */
+    rule: { title: "영리적 사용 불가", text: "AI 학습, 자동 수집 및 다른 서비스에서의 이용은 운영자의 사전 서면 동의 없이는 금지합니다." },
     copyright: "Copyright © 실버타운연구소. All Rights Reserved."
   }
 };
