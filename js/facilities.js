@@ -15735,29 +15735,71 @@ window.FACILITIES = [
       {
         "src": "images/fac/chungnam-001-8.jpg",
         "alt": "공주원로원 단지 안 예배당"
+      },
+      {
+        "src": "images/fac/chungnam-001-9.jpg",
+        "alt": "공주원로원 벚꽃 핀 진입로와 표지판"
+      },
+      {
+        "src": "images/fac/chungnam-001-10.jpg",
+        "alt": "공주원로원 치매전담실 건물"
       }
     ],
-    "summary": "한국장로교복지재단이 1996년에 연 전원형 노인복지주택. 같은 부지에서 요양원과 주간보호센터도 운영합니다.",
+    "summary": "1996년 3월에 문을 연 실버타운입니다. 하루 세 끼가 나오고 산책로와 연못이 있습니다. 같은 부지에 요양원, 주간보호센터, 방문요양센터가 있습니다.",
     "tags": [
       "임대형",
-      "요양원 같은 부지"
+      "보증금 9,000만원부터",
+      "하루 세 끼 포함",
+      "같은 부지 요양원",
+      "주간보호센터",
+      "무료 셔틀",
+      "텃밭·황톳길"
     ],
     "prices": [
       {
-        "area": "확인중",
-        "deposit": 0,
-        "monthly": 0,
+        "area": "15평",
+        "deposit": 9000,
+        "monthly": 127,
         "meal": 0,
-        "includes": [],
-        "note": "공식 금액 확인 중 · 상담으로 안내"
+        "includes": [
+          "월 90식",
+          "전기·수도"
+        ],
+        "note": "2026년 6월 보도 · 생활비 100만원 + 보증금의 0.3%인 27만원",
+        "mon1": 127
+      },
+      {
+        "area": "1인 기준 최고 보증금",
+        "deposit": 12000,
+        "monthly": 136,
+        "meal": 0,
+        "includes": [
+          "월 90식",
+          "청소·세탁"
+        ],
+        "note": "2025년 초 보도 · 생활비 100만원 + 보증금의 0.3%인 36만원",
+        "mon1": 136
+      },
+      {
+        "area": "23평(부부 기준)",
+        "deposit": 13000,
+        "monthly": null,
+        "meal": 0,
+        "includes": [
+          "월 90식",
+          "청소·세탁"
+        ],
+        "note": "2025년 초 보도 · 생활비 200만원 + 보증금의 0.3%인 39만원",
+        "mon2": 239,
+        "monthly2": 239
       }
     ],
     "eligibility": {
       "minAge": 60,
       "independentLiving": true,
-      "couple": null,
+      "couple": true,
       "pet": null,
-      "note": ""
+      "note": "60세 이상, 혼자 생활할 수 있는 분. 부부는 한 분만 60세 이상이면 됩니다(2023년 안내). 종교와 상관없이 입주할 수 있습니다."
     },
     "deposit": {
       "guarantee": {
@@ -15779,46 +15821,68 @@ window.FACILITIES = [
       },
       "refundTerms": {
         "days": null,
-        "deductions": "",
+        "deductions": "매달 보증금의 0.3%. 보증금에서 빼는지 따로 내는지 계약 전 확인",
         "deathOrHospital": "",
-        "penalty": ""
+        "penalty": "2년 안에 계약을 끝내면 보증금의 5% (2023년 안내). 지금 조건은 계약서에서 확인"
       },
-      "checkedAt": "2027-01-02",
-      "sources": []
+      "checkedAt": "2027-01-03",
+      "sources": [
+        "조선일보 2026-06-27",
+        "여성경제신문 2025-03-28",
+        "동아일보 2025-01-21"
+      ]
     },
     "entities": {
       "developer": "",
-      "builder": "",
-      "builtYear": null,
-      "operator": "한국장로교복지재단",
+      "builder": "이평종합건설 (2005년 증축동)",
+      "builtYear": 1996,
+      "operator": "사회복지법인 한국장로교복지재단",
       "operatingSince": 1996,
       "otherSites": null,
       "registered": {
-        "status": "확인중",
-        "authority": ""
+        "status": "있음",
+        "authority": "노인복지주택, 충남 공주시 (충청남도 노인주거복지시설 현황, 2024년 6월 말 기준)"
       },
       "auditReport": {
         "public": false,
         "url": ""
       },
-      "history": [],
-      "checkedAt": "2027-01-02"
+      "history": [
+        "1996-03 준공, 개원",
+        "1996-07 충청남도 설치허가",
+        "2005-07 아담스하우스 개관",
+        "2024-01 치매전담시설 준공",
+        "2025-02 주간보호센터 새 건물로 이전"
+      ],
+      "checkedAt": "2027-01-03"
     },
     "services": {
-      "mealsPerDay": null,
+      "mealsPerDay": 3,
       "hospital": {
-        "name": "",
-        "distance": ""
+        "name": "공주의료원",
+        "distance": "차로 약 11분"
       },
-      "nurse": "",
-      "programs": [],
-      "list": [],
-      "shuttle": null
+      "nurse": "계약 의사가 한 달에 두 번 방문",
+      "programs": [
+        "체조, 라인댄스",
+        "미술, 요리",
+        "동화 읽기, 치매 예방 체조",
+        "생신 잔치",
+        "예배"
+      ],
+      "list": [
+        "병원에 갈 때 직원 동행",
+        "식사 때 약 챙기기",
+        "거실 인터폰, 방과 욕실 비상 버튼",
+        "청소와 빨래 일주일에 한 번"
+      ],
+      "shuttle": true
     },
     "trial": {
-      "available": null,
+      "available": false,
       "options": [],
-      "price": ""
+      "price": "",
+      "note": "2026년 6월 기준 체험 숙박 없음"
     },
     "mealTrial": {
       "available": null,
@@ -15829,78 +15893,118 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "location": {
-      "nearby": [],
-      "note": ""
+      "nearby": [
+        {
+          "label": "공주 나들목",
+          "dist": "약 2km"
+        },
+        {
+          "label": "공주종합버스터미널",
+          "dist": "택시로 약 5분"
+        }
+      ],
+      "note": "공주 시내에서 차로 10분 이내"
     },
     "sources": [
       {
-        "label": "공주원로원 공식 홈페이지",
-        "url": "https://xn--ob0b79seulba19y.com/"
+        "label": "공주원로원 공식 홈페이지 (시설안내·비용안내·오시는 길, 2027-01-03 확인)",
+        "url": "http://xn--ob0b79seulba19y.com/"
       },
       {
-        "label": "충청남도 노인주거복지시설 현황",
-        "url": "https://www.chungnam.go.kr/welfare/main/contents.do?menuNo=2100073"
+        "label": "조선일보 (2026-06-27, 전화 확인 금액)",
+        "url": "https://www.chosun.com/economy/startup_story/2026/06/27/Q4KV5IFGQZCPDAXDLSRZQXRL4M"
       },
       {
-        "label": "동아일보 2025-01-21",
+        "label": "매일경제 (2026-09-06)",
+        "url": "https://www.mk.co.kr/news/society/12145584"
+      },
+      {
+        "label": "여성경제신문 (2025-03-28)",
+        "url": "http://www.womaneconomy.co.kr/news/articleView.html?idxno=233350"
+      },
+      {
+        "label": "조선일보 (2025-02-17)",
+        "url": "https://www.chosun.com/economy/real_estate/2025/02/17/FLLOZ7FBHJAUTASJXVFLHOKQK4"
+      },
+      {
+        "label": "동아일보 (2025-01-21)",
         "url": "https://www.donga.com/news/Health/article/all/20250121/130900135/2"
       },
       {
-        "label": "평안신문",
-        "url": "https://www.penews.co.kr/news/articleView.html?idxno=25354"
+        "label": "한국장로교복지재단 연혁",
+        "url": "http://www.pckwel.or.kr/src/history.php"
+      },
+      {
+        "label": "충청남도 노인주거복지시설 현황 (2024년 6월 말 기준)",
+        "url": "https://www.chungnam.go.kr/welfare/main/contents.do?menuNo=2100073"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "locationType": "전원형",
     "meal": {
-      "mandatory": null,
+      "mandatory": 90,
       "mandatoryUnit": "식/월",
       "perMeal": null,
-      "kitchenInUnit": null,
+      "kitchenInUnit": false,
       "alternatives": [],
-      "note": ""
+      "note": "하루 세 끼, 한 달 비용에 포함"
     },
     "scale": {
-      "households": 105,
-      "floors": "",
-      "builtYear": null,
-      "note": ""
+      "households": 107,
+      "floors": "홍복섭하우스 지상 2층, 아담스하우스 지상 4층",
+      "builtYear": 1996,
+      "note": "2026년 가을 보도 기준"
     },
-    "community": [],
+    "community": [
+      "산책로",
+      "연못",
+      "하늘공원",
+      "황톳길",
+      "족욕장",
+      "텃밭",
+      "유리온실",
+      "운동실",
+      "당구장",
+      "카페",
+      "미용실과 이발소",
+      "세탁실",
+      "물리치료실",
+      "교회"
+    ],
     "medical": {
-      "inHouse": "",
+      "inHouse": "물리치료실, 계약 의사 한 달 두 번 방문",
       "nurse24": null,
       "generalHospital": {
-        "name": "",
-        "distance": "",
-        "minutes": null
+        "name": "공주의료원",
+        "distance": "차로 약 11분",
+        "minutes": 11
       }
     },
     "transport": {
       "subway": null,
       "busStop": null,
       "shuttle": {
-        "available": null,
-        "route": "",
-        "freq": ""
+        "available": true,
+        "route": "공주 시내",
+        "freq": "매일, 무료 (2025년 보도)"
       }
     },
     "green": {
-      "garden": null,
-      "trail": null,
+      "garden": true,
+      "trail": true,
       "parkNearby": "",
-      "farm": null,
-      "note": ""
+      "farm": true,
+      "note": "산책로, 연못, 하늘공원, 황톳길, 텃밭"
     },
     "care": {
       "nursingHome": true,
-      "nursingHomeNote": "같은 부지에 요양원·주간보호센터",
-      "inHouseCare": null,
-      "inHouseCareNote": "",
+      "nursingHomeNote": "같은 부지 요양원 아담스하우스(정원 102명, 치매전담실)",
+      "inHouseCare": true,
+      "inHouseCareNote": "같은 부지 주간보호센터(정원 37명), 방문요양센터",
       "nearby": []
     },
     "group": "local",
@@ -15910,7 +16014,7 @@ window.FACILITIES = [
       "when": "1996년 3월",
       "kind": "개원"
     },
-    "imagesNote": "사진: 시설 공식 홈페이지(공주원로원) (2027-01 수집)"
+    "imagesNote": "사진: 시설 공식 홈페이지(공주원로원) (2027-01-03 수집)"
   },
   {
     "id": "chungnam-002",

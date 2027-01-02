@@ -356,10 +356,10 @@
       var E = C.event;
       return '<h3 class="d2-title">일상에 활력을 더하는 프로그램</h3>' + rowsTable(E.rows) +
         (E.video ? '<h4 class="d2-sub">' + window.STICO("🎬") + ' 행사 영상</h4>' + ytBox(E.video, true) : "") +
-        '<h4 class="d2-sub">' + window.STICO("📸") + ' 최근 행사</h4><div class="d2-evs">' + E.list.map(function (e, i) {
+        (!(E.list || []).length ? (E.note ? '<p class="d2-note">' + esc(E.note) + "</p>" : "") : '<h4 class="d2-sub">' + window.STICO("📸") + ' 최근 행사</h4><div class="d2-evs">' + E.list.map(function (e, i) {
           return '<article class="d2-ev"><button type="button" class="d2-ev-img" data-photo="' + extra["ev-" + i] + '" aria-label="' + esc(e.t) + ' 사진 크게 보기"><img src="' + esc(e.img) + '" alt="" loading="lazy" width="600" height="450"></button>' +
             '<div class="d2-ev-tx"><small>' + esc(e.when) + "</small><b>" + esc(e.t) + "</b><p>" + esc(e.tx) + '</p>' + (e.url ? '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">행사 이야기 보기 ›</a>' : "") + '</div></article>';
-        }).join("") + '</div><p class="d2-note">' + esc(E.note || "사진과 행사 이야기는 시설 공식 블로그에서 가져왔습니다. 프로그램은 입주민 의견에 따라 바뀝니다.") + "</p>";
+        }).join("") + '</div><p class="d2-note">' + esc(E.note || "사진과 행사 이야기는 시설 공식 블로그에서 가져왔습니다. 프로그램은 입주민 의견에 따라 바뀝니다.") + "</p>");
     }
     function moveHtml() {
       return '<h3 class="d2-title">' + esc(C.move.title) + "</h3>" + rowsTable(C.move.rows) +
