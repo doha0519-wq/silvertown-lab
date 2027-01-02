@@ -1,0 +1,83 @@
+/* 지도로 찾기 (map.html) 2027-01-02 · 먹색 #1a1714, 금색 #b08d57, 베이지 #eadbb9 */
+.page-map #site-footer, .page-map #site-notice { display: none; }
+.mp { position: relative; display: flex; flex-direction: column; height: 80vh; min-height: 420px; background: #f4eee3; }
+.mp-bar { position: relative; z-index: 1001; background: #fff; border-bottom: 1px solid #e6dcc8; }
+.mp-chips { display: flex; gap: 8px; padding: 10px 12px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.mp-chips::-webkit-scrollbar { display: none; }
+.mp-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; height: 42px; padding: 0 14px 0 16px; border: 1px solid #d9cfbd; border-radius: 999px; background: #fff; color: #1c1a17; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.mp-chip svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.mp-chip.is-on { background: #1a1714; border-color: #1a1714; color: #fff; }
+.mp-tg { padding: 0 16px; }
+.mp-chip:focus-visible, .mp-o:focus-visible, .mp-it:focus-visible { outline: 3px solid #b08d57; outline-offset: 2px; }
+.mp-reset { flex: 0 0 auto; height: 42px; padding: 0 10px; border: 0; background: none; color: #7a5a22; font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.mp-pop { position: absolute; top: 58px; left: 12px; width: 280px; max-width: calc(100vw - 24px); padding: 14px; background: #fff; border: 1px solid #e6dcc8; border-radius: 16px; box-shadow: 0 12px 30px rgba(28, 26, 23, .18); }
+.mp-pt { margin: 0 0 10px; font-size: 15px; font-weight: 800; color: #7a5a22; }
+.mp-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mp-o { min-height: 48px; padding: 8px; border: 2px solid #e2d8c4; border-radius: 12px; background: #fcfaf5; color: #1c1a17; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.mp-o.is-on { background: #1a1714; border-color: #1a1714; color: #fff; }
+
+.mp-body { position: relative; flex: 1 1 auto; min-height: 0; display: flex; }
+.mp-map { flex: 1 1 auto; min-width: 0; height: 100%; background: #e9e4d8; }
+.mp-side { width: 380px; flex: 0 0 380px; display: flex; flex-direction: column; background: #fff; border-right: 1px solid #e6dcc8; z-index: 500; }
+.mp-sh { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid #efe7d8; }
+.mp-cnt { font-size: 17px; font-weight: 800; color: #1c1a17; }
+.mp-cnt em { font-style: normal; color: #c2412d; }
+.mp-grip, .mp-lt { display: none; }
+.mp-list { flex: 1 1 auto; overflow-y: auto; }
+.mp-it { display: flex; gap: 12px; width: 100%; padding: 14px 16px; border: 0; border-bottom: 1px solid #f1eadc; background: #fff; text-align: left; font: inherit; cursor: pointer; }
+.mp-it:hover, .mp-it.is-on { background: #faf5ea; }
+.mp-it img, .mp-it .mp-noimg, .mp-ci img, .mp-ci .mp-noimg { flex: 0 0 auto; width: 92px; height: 72px; border-radius: 10px; object-fit: cover; background: #eadbb9; }
+.mp-noimg { display: grid; place-items: center; color: #7a5a22; font-size: 30px; }
+.mp-tx { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.mp-tx b { font-size: 17px; font-weight: 800; color: #1c1a17; line-height: 1.35; }
+.mp-tx small { font-size: 14px; color: #6a6258; line-height: 1.4; }
+.mp-pr { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 15px; color: #3b342b; }
+.mp-pr b { color: #1a1714; font-weight: 800; }
+.mp-q, .mp-st { font-style: normal; font-size: 14.5px; font-weight: 700; color: #7a5a22; }
+.mp-st { color: #6a6258; }
+.mp-tag { align-self: flex-start; margin-top: 2px; padding: 2px 9px; border-radius: 999px; background: #f6efe1; color: #7a5a22; font-style: normal; font-size: 13px; font-weight: 800; }
+.mp-empty { padding: 30px 16px; text-align: center; font-size: 16px; line-height: 1.6; color: #6a6258; }
+
+/* 지도 위 표시 */
+.mp-pw { background: none; border: 0; }
+.mp-pin { position: relative; display: inline-flex; flex-direction: column; align-items: center; transform: translate(-50%, calc(-100% - 8px)); padding: 6px 10px; border-radius: 10px; background: #1a1714; color: #fff; white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, .28); cursor: pointer; line-height: 1.25; }
+.mp-pin::after { content: ""; position: absolute; left: 50%; bottom: -7px; margin-left: -7px; border: 7px solid transparent; border-bottom: 0; border-top-color: #1a1714; }
+.mp-pin b { font-size: 13px; font-weight: 700; color: #f0d9a4; }
+.mp-pin span { font-size: 14px; font-weight: 800; }
+.mp-pin.is-sm { padding: 4px 8px; }
+.mp-pin.is-sm span { font-size: 12.5px; }
+.mp-pin.is-plan { background: #8c8478; }
+.mp-pin.is-plan::after { border-top-color: #8c8478; }
+.mp-pin.is-on { background: #b08d57; transform: translate(-50%, calc(-100% - 8px)) scale(1.08); }
+.mp-pin.is-on::after { border-top-color: #b08d57; }
+.mp-pin.is-on b { color: #fff; }
+.mp-rg { display: grid; place-items: center; transform: translate(-50%, -50%); width: 68px; height: 68px; border-radius: 50%; background: rgba(26, 23, 20, .88); border: 3px solid #f0d9a4; color: #fff; text-align: center; cursor: pointer; box-shadow: 0 6px 16px rgba(0, 0, 0, .25); line-height: 1.2; }
+.mp-rg b { display: block; font-size: 12px; letter-spacing: -.03em; font-weight: 700; color: #f0d9a4; }
+.mp-rg span { display: block; font-size: 16px; font-weight: 800; }
+
+/* 고른 곳 카드 */
+.mp-card { position: absolute; z-index: 1000; left: 396px; bottom: 18px; width: 380px; max-width: calc(100% - 412px); padding: 14px; background: #fff; border-radius: 18px; box-shadow: 0 12px 30px rgba(28, 26, 23, .25); }
+.mp-ci { display: flex; gap: 12px; padding-right: 30px; text-decoration: none; color: inherit; }
+.mp-x { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #f4eee3; color: #1c1a17; font-size: 16px; cursor: pointer; }
+.mp-cb { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.mp-go, .mp-ap { display: grid; place-items: center; min-height: 48px; border-radius: 12px; font-size: 16px; font-weight: 800; text-decoration: none; }
+.mp-go { border: 1.5px solid #1a1714; color: #1a1714; background: #fff; }
+.mp-ap { background: #1a1714; color: #fff; }
+.mp-me { position: absolute; z-index: 999; right: 10px; top: 92px; width: 34px; height: 34px; display: grid; place-items: center; border: 2px solid rgba(0, 0, 0, .2); border-radius: 4px; background: #fff; cursor: pointer; }
+.mp-me svg { width: 20px; height: 20px; fill: none; stroke: #1a1714; stroke-width: 1.8; }
+.mp .leaflet-control-attribution { font-size: 10px; }
+
+/* 휴대폰: 목록은 아래에서 올라오는 판 */
+@media (max-width: 899px) {
+  .mp-side { position: absolute; left: 0; right: 0; bottom: 0; width: auto; height: 64px; border: 0; border-radius: 18px 18px 0 0; box-shadow: 0 -6px 20px rgba(28, 26, 23, .18); transition: height .25s; z-index: 1002; }
+  .mp-side.is-open { height: 78%; }
+  .mp-sh { position: relative; padding: 18px 16px 12px; }
+  .mp-grip { display: block; position: absolute; top: 0; left: 50%; width: 80px; height: 18px; margin-left: -40px; border: 0; background: none; cursor: pointer; }
+  .mp-grip i { display: block; width: 44px; height: 5px; margin: 7px auto 0; border-radius: 3px; background: #d9cfbd; }
+  .mp-lt { display: block; margin-left: auto; height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: #1a1714; color: #fff; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .mp-card { left: 10px; right: 10px; bottom: 74px; width: auto; max-width: none; }
+  .mp-chip { height: 40px; font-size: 15px; padding: 0 12px 0 14px; }
+}
+.mp-dot { width: 16px; height: 16px; transform: translate(-50%, -50%); border-radius: 50%; background: #1a1714; border: 3px solid #f0d9a4; box-shadow: 0 2px 6px rgba(0,0,0,.3); cursor: pointer; }
+.mp-dot.is-plan { background: #8c8478; }
+body.page-map { overflow: hidden; }

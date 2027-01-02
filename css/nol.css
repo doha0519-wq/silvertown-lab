@@ -255,7 +255,7 @@ html[data-fs="xl"] .nlist-o { flex-wrap: wrap; } html[data-fs="xl"] .nrow-w { fl
 @media (min-width: 768px) { .nsb .nbn-t { gap: 16px; } .nsb .nbn-i { flex-basis: calc(50% - 8px); min-height: 320px; } .nband { padding: 18px 32px; } .nband b { font-size: 1.5rem; } } @media (min-width: 1200px) { .nsb .nbn-i { min-height: 360px; } .nsb-x { padding: 80px 28px 26px; } .nsb-x b { font-size: 2rem; } .nsb .nbn-c { bottom: 26px; } }
 
 /* 메뉴에 "특별 혜택" 추가로 13칸 (2027-01-02) */
-@media (min-width: 1200px) { .ngrid { grid-template-columns: repeat(13, 1fr); } }
+@media (min-width: 1200px) { .ngrid { grid-template-columns: repeat(14, 1fr); } }
 
 /* ---------- 2027-01-02 사업 전략 반영: 작은 혜택 슬라이드, 내 조건으로 찾기 ---------- */
 .nsb.nbm { padding-top: 18px; }
