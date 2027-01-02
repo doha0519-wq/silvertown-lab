@@ -384,7 +384,7 @@
     function roomHtml() {
       var inside = []; pics.slice(0, nPhotos).forEach(function (p, k) { if (/세대 내부/.test(p.alt)) inside.push(k); });
       return (C.vr ? '<h3 class="d2-title">집 안을 360도로 둘러보세요</h3><p class="d2-lead">' + esc(C.vrLead || "사진을 누르면 열립니다. 손가락으로 밀면 방향이 바뀌고, 방 이름을 누르면 옮겨 갑니다.") + "</p>" + C.vr.map(function (x) { return ytBox({ title: x.title, src: x.src, img: x.img, vr: 1 }, true); }).join("") : "") +
-        (!C.plans ? "" : '<h3 class="d2-title">타입별 평면도</h3><p class="d2-lead">' + esc(C.plansLead || "그림을 누르면 크게 볼 수 있습니다.") + "</p>" +
+        (!C.plans ? "" : '<h3 class="d2-title">' + esc(C.plansTitle || "타입별 평면도") + '</h3><p class="d2-lead">' + esc(C.plansLead || "그림을 누르면 크게 볼 수 있습니다.") + "</p>" +
         '<div class="d2-gal d2-gal--plan">' + C.plans.map(function (p) {
           return '<button type="button" class="d2-gi" data-photo="' + extra["plan-" + p[0]] + '"><img src="' + esc(p[1]) + '" alt="' + esc(p[0]) + ' 평면도" loading="lazy" width="600" height="450"><span>' + esc(p[0]) + "</span></button>";
         }).join("") + "</div>") +
@@ -438,7 +438,7 @@
     var PL = C.plan || autoPlan(f);
     if (PL) addP("plan", "📅", PL.tab || (/분양형/.test(f.type || "") ? "분양 일정" : "진행 일정"), PL.sub || "지금 상황 · 앞으로 일정", "SCHEDULE", PL.tab || (/분양형/.test(f.type || "") ? "분양 일정" : "진행 일정"), "", planHtml);
     if (C.plans || C.roomPics) addP("room", "🏠", "주거공간", (C.sub || {}).room || (C.vr ? "평면도 · 집 안 둘러보기" : "타입별 평면도 · 실내"), "ROOMS", "주거공간", C.roomLead || "타입별 평면도와 실내 사진입니다. 누르면 크게 보입니다.", roomHtml);
-    addP("price", "💰", "입주비용", "보증금 · 월 이용료", "PRICE", "보증금 & 월 이용료", typeList().length ? "타입별 넓이와 금액을 한눈에 보세요." : "아직 공개된 금액이 없습니다. 나오면 바로 반영합니다.", function () { return typesHtml() + extraTables() + faqHtml(); });
+    addP("price", "💰", "입주비용", "보증금 · 월 이용료", "PRICE", "보증금 & 월 이용료", C.priceLead ? C.priceLead : typeList().length ? "타입별 넓이와 금액을 한눈에 보세요." : "아직 공개된 금액이 없습니다. 나오면 바로 반영합니다.", function () { return typesHtml() + extraTables() + faqHtml(); });
     if (calcRows.length) addP("calc", "🧮", "생활비 계산", "타입·인원별 한 달 비용", "CALCULATOR", "한 달 생활비 계산", "타입과 인원을 누르면 바로 계산됩니다.", costHtml);
     var SB = C.sub || {};
     addP("care", "🏥", "의료·요양", SB.care || (VLX ? "24시간 간호 · 보바스의원" : "병원 · 간호 · 요양"), "CARE", "의료 · 요양", "건강이 나빠졌을 때 어떻게 되는지 확인하세요.", careHtml);
