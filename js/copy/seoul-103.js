@@ -192,11 +192,11 @@
     ],
     [
       "images/soyo/garden-pavilion.jpg",
-      "정원과 파빌리온 (CG)"
+      "정원과 파빌리온"
     ],
     [
       "images/soyo/garden-path.jpg",
-      "정원 산책길 (CG)"
+      "정원 산책길"
     ]
   ],
   "loc": {
