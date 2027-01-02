@@ -15818,51 +15818,65 @@ window.FACILITIES = [
     "phone": "",
     "images": [
       {
-        "src": "images/fac/chungnam-002-1.jpg",
-        "alt": "뉴천안실버타운 눈 덮인 들판 너머 단층 건물"
+        "src": "images/cheonan/n-front.jpg",
+        "alt": "뉴천안실버타운 논에 비친 건물"
       },
       {
-        "src": "images/fac/chungnam-002-2.jpg",
-        "alt": "뉴천안실버타운 건물 앞 나무 데크 테라스"
+        "src": "images/cheonan/n-room-a.jpg",
+        "alt": "뉴천안실버타운 둥근 창이 있는 방"
       },
       {
-        "src": "images/fac/chungnam-002-3.jpg",
-        "alt": "뉴천안실버타운 나무 식탁이 놓인 식당"
+        "src": "images/cheonan/n-hall.jpg",
+        "alt": "뉴천안실버타운 햇빛이 드는 복도"
       },
       {
-        "src": "images/fac/chungnam-002-4.jpg",
-        "alt": "뉴천안실버타운 화분이 놓인 밝은 단층 복도"
+        "src": "images/cheonan/n-jars.jpg",
+        "alt": "뉴천안실버타운 장독이 놓인 마당"
       },
       {
-        "src": "images/fac/chungnam-002-5.jpg",
-        "alt": "뉴천안실버타운 건물 옆 텃밭"
+        "src": "images/cheonan/n-dining.jpg",
+        "alt": "뉴천안실버타운 식당"
+      },
+      {
+        "src": "images/cheonan/n-pool.jpg",
+        "alt": "뉴천안실버타운 당구대와 실내 자전거"
+      },
+      {
+        "src": "images/cheonan/n-walk.jpg",
+        "alt": "뉴천안실버타운 논을 따라 걷는 데크"
+      },
+      {
+        "src": "images/cheonan/n-terrace.jpg",
+        "alt": "뉴천안실버타운 2층 야외 휴식 공간"
       }
     ],
-    "summary": "장기요양등급이 없는 어르신을 위한 단층 자립형 유료양로시설. 1인실·2인실이 있고 월 이용료에 식대가 포함됩니다.",
+    "summary": "천안실버타운 바로 옆에 있는 단층 실버타운입니다. 장기요양등급이 없는 비교적 건강한 분을 위한 곳입니다. 1인실과 2인실이 있으며, 작은 주방이 있는 부부형 2인실도 있습니다. 논을 따라 나무 산책길이 있습니다. 비용은 상담 때 안내합니다.",
     "tags": [
       "1인실·2인실",
-      "식대 포함",
-      "단기 체험"
+      "부부형 2인실",
+      "단층 구조",
+      "비상벨",
+      "식사 포함",
+      "단기 입소"
     ],
     "prices": [
       {
-        "area": "1인실·2인실 (A형 화장실 있음, B형 공동화장실)",
-        "deposit": 5000,
-        "monthly": 210,
+        "area": "1인실·2인실",
+        "deposit": 0,
+        "monthly": 0,
         "meal": 0,
         "includes": [
-          "식대"
+          "식사"
         ],
-        "note": "공식 입소안내: 보증금 5,000만~1억 2,000만원, 월 이용료 210만~250만원(식대 포함, 선불)",
-        "mon1": 210
+        "note": "현재 공개된 금액 없음, 상담으로 안내. 참고: 2025년 7월 원장 인터뷰 당시 월 220만~250만원(식사 포함, 선불)"
       }
     ],
     "eligibility": {
       "minAge": 60,
       "independentLiving": true,
-      "couple": null,
+      "couple": true,
       "pet": null,
-      "note": "장기요양등급이 없는 분(공식)"
+      "note": "장기요양등급이 없는 분 중심 · 부부형 2인실 있음 · 자세한 입주 조건은 상담 때 확인"
     },
     "deposit": {
       "guarantee": {
@@ -15886,46 +15900,61 @@ window.FACILITIES = [
         "days": null,
         "deductions": "",
         "deathOrHospital": "",
-        "penalty": ""
+        "penalty": "1년 계약, 해마다 갱신. 건강이나 사정이 바뀌면 중간에도 퇴소 가능. 반환 조건은 계약 전 확인"
       },
-      "checkedAt": "2027-01-02",
-      "sources": []
+      "checkedAt": "2027-01-03",
+      "sources": [
+        "천안실버타운 공식 홈페이지"
+      ]
     },
     "entities": {
       "developer": "",
       "builder": "",
       "builtYear": null,
       "operator": "개인 운영",
-      "operatingSince": null,
+      "operatingSince": 2016,
       "otherSites": null,
       "registered": {
-        "status": "확인중",
-        "authority": ""
+        "status": "있음",
+        "authority": "양로시설 (충남도 노인주거복지시설 명단, 2024년 6월 기준)"
       },
       "auditReport": {
         "public": false,
         "url": ""
       },
       "history": [],
-      "checkedAt": "2027-01-02"
+      "checkedAt": "2027-01-03"
     },
     "services": {
-      "mealsPerDay": null,
+      "mealsPerDay": 3,
       "hospital": {
         "name": "",
         "distance": ""
       },
-      "nurse": "",
-      "programs": [],
-      "list": [],
+      "nurse": "간호사 근무 (밤 근무 여부는 상담 시 확인)",
+      "programs": [
+        "아침 체조와 산책",
+        "노래교실, 북 치기",
+        "요가, 기체조",
+        "그림, 만들기, 화분과 텃밭 가꾸기",
+        "봄꽃 구경, 가을 단풍 구경"
+      ],
+      "list": [
+        "비상벨",
+        "약 복용 도움",
+        "건강 상태 확인",
+        "주 1회 목욕 도움",
+        "청소와 세탁",
+        "월 1회 머리 손질"
+      ],
       "shuttle": null
     },
     "trial": {
       "available": true,
       "options": [
-        "3일 체험"
+        "단기 입소 (3~6개월 안내)"
       ],
-      "price": "1인 하루 15만원(보호자 동반 가능)"
+      "price": "상담 시 안내"
     },
     "mealTrial": {
       "available": null,
@@ -15936,28 +15965,49 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "location": {
-      "nearby": [],
-      "note": ""
+      "nearby": [
+        {
+          "label": "경부고속도로 목천 나들목",
+          "dist": "차로 1~2분"
+        },
+        {
+          "label": "천안아산역, 천안역",
+          "dist": "차로 20분"
+        },
+        {
+          "label": "독립기념관, 천안예술의전당",
+          "dist": "가까움"
+        },
+        {
+          "label": "청주공항",
+          "dist": "차로 25분"
+        }
+      ],
+      "note": "천안시 동남구 목천읍, 논과 산이 보이는 마을"
     },
     "sources": [
       {
-        "label": "천안실버타운 공식 블로그",
-        "url": "https://blog.naver.com/gml3032"
+        "label": "천안실버타운 공식 홈페이지 (2027-01-03 확인)",
+        "url": "http://www.cmedi.or.kr/"
       },
       {
-        "label": "천안실버타운 공식 입소안내",
-        "url": "http://cmedi.or.kr/s3_1.php"
+        "label": "천안실버타운 공식 블로그 (2027-01-03 확인)",
+        "url": "https://blog.naver.com/gml3032"
       },
       {
         "label": "여성경제신문",
         "url": "https://www.womaneconomy.co.kr/news/articleView.html?idxno=237716"
+      },
+      {
+        "label": "충남도 노인주거복지시설 명단",
+        "url": "http://www.chungnam.go.kr/welfare/main/contents.do?menuNo=2100073"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "locationType": "전원형",
     "meal": {
       "mandatory": null,
@@ -15965,21 +16015,32 @@ window.FACILITIES = [
       "perMeal": null,
       "kitchenInUnit": null,
       "alternatives": [],
-      "note": ""
+      "note": "하루 세 끼와 간식 두 번, 이용료에 식사비 포함"
     },
     "scale": {
       "households": null,
       "floors": "",
       "builtYear": null,
-      "note": ""
+      "note": "정원 58명"
     },
-    "community": [],
+    "community": [
+      "식당",
+      "복도 휴게 공간",
+      "안마의자",
+      "당구대",
+      "실내 자전거",
+      "의무실",
+      "물리치료실",
+      "세탁실",
+      "나무 데크 산책길",
+      "2층 야외 휴식 공간"
+    ],
     "medical": {
-      "inHouse": "",
+      "inHouse": "의무실, 물리치료실 · 의사 방문 진료 월 2회 · 건강검진 연 1회",
       "nurse24": null,
       "generalHospital": {
-        "name": "",
-        "distance": "",
+        "name": "천안의료원, 단국대학교병원, 순천향대학교병원",
+        "distance": "차로 5~15분",
         "minutes": null
       }
     },
@@ -15993,15 +16054,15 @@ window.FACILITIES = [
       }
     },
     "green": {
-      "garden": null,
-      "trail": null,
+      "garden": true,
+      "trail": true,
       "parkNearby": "",
-      "farm": null,
-      "note": ""
+      "farm": true,
+      "note": "논을 따라 걷는 나무 데크, 마당, 텃밭"
     },
     "care": {
-      "nursingHome": null,
-      "nursingHomeNote": "",
+      "nursingHome": false,
+      "nursingHomeNote": "바로 옆 천안실버타운에 케어홈(정원 9명)과 주야간보호센터",
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
@@ -16010,10 +16071,10 @@ window.FACILITIES = [
     "status": "운영중",
     "openPlanned": "",
     "built": {
-      "when": "",
-      "kind": "확인 중"
+      "when": "2016년 11월",
+      "kind": "개원"
     },
-    "imagesNote": "사진: 시설 공식 홈페이지 (2027-01 수집)"
+    "imagesNote": "사진: 시설 공식 홈페이지, 공식 블로그 (2027-01-03 수집)"
   },
   {
     "id": "chungnam-003",
@@ -16030,54 +16091,57 @@ window.FACILITIES = [
     "phone": "",
     "images": [
       {
-        "src": "images/fac/chungnam-002-1.jpg",
-        "alt": "천안실버타운·뉴천안실버타운 단지 눈 덮인 들판 너머 단층 건물"
+        "src": "images/cheonan/c-garden.jpg",
+        "alt": "천안실버타운 건물 사이 텃밭"
       },
       {
-        "src": "images/fac/chungnam-002-2.jpg",
-        "alt": "천안실버타운·뉴천안실버타운 단지 건물 앞 나무 데크 테라스"
+        "src": "images/cheonan/c-front.jpg",
+        "alt": "천안실버타운 장독이 놓인 건물 앞"
       },
       {
-        "src": "images/fac/chungnam-002-3.jpg",
-        "alt": "천안실버타운·뉴천안실버타운 단지 나무 식탁이 놓인 식당"
+        "src": "images/cheonan/c-deck.jpg",
+        "alt": "천안실버타운 나무 데크"
       },
       {
-        "src": "images/fac/chungnam-002-4.jpg",
-        "alt": "천안실버타운·뉴천안실버타운 단지 화분이 놓인 밝은 단층 복도"
+        "src": "images/cheonan/c-hall.jpg",
+        "alt": "천안실버타운 거실과 복도"
       },
       {
-        "src": "images/fac/chungnam-002-5.jpg",
-        "alt": "천안실버타운·뉴천안실버타운 단지 건물 옆 텃밭"
+        "src": "images/cheonan/c-room.jpg",
+        "alt": "천안실버타운 여러 명이 함께 쓰는 방"
+      },
+      {
+        "src": "images/cheonan/c-dining.jpg",
+        "alt": "천안실버타운 식당"
+      },
+      {
+        "src": "images/cheonan/c-corridor.jpg",
+        "alt": "천안실버타운 손잡이가 있는 복도"
+      },
+      {
+        "src": "images/cheonan/c-snow.jpg",
+        "alt": "천안실버타운 눈 내린 겨울 풍경"
       }
     ],
-    "summary": "뉴천안실버타운 바로 옆 단층 유료양로시설. 일반실과 돌봄이 필요한 분을 위한 케어홈이 있고 주간보호센터를 함께 운영합니다.",
+    "summary": "천안 목천읍에 있는 단층 실버타운입니다. 돌봄 직원이 상주하며 약 복용과 식사를 돕고 건강 상태를 확인합니다. 같은 주소에 장기요양등급을 받은 분을 위한 케어홈과 주야간보호센터가 있습니다. 단기 입소도 가능합니다. 비용은 상담 때 안내합니다.",
     "tags": [
+      "돌봄 직원 상주",
       "케어홈",
-      "식대 포함",
-      "단기 체험"
+      "주야간보호센터",
+      "단층 구조",
+      "식사 포함",
+      "단기 입소"
     ],
     "prices": [
       {
-        "area": "1인실·2인실",
-        "deposit": 3000,
-        "monthly": 150,
+        "area": "2인실·3인실",
+        "deposit": 0,
+        "monthly": 0,
         "meal": 0,
         "includes": [
-          "식대"
+          "식사"
         ],
-        "note": "공식 입소안내: 보증금 3,000만원, 월 이용료 150만~180만원(식대 포함, 선불)",
-        "mon1": 150
-      },
-      {
-        "area": "케어홈 2인실",
-        "deposit": 5000,
-        "monthly": 350,
-        "meal": 0,
-        "includes": [
-          "식대"
-        ],
-        "note": "공식 입소안내: 보증금 5,000만원, 월 350만원",
-        "mon1": 350
+        "note": "현재 공개된 금액 없음, 상담으로 안내. 참고: 2025년 7월 원장 인터뷰 당시 월 220만~250만원(식사 포함, 선불)"
       }
     ],
     "eligibility": {
@@ -16085,7 +16149,7 @@ window.FACILITIES = [
       "independentLiving": true,
       "couple": null,
       "pet": null,
-      "note": ""
+      "note": "장기요양등급이 없는 분 중심 · 자세한 입주 조건은 상담 때 확인"
     },
     "deposit": {
       "guarantee": {
@@ -16109,10 +16173,12 @@ window.FACILITIES = [
         "days": null,
         "deductions": "",
         "deathOrHospital": "",
-        "penalty": ""
+        "penalty": "1년 계약, 해마다 갱신. 건강이나 사정이 바뀌면 중간에도 퇴소 가능. 반환 조건은 계약 전 확인"
       },
-      "checkedAt": "2027-01-02",
-      "sources": []
+      "checkedAt": "2027-01-03",
+      "sources": [
+        "천안실버타운 공식 홈페이지"
+      ]
     },
     "entities": {
       "developer": "",
@@ -16122,33 +16188,46 @@ window.FACILITIES = [
       "operatingSince": 2013,
       "otherSites": null,
       "registered": {
-        "status": "확인중",
-        "authority": ""
+        "status": "있음",
+        "authority": "양로시설 (충남도 노인주거복지시설 명단, 2024년 6월 기준)"
       },
       "auditReport": {
         "public": false,
         "url": ""
       },
       "history": [],
-      "checkedAt": "2027-01-02"
+      "checkedAt": "2027-01-03"
     },
     "services": {
-      "mealsPerDay": null,
+      "mealsPerDay": 3,
       "hospital": {
         "name": "",
         "distance": ""
       },
-      "nurse": "",
-      "programs": [],
-      "list": [],
+      "nurse": "간호사 근무 (밤 근무 여부는 상담 시 확인)",
+      "programs": [
+        "아침 체조와 산책",
+        "노래교실, 북 치기",
+        "요가, 기체조",
+        "그림, 만들기, 화분과 텃밭 가꾸기",
+        "봄꽃 구경, 가을 단풍 구경"
+      ],
+      "list": [
+        "돌봄 직원 상주",
+        "약 복용 도움",
+        "건강 상태 확인",
+        "주 1회 목욕 도움",
+        "청소와 세탁",
+        "월 1회 머리 손질"
+      ],
       "shuttle": null
     },
     "trial": {
       "available": true,
       "options": [
-        "3일 체험"
+        "단기 입소 (3~6개월 안내)"
       ],
-      "price": "1인 하루 15만원(보호자 동반 가능)"
+      "price": "상담 시 안내"
     },
     "mealTrial": {
       "available": null,
@@ -16159,19 +16238,36 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "location": {
-      "nearby": [],
-      "note": ""
+      "nearby": [
+        {
+          "label": "경부고속도로 목천 나들목",
+          "dist": "차로 1~2분"
+        },
+        {
+          "label": "천안아산역, 천안역",
+          "dist": "차로 20분"
+        },
+        {
+          "label": "독립기념관, 천안예술의전당",
+          "dist": "가까움"
+        },
+        {
+          "label": "청주공항",
+          "dist": "차로 25분"
+        }
+      ],
+      "note": "천안시 동남구 목천읍, 논과 산이 보이는 마을"
     },
     "sources": [
       {
-        "label": "천안실버타운 공식 블로그",
-        "url": "https://blog.naver.com/gml3032"
+        "label": "천안실버타운 공식 홈페이지 (2027-01-03 확인)",
+        "url": "http://www.cmedi.or.kr/"
       },
       {
-        "label": "천안실버타운 공식 입소안내",
-        "url": "http://cmedi.or.kr/s3_1.php"
+        "label": "천안실버타운 공식 블로그 (2027-01-03 확인)",
+        "url": "https://blog.naver.com/gml3032"
       },
       {
         "label": "충청일보",
@@ -16180,11 +16276,19 @@ window.FACILITIES = [
       {
         "label": "여성경제신문",
         "url": "https://www.womaneconomy.co.kr/news/articleView.html?idxno=237716"
+      },
+      {
+        "label": "충남도 노인주거복지시설 명단",
+        "url": "http://www.chungnam.go.kr/welfare/main/contents.do?menuNo=2100073"
+      },
+      {
+        "label": "요양24 케어홈 (건강보험공단 자료 2026-09-30)",
+        "url": "https://yoyang24.kr/f-86805"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "locationType": "전원형",
     "meal": {
       "mandatory": null,
@@ -16192,21 +16296,30 @@ window.FACILITIES = [
       "perMeal": null,
       "kitchenInUnit": null,
       "alternatives": [],
-      "note": ""
+      "note": "하루 세 끼와 간식 두 번, 이용료에 식사비 포함"
     },
     "scale": {
       "households": null,
       "floors": "",
       "builtYear": null,
-      "note": ""
+      "note": "케어홈 정원 9명, 주야간보호 정원 7명 (실버타운 정원은 확인 중)"
     },
-    "community": [],
+    "community": [
+      "거실",
+      "휴게실",
+      "식당",
+      "의무실",
+      "물리치료실",
+      "세탁실",
+      "나무 데크",
+      "텃밭"
+    ],
     "medical": {
-      "inHouse": "",
+      "inHouse": "의무실, 물리치료실 · 의사 방문 진료 월 2회 · 건강검진 연 1회",
       "nurse24": null,
       "generalHospital": {
-        "name": "",
-        "distance": "",
+        "name": "천안의료원, 단국대학교병원, 순천향대학교병원",
+        "distance": "차로 5~15분",
         "minutes": null
       }
     },
@@ -16220,27 +16333,27 @@ window.FACILITIES = [
       }
     },
     "green": {
-      "garden": null,
+      "garden": true,
       "trail": null,
       "parkNearby": "",
-      "farm": null,
-      "note": ""
+      "farm": true,
+      "note": "나무 데크와 텃밭"
     },
     "care": {
-      "nursingHome": null,
-      "nursingHomeNote": "",
-      "inHouseCare": null,
-      "inHouseCareNote": "",
+      "nursingHome": true,
+      "nursingHomeNote": "같은 주소에 케어홈(장기요양등급을 받은 분, 정원 9명)",
+      "inHouseCare": true,
+      "inHouseCareNote": "돌봄 직원 상주 · 주야간보호센터(정원 7명)",
       "nearby": []
     },
     "group": "local",
     "status": "운영중",
     "openPlanned": "",
     "built": {
-      "when": "2013년",
+      "when": "2013년 1월",
       "kind": "개원"
     },
-    "imagesNote": "사진: 시설 공식 홈페이지, 뉴천안실버타운과 같은 단지 (2027-01 수집)"
+    "imagesNote": "사진: 시설 공식 홈페이지, 공식 블로그 (2027-01-03 수집)"
   },
   {
     "id": "jeonbuk-002",
