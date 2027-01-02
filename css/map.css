@@ -84,3 +84,19 @@ body.page-map { overflow: hidden; }
 .mp-map .mp-pw { position: relative; }
 .mp-fail { padding: 40px 16px; font-size: 17px; text-align: center; }
 @media (max-width: 899px) { .mp-me { bottom: 84px; } }
+/* 모든 시설 표시: 실제 위치 점 + 말풍선 자리(위 a·아래 b·오른쪽 r·왼쪽 l) */
+.mp-pt { position: absolute; left: 0; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #1a1714; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.mp-pt.is-plan { background: #8c8478; } .mp-pt.is-on { background: #b08d57; }
+.mp-pin { position: absolute; left: 0; top: 0; }
+.mp-pin.pos-a { transform: translate(-50%, calc(-100% - 9px)); }
+.mp-pin.pos-b { transform: translate(-50%, 9px); }
+.mp-pin.pos-r { transform: translate(11px, -50%); }
+.mp-pin.pos-l { transform: translate(calc(-100% - 11px), -50%); }
+.mp-pin.pos-b::after { bottom: auto; top: -7px; border-top: 0; border-bottom: 7px solid #1a1714; }
+.mp-pin.pos-r::after, .mp-pin.pos-l::after { display: none; }
+.mp-pin.is-on.pos-a { transform: translate(-50%, calc(-100% - 9px)); }
+.mp-pin.is-on.pos-b::after { border-bottom-color: #b08d57; } .mp-pin.is-plan.pos-b::after { border-bottom-color: #8c8478; }
+.mp-pin.is-xs { padding: 3px 7px; border-radius: 8px; }
+.mp-pin.is-xs span { font-size: 12.5px; }
+.mp-pin.mp-cl { background: #b08d57; } .mp-pin.mp-cl span { font-size: 13.5px; }
+.mp-pin.mp-cl::after { border-top-color: #b08d57; } .mp-pin.mp-cl.pos-b::after { border-bottom-color: #b08d57; }
