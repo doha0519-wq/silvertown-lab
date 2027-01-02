@@ -116,12 +116,12 @@
   function benItems(b) { // 혜택 이름만. 자세한 내용은 자료로 안내한다
     var esc = window.App.esc; return '<ul class="nben-u">' + b.p.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"; }
   var BPIC = { "seoul-101": 3, "seoul-005": 2, "gyeonggi-104": 3 };   // 슬라이드에 쓸 사진 번호(없으면 첫 사진)
-  function benSlides() { // 첫 화면 맨 위: 혜택 이름만 보여 주는 사진 슬라이드
+  function benSlides(mini) { // 혜택 이름만 보여 주는 사진 슬라이드 (mini: 메뉴 아래 작은 띠 크기, 2027-01-02)
     var A = window.App, l = benList(), esc = A.esc; if (!l.length) return "";
-    return '<section class="nbn nsb" aria-label="특별 혜택" aria-roledescription="넘겨 보는 배너" data-bn><div class="nbn-w"><div class="nbn-t" tabindex="0" role="region" aria-label="특별 혜택 ' + l.length + '장">' + l.map(function (b, i) {
+    return '<section class="nbn nsb' + (mini ? " nbm" : "") + '" aria-label="특별 혜택" aria-roledescription="넘겨 보는 배너" data-bn' + (mini ? ' data-ms="8000"' : "") + '><div class="nbn-w"><div class="nbn-t" tabindex="0" role="region" aria-label="특별 혜택 ' + l.length + '장">' + l.map(function (b, i) {
       var f = A.getFacility(b.ids[0]), P = f && f.images || [], im = P[(BPIC[b.ids[0]] || 1) - 1] || P[0] || {};
-      return '<a class="nbn-i" href="' + benHref(b.ids[0]) + '">' + A.img(im.src, 701, 480, "", !i) + '<span class="nsb-x"><i>특별 혜택</i><small>' + esc(b.name) + "</small><b>" + esc(b.h) + "</b><em>자료 받아보기" + ARW + "</em></span></a>";
-    }).join("") + '</div><div class="nbn-c"><span class="nbn-n" aria-hidden="true">1 / ' + l.length + '</span><button type="button" class="nbn-s" aria-label="배너 자동 넘김 멈추기"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M9 6v12M15 6v12"/><path class="pl" d="M8.5 6l9 6-9 6z"/></svg></button></div></div></section>';
+      return '<a class="nbn-i" href="' + benHref(b.ids[0]) + '">' + A.img(im.src, 701, 480, "", !i) + '<span class="nsb-x"><i>' + (mini ? "특별 입주 혜택" : "특별 혜택") + "</i><small>" + esc(b.name) + "</small><b>" + esc(b.h) + "</b><em>" + (mini ? "혜택 자세히 보기" : "자료 받아보기") + ARW + "</em></span></a>";
+    }).join("") + '</div><div class="nbn-c"><span class="nbn-n" aria-hidden="true">1 / ' + l.length + '</span><button type="button" class="nbn-s" aria-label="배너 자동 넘김 멈추기"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M9 6v12M15 6v12"/><path class="pl" d="M8.5 6l9 6-9 6z"/></svg></button></div></div>' + (mini ? '<div class="container nbm-all"><a href="benefit.html">전체 혜택 보기' + ARW + "</a></div>" : "") + "</section>";
   }
   function band() { // 메뉴 아래 얇은 띠 배너. 글과 주소는 data.js의 band에서 바꾼다
     var A = window.App, d = A.SITE.band; if (!d || !d.on) return "";
@@ -183,7 +183,7 @@
       if (!on || !seen || document.hidden || Date.now() < hold) return;
       var end = t.scrollLeft > t.scrollWidth - t.clientWidth - 8;
       t.scrollTo({ left: end ? 0 : (at() + 1) * step(), behavior: "smooth" });
-    }, 6000);
+    }, +w.dataset.ms || 6000);
     paint(); upd();
   }
 
@@ -196,11 +196,18 @@
     return '<section class="nbig" aria-label="' + title + '"><a class="nbig-h" href="' + themeHref(t) + '">' + A.img(im, 680, 480, "") + '<span><b>' + title + "</b><small>" + desc + '</small><em>' + l.length + "곳 보기" + ARW + '</em></span></a><div class="nbig-l">' +
       l.slice(0, 3).map(function (f) { var m = A.minOf(f, "monthly"); return '<a href="' + A.detailUrl(f) + '">' + A.img(((f.images || [])[0] || {}).src, 320, 320, "") + "<b>" + A.esc(f.name.replace(/\s*\(.*\)$/, "")) + "</b><span>" + (m ? "월 " + wm(m) + "~" : "상담 확인") + "</span></a>"; }).join("") + "</div></section>";
   }
+  /* 내 조건으로 찾기 (2027-01-02 사업 전략: 조건을 고르면 추천 → 조건 저장하고 소식 받기) */
+  var FIT = [["n", "몇 분이 입주하시나요?", ["혼자", "부부 두 분"], -1], ["rg", "희망 지역", ["지역 무관", "서울", "경기", "인천", "부산"], 0],
+    ["dep", "보증금 예산", ["3억 원 이하", "5억 원 이하", "10억 원 이하", "제한 없음"], 3], ["mon", "한 달 생활비", ["150만 원 이하", "250만 원 이하", "350만 원 이하", "제한 없음"], 3]];
+  var FIT_DEP = [30000, 50000, 100000, Infinity], FIT_MON = [150, 250, 350, Infinity];
+  function fitMon(p, two) { return two ? p.mon2 : (p.mon1 != null ? p.mon1 : p.mon2 != null ? 0 : p.monthly); }
+  /* 보증금과 생활비를 같은 평형(가격 줄)에서 함께 맞춰 봄. 제한이 없는 항목은 금액을 몰라도 통과 */
+  function fitRows(f, two, dmax, mmax) { return (f.prices || []).filter(function (p) { var m = fitMon(p, two); return (dmax === Infinity || (p.deposit > 0 && p.deposit <= dmax)) && (mmax === Infinity || (m > 0 && m <= mmax)); }); }
   function homeHtml() {
     var A = window.App, S = A.SITE, esc = A.esc, F = A.FACILITIES, h = "";   // 맨 위 특별 혜택 슬라이드는 뺌(2027-01-02 대표님 지시), 메뉴의 "특별 혜택"으로 바로 이동
     h += '<section class="ntop" aria-labelledby="ntop-h"><div class="container"><h1 id="ntop-h">어떤 실버타운을 찾으세요?</h1>' +
       '<nav class="ngrid" aria-label="테마별 실버타운">' + '<a href="benefit.html"><span class="ngi" aria-hidden="true">' + STICO("won") + '</span><b>특별 혜택</b><small class="sr-only">실버타운별 입주 혜택 모아보기</small></a>' + THEMES.map(function (t) { return '<a href="' + themeHref(t) + '"><span class="ngi" aria-hidden="true">' + STICO(t.icon) + "</span><b>" + t.label + '</b><small class="sr-only">' + t.desc + " " + themeList(t).length + "곳</small></a>"; }).join("") + "</nav></div></section>";
-    h += band();
+    h += benSlides(true) || band();   // 작은 혜택 슬라이드(없으면 띠 배너)
     h += '<div id="nmine"></div>';
     h += sec("ncost", "실버타운 비용 비교", "보증금과 월 생활비를 비교해 보세요.", chipTabs("실버타운 종류", ["전체", "도심형", "도심근교형", "전원형", "개원 예정"]) + '<div id="ncost-l"></div>', ["전체보기", "list.html"]);
     h += bannerHtml();
@@ -213,7 +220,7 @@
     h += sec("narea", "지역별 실버타운", "살고 싶은 지역에서 찾아보세요.", '<div class="narea">' + R.map(function (r) { return '<a href="' + r.u + '">' + A.img(r.im, 320, 320, "") + "<span><b>" + r.n + "</b><small>" + r.c + "곳</small></span></a>"; }).join("") + "</div>");
     var vs = NEWS.items.filter(function (x) { return x.vid; }).slice(0, 10);
     if (vs.length) h += sec("nvid", "영상으로 둘러보기", "각 실버타운과 실버타운연구소가 올린 영상입니다.", hs(vs.map(function (x) { var f = A.getFacility(x.fid); return '<a class="nvid" href="' + esc(x.u) + '" target="_blank" rel="noopener" data-yt="' + esc(x.vid) + '"><span class="nimg"><img src="https://i.ytimg.com/vi/' + esc(x.vid) + '/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><i class="nplay" aria-hidden="true"></i></span><b>' + esc(x.h) + "</b><small>" + esc(f ? f.name : x.src) + " · " + dateKo(x.d) + "</small></a>"; }).join(""), "영상"), ["유튜브에서 더 보기", (S.profile.youtube || "https://www.youtube.com/@SILVERTOWN00")]);
-    h += sec("ncalc", "우리 예산으로 찾기", "한 달 생활비 예산을 적으면 예산에 맞는 곳을 보여 드립니다.", '<form class="ncalc"><div><label for="nc-who">함께 사실 분</label><select class="select" id="nc-who"><option value="1">1인</option><option value="2">부부</option></select></div><div><label for="nc-won">한 달 예산(만원)</label><input class="input" id="nc-won" type="number" inputmode="numeric" min="30" max="2000" step="10" value="250"></div><button class="nbtn nbtn--dark" type="submit">찾아보기</button></form><div class="ncalc-o" aria-live="polite"></div>');
+    h += sec("nfit", "내 조건으로 찾기", "원하시는 지역과 예산을 고르시면 알맞은 실버타운을 찾아드립니다.", '<form class="nfit" novalidate>' + FIT.map(function (q) { return '<fieldset class="nf"><legend class="nf-l">' + q[1] + '</legend><div class="ncks nfit-o">' + q[2].map(function (o, i) { return nck(q[0], String(i), o, i === q[3], "radio"); }).join("") + '</div>' + (q[3] < 0 ? '<p class="nerr" id="nfit-e" role="alert"></p>' : "") + "</fieldset>"; }).join("") + '<button class="nbtn nbtn--dark nbtn--xl" type="submit">조건에 맞는 실버타운 보기</button></form><div class="ncalc-o nfit-r" aria-live="polite"></div>');
     h += sec("nask", "궁금한 것을 물어보세요", "", '<div class="nask"><a href="guide.html"><span class="ngi" aria-hidden="true">' + STICO("shield") + "</span><b>보증금 안전 가이드</b><small>계약 전에 확인할 것</small></a><a href=\"qna.html\"><span class=\"ngi\" aria-hidden=\"true\">" + STICO("book") + '</span><b>100문 100답</b><small>많이 묻는 질문과 답</small></a><button type="button" data-open-chat><span class="ngi" aria-hidden="true">' + STICO("chat") + "</span><b>바로 물어보기</b><small>자료에서 찾아 답합니다</small></button></div>");
     var P = S.profile || {};
     h += '<section class="nsec"><div class="container"><div class="nwho">' + (P.photo ? '<img src="' + esc(P.photo) + '" alt="' + esc(P.name) + ' 대표" width="240" height="300" loading="lazy">' : "") + '<div><p class="nwho-r">' + esc(P.role) + '</p><h2>' + esc(P.name) + '</h2><p>직접 방문한 경험과 조사한 자료를 바탕으로 실버타운 정보를 전해 드립니다.</p><div class="nwho-l"><a href="' + esc(P.youtube) + '" target="_blank" rel="noopener">유튜브</a><a href="https://blog.naver.com/silvertown100" target="_blank" rel="noopener">블로그</a>' + (P.cafe ? '<a href="' + esc(P.cafe) + '" target="_blank" rel="noopener">네이버 카페</a>' : "") + '<a href="app.html">앱 설치</a></div></div></div></div></section>';
@@ -249,13 +256,25 @@
       m.innerHTML = sec("nmy", v.length ? "찜한 곳과 최근 본 곳" : "최근 본 실버타운", "", '<div class="nmy">' + l.map(function (f) { return '<a href="' + A.detailUrl(f) + '">' + A.img(((f.images || [])[0] || {}).src, 320, 320, "") + "<b>" + A.esc(f.name.replace(/\s*\(.*\)$/, "")) + "</b></a>"; }).join("") + "</div>" + (nn.length ? '<p class="nhint">찜한 곳에 새 글이 있습니다.</p><div class="nnews-l">' + nn.map(function (x) { return newsRow(x); }).join("") + "</div>" : ""), ["찜한 곳 모두 보기", "saved.html"]);
     }
     mine(); document.addEventListener("nol:fav", mine);
-    root.querySelector(".ncalc").addEventListener("submit", function (e) {
+    var fit = root.querySelector(".nfit");
+    if (fit) fit.addEventListener("change", function () { fit.querySelector("#nfit-e").textContent = ""; });
+    if (fit) fit.addEventListener("submit", function (e) {
       e.preventDefault();
-      var two = root.querySelector("#nc-who").value === "2", won = +root.querySelector("#nc-won").value || 0, out = root.querySelector(".ncalc-o"), none = 0;
-      function cost(f) { var v = (f.prices || []).map(function (p) { return two ? p.mon2 : (p.mon1 != null ? p.mon1 : p.mon2 != null ? 0 : p.monthly); }).filter(function (x) { return x > 0; }); return v.length ? Math.min.apply(null, v) : 0; }
-      var hit = F.filter(function (f) { return !A.isPlanned(f); }).map(function (f) { var c = cost(f); if (!c) none++; return { f: f, c: c }; }).filter(function (x) { return x.c && x.c <= won; }).sort(function (a, b) { return b.c - a.c; });
-      out.innerHTML = '<p class="ncalc-s"><b>' + hit.length + "곳</b>이 예산 안에 있습니다. " + (two ? "부부" : "1인") + "이 가장 작은 집에 사는 기준이고, 보증금은 따로입니다.</p>" +
-        (hit.length ? "<ul>" + hit.map(function (x) { return '<li><a href="' + A.detailUrl(x.f) + '"><b>' + A.esc(x.f.name) + "</b><span>월 " + wm(x.c) + "~ · 보증금 " + A.priceFrom(x.f, "deposit") + "</span>" + A.costNote(x.f) + "</a></li>"; }).join("") + "</ul>" : "") + (none ? '<p class="nhint">금액을 아직 확인하지 못한 ' + none + "곳은 뺐습니다.</p>" : "");
+      var pick = {}; FIT.forEach(function (q) { var c = fit.querySelector('input[name="' + q[0] + '"]:checked'); pick[q[0]] = c ? +c.value : -1; });
+      if (pick.n < 0) { var er = fit.querySelector("#nfit-e"); er.textContent = "몇 분이 입주하시는지 골라 주세요."; fit.querySelector('input[name="n"]').focus(); er.closest(".nf").scrollIntoView({ block: "center" }); return; }
+      var two = pick.n === 1, rg = pick.rg ? FIT[1][2][pick.rg] : "", dmax = [30000, 50000, 100000, Infinity][pick.dep], mmax = [150, 250, 350, Infinity][pick.mon], out = root.querySelector(".nfit-r");
+      var hit = F.filter(function (f) { return !A.isPlanned(f) && (!rg || A.matches(f, { region: [rg] })); }).map(function (f) {
+        var rows = fitRows(f, two, dmax, mmax), ms = rows.map(function (p) { return fitMon(p, two); }).filter(function (x) { return x > 0; }), ds = rows.map(function (p) { return p.deposit; }).filter(function (x) { return x > 0; });
+        return { f: f, ok: rows.length > 0 || (dmax === Infinity && mmax === Infinity), c: ms.length ? Math.min.apply(null, ms) : 0, d: ds.length ? Math.min.apply(null, ds) : 0 };
+      }).filter(function (x) { return x.ok; }).sort(function (a, b) { return (a.c || 9e9) - (b.c || 9e9); });
+      var cond = FIT.map(function (q) { return q[2][pick[q[0]]]; }).map(function (v, i) { return v === "제한 없음" ? (i === 2 ? "보증금" : "생활비") + " 제한 없음" : i === 2 ? "보증금 " + v : i === 3 ? "월 생활비 " + v : v; }).join(" · ");
+      function li(x) { return '<li><a href="' + A.detailUrl(x.f) + '"><b>' + A.esc(x.f.name) + "</b><span>" + (x.c ? "월 " + wm(x.c) + "~" : "월 생활비 상담 확인") + " · 보증금 " + (x.d ? A.money(x.d) + "~" : A.priceFrom(x.f, "deposit")) + "</span>" + A.costNote(x.f) + "</a></li>"; }
+      out.innerHTML = (hit.length ? '<p class="ncalc-s">조건에 맞는 실버타운이 총 <b>' + hit.length + "곳</b> 있습니다.<br>" + (two ? "부부 두 분" : "혼자") + " 기준이며, 실제 비용은 평형과 식사 횟수 등에 따라 달라질 수 있습니다.</p><ul>" + hit.slice(0, 8).map(li).join("") + "</ul>" +
+          (hit.length > 8 ? '<ul class="nfit-more" hidden>' + hit.slice(8).map(li).join("") + '</ul><button type="button" class="nmore nfit-mb"><span>' + (hit.length - 8) + "곳 더 보기</span>" + ARW + "</button>" : "")
+        : '<p class="ncalc-s">현재 조건에 맞는 실버타운을 찾지 못했습니다.<br>지역이나 예산을 조금 넓혀 보세요.<br>조건을 남겨 주시면 관련 소식을 문자로 알려드립니다.</p>') +
+        '<div class="nfit-s"><b>내 조건에 맞는 소식을 받아보세요</b><p>새로 문을 여는 실버타운과 특별 입주 혜택을 문자로 알려드립니다.</p><a class="nbtn nbtn--dark nbtn--xl" href="alarm.html?cond=' + encodeURIComponent(cond) + '">내 조건 저장하고 알림 받기</a></div>';
+      var mb = out.querySelector(".nfit-mb"); if (mb) mb.addEventListener("click", function () { out.querySelector(".nfit-more").hidden = false; mb.remove(); });
+      out.scrollIntoView({ block: "start", behavior: "smooth" });
     });
     root.querySelectorAll("[data-bn]").forEach(initBanner); initHs(root);
   }
@@ -403,10 +422,10 @@
   }
 
   /* ---------- 소식 알림 신청 쪽 ---------- */
-  var KINDS = ["입주 모집", "행사 및 생활 프로그램", "식사 및 숙박 체험", "새 영상 및 기사", "노후 생활 및 요양 제도"];
+  var KINDS = ["새로 여는 실버타운", "특별 입주 혜택", "입주 모집", "행사 및 생활 프로그램", "식사 및 숙박 체험", "새 영상 및 기사", "노후 생활 및 요양 제도"];
   function pageAlarm() {
     var root = document.getElementById("alarm-page"); if (!root) return;
-    var A = window.App, S = A.SITE, esc = A.esc, phone = S.contact.phone, pre = (A.qs("id") || "").split(",").filter(A.getFacility), stop = A.qs("stop") === "1";
+    var A = window.App, S = A.SITE, esc = A.esc, phone = S.contact.phone, pre = (A.qs("id") || "").split(",").filter(A.getFacility), stop = A.qs("stop") === "1", cond = String(A.qs("cond") || "").replace(/[<>]/g, "").slice(0, 200);
     if (!pre.length && !stop) pre = favs();
     var REG = [["서울", "서울"], ["경기", "경기"], ["인천", "인천"], ["부산", "부산"]].map(function (r) { return { n: r[0], l: A.FACILITIES.filter(function (f) { return f.region === r[1]; }) }; });
     REG.push({ n: "지방", l: A.LOCAL });
@@ -416,14 +435,14 @@
     if (stop) {
       root.innerHTML = '<div class="container npage npage--s"><h1>소식 그만 받기</h1><p class="npage-d">신청하신 휴대폰 번호를 적어 주시면 더 이상 보내지 않겠습니다. 전화 <a href="' + A.telHref(phone) + '">' + esc(phone) + '</a>로 말씀하셔도 됩니다. 입주 혜택 자료도 함께 멈춥니다.</p><form class="nform" novalidate>' + phoneF + hp + '<p class="nerr" id="al-es" role="alert"></p><button class="nbtn nbtn--dark nbtn--xl" type="submit">그만 받기 신청</button></form></div>';
     } else {
-      root.innerHTML = '<div class="container npage npage--s"><h1>관심 실버타운 소식 받기</h1><p class="npage-d">관심 있는 실버타운의 새로운 소식을 받아보세요. 확인된 새소식이 있으면 문자나 카카오톡으로 안내해 드립니다.</p>' +
-        '<form class="nform" novalidate><fieldset class="nf"><legend class="nf-l">관심 실버타운 <em>여러 곳 선택</em></legend><div class="nchips" role="group" aria-label="지역">' + REG.map(function (r, i) { return '<button type="button" class="nchip" data-r="' + i + '" aria-pressed="' + (!i) + '">' + r.n + "</button>"; }).join("") + "</div>" +
+      root.innerHTML = '<div class="container npage npage--s"><h1>관심 실버타운 소식 받기</h1><p class="npage-d">관심 있는 실버타운의 새로운 소식을 받아보세요. 확인된 새소식이 있으면 문자나 카카오톡으로 안내해 드립니다.</p>' + (cond ? '<div class="nfit-c"><b>저장할 조건</b><p>' + esc(cond) + "</p></div>" : "") +
+        '<form class="nform" novalidate>' + (cond ? '<fieldset class="nf"><legend class="nf-l">누구를 위해 찾으시나요? <em>선택</em></legend><div class="ncks ncks--2">' + ck("who", "부모님", "부모님", false, "radio") + ck("who", "본인", "본인", false, "radio") + '</div></fieldset><fieldset class="nf"><legend class="nf-l">입주 희망 시기 <em>선택</em></legend><div class="ncks ncks--2">' + ["3개월 이내", "6개월 이내", "1년 이내", "아직 미정"].map(function (w) { return ck("when", w, w, false, "radio"); }).join("") + "</div></fieldset>" : "") + '<fieldset class="nf"><legend class="nf-l">관심 실버타운 <em>여러 곳 선택</em></legend><div class="nchips" role="group" aria-label="지역">' + REG.map(function (r, i) { return '<button type="button" class="nchip" data-r="' + i + '" aria-pressed="' + (!i) + '">' + r.n + "</button>"; }).join("") + "</div>" +
         REG.map(function (r, i) { return '<div class="ncks nreg" data-rp="' + i + '"' + (i ? " hidden" : "") + ">" + r.l.map(function (f) { return ck("fac", f.id, f.name.replace(/\s*\(.*\)$/, ""), pre.indexOf(f.id) > -1); }).join("") + "</div>"; }).join("") +
         '<div class="ncks">' + ck("fac", "all", "아직 못 정했어요. 전체 소식 받기", false) + '</div><p class="npicked" aria-live="polite"></p><p class="nerr" id="al-e0" role="alert"></p></fieldset>' +
         '<fieldset class="nf"><legend class="nf-l">받고 싶은 소식</legend><div class="ncks">' + KINDS.map(function (k) { return ck("kind", k, k, true); }).join("") + '</div><p class="nerr" id="al-e2" role="alert"></p></fieldset>' +
         '<fieldset class="nf"><legend class="nf-l">받을 방법</legend><div class="ncks ncks--2">' + ck("way", "문자", "문자", true, "radio") + ck("way", "카카오톡", "카카오톡", false, "radio") + "</div></fieldset>" +
         phoneF + '<div class="nf"><label class="nf-l" for="al-nm">성함 <em>선택</em></label><input class="input" id="al-nm" name="name" type="text" autocomplete="name" maxlength="30"></div>' +
-        '<div class="nf nagree"><label class="nck nck--a"><input type="checkbox" name="a1" aria-describedby="al-e3"><span>개인정보 수집 및 이용에 동의합니다 <em>필수</em></span></label><details><summary>자세히 보기</summary><p>소식 안내를 위해 휴대폰 번호, 관심 시설, 선택한 소식 종류, 성함(적으신 경우)을 수집하고 이용합니다. 소식 받기를 신청한 날부터 최대 2년간 보관합니다. 그전에 소식 받기를 그만두시면 개인정보를 지체 없이 삭제합니다. 다만 법령에 따라 보관해야 하는 정보는 해당 기간 동안 보관합니다. 동의를 거부할 수 있으며, 거부하시면 소식 알림 신청이 어렵습니다.</p></details><p class="nerr" id="al-e3" role="alert"></p>' +
+        '<div class="nf nagree"><label class="nck nck--a"><input type="checkbox" name="a1" aria-describedby="al-e3"><span>개인정보 수집 및 이용에 동의합니다 <em>필수</em></span></label><details><summary>자세히 보기</summary><p>소식 안내를 위해 휴대폰 번호, 관심 시설, 선택한 소식 종류, 찾는 조건(고르신 경우), 성함(적으신 경우)을 수집하고 이용합니다. 소식 받기를 신청한 날부터 최대 2년간 보관합니다. 그전에 소식 받기를 그만두시면 개인정보를 지체 없이 삭제합니다. 다만 법령에 따라 보관해야 하는 정보는 해당 기간 동안 보관합니다. 동의를 거부할 수 있으며, 거부하시면 소식 알림 신청이 어렵습니다.</p></details><p class="nerr" id="al-e3" role="alert"></p>' +
         '<label class="nck nck--a"><input type="checkbox" name="a2"><span>실버타운 홍보 및 상담 안내 등 광고성 정보를 문자나 카카오톡으로 받는 데 동의합니다 <em>선택</em></span></label><p class="nhint">동의하지 않으셔도 신청할 수 있습니다. 다만 입주 모집이나 체험 안내처럼 광고로 볼 수 있는 소식은 보내지 않습니다.</p></div>' +
         hp + '<p class="nerr" id="al-es" role="alert"></p><button class="nbtn nbtn--dark nbtn--xl" type="submit">소식 받기 신청</button><p class="nhint nhint--c"><a href="alarm.html?stop=1">소식 그만 받기</a></p></form><div class="ndone" hidden></div></div>';
     }
@@ -447,7 +466,7 @@
       var pl = { website: "", kind: stop ? "alarm-stop" : "alarm", fields: {
         "이름": stop ? "" : form.elements.name.value.trim(), "휴대폰": ph.value,
         "관심 실버타운": stop ? "" : all ? "전체" : fac.map(function (i) { return A.getFacility(i).name; }).join(", "), "시설 ID": stop ? "" : all ? "all" : fac.join(","),
-        "받을 소식": kind.join(", "), "받을 방법": vals1("way").join(""),
+        "받을 소식": kind.join(", "), "받을 방법": vals1("way").join(""), "찾는 조건": stop || !cond ? "" : [cond].concat(vals1("who").map(function (v) { return "입주: " + v; }), vals1("when").map(function (v) { return "시기: " + v; })).join(" · "),
         "개인정보 동의": stop ? "" : "동의", "광고성 정보 동의": stop ? "" : form.elements.a2.checked ? "동의" : "동의 안 함", "동의 문구 버전": S.consentVersion,
         "신청 페이지": location.href, "유입 경로": [utm.source, utm.medium, utm.campaign].filter(Boolean).join(" / ") || utm.referrer || document.referrer || "", "기기": /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "모바일" : "PC" } };
       busy = true; btn.disabled = true; btn.textContent = "보내는 중"; err("#al-es", "");
@@ -462,7 +481,7 @@
       var l = ids.length ? newsOf(ids, 8) : pickNews(8), d = root.querySelector(".ndone"), kk = S.contact.kakaoChannel;
       form.hidden = true; root.querySelector(".npage-d").hidden = true; root.querySelector("h1").hidden = true; d.hidden = false;
       d.innerHTML = '<div class="ndone-b"><span class="ngi" aria-hidden="true">' + STICO("spark") + '</span><h2 tabindex="-1">소식 알림 신청이 완료되었습니다</h2><p>아래에서 관심 실버타운의 최근 소식을 바로 확인하실 수 있습니다.</p>' +
-        "<dl><dt>관심 실버타운</dt><dd>" + esc(pl.fields["관심 실버타운"]) + "</dd><dt>받으실 번호</dt><dd>" + esc(pl.fields["휴대폰"]) + " (" + esc(pl.fields["받을 방법"]) + ")</dd></dl>" +
+        "<dl><dt>관심 실버타운</dt><dd>" + esc(pl.fields["관심 실버타운"]) + "</dd>" + (cond ? "<dt>찾는 조건</dt><dd>" + esc(pl.fields["찾는 조건"]) + "</dd>" : "") + "<dt>받으실 번호</dt><dd>" + esc(pl.fields["휴대폰"]) + " (" + esc(pl.fields["받을 방법"]) + ")</dd></dl>" +
         (kk ? '<a class="nbtn nbtn--xl" href="' + esc(kk) + '" target="_blank" rel="noopener">카카오톡 채널 추가하기</a>' : "") + '<p class="nhint">안드로이드 휴대폰은 <a href="app.html">실버타운연구소 앱</a>을 설치하시면 새소식 알림이 화면에 뜹니다.</p></div>' +
         '<h2 class="npage-h">' + (ids.length ? "관심 실버타운의 최근 소식" : "요즘 실버타운 소식") + "</h2>" + (l.length ? '<div class="nnews-l">' + l.map(function (x) { return newsRow(x, { sum: true }); }).join("") + "</div>" : '<p class="nempty">아직 등록된 소식이 없습니다. 새소식이 확인되면 안내해 드리겠습니다.</p>') + '<a class="nmore" href="news.html"><span>새소식 전체보기</span>' + ARW + "</a>";
       d.querySelector("h2").focus({ preventScroll: true }); var up = function () { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); }; up(); setTimeout(up, 60);
