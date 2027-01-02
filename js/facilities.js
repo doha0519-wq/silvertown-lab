@@ -12270,91 +12270,113 @@ window.FACILITIES = [
     },
     "type": "임대형",
     "category": [],
-    "phone": "033-534-6600",
+    "phone": "033-534-6502",
     "images": [
       {
-        "src": "images/fac/gangwon-001-1.jpg",
-        "alt": "동해약천온천실버타운 앞마당 조형물 쪽에서 본 건물 전경"
+        "src": "images/donghae/out-front.jpg",
+        "alt": "동해약천온천실버타운 건물 앞모습"
       },
       {
-        "src": "images/fac/gangwon-001-2.jpg",
-        "alt": "동해약천온천실버타운 진입로에서 올려다본 건물 옆모습"
+        "src": "images/donghae/out-aerial.jpg",
+        "alt": "동해약천온천실버타운 하늘에서 본 단지와 야외 수영장"
       },
       {
-        "src": "images/fac/gangwon-001-3.jpg",
-        "alt": "동해약천온천실버타운 큰 창이 있는 세대 침실"
+        "src": "images/donghae/out-cherry.jpg",
+        "alt": "동해약천온천실버타운 벚꽃 핀 진입로와 건물"
       },
       {
-        "src": "images/fac/gangwon-001-4.jpg",
-        "alt": "동해약천온천실버타운 세대 주방과 식탁"
+        "src": "images/donghae/out-lawn.jpg",
+        "alt": "동해약천온천실버타운 잔디밭에서 본 건물"
       },
       {
-        "src": "images/fac/gangwon-001-5.jpg",
-        "alt": "동해약천온천실버타운 실내 온천탕 온탕과 열탕"
+        "src": "images/donghae/out-side.jpg",
+        "alt": "동해약천온천실버타운 건물 옆모습"
       },
       {
-        "src": "images/fac/gangwon-001-6.jpg",
-        "alt": "동해약천온천실버타운 드럼과 악기가 있는 음악실"
+        "src": "images/donghae/spa-main.jpg",
+        "alt": "동해약천온천실버타운 온천탕 온탕과 열탕"
       },
       {
-        "src": "images/fac/gangwon-001-7.jpg",
-        "alt": "동해약천온천실버타운 벤치가 놓인 건물 앞 테라스"
+        "src": "images/donghae/room-42.jpg",
+        "alt": "동해약천온천실버타운 42평형 거실"
+      },
+      {
+        "src": "images/donghae/out-view.jpg",
+        "alt": "동해약천온천실버타운 방에서 보이는 동해 바다"
       }
     ],
-    "summary": "동해 망상 바닷가 근처, 지하 온천탕이 있는 지상 10층 노인복지주택(2005년 입주 시작). 1~2년 단위로 계약합니다.",
+    "summary": "동해 망상해변 가까이에 있는 임대형 실버타운입니다. 월 이용료에 하루 세 끼 식사와 냉난방비가 포함되며, 지하 온천탕도 무료로 이용할 수 있습니다. 계약 기간은 1~2년이며, 체험 숙박은 하루부터 가능합니다.",
     "tags": [
-      "온천"
+      "임대형",
+      "보증금 1억 3,000만원부터",
+      "하루 세 끼 포함",
+      "지하 온천탕 무료",
+      "간호사실·물리치료실",
+      "바다 보이는 방",
+      "체험 숙박 하루부터",
+      "평일 셔틀버스"
     ],
     "prices": [
       {
-        "area": "69.42㎡ (21평, 바다 쪽)",
+        "area": "21평형",
         "deposit": 13000,
         "monthly": 140,
         "meal": 0,
         "includes": [
+          "하루 3식",
+          "수도",
+          "냉난방",
           "관리비"
         ],
-        "note": "공식 입주비용: 보증금 1억 3천만원, 1인 월 140만원(관리비 포함). 1~2년 계약",
+        "note": "69.42㎡ · 44세대 · 1인 월 140만원",
         "mon1": 140
       },
       {
-        "area": "76.66㎡ (23평, 바다 쪽)",
+        "area": "24평형",
         "deposit": 15000,
         "monthly": 150,
         "meal": 0,
         "includes": [
+          "하루 3식",
+          "수도",
+          "냉난방",
           "관리비"
         ],
-        "note": "공식: 보증금 1억 5천만원, 1인 150만원·2인 200만원",
+        "note": "76.66㎡ · 54세대 · 1인 월 150만원, 2인 월 200만원",
         "mon1": 150,
         "monthly2": 200,
         "mon2": 200
       },
       {
-        "area": "138.90㎡ (42평, 바다 쪽)",
+        "area": "42평형",
         "deposit": 25000,
-        "monthly": 220,
+        "monthly": 200,
         "meal": 0,
         "includes": [
+          "하루 3식",
+          "수도",
+          "냉난방",
           "관리비"
         ],
-        "note": "공식: 보증금 2억 5천만원, 2인 220만원",
-        "mon2": 220,
-        "monthly2": 220
+        "note": "138.90㎡ · 48세대 · 1인 월 200만원, 2인 월 220만원",
+        "mon1": 200,
+        "monthly2": 220,
+        "mon2": 220
       }
     ],
     "eligibility": {
       "minAge": 60,
-      "independentLiving": null,
-      "couple": null,
-      "pet": null,
-      "note": "60세 이상~85세 이하, 장기입주 1~2년 단위 계약(고령자주택신문)"
+      "independentLiving": true,
+      "couple": true,
+      "pet": false,
+      "note": "60세부터 85세까지 스스로 생활할 수 있는 분이 입주할 수 있습니다. 부부는 한 분만 60세 이상이면 됩니다. 시설 안내에 따르면 치매, 뇌졸중, 파킨슨병, 전염병, 정신 질환 또는 장애가 있는 분은 입주하실 수 없습니다. 지팡이나 휠체어를 사용하거나 장기요양등급을 받은 분도 입주하실 수 없습니다.",
+      "maxAge": 85
     },
     "deposit": {
       "guarantee": {
-        "status": "확인중",
-        "provider": "",
-        "scope": ""
+        "status": "있음",
+        "provider": "계약할 때 이행보증보험증서 발급 (공식 안내)",
+        "scope": "보장 금액과 기간은 계약 전 확인"
       },
       "leaseRight": {
         "status": "확인중",
@@ -12370,19 +12392,19 @@ window.FACILITIES = [
       },
       "refundTerms": {
         "days": null,
-        "deductions": "",
+        "deductions": "1~2년 계약 기간을 채우면 입주보증금 전액 반환",
         "deathOrHospital": "",
-        "penalty": ""
+        "penalty": "계약 기간 중 해지하면 보증금의 10% 공제"
       },
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2027-01-03",
       "sources": [
-        "공개 자료(언론 보도)"
+        "동해약천온천실버타운 공식 홈페이지"
       ]
     },
     "entities": {
       "developer": "",
       "builder": "",
-      "builtYear": null,
+      "builtYear": 2004,
       "operator": "사회복지법인 대진복지재단",
       "operatingSince": 2005,
       "otherSites": null,
@@ -12394,24 +12416,45 @@ window.FACILITIES = [
         "public": false,
         "url": ""
       },
-      "history": [],
-      "checkedAt": "2027-01-02"
+      "history": [
+        "2004-08 준공검사",
+        "2004-12 노인주거복지시설 허가",
+        "2005-03 입주",
+        "2014-11 야외 수영장 준공"
+      ],
+      "checkedAt": "2027-01-03"
     },
     "services": {
-      "mealsPerDay": null,
+      "mealsPerDay": 3,
       "hospital": {
         "name": "",
         "distance": ""
       },
-      "nurse": "",
-      "programs": [],
-      "list": [],
+      "nurse": "단지 안 간호사실",
+      "programs": [
+        "파크골프 대회",
+        "음악회·버스킹",
+        "스마트폰 특강",
+        "나들이",
+        "주말 영화 상영"
+      ],
+      "list": [
+        "비상벨·움직임 감지 센서",
+        "온천 무료 이용",
+        "입주민별 질병 이력 관리",
+        "평일 셔틀버스"
+      ],
       "shuttle": true
     },
     "trial": {
-      "available": null,
-      "options": [],
-      "price": ""
+      "available": true,
+      "options": [
+        "21평형 1박",
+        "24평형 1박",
+        "42평형 1박"
+      ],
+      "price": "2인 1박 13만원, 15만원, 19만원 (하루 세 끼·온천 포함)",
+      "note": "하루부터 가능하며 기간 제한은 없습니다. 공휴일과 7월 10일~8월 20일은 요금이 다를 수 있습니다."
     },
     "mealTrial": {
       "available": null,
@@ -12422,15 +12465,28 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "location": {
-      "nearby": [],
-      "note": "입지 유형 판단 근거: 동해시 망상동, 도보권 편의시설 없음, 셔틀 하루 2회(보도)"
+      "nearby": [
+        {
+          "label": "망상해변",
+          "dist": "차로 5분"
+        }
+      ],
+      "note": "전원형, 산과 바다 사이"
     },
     "sources": [
       {
+        "label": "동해약천온천실버타운 공식 홈페이지 (입주비용·입주절차·공지·타운일상, 2027-01-03 확인)",
+        "url": "http://www.donghaesilver.com/"
+      },
+      {
         "label": "동해약천온천실버타운 공식 입주비용",
         "url": "http://donghaesilver.com/h/b2736/home.php?go=page&num=131"
+      },
+      {
+        "label": "동해약천온천실버타운 공식 입주 공지 (2025-06-06)",
+        "url": "http://donghaesilver.com/h/b2736/home.php?go=pds_list&pds_type=1&num=527744"
       },
       {
         "label": "강원특별자치도 누리집 노인주거복지 시설 정보",
@@ -12439,41 +12495,47 @@ window.FACILITIES = [
       {
         "label": "고령자주택신문 '대한민국 노인복지주택을 말하다 18. 동해약천온천실버타운'",
         "url": "https://www.elderlypress.co.kr/news/articleView.html?idxno=53026"
-      },
-      {
-        "label": "고령자주택신문 '김덕기 박사의 실버이야기 76'(동해 온천·고창타워 요양원·병원 언급)",
-        "url": "https://www.elderlypress.co.kr/news/articleView.html?idxno=53083"
-      },
-      {
-        "label": "공빠TV 「가성비 최강 보증금 1억대, 월 생활비 140만원 실버타운」 (2026-09 영상)",
-        "url": "https://www.youtube.com/watch?v=tj7LenA3GAo"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "locationType": "전원형",
     "meal": {
-      "mandatory": null,
-      "mandatoryUnit": "식/일",
+      "mandatory": 90,
+      "mandatoryUnit": "식/월",
       "perMeal": null,
-      "kitchenInUnit": null,
-      "alternatives": [],
-      "note": "지하 1층 식당, 하루 3식 의무식(고령자주택신문)"
+      "kitchenInUnit": true,
+      "alternatives": [
+        "세대 안 주방"
+      ],
+      "note": "하루 3식 · 월 금액에 포함"
     },
     "scale": {
       "households": 146,
       "floors": "지하 2층~지상 10층",
       "builtYear": 2005,
-      "note": ""
+      "note": "21평형 44 · 24평형 54 · 42평형 48세대"
     },
     "community": [
-      "지하 온천사우나(무료 이용)",
-      "물리치료실",
-      "여름 야외 온천 풀장(칼럼)"
+      "지하 온천탕·사우나",
+      "헬스장",
+      "탁구장·당구장",
+      "무용실",
+      "피클볼장·배드민턴장",
+      "그라운드골프장·게이트볼장",
+      "산책로·황토길",
+      "텃밭",
+      "서예실·미술실",
+      "음악실·피아노실",
+      "도서관·PC방",
+      "소극장·노래방",
+      "슈퍼와 카페",
+      "미용실·이용실",
+      "야외 수영장(여름)"
     ],
     "medical": {
-      "inHouse": "간호사실·물리치료실(보도)",
+      "inHouse": "간호사실, 물리치료실",
       "nurse24": null,
       "generalHospital": {
         "name": "동해동인병원 등(기사 언급, 거리 미확인)",
@@ -12489,16 +12551,16 @@ window.FACILITIES = [
       "busStop": null,
       "shuttle": {
         "available": true,
-        "route": "묵호역 상권",
-        "freq": "하루 2회(오전·오후 각 1회)"
+        "route": "묵호역, 이마트 동해점, 중앙시장",
+        "freq": "평일 하루 2번 (오전 9시, 오후 1시 30분)"
       }
     },
     "green": {
-      "garden": null,
-      "trail": null,
-      "parkNearby": "망운산 자락(칼럼)",
-      "farm": null,
-      "note": ""
+      "garden": true,
+      "trail": true,
+      "parkNearby": "망상해변",
+      "farm": true,
+      "note": "산책로, 황토길, 텃밭, 그라운드골프장"
     },
     "care": {
       "nursingHome": false,
@@ -12516,6 +12578,7 @@ window.FACILITIES = [
     },
     "imagesNote": "사진: 시설 공식 홈페이지 (2027-01 수집)",
     "bldg": {
+      "land": "38,351㎡",
       "gross": "15,849.59㎡"
     }
   },
