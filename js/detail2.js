@@ -345,6 +345,9 @@
       return '<h4 class="d2-sub">입주 절차</h4><ol class="d2-steps">' + C.steps.map(function (s) { return "<li><b>" + esc(s[0]) + "</b><span>" + esc(s[1]) + "</span></li>"; }).join("") + "</ol>";
     }
     function ytBox(v, big) {
+      /* src 가 있으면 유튜브가 아닌 공식 영상(비메오)이나 집 안 둘러보기 화면. 누르면 그 자리에서 열림 (2027-01-03) */
+      if (v.src) return '<div class="d2-video' + (big ? "" : " d2-video--sm") + '" data-src="' + esc(v.src) + '"' + (v.vr ? ' data-vr="1"' : "") + '><button type="button" class="d2-video-btn" aria-label="' + esc(v.title) + (v.vr ? " 열기" : " 영상 재생") + '"><img src="' + esc(v.img) + '" alt="" width="1280" height="720" loading="lazy"><span class="d2-play" aria-hidden="true"></span></button>' +
+        '<p class="d2-video-cap">' + esc(v.title) + (v.channel ? " · " + esc(v.channel) : "") + "</p></div>";
       return '<div class="d2-video' + (big ? "" : " d2-video--sm") + '" data-yt="' + esc(v.id) + '"><button type="button" class="d2-video-btn" aria-label="' + esc(v.title) + ' 영상 재생"><img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" width="1280" height="720" loading="lazy"><span class="d2-play" aria-hidden="true"></span></button>' +
         '<p class="d2-video-cap">' + esc(v.title) + (v.channel ? " · " + esc(v.channel) : "") + ' <a href="https://www.youtube.com/watch?v=' + esc(v.id) + '" target="_blank" rel="noopener">유튜브에서 보기</a></p></div>';
     }
@@ -379,7 +382,8 @@
     }
     function roomHtml() {
       var inside = []; pics.slice(0, nPhotos).forEach(function (p, k) { if (/세대 내부/.test(p.alt)) inside.push(k); });
-      return '<h3 class="d2-title">타입별 평면도</h3><p class="d2-lead">' + esc(C.plansLead || "그림을 누르면 크게 볼 수 있습니다.") + "</p>" +
+      return (C.vr ? '<h3 class="d2-title">집 안을 360도로 둘러보세요</h3><p class="d2-lead">' + esc(C.vrLead || "사진을 누르면 열립니다. 손가락으로 밀면 방향이 바뀌고, 방 이름을 누르면 옮겨 갑니다.") + "</p>" + C.vr.map(function (x) { return ytBox({ title: x.title, src: x.src, img: x.img, vr: 1 }, true); }).join("") : "") +
+        '<h3 class="d2-title">타입별 평면도</h3><p class="d2-lead">' + esc(C.plansLead || "그림을 누르면 크게 볼 수 있습니다.") + "</p>" +
         '<div class="d2-gal d2-gal--plan">' + (C.plans || []).map(function (p) {
           return '<button type="button" class="d2-gi" data-photo="' + extra["plan-" + p[0]] + '"><img src="' + esc(p[1]) + '" alt="' + esc(p[0]) + ' 평면도" loading="lazy" width="600" height="450"><span>' + esc(p[0]) + "</span></button>";
         }).join("") + "</div>" +
@@ -417,8 +421,8 @@
     }
     function vidHtml() {
       if (C.videos) return '<h3 class="d2-title">' + esc(C.vid.title) + "</h3>" + rowsTable(C.vid.rows) +
-        ytBox({ id: C.videos[0].id, title: C.videos[0].title, channel: C.videoChannel }, true) +
-        (C.videos.length > 1 ? '<h4 class="d2-sub">영상 더 보기</h4><div class="d2-vids">' + C.videos.slice(1).map(function (x) { return ytBox({ id: x.id, title: x.title }, false); }).join("") + "</div>" : "");
+        ytBox({ id: C.videos[0].id, title: C.videos[0].title, channel: C.videoChannel, src: C.videos[0].src, img: C.videos[0].img }, true) +
+        (C.videos.length > 1 ? '<h4 class="d2-sub">영상 더 보기</h4><div class="d2-vids">' + C.videos.slice(1).map(function (x) { return ytBox({ id: x.id, title: x.title, src: x.src, img: x.img }, false); }).join("") + "</div>" : "");
       var v = (f.videos || []).map(function (x) { var y = A.ytId(x.url); return y ? { id: y, url: x.url, title: x.title || f.name, img: x.img } : null; }).filter(Boolean)[0];
       return '<h3 class="d2-title">' + esc(C.vid.title) + "</h3>" +
         (v ? '<div class="d2-video" data-yt="' + v.id + '"><button type="button" class="d2-video-btn" aria-label="' + esc(v.title) + ' 영상 재생"><img src="' + esc(v.img || "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg") + '" alt="" width="1280" height="720" loading="lazy"><span class="d2-play" aria-hidden="true"></span></button>' +
@@ -432,7 +436,7 @@
     var VLX = C.layout === "vl";
     var PL = C.plan || autoPlan(f);
     if (PL) addP("plan", "📅", PL.tab || (/분양형/.test(f.type || "") ? "분양 일정" : "진행 일정"), PL.sub || "지금 상황 · 앞으로 일정", "SCHEDULE", PL.tab || (/분양형/.test(f.type || "") ? "분양 일정" : "진행 일정"), "", planHtml);
-    if (C.plans) addP("room", "🏠", "주거공간", "타입별 평면도 · 실내", "ROOMS", "주거공간", "타입별 평면도와 실내 사진입니다. 누르면 크게 보입니다.", roomHtml);
+    if (C.plans) addP("room", "🏠", "주거공간", C.vr ? "평면도 · 집 안 둘러보기" : "타입별 평면도 · 실내", "ROOMS", "주거공간", "타입별 평면도와 실내 사진입니다. 누르면 크게 보입니다.", roomHtml);
     addP("price", "💰", "입주비용", "보증금 · 월 이용료", "PRICE", "보증금 & 월 이용료", typeList().length ? "타입별 넓이와 금액을 한눈에 보세요." : "아직 공개된 금액이 없습니다. 나오면 바로 반영합니다.", function () { return typesHtml() + extraTables() + faqHtml(); });
     if (calcRows.length) addP("calc", "🧮", "생활비 계산", "타입·인원별 한 달 비용", "CALCULATOR", "한 달 생활비 계산", "타입과 인원을 누르면 바로 계산됩니다.", costHtml);
     var SB = C.sub || {};
@@ -588,10 +592,11 @@
     /* ---------- 영상 (누르면 그 자리에서 재생) ---------- */
     root.addEventListener("click", function (e) {
       var b = e.target.closest(".d2-video-btn"); if (!b) return;
-      var vid = b.parentNode.getAttribute("data-yt"), fr = document.createElement("iframe");
-      fr.src = "https://www.youtube-nocookie.com/embed/" + vid + "?autoplay=1&rel=0";
-      fr.title = f.name + " 영상"; fr.allow = "autoplay; encrypted-media; picture-in-picture"; fr.allowFullscreen = true;
+      var vid = b.parentNode.getAttribute("data-yt"), own = b.parentNode.getAttribute("data-src"), fr = document.createElement("iframe");
+      fr.src = own || "https://www.youtube-nocookie.com/embed/" + vid + "?autoplay=1&rel=0";
+      fr.title = own ? b.getAttribute("aria-label").replace(/ (열기|영상 재생)$/, "") : f.name + " 영상"; fr.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture"; fr.allowFullscreen = true;
       fr.width = 1280; fr.height = 720;
+      if (b.parentNode.getAttribute("data-vr") && window.innerWidth < 760) fr.style.aspectRatio = "3 / 4"; /* 휴대폰은 길게 열어야 방이 잘 보임 */
       b.replaceWith(fr);
     });
 
