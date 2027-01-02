@@ -7846,16 +7846,16 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2026-12-02",
+    "updatedAt": "2027-01-02",
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-12-02",
+    "checkedAt": "2027-01-02",
     "id": "gyeonggi-101",
     "name": "남판교 더 힐 (고기동 노인복지주택)",
     "region": "경기",
     "district": "용인시 수지구",
     "address": "경기도 용인시 수지구 고기동 산20-12번지 일원(사업부지, 보도)",
-    "status": "분양중",
+    "status": "계획",
     "openPlanned": "2030",
     "type": "분양형",
     "locationType": "도심근교형",
@@ -7863,23 +7863,22 @@ window.FACILITIES = [
       "대단지",
       "분양형"
     ],
-    "summary": "용인 수지구 고기동 18만4,176㎡ 부지에 조성되는 892세대 노인복지주택. 시행 ㈜시원, 시공 현대건설, 위탁운영 케어닥(케어오퍼레이션) MOU. 2015년 노인복지법 개정 전 인허가 물량으로 '국내 마지막 분양형 실버타운'으로 소개. 2030년 준공 목표, 2026-11 서초동 홍보관 설명회 진행 보도.",
+    "summary": "용인 수지구 고기동에 짓는 892세대 분양형 노인복지주택(분양 713·임대 179). 시행 ㈜시원, 위탁운영 케어닥(케어오퍼레이션) MOU. 2026년 12월 현대건설이 시공계약을 해지하기로 해 분양이 2027년 3월께로 미뤄졌습니다(보도).",
     "tags": [
       "분양형",
       "노인복지주택",
       "대단지",
-      "2030 준공 목표",
-      "공사차량 갈등 이력"
+      "분양 2027-03 목표",
+      "시공사 다시 선정"
     ],
     "prices": [
       {
-        "area": "확인중(18~30평형, 전용 59~99㎡)",
+        "area": "확인중(전용 59~99㎡)",
         "deposit": 0,
-        "monthly": 100,
+        "monthly": 0,
         "meal": 0,
         "includes": [],
-        "note": "공빠TV 영상(2026-11): '1인 월 생활비 100만원으로 충분?' 국내 마지막 분양형 실버타운으로 소개 — 분양가·관리비는 분양 상담 시 확인",
-        "mon1": 100
+        "note": "분양가·관리비는 아직 공식 공고가 없습니다. 분양 공고가 나오면 반영합니다."
       }
     ],
     "eligibility": {
@@ -7920,7 +7919,7 @@ window.FACILITIES = [
     },
     "entities": {
       "developer": "㈜시원",
-      "builder": "현대건설",
+      "builder": "미정(현대건설 시공계약 해지, 2026-12 보도)",
       "builtYear": null,
       "operator": "케어닥 자회사 케어오퍼레이션(총괄 위탁운영 MOU 2026-04, 본계약 2026-05 예정으로 보도)",
       "operatingSince": null,
@@ -7939,7 +7938,8 @@ window.FACILITIES = [
         "2025 국민권익위 의견·용인시 재심의 요청, 경기도행심위 예비적 청구 일부 인용(2025-07 보도)",
         "2025-12 행심위 간접강제 신청 기각(보도)",
         "2026-03 조건부 정리 후 본PF 약 900억원 조달(2026-06 보도)",
-        "2026-11-10 서초동 홍보관 설명회 시작(보도)"
+        "2026-11-10 서초동 홍보관 설명회 시작(보도)",
+        "2026-12-23 현대건설 시공계약 해지 결정, 연내 분양 무산, 2027-03께 분양 목표(보도)"
       ],
       "checkedAt": "2026-11-30"
     },
@@ -8018,6 +8018,10 @@ window.FACILITIES = [
     },
     "sources": [
       {
+        "label": "고령자주택신문 남판교 더힐 연내 분양 무산(2026-12-24)",
+        "url": "https://www.elderlypress.co.kr/news/articleView.html?idxno=57188"
+      },
+      {
         "label": "브라보마이라이프 케어닥 '마지막 분양형 실버타운' 남판교 더 힐 운영",
         "url": "https://bravo.etoday.co.kr/view/atc_view/19004"
       },
@@ -8052,14 +8056,10 @@ window.FACILITIES = [
       {
         "label": "이코노미스트 현대건설 고기동 시니어 레지던스 892가구(2025-01)",
         "url": "https://economist.co.kr/article/view/ecn202501070054"
-      },
-      {
-        "label": "공빠TV 「1인 월 생활비 100만원으로 충분? 국내 마지막 분양형 실버타운 (남판교 더힐)」 (2026-11 영상)",
-        "url": "https://www.youtube.com/watch?v=-CDJ4MjRrWo"
       }
     ],
     "group": "main",
-    "notice": "분양 조건과 일정은 공식 공고로 확정됩니다.",
+    "notice": "2026년 연내 분양이 무산됐습니다. 현대건설이 시공계약을 해지하기로 했고, 시행사는 2027년 3월께 분양을 목표로 합니다(2026-12 보도).",
     "built": {
       "when": "2030년",
       "kind": "준공 목표"
@@ -9880,10 +9880,10 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2027-01-02",
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2027-01-02",
     "id": "gyeonggi-102",
     "name": "화성동탄2 헬스케어 리츠 시니어타운 (가칭)",
     "region": "경기",
@@ -9971,7 +9971,8 @@ window.FACILITIES = [
         "2024-04 엠디엠플러스 우선협상대상자 선정",
         "2024-07-05 LH-엠디엠플러스 사업협약",
         "2025-06 MDM 2조원 규모 시니어타운 개발 보도",
-        "2025-12 노인복지주택 2,898가구·오피스텔 1,150가구·한방병원, 총사업비 2.2조원, 2030 준공 예정 보도"
+        "2025-12 노인복지주택 2,898가구·오피스텔 1,150가구·한방병원, 총사업비 2.2조원, 2030 준공 예정 보도",
+        "2026-12 준공 목표 2030 유지, 일정 조정 중(고령자주택신문 2026-12-09)"
       ],
       "checkedAt": "2026-11-30"
     },
@@ -16113,6 +16114,2157 @@ window.FACILITIES = [
     "built": {
       "when": "",
       "kind": "확인 중"
+    }
+  },
+  {
+    "geo": {
+      "lat": 37.538153,
+      "lng": 127.003668
+    },
+    "phone": "",
+    "images": [],
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "id": "seoul-103",
+    "name": "소요한남 by 파르나스",
+    "region": "서울",
+    "district": "용산구",
+    "address": "서울특별시 용산구 한남동 730 일원",
+    "status": "공사중",
+    "openPlanned": "2029-02",
+    "type": "임대형",
+    "locationType": "도심형",
+    "category": [
+      "하이엔드",
+      "호텔 서비스",
+      "도심형"
+    ],
+    "summary": "한남동에 짓는 임대형 노인복지주택. 파르나스호텔이 생활 서비스를, 차움·차헬스케어가 건강관리를 맡습니다. 2026년 5월 청약을 마쳤고 2029년 2월 입주 예정(보도)입니다.",
+    "tags": [
+      "공사 중",
+      "2029 입주 예정",
+      "호텔 서비스",
+      "하이엔드"
+    ],
+    "prices": [
+      {
+        "area": "확인중",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "공식 홈페이지에 금액이 없어 비워 둡니다. 임대형이며 보증금은 전액 반환된다고 공식 홈페이지에 적혀 있습니다."
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": null,
+      "couple": null,
+      "pet": null,
+      "note": "만 60세 이상(2026년 5월 청약 보도 기준)"
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": [
+        "언론 보도"
+      ]
+    },
+    "entities": {
+      "developer": "비케이파트너스(홍보 사이트 사업자 정보)",
+      "builder": "포스코이앤씨",
+      "builtYear": null,
+      "operator": "파르나스호텔(생활 서비스), 차움·차헬스케어(건강관리)",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": "서울특별시 용산구"
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [
+        "2026-01 착공(보도)",
+        "2026-05-25~26 만 60세 이상 청약, 평균 13.4대 1(보도)",
+        "2029-02 입주 예정(보도)"
+      ],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "순천향대학교 서울병원(협약, 약 500m, 공식 홈페이지)",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [
+        "24시간 컨시어지",
+        "24시간 간호사 대응",
+        "주 2회 하우스키핑",
+        "병원 예약과 동행",
+        "실내 수영장·사우나·피트니스",
+        "게스트 스위트"
+      ],
+      "shuttle": null
+    },
+    "community": [],
+    "scale": {
+      "households": 96,
+      "floors": "지하 5층~지상 7층, 3개 동",
+      "builtYear": null,
+      "note": "공식 홈페이지는 96세대, 2026년 보도는 111가구로 적고 있습니다."
+    },
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "medical": {
+      "inHouse": "단지 안 의원 운영 계획(공식 홈페이지)",
+      "nurse24": true,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "transport": {
+      "subway": {
+        "name": "",
+        "walkMinutes": null
+      },
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "location": {
+      "nearby": [],
+      "note": ""
+    },
+    "sources": [
+      {
+        "label": "소요한남 공식 홈페이지",
+        "url": "https://soyo-hannam.com/"
+      },
+      {
+        "label": "고령자주택신문 신규 실버타운 7곳 점검(2026-12-09)",
+        "url": "https://www.elderlypress.co.kr/news/articleView.html?idxno=56301"
+      },
+      {
+        "label": "비즈워치 시니어 바라보는 건설업계(2026-06-23)",
+        "url": "http://news.bizwatch.co.kr/article/real_estate/2026/06/23/0021"
+      }
+    ],
+    "group": "main",
+    "notice": "공사 중인 곳입니다. 입주 조건과 금액은 공식 안내로 다시 확인해 주세요.",
+    "built": {
+      "when": "2029년 2월",
+      "kind": "입주 예정(보도)"
+    }
+  },
+  {
+    "geo": {
+      "lat": 37.633886,
+      "lng": 126.931141
+    },
+    "phone": "",
+    "images": [],
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "id": "seoul-104",
+    "name": "은평 시니어 레지던스 (가칭)",
+    "region": "서울",
+    "district": "은평구",
+    "address": "서울특별시 은평구 진관동 208-8 일원 (은평뉴타운 편익5블록)",
+    "status": "공사중",
+    "openPlanned": "2028",
+    "type": "임대형",
+    "locationType": "도심형",
+    "category": [
+      "노인복지주택",
+      "복합개발",
+      "은평뉴타운"
+    ],
+    "summary": "은평뉴타운 진관동에 짓는 임대형 노인복지주택 214가구. 업무·문화·근린생활시설과 함께 짓는 복합 단지이며 2028년 준공 예정(보도)입니다.",
+    "tags": [
+      "공사 중",
+      "2028 준공 예정",
+      "214가구",
+      "이름 확인 중"
+    ],
+    "prices": [
+      {
+        "area": "확인중",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "공식 입주 조건과 금액이 아직 공개되지 않았습니다."
+      }
+    ],
+    "eligibility": {
+      "minAge": null,
+      "independentLiving": null,
+      "couple": null,
+      "pet": null,
+      "note": "입주 자격 미공개"
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": [
+        "언론 보도"
+      ]
+    },
+    "entities": {
+      "developer": "은평진관동PFV(현대건설·엠지알브이·이지스자산운용·신한은행·우리자산신탁 출자)",
+      "builder": "동원건설산업(현대건설에서 바뀜)",
+      "builtYear": null,
+      "operator": "미정(2024년 보도 기준)",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": "서울특별시 은평구"
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [
+        "2023-12-27 건축허가(보도)",
+        "2024-12 본PF 2,500억원, 시공사 동원건설산업으로 변경(보도)",
+        "2025-01 착공(보도)",
+        "2028 상반기 준공 예정(보도)"
+      ],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "가톨릭대학교 은평성모병원(응급실, 보도)",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "community": [],
+    "scale": {
+      "households": 214,
+      "floors": "지하 6층~지상 14층, 2개 동",
+      "builtYear": null,
+      "note": ""
+    },
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "transport": {
+      "subway": {
+        "name": "",
+        "walkMinutes": null
+      },
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "location": {
+      "nearby": [],
+      "note": "3호선 구파발역 생활권(보도). 같은 은평뉴타운의 신한라이프케어 쏠라체 북한산, KB 은평빌리지(요양원)와는 다른 사업입니다."
+    },
+    "sources": [
+      {
+        "label": "땅집고 현대건설 은평 시니어타운 1월 착공(2025-01-09)",
+        "url": "https://realty.chosun.com/site/data/html_dir/2025/01/09/2025010901165.html"
+      },
+      {
+        "label": "딜사이트 은평구 시니어타운 본PF 전환(2024-12-18)",
+        "url": "https://dealsite.co.kr/articles/133613"
+      },
+      {
+        "label": "한국경제 현대건설이 짓는 고령층 레지던스(2025-04)",
+        "url": "https://www.hankyung.com/article/202504011986i"
+      },
+      {
+        "label": "IB토마토 고개드는 시니어주택(2025-06)",
+        "url": "https://www.ibtomato.com/ExternalView.aspx?no=15284&type=1"
+      }
+    ],
+    "group": "main",
+    "notice": "공사 중인 곳입니다. 정식 이름, 운영사, 입주 조건은 아직 공개되지 않았습니다.",
+    "built": {
+      "when": "2028년",
+      "kind": "준공 예정"
+    }
+  },
+  {
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "phone": "",
+    "images": [],
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "id": "seoul-105",
+    "name": "쏠라체 북한산 (신한라이프케어)",
+    "region": "서울",
+    "district": "은평구",
+    "address": "서울특별시 은평구 (은평뉴타운, 정확한 주소 미공개)",
+    "status": "계획",
+    "openPlanned": "2029",
+    "type": "임대형",
+    "locationType": "도심형",
+    "category": [
+      "보험사 운영",
+      "요양원 연계",
+      "복합시설"
+    ],
+    "summary": "신한라이프케어가 은평구에 여는 실버타운과 요양원 복합시설. 2029년 개소 목표(2026년 10월 보도)입니다.",
+    "tags": [
+      "계획 단계",
+      "2029 목표",
+      "요양원 연계",
+      "보험사"
+    ],
+    "prices": [
+      {
+        "area": "확인중",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "공식 입주 조건과 금액이 아직 공개되지 않았습니다."
+      }
+    ],
+    "eligibility": {
+      "minAge": null,
+      "independentLiving": null,
+      "couple": null,
+      "pet": null,
+      "note": "입주 자격 미공개"
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": [
+        "언론 보도"
+      ]
+    },
+    "entities": {
+      "developer": "신한라이프케어(펀드 개발 방식, 보도)",
+      "builder": "",
+      "builtYear": null,
+      "operator": "신한라이프케어",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": "서울특별시 은평구"
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [
+        "2023 은평 사업부지 확보(보도)",
+        "2026-09 일본 니켄세케이 설계 컨설팅 협약(신한금융 보도자료)",
+        "2029 개소 목표(2026-10 보도)"
+      ],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "community": [],
+    "scale": {
+      "households": null,
+      "floors": "",
+      "builtYear": null,
+      "note": ""
+    },
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "transport": {
+      "subway": {
+        "name": "",
+        "walkMinutes": null
+      },
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "location": {
+      "nearby": [],
+      "note": ""
+    },
+    "sources": [
+      {
+        "label": "서울경제 신한라이프 청주 데이케어센터(2026-10-30)",
+        "url": "https://www.sedaily.com/article/20108327"
+      },
+      {
+        "label": "신한금융그룹 보도자료(2026-09)",
+        "url": "http://shinhangroup.com/kr/archive/press/detail/940"
+      },
+      {
+        "label": "프레스맨 신한라이프 요양사업(2026-11-24)",
+        "url": "https://www.pressman.kr/news/articleView.html?idxno=104630"
+      }
+    ],
+    "group": "main",
+    "notice": "개발 중인 곳입니다. 규모와 입주 조건은 아직 공개되지 않았습니다.",
+    "built": {
+      "when": "2029년",
+      "kind": "개소 목표(보도)"
+    }
+  },
+  {
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "phone": "",
+    "images": [],
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "id": "seoul-106",
+    "name": "쏠라체 송파 (신한라이프케어)",
+    "region": "서울",
+    "district": "송파구",
+    "address": "서울특별시 송파구 위례지구 (정확한 주소 미공개)",
+    "status": "계획",
+    "openPlanned": "2030",
+    "type": "임대형",
+    "locationType": "도심형",
+    "category": [
+      "보험사 운영",
+      "요양원 연계",
+      "복합시설"
+    ],
+    "summary": "신한라이프케어가 위례지구에 짓는 실버타운 260여 세대와 요양원 100명 규모의 복합시설. 2030년 개소 목표(보도)입니다.",
+    "tags": [
+      "계획 단계",
+      "2030 목표",
+      "요양원 연계",
+      "보험사"
+    ],
+    "prices": [
+      {
+        "area": "확인중",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "공식 입주 조건과 금액이 아직 공개되지 않았습니다."
+      }
+    ],
+    "eligibility": {
+      "minAge": null,
+      "independentLiving": null,
+      "couple": null,
+      "pet": null,
+      "note": "입주 자격 미공개"
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": [
+        "언론 보도"
+      ]
+    },
+    "entities": {
+      "developer": "신한라이프케어(펀드 개발 방식, 보도)",
+      "builder": "",
+      "builtYear": null,
+      "operator": "신한라이프케어",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": "서울특별시 송파구"
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [
+        "2026-07 실버타운 260여 세대·요양원 100명 규모 보도",
+        "2030 개소 목표(2026-10 보도)"
+      ],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "community": [],
+    "scale": {
+      "households": 260,
+      "floors": "",
+      "builtYear": null,
+      "note": "실버타운 260여 세대 + 요양원 100명(2026-07 보도). 개소 시기는 2028년(7월 보도)에서 2030년(10월 보도)으로 바뀌어 보도됨."
+    },
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "transport": {
+      "subway": {
+        "name": "",
+        "walkMinutes": null
+      },
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "location": {
+      "nearby": [],
+      "note": ""
+    },
+    "sources": [
+      {
+        "label": "뉴스저널리즘 신한라이프 요양원(2026-07-08)",
+        "url": "https://www.ngetnews.com/news/articleView.html?idxno=551367"
+      },
+      {
+        "label": "서울경제 신한라이프 청주 데이케어센터(2026-10-30)",
+        "url": "https://www.sedaily.com/article/20108327"
+      }
+    ],
+    "group": "main",
+    "notice": "개발 중인 곳입니다. 입주 조건과 금액은 아직 공개되지 않았습니다.",
+    "built": {
+      "when": "2030년",
+      "kind": "개소 목표(보도)"
+    }
+  },
+  {
+    "geo": {
+      "lat": 37.563825,
+      "lng": 127.157641
+    },
+    "phone": "",
+    "images": [],
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "id": "seoul-107",
+    "name": "고덕비즈밸리 시니어 복합시설 (가칭)",
+    "region": "서울",
+    "district": "강동구",
+    "address": "서울특별시 강동구 고덕동 467-2 일대 (고덕강일지구 상업시설용지 1블록)",
+    "status": "계획",
+    "openPlanned": "2030",
+    "type": "임대형",
+    "locationType": "도심형",
+    "category": [
+      "양로시설",
+      "한강 조망",
+      "복합시설"
+    ],
+    "summary": "고덕비즈밸리에 짓는 노인주거복지시설 410실. 2026년 12월 서울시 건축위원회를 통과했고 2027년 착공, 2030년 준공이 목표(강동구)입니다.",
+    "tags": [
+      "계획 단계",
+      "2030 목표",
+      "410실",
+      "양로시설"
+    ],
+    "prices": [
+      {
+        "area": "확인중",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "공식 입주 조건과 금액이 아직 공개되지 않았습니다."
+      }
+    ],
+    "eligibility": {
+      "minAge": null,
+      "independentLiving": null,
+      "couple": null,
+      "pet": null,
+      "note": "입주 자격 미공개"
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": [
+        "언론 보도"
+      ]
+    },
+    "entities": {
+      "developer": "",
+      "builder": "",
+      "builtYear": null,
+      "operator": "미정",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": "서울특별시 강동구"
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [
+        "2026-12-22 서울시 건축위원회 통과",
+        "2027 착공, 2030 준공 목표(강동구)"
+      ],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "community": [],
+    "scale": {
+      "households": 410,
+      "floors": "지하 4층~지상 25층",
+      "builtYear": null,
+      "note": "노인주거복지시설 410실(양로시설), 연면적 약 9만 2,000㎡"
+    },
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "medical": {
+      "inHouse": "건강검진센터 계획(보도)",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "transport": {
+      "subway": {
+        "name": "",
+        "walkMinutes": null
+      },
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "location": {
+      "nearby": [],
+      "note": ""
+    },
+    "sources": [
+      {
+        "label": "고령자주택신문 고덕비즈밸리 410실(2026-12-27)",
+        "url": "https://www.elderlypress.co.kr/news/articleView.html?idxno=57405"
+      }
+    ],
+    "group": "main",
+    "notice": "건축 심의를 통과한 단계입니다. 법적 종류는 노인복지주택이 아닌 양로시설로 계획돼 있습니다.",
+    "built": {
+      "when": "2030년",
+      "kind": "준공 예정"
+    }
+  },
+  {
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "phone": "",
+    "images": [],
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "id": "gyeonggi-106",
+    "name": "구리갈매역세권 실버스테이 (가칭)",
+    "region": "경기",
+    "district": "구리시",
+    "address": "경기도 구리시 갈매역세권 공공주택지구 B2블록",
+    "status": "계획",
+    "openPlanned": "2029",
+    "type": "임대형",
+    "locationType": "도심근교형",
+    "category": [
+      "실버스테이",
+      "공공지원 민간임대",
+      "LH 공공택지"
+    ],
+    "summary": "국토교통부·LH의 첫 실버스테이 시범사업. 725가구 중 346가구를 60세 이상 임대로 공급하며, 2027년 1월 착공·2029년 말 입주가 목표입니다.",
+    "tags": [
+      "계획 단계",
+      "실버스테이",
+      "346가구",
+      "20년 임대"
+    ],
+    "prices": [
+      {
+        "area": "확인중",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "금액 미공개. 실버스테이 제도: 임대료는 노인복지주택 등 비슷한 시설의 95% 이하, 갱신 때 인상률 5% 이하, 20년 이상 임대."
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": null,
+      "couple": null,
+      "pet": null,
+      "note": "60세 이상(실버스테이 제도)"
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": [
+        "언론 보도"
+      ]
+    },
+    "entities": {
+      "developer": "우미건설 컨소시엄(2025-04 우선협상대상자)",
+      "builder": "",
+      "builtYear": null,
+      "operator": "미정",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": "경기도 구리시"
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [
+        "2024-12 국토부·LH 실버스테이 시범사업 공모",
+        "2025-04 우미건설 컨소시엄 우선협상대상자",
+        "2026-12 부지 매매계약 예정, 2027-01 착공·2029 말 입주 목표(보도)"
+      ],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "community": [],
+    "scale": {
+      "households": 346,
+      "floors": "",
+      "builtYear": null,
+      "note": "전체 725가구 중 실버스테이 346가구(전용 60~85㎡ 이하)"
+    },
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "transport": {
+      "subway": {
+        "name": "",
+        "walkMinutes": null
+      },
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "location": {
+      "nearby": [],
+      "note": ""
+    },
+    "sources": [
+      {
+        "label": "고령자주택신문 신규 실버타운 7곳 점검(2026-12-09)",
+        "url": "https://www.elderlypress.co.kr/news/articleView.html?idxno=56301"
+      },
+      {
+        "label": "한국경제 실버스테이 1기 구리갈매 우미건설 컨소시엄(2026-01)",
+        "url": "https://www.hankyung.com/article/202601262735i"
+      }
+    ],
+    "group": "main",
+    "notice": "착공 전 단계입니다. 임대료는 비슷한 시설의 95% 이하, 갱신 때 인상률 5% 이하로 정해진 제도입니다.",
+    "built": {
+      "when": "2029년 말",
+      "kind": "입주 목표(LH)"
+    }
+  },
+  {
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "phone": "",
+    "images": [],
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "id": "gyeonggi-107",
+    "name": "의왕 백운밸리 시니어 레지던스 (가칭)",
+    "region": "경기",
+    "district": "의왕시",
+    "address": "경기도 의왕시 백운밸리 메디컬·시니어 복합단지 (정확한 지번 미확인)",
+    "status": "계획",
+    "openPlanned": "2030",
+    "type": "임대형",
+    "locationType": "도심근교형",
+    "category": [
+      "종합병원 연계",
+      "복합단지",
+      "호텔 서비스"
+    ],
+    "summary": "250병상 의왕해밀리병원(가칭)과 함께 짓는 시니어 레지던스(노인복지주택 1개 동). 호텔롯데 식사·컨시어지 서비스 도입 예정, 2030년 초 준공이 목표(보도)입니다.",
+    "tags": [
+      "계획 단계",
+      "2030 목표",
+      "종합병원 연계",
+      "이름 확인 중"
+    ],
+    "prices": [
+      {
+        "area": "확인중",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "공식 입주 조건과 금액이 아직 공개되지 않았습니다."
+      }
+    ],
+    "eligibility": {
+      "minAge": null,
+      "independentLiving": null,
+      "couple": null,
+      "pet": null,
+      "note": "입주 자격 미공개"
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": [
+        "언론 보도"
+      ]
+    },
+    "entities": {
+      "developer": "해밀리 PFV",
+      "builder": "",
+      "builtYear": null,
+      "operator": "의왕해밀리병원·해밀리(책임임차, 보도)",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": "경기도 의왕시"
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [
+        "2026-09 노인복지주택 1개 동·오피스텔 4개 동 선매각 추진(세빌스코리아)",
+        "2026-11 착공 목표, 2030 초 준공 목표(보도)"
+      ],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "의왕해밀리병원(가칭, 250병상, 단지 안 계획)",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "community": [],
+    "scale": {
+      "households": null,
+      "floors": "",
+      "builtYear": null,
+      "note": ""
+    },
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "medical": {
+      "inHouse": "종합병원 연계 계획(보도)",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "transport": {
+      "subway": {
+        "name": "",
+        "walkMinutes": null
+      },
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "location": {
+      "nearby": [],
+      "note": ""
+    },
+    "sources": [
+      {
+        "label": "연합뉴스 의왕 백운밸리 시니어 레지던스 선매각(2026-09-07)",
+        "url": "https://www.yna.co.kr/view/AKR20260907097200008"
+      }
+    ],
+    "group": "main",
+    "notice": "착공 전후 단계입니다(2026년 11월 착공 목표 보도, 실제 착공은 확인 못 함). 백운호수 푸르지오 숲속의 아침과는 다른 곳입니다.",
+    "built": {
+      "when": "2030년 초",
+      "kind": "준공 예정"
+    }
+  },
+  {
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "phone": "",
+    "images": [],
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "id": "gyeonggi-108",
+    "name": "케어닥 케어홈 골드라이스 (김포)",
+    "region": "경기",
+    "district": "김포시",
+    "address": "경기도 김포시 통진읍 (정확한 지번 미확인)",
+    "status": "공사중",
+    "openPlanned": "2028-01",
+    "type": "임대형",
+    "locationType": "도심근교형",
+    "category": [
+      "케어 연계",
+      "1·2인실",
+      "케어닥"
+    ],
+    "summary": "케어닥 케어홈의 첫 위탁운영 지점. 김포 통진읍에 180세대(1인실·2인실)로 짓고 있으며 2028년 1월 준공 예정입니다.",
+    "tags": [
+      "공사 중",
+      "2028 준공 예정",
+      "180세대",
+      "케어닥"
+    ],
+    "prices": [
+      {
+        "area": "확인중",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "공식 입주 조건과 금액이 아직 공개되지 않았습니다."
+      }
+    ],
+    "eligibility": {
+      "minAge": null,
+      "independentLiving": null,
+      "couple": null,
+      "pet": null,
+      "note": "입주 자격 미공개"
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": [
+        "언론 보도"
+      ]
+    },
+    "entities": {
+      "developer": "해피니어",
+      "builder": "",
+      "builtYear": null,
+      "operator": "케어닥(케어오퍼레이션)",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": "경기도 김포시"
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [
+        "2026-07 시공 본격화, 2028-01 준공 예정(케어닥 발표)"
+      ],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "community": [],
+    "scale": {
+      "households": 180,
+      "floors": "",
+      "builtYear": null,
+      "note": ""
+    },
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "transport": {
+      "subway": {
+        "name": "",
+        "walkMinutes": null
+      },
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "location": {
+      "nearby": [],
+      "note": ""
+    },
+    "sources": [
+      {
+        "label": "한국경제 케어닥 케어홈 골드라이스 착공(2026-07-22)",
+        "url": "https://www.hankyung.com/article/202607228919i"
+      },
+      {
+        "label": "머니투데이 케어홈 골드라이스 김포서 시공 본격화(2026-07-22)",
+        "url": "https://www.mt.co.kr/future/2026/07/22/2026072210181799666"
+      }
+    ],
+    "group": "main",
+    "notice": "공사 중인 곳입니다. 입주 조건과 금액은 아직 공개되지 않았습니다.",
+    "built": {
+      "when": "2028년 1월",
+      "kind": "준공 예정"
+    }
+  },
+  {
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "phone": "",
+    "images": [],
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "id": "gyeonggi-109",
+    "name": "과천 의료복합 시니어 레지던스 (가칭)",
+    "region": "경기",
+    "district": "과천시",
+    "address": "경기도 과천 공공주택지구 내 특별계획구역 (정확한 위치 미확인)",
+    "status": "계획",
+    "openPlanned": "",
+    "type": "임대형",
+    "locationType": "도심근교형",
+    "category": [
+      "대학병원 연계",
+      "의료복합"
+    ],
+    "summary": "과천시 의료복합개발사업(대학병원 유치) 안에 계획된 시니어 레지던스. 넷마블 자회사 엔탑자산관리가 개발과 임대·운영을 맡는다고 2026년 10월 밝혔습니다.",
+    "tags": [
+      "계획 단계",
+      "대학병원 연계",
+      "일정 미정",
+      "이름 확인 중"
+    ],
+    "prices": [
+      {
+        "area": "확인중",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "공식 입주 조건과 금액이 아직 공개되지 않았습니다."
+      }
+    ],
+    "eligibility": {
+      "minAge": null,
+      "independentLiving": null,
+      "couple": null,
+      "pet": null,
+      "note": "입주 자격 미공개"
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": [
+        "언론 보도"
+      ]
+    },
+    "entities": {
+      "developer": "엔탑자산관리(별도 PFV 추진)",
+      "builder": "",
+      "builtYear": null,
+      "operator": "엔탑자산관리(임대·운영)",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": "경기도 과천시"
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [
+        "2026-10-29 엔탑자산관리 사업 참여 공시(부동산 취득 1조 3,321억원)"
+      ],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "community": [],
+    "scale": {
+      "households": null,
+      "floors": "",
+      "builtYear": null,
+      "note": ""
+    },
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "transport": {
+      "subway": {
+        "name": "",
+        "walkMinutes": null
+      },
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "location": {
+      "nearby": [],
+      "note": ""
+    },
+    "sources": [
+      {
+        "label": "머니투데이 넷마블 자회사 과천 실버타운(2026-10-29)",
+        "url": "https://www.mt.co.kr/tech/2026/10/29/2026102916301465502"
+      },
+      {
+        "label": "청년일보 엔탑자산관리 과천 의료복합개발(2026-10-29)",
+        "url": "https://www.youthdaily.co.kr/news/article.html?no=229085"
+      }
+    ],
+    "group": "main",
+    "notice": "초기 계획 단계입니다. 규모와 일정은 공개되지 않았습니다.",
+    "built": {
+      "when": "미정",
+      "kind": "일정 미공개"
+    }
+  },
+  {
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "phone": "",
+    "images": [],
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "id": "gyeonggi-110",
+    "name": "군포 대야미 실버스테이 (가칭)",
+    "region": "경기",
+    "district": "군포시",
+    "address": "경기도 군포시 대야미동 주상복합용지 M1",
+    "status": "계획",
+    "openPlanned": "",
+    "type": "임대형",
+    "locationType": "도심근교형",
+    "category": [
+      "실버스테이",
+      "공공지원 민간임대"
+    ],
+    "summary": "이랜드건설이 HUG 실버스테이 공모 우선협상대상자로 선정된 336세대 사업. 20년 이상 장기 임대로 운영하는 제도입니다.",
+    "tags": [
+      "계획 단계",
+      "실버스테이",
+      "336세대",
+      "이랜드"
+    ],
+    "prices": [
+      {
+        "area": "확인중",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "금액 미공개. 실버스테이 제도: 임대보증금·임대료 인상률 연 5% 이하, 20년 이상 임대."
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": null,
+      "couple": null,
+      "pet": null,
+      "note": "60세 이상(실버스테이 제도)"
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": [
+        "언론 보도"
+      ]
+    },
+    "entities": {
+      "developer": "이랜드건설",
+      "builder": "",
+      "builtYear": null,
+      "operator": "미정",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": "경기도 군포시"
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [
+        "2026-06 HUG 2025년 제1차 공공지원 민간임대 민간제안 공모 우선협상대상자(보도)"
+      ],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "community": [],
+    "scale": {
+      "households": 336,
+      "floors": "",
+      "builtYear": null,
+      "note": ""
+    },
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "transport": {
+      "subway": {
+        "name": "",
+        "walkMinutes": null
+      },
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "location": {
+      "nearby": [],
+      "note": ""
+    },
+    "sources": [
+      {
+        "label": "더벨 이랜드건설 시니어주거 사업(2026-06-18)",
+        "url": "https://www.thebell.co.kr/front/newsview.asp?code=0407&key=202606181451498040102835"
+      }
+    ],
+    "group": "main",
+    "notice": "우선협상대상자 선정 단계입니다. 일정과 금액은 공개되지 않았습니다.",
+    "built": {
+      "when": "미정",
+      "kind": "일정 미공개"
+    }
+  },
+  {
+    "geo": {
+      "lat": 35.093553,
+      "lng": 128.911393
+    },
+    "phone": "",
+    "images": [],
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "id": "busan-101",
+    "name": "부산 명지 실버스테이 (가칭)",
+    "region": "부산",
+    "district": "강서구",
+    "address": "부산광역시 강서구 명지동 3432-2",
+    "status": "계획",
+    "openPlanned": "",
+    "type": "임대형",
+    "locationType": "도심형",
+    "category": [
+      "실버스테이",
+      "공공지원 민간임대"
+    ],
+    "summary": "이랜드건설이 HUG 실버스테이 공모 우선협상대상자로 선정된 391세대 사업. 부지는 건축허가를 받은 상태(보도)입니다.",
+    "tags": [
+      "계획 단계",
+      "실버스테이",
+      "391세대",
+      "이랜드"
+    ],
+    "prices": [
+      {
+        "area": "확인중",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "금액 미공개. 실버스테이 제도: 임대보증금·임대료 인상률 연 5% 이하, 20년 이상 임대."
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": null,
+      "couple": null,
+      "pet": null,
+      "note": "60세 이상(실버스테이 제도)"
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": [
+        "언론 보도"
+      ]
+    },
+    "entities": {
+      "developer": "이랜드건설",
+      "builder": "",
+      "builtYear": null,
+      "operator": "미정",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": "부산광역시 강서구"
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [
+        "2022 부지 매입, 2025 건축허가(보도)",
+        "2026-06 HUG 실버스테이 우선협상대상자(보도)"
+      ],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "community": [],
+    "scale": {
+      "households": 391,
+      "floors": "",
+      "builtYear": null,
+      "note": ""
+    },
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "transport": {
+      "subway": {
+        "name": "",
+        "walkMinutes": null
+      },
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "location": {
+      "nearby": [],
+      "note": ""
+    },
+    "sources": [
+      {
+        "label": "더벨 이랜드건설 시니어주거 사업(2026-06-18)",
+        "url": "https://www.thebell.co.kr/front/newsview.asp?code=0407&key=202606181451498040102835"
+      }
+    ],
+    "group": "main",
+    "notice": "우선협상대상자 선정 단계입니다. 일정과 금액은 공개되지 않았습니다.",
+    "built": {
+      "when": "미정",
+      "kind": "일정 미공개"
     }
   }
 ];
