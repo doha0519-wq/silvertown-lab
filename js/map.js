@@ -8,7 +8,17 @@
   "use strict";
   function start() {
     var root = document.getElementById("map-page");
-    if (!root || !window.L || !window.FACILITIES) return;
+    if (!root || !window.FACILITIES) return;
+    if (!(window.naver && naver.maps)) { root.innerHTML = '<p class="container mp-fail">지도를 불러오지 못했습니다. <a href="list.html">실버타운 목록으로 보기</a></p>'; return; }
+    var NM = naver.maps;
+    function LL(lat, lng) { return new NM.LatLng(lat, lng); }
+    function BB(pts, pad) {   // [[lat,lng],...] → 경계 (pad: 비율 여백)
+      var la = pts.map(function (p) { return p[0]; }), ln = pts.map(function (p) { return p[1]; });
+      var s = Math.min.apply(null, la), n = Math.max.apply(null, la), w = Math.min.apply(null, ln), e = Math.max.apply(null, ln);
+      var dy = Math.max((n - s) * (pad || 0), 0.02), dx = Math.max((e - w) * (pad || 0), 0.02);
+      return new NM.LatLngBounds(LL(s - dy, w - dx), LL(n + dy, e + dx));
+    }
+    function fitTo(b, maxZ) { map.fitBounds(b); if (maxZ && map.getZoom() > maxZ) map.setZoom(maxZ); }
     var A = window.App || {}, SITE = window.SITE || {};
     var esc = A.esc || function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
     var ICO = window.STICO || function () { return ""; };
@@ -73,17 +83,14 @@
     function fit() {   // 머리글 아래를 화면 끝까지
       var h = document.getElementById("site-header"), top = h ? h.getBoundingClientRect().bottom : 0;
       root.querySelector(".mp").style.height = Math.max(420, window.innerHeight - Math.max(0, top)) + "px";
-      if (map) map.invalidateSize();
+      if (map) map.autoResize ? map.autoResize() : NM.Event.trigger(map, "resize");
     }
 
-    var KOREA = L.latLngBounds([33.0, 125.0], [38.7, 129.8]);
-    var map = L.map("mpMap", { zoomControl: false, minZoom: 6, maxZoom: 18, maxBounds: L.latLngBounds([31.5, 122.5], [40, 132.5]), attributionControl: true });
-    L.control.zoom({ position: "topright" }).addTo(map);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(map);
-    map.attributionControl.setPrefix(false);
-    var layer = L.layerGroup().addTo(map), sel = null, shown = [];
+    var KOREA = new NM.LatLngBounds(LL(33.0, 125.0), LL(38.7, 129.8));
+    var map = new NM.Map("mpMap", { center: LL(36.3, 127.8), zoom: 7, minZoom: 6, maxZoom: 19, zoomControl: true, zoomControlOptions: { position: NM.Position.TOP_RIGHT, style: NM.ZoomControlStyle.SMALL }, mapDataControl: false, scaleControl: false, logoControlOptions: { position: NM.Position.BOTTOM_LEFT } });
+    var marks = [], sel = null, shown = [];
+    function clearMarks() { marks.forEach(function (m) { m.setMap(null); }); marks = []; }
+    function mk(lat, lng, html, title, z, fn) { var m = new NM.Marker({ position: LL(lat, lng), map: map, title: title, zIndex: z || 0, icon: { content: '<div class="mp-pw">' + html + "</div>", anchor: new NM.Point(0, 0) } }); NM.Event.addListener(m, "click", fn); marks.push(m); return m; }
 
     function pill(f) {
       var d = minDep(f), m = minMon(f, C.n === 2), z = map.getZoom(), pl = planned(f);
@@ -91,39 +98,37 @@
       var nm = f.name.replace(/\s*\(.*?\)\s*/g, "").replace(/^KB골든라이프케어\s*/, "");
       var big = z >= 11;
       var html = '<div class="mp-pin' + (pl ? " is-plan" : "") + (sel === f.id ? " is-on" : "") + (big ? "" : " is-sm") + '">' + (big ? "<b>" + esc(nm) + "</b>" : "") + "<span>" + esc(price) + "</span></div>";
-      return L.marker([f.geo.lat, f.geo.lng], { icon: L.divIcon({ className: "mp-pw", html: html, iconSize: null, iconAnchor: [0, 0] }), keyboard: true, title: f.name, riseOnHover: true, zIndexOffset: sel === f.id ? 1000 : 0 })
-        .on("click", function () { pick(f.id, false); });
+      return mk(f.geo.lat, f.geo.lng, html, f.name, sel === f.id ? 1000 : 10, function () { pick(f.id, false); });
     }
-    var SPOT = { "수도권": [37.75, 126.95], "강원": [37.75, 128.75], "대전·충청": [36.6, 127.2], "대구·경북": [36.3, 128.75], "광주·전라": [35.45, 127.0], "부산·경남": [35.35, 128.75] };   // 전국 화면에서 동그라미가 겹치지 않게 고정 자리
+    var SPOT = { "수도권": [37.9, 126.85], "강원": [37.9, 128.95], "대전·충청": [36.55, 126.95], "대구·경북": [36.35, 129.0], "광주·전라": [35.15, 126.85], "부산·경남": [35.05, 128.95] };   // 전국 화면에서 동그라미가 겹치지 않게 고정 자리
     function bubble(key, l) {
       var lat = 0, lng = 0; l.forEach(function (f) { lat += f.geo.lat; lng += f.geo.lng; }); lat /= l.length; lng /= l.length;
       if (map.getZoom() <= 7 && SPOT[key]) { lat = SPOT[key][0]; lng = SPOT[key][1]; }
       var html = '<div class="mp-rg"><b>' + esc(key) + "</b><span>" + l.length + "곳</span></div>";
-      return L.marker([lat, lng], { icon: L.divIcon({ className: "mp-pw", html: html, iconSize: null }), title: key + " " + l.length + "곳" })
-        .on("click", function () { map.fitBounds(L.latLngBounds(l.map(function (f) { return [f.geo.lat, f.geo.lng]; })).pad(0.3), { maxZoom: 12 }); });
+      return mk(lat, lng, html, key + " " + l.length + "곳", 10, function () { fitTo(BB(l.map(function (f) { return [f.geo.lat, f.geo.lng]; }), 0.3), 12); });
     }
     function draw() {
-      layer.clearLayers();
+      clearMarks();
       var z = map.getZoom();
       if (z < 9) {
         var g = {}; shown.forEach(function (f) { var k = group(f); (g[k] = g[k] || []).push(f); });
         // 서울과 경기·인천은 가까워 겹치므로 줌 8부터는 따로, 7 이하는 수도권으로 묶음
         if (z <= 7 && (g["서울"] || g["경기·인천"])) { g["수도권"] = (g["서울"] || []).concat(g["경기·인천"] || []); delete g["서울"]; delete g["경기·인천"]; }
-        Object.keys(g).forEach(function (k) { layer.addLayer(bubble(k, g[k])); });
+        Object.keys(g).forEach(function (k) { bubble(k, g[k]); });
       } else {   // 말풍선이 겹치면 뒤의 것은 작은 점으로 (네이버 부동산처럼)
-        var big = z >= 11, placed = [], dots = [];
+        var big = z >= 11, placed = [], dots = [], proj = map.getProjection();
         var ord = shown.slice().sort(function (a, b) { return (b.id === sel) - (a.id === sel) || (planned(a) - planned(b)) || ((minMon(a, C.n === 2) || 9999) - (minMon(b, C.n === 2) || 9999)); });
         ord.forEach(function (f) {
-          var pt = map.latLngToContainerPoint([f.geo.lat, f.geo.lng]), w = 118, h = big ? 46 : 28;
+          var pt = proj.fromCoordToOffset(LL(f.geo.lat, f.geo.lng)), w = 118, h = big ? 46 : 28;
           var r = { l: pt.x - w / 2, r: pt.x + w / 2, t: pt.y - h - 8, b: pt.y };
           var hit = placed.some(function (q) { return r.l < q.r && r.r > q.l && r.t < q.b && r.b > q.t; });
-          if (hit && f.id !== sel) dots.push(f); else { placed.push(r); layer.addLayer(pill(f)); }
+          if (hit && f.id !== sel) dots.push(f); else { placed.push(r); pill(f); }
         });
-        dots.forEach(function (f) { layer.addLayer(L.marker([f.geo.lat, f.geo.lng], { icon: L.divIcon({ className: "mp-pw", html: '<div class="mp-dot' + (planned(f) ? " is-plan" : "") + '"></div>', iconSize: null }), title: f.name }).on("click", function () { pick(f.id, false); map.setView([f.geo.lat, f.geo.lng], Math.min(18, map.getZoom() + 2)); })); });
+        dots.forEach(function (f) { mk(f.geo.lat, f.geo.lng, '<div class="mp-dot' + (planned(f) ? " is-plan" : "") + '"></div>', f.name, 5, function () { sel = f.id; map.morph(LL(f.geo.lat, f.geo.lng), Math.min(18, map.getZoom() + 2)); pick(f.id, false); }); });
       }
       listView();
     }
-    function inView() { var b = map.getBounds(); return shown.filter(function (f) { return b.contains([f.geo.lat, f.geo.lng]); }); }
+    function inView() { var b = map.getBounds(); return shown.filter(function (f) { return b.hasLatLng(LL(f.geo.lat, f.geo.lng)); }); }
     function img(f) { var s = ((f.images || [])[0] || {}).src; return s ? '<img src="' + esc(s) + '" alt="" loading="lazy" decoding="async">' : '<span class="mp-noimg" aria-hidden="true">' + ICO("building") + "</span>"; }
     function priceTxt(f) {
       if (planned(f)) return '<em class="mp-st">' + esc(({ "공사중": "공사 중", "분양중": "분양 중", "계획": "계획 단계", "오픈예정": "개원 예정" })[f.status] || "개원 예정") + "</em>";
@@ -144,7 +149,7 @@
     }
     function pick(id, pan) {
       sel = id; var f = window.FACILITIES.filter(function (x) { return x.id === id; })[0]; if (!f) return;
-      if (pan) map.setView([f.geo.lat, f.geo.lng], Math.max(map.getZoom(), 13)); else draw();
+      if (pan) { map.setCenter(LL(f.geo.lat, f.geo.lng)); map.setZoom(Math.max(map.getZoom(), 13)); } draw();
       card.hidden = false;
       card.innerHTML = '<button type="button" class="mp-x" aria-label="닫기"><span aria-hidden="true">✕</span></button>' +
         '<a class="mp-ci" href="st-' + f.id + '.html">' + img(f) + '<span class="mp-tx"><b>' + esc(f.name) + "</b><small>" + esc(f.address || "") + "</small>" + '<span class="mp-pr">' + priceTxt(f) + "</span>" + (f.trial && f.trial.available === true ? '<i class="mp-tag">체험 가능</i>' : "") + "</span></a>" +
@@ -158,7 +163,7 @@
       bar.querySelectorAll(".mp-tg").forEach(function (b) { var on = !!C[b.dataset.t]; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); });
       root.querySelector(".mp-reset").hidden = !Object.keys(DEF).some(function (k) { return C[k] !== DEF[k]; }) && !C.trial && !C.open;
       if (sel && !shown.some(function (f) { return f.id === sel; })) { sel = null; card.hidden = true; }
-      if (refit && shown.length) { if (C.rg) map.fitBounds(L.latLngBounds(shown.map(function (f) { return [f.geo.lat, f.geo.lng]; })).pad(0.25), { maxZoom: 12 }); }
+      if (refit && shown.length) { if (C.rg) fitTo(BB(shown.map(function (f) { return [f.geo.lat, f.geo.lng]; }), 0.25), 12); }
       draw();
       try { var q = new URLSearchParams(); Object.keys(C).forEach(function (k) { if (k in DEF ? C[k] !== DEF[k] : C[k]) q.set(k, C[k] === true ? 1 : C[k]); }); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "")); } catch (e) {}
     }
@@ -192,7 +197,7 @@
     root.querySelector(".mp-lt").onclick = toggleList; root.querySelector(".mp-grip").onclick = toggleList;
     root.querySelector(".mp-me").onclick = function () { map.fitBounds(KOREA); };
 
-    map.on("zoomend moveend", function () { clearTimeout(map._t); map._t = setTimeout(draw, 60); });
+    var drawT; NM.Event.addListener(map, "idle", function () { clearTimeout(drawT); drawT = setTimeout(draw, 40); });
 
     /* ---------- 주소창 조건으로 시작 (?rg=서울&dep=50000 ...) ---------- */
     try { var p = new URLSearchParams(location.search); Object.keys(C).forEach(function (k) { if (!p.has(k)) return; var v = p.get(k); C[k] = typeof C[k] === "boolean" ? v === "1" : typeof C[k] === "number" ? +v || DEF[k] : v; }); } catch (e) {}
