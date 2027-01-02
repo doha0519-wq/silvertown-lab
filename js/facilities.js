@@ -13054,29 +13054,97 @@ window.FACILITIES = [
     "type": "임대형",
     "category": [],
     "phone": "",
-    "images": [],
-    "summary": "5층 복합건물(1층 주야간보호, 2층 요양원, 3~5층 실버타운), 임대형 29세대(언론 보도).",
+    "images": [
+      {
+        "src": "images/cheongju/roof.jpg",
+        "alt": "청주 아침햇살 실버빌리지 옥상 정원 쉼터"
+      },
+      {
+        "src": "images/cheongju/sign.jpg",
+        "alt": "청주 아침햇살 실버빌리지 건물 옥상 간판"
+      },
+      {
+        "src": "images/cheongju/lounge3.jpg",
+        "alt": "청주 아침햇살 실버빌리지 3층 쉼터"
+      },
+      {
+        "src": "images/cheongju/rehab.jpg",
+        "alt": "청주 아침햇살 실버빌리지 1층 재활운동실"
+      },
+      {
+        "src": "images/cheongju/footbath.jpg",
+        "alt": "청주 아침햇살 실버빌리지 1층 족욕실"
+      },
+      {
+        "src": "images/cheongju/garden.jpg",
+        "alt": "청주 아침햇살 실버빌리지 옥상 정원"
+      },
+      {
+        "src": "images/cheongju/lounge4.jpg",
+        "alt": "청주 아침햇살 실버빌리지 4층 쉼터"
+      },
+      {
+        "src": "images/cheongju/dining.jpg",
+        "alt": "청주 아침햇살 실버빌리지 식사 공간"
+      }
+    ],
+    "summary": "청주 율량동에 있는 29세대 실버타운입니다. 1층은 주야간보호센터, 2층은 요양원, 3~5층은 실버타운입니다. 옥상 정원과 층별 쉼터가 있습니다. 보증금은 3,000만원부터입니다.",
     "tags": [
       "임대형",
-      "요양원 병설",
+      "같은 건물 요양원",
+      "주야간보호센터",
+      "옥상 정원",
+      "재활운동",
       "소규모"
     ],
     "prices": [
       {
-        "area": "확인중",
+        "area": "13평",
         "deposit": 3000,
         "monthly": 0,
         "meal": 0,
         "includes": [],
-        "note": "헬스케어헤럴드 2025-08 기사: 보증금 3,000만~1억3,000만원, 월 생활비 식사·공과금 포함 100만원대. 정확한 월 금액 미확인."
+        "note": "현재 월 생활비는 상담으로 안내. 참고: 2026년 8월 시설 제공 자료 기준 월 166만 7,500원(기본 생활비 128만 5,000원 + 90끼 식비 38만 2,500원)"
+      },
+      {
+        "area": "15평",
+        "deposit": 5000,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "현재 월 생활비는 상담으로 안내"
+      },
+      {
+        "area": "17평",
+        "deposit": 8000,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "현재 월 생활비는 상담으로 안내"
+      },
+      {
+        "area": "28평(부부 기준)",
+        "deposit": 12000,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "현재 월 생활비는 상담으로 안내"
+      },
+      {
+        "area": "34평(부부 기준)",
+        "deposit": 13000,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "현재 월 생활비는 상담으로 안내"
       }
     ],
     "eligibility": {
       "minAge": 60,
-      "independentLiving": null,
-      "couple": null,
+      "independentLiving": true,
+      "couple": true,
       "pet": null,
-      "note": "60세 이상(보도)"
+      "note": "만 60세 이상, 함께 사는 보호자는 60세 미만도 가능. 건강검진 결과 독립 생활에 지장이 없는 분"
     },
     "deposit": {
       "guarantee": {
@@ -13100,11 +13168,11 @@ window.FACILITIES = [
         "days": null,
         "deductions": "",
         "deathOrHospital": "",
-        "penalty": ""
+        "penalty": "계약이 끝날 때 반환. 계약 기간 중 퇴소 위약금은 계약서에서 확인"
       },
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2027-01-03",
       "sources": [
-        "공개 자료(언론 보도)"
+        "청주 아침햇살 실버빌리지 공식 홈페이지"
       ]
     },
     "entities": {
@@ -13115,30 +13183,37 @@ window.FACILITIES = [
       "operatingSince": 2023,
       "otherSites": null,
       "registered": {
-        "status": "확인중",
-        "authority": "충청북도 청주시"
+        "status": "있음",
+        "authority": "노인복지주택, 청주시, 2023-09-01 설치 (충북도 노인주거복지시설 현황, 2025년 12월 기준)"
       },
       "auditReport": {
         "public": false,
         "url": ""
       },
       "history": [],
-      "checkedAt": "2027-01-02"
+      "checkedAt": "2027-01-03"
     },
     "services": {
-      "mealsPerDay": null,
+      "mealsPerDay": 3,
       "hospital": {
         "name": "청주성모병원",
-        "distance": "주변(거리 확인 중)"
+        "distance": ""
       },
-      "nurse": "",
+      "nurse": "간호 상담, 혈압·혈당 확인, 약 관리",
       "programs": [
-        "작업치료사 1:1 재활운동",
-        "혈압·혈당 체크",
-        "투약관리",
-        "주 2회 세대 청소"
+        "작업치료사와 일대일 재활운동",
+        "노래교실",
+        "미술, 공예",
+        "명절 행사",
+        "봄 야유회, 옥상 산책"
       ],
-      "list": [],
+      "list": [
+        "혈압·혈당 확인",
+        "약 관리",
+        "응급 대응",
+        "방 청소와 침구 세탁 (횟수와 비용은 상담 때 확인)",
+        "우편물 관리"
+      ],
       "shuttle": null
     },
     "trial": {
@@ -13155,55 +13230,84 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "location": {
-      "nearby": [],
-      "note": "입지 유형 판단 근거: 청주 도심권, 교통 편리(보도). 광역시가 아닌 지방 도시 도심"
+      "nearby": [
+        {
+          "label": "사천근린공원",
+          "dist": "건물 앞"
+        },
+        {
+          "label": "신동아아파트 정류장",
+          "dist": "511번 버스"
+        }
+      ],
+      "note": "청주 율량동 아파트와 주택가"
     },
     "sources": [
       {
-        "label": "헬스케어헤럴드 '전호재의 노인복지주택 이야기 19. 아침햇살빌리지'(2025-08-13)",
-        "url": "https://www.healthcareherald.co.kr/news/articleView.html?idxno=54650"
+        "label": "청주 아침햇살 실버빌리지 공식 홈페이지 (2027-01-03 확인)",
+        "url": "http://www.silvervillage.kr/"
       },
       {
-        "label": "충청북도 노인복지시설 현황",
-        "url": "https://www.chungbuk.go.kr/welfare/contents.do?key=1079"
+        "label": "우리함께 공식 블로그, 청주점 글 (2027-01-03 확인)",
+        "url": "https://blog.naver.com/myiwoory2"
+      },
+      {
+        "label": "충북도 노인주거복지시설 현황 (2025년 12월 기준)",
+        "url": "https://www.chungbuk.go.kr/welfare/sub.do?key=1078"
+      },
+      {
+        "label": "매일경제 (2026-10-16)",
+        "url": "https://www.mk.co.kr/news/society/12177953"
+      },
+      {
+        "label": "헬스케어헤럴드 (2025-08-13, 건축물대장 인용)",
+        "url": "https://www.healthcareherald.co.kr/news/articleView.html?idxno=54650"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "locationType": "도심형",
     "meal": {
-      "mandatory": null,
+      "mandatory": 90,
       "mandatoryUnit": "식/월",
       "perMeal": null,
-      "kitchenInUnit": null,
+      "kitchenInUnit": true,
       "alternatives": [],
-      "note": "별도 식당 없이 층별 식사 공간 이용, 월 생활비에 식사 포함(100만원대, 보도)"
+      "note": "2026년 8월 시설 제공 자료 기준 월 90끼 38만 2,500원"
     },
     "scale": {
-      "households": 30,
+      "households": 29,
       "floors": "지하 2층~지상 5층 (실버타운은 3~5층)",
       "builtYear": null,
-      "note": "1층 주야간보호센터, 2층 요양원(2025-08 기사)"
+      "note": "정원 30명. 1층 주야간보호센터, 2층 요양원"
     },
-    "community": [],
+    "community": [
+      "옥상 정원",
+      "층별 쉼터",
+      "식사 공간",
+      "운동기구",
+      "영화감상실",
+      "족욕실",
+      "원적외선 쉼터",
+      "수경재배실",
+      "재활운동실",
+      "지하주차장"
+    ],
     "medical": {
-      "inHouse": "",
+      "inHouse": "작업치료사 재활운동 · 혈압·혈당 확인 · 약 관리",
       "nurse24": null,
       "generalHospital": {
-        "name": "",
+        "name": "청주성모병원",
         "distance": "",
         "minutes": null
       }
     },
     "transport": {
-      "subway": {
-        "name": "",
-        "walkMinutes": null
-      },
-      "busStop": null,
+      "subway": null,
+      "busStop": "511번 버스 신동아아파트 정류장",
       "shuttle": {
         "available": null,
         "route": "",
@@ -13211,17 +13315,17 @@ window.FACILITIES = [
       }
     },
     "green": {
-      "garden": null,
-      "trail": null,
-      "parkNearby": "사천근린공원(건물 앞, 2024년 조성)",
-      "farm": null,
-      "note": ""
+      "garden": true,
+      "trail": true,
+      "parkNearby": "사천근린공원(건물 앞)",
+      "farm": true,
+      "note": "5층 옥상 정원과 산책길"
     },
     "care": {
       "nursingHome": true,
-      "nursingHomeNote": "같은 건물 2층 요양원(2025-08 기사)",
-      "inHouseCare": null,
-      "inHouseCareNote": "같은 건물 1층 주야간보호센터 운영(보도)",
+      "nursingHomeNote": "같은 건물 2층 요양원(정원 29명)",
+      "inHouseCare": true,
+      "inHouseCareNote": "같은 건물 1층 주야간보호센터",
       "nearby": []
     },
     "group": "local",
@@ -13230,7 +13334,12 @@ window.FACILITIES = [
     "built": {
       "when": "2023년 9월",
       "kind": "개원"
-    }
+    },
+    "bldg": {
+      "land": "1,983㎡",
+      "gross": "4,559.22㎡"
+    },
+    "imagesNote": "사진: 시설 공식 홈페이지, 안내책자, 우리함께 공식 블로그 (2027-01-03 수집)"
   },
   {
     "id": "busan-001",
