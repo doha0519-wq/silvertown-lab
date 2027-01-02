@@ -207,7 +207,7 @@
   function mapBand() {
     var n = window.App.FACILITIES.filter(function (f) { return f.geo && f.geo.lat; }).length;
     var art = '<svg class="nmap-art" viewBox="0 0 120 64" aria-hidden="true"><path class="r" d="M0 46c18-6 30 4 48-4s26-22 44-20 20 8 28 6"/><path class="r" d="M0 20c14 4 24-6 40-2s22 14 36 12 28-12 44-10"/><path class="g" d="M30 0v64M74 0v64M0 34h120"/><g class="p"><path d="M44 30c0-5 3.6-9 8-9s8 4 8 9c0 6-8 13-8 13s-8-7-8-13z"/><circle cx="52" cy="30" r="2.6"/></g><circle class="d" cx="88" cy="40" r="4"/><circle class="d" cx="22" cy="28" r="3.5"/><circle class="d" cx="100" cy="16" r="3"/></svg>';
-    return '<section class="nmapb" aria-label="지도로 찾기"><div class="container"><a class="nmap" href="map.html"><span class="nmap-ic" aria-hidden="true">' + STICO("pin") + '</span><span class="nmap-t"><b>지도로 실버타운 찾기</b><small>전국 ' + n + '곳을 지도에서 한눈에</small></span>' + art + '<span class="nmap-go" aria-hidden="true">' + ARW + "</span></a></div></section>";
+    return '<section class="nmapb" aria-labelledby="nmap-h"><div class="container"><h2 id="nmap-h" class="nmap-h">지도로 실버타운 찾기</h2><a class="nmap" href="map.html"><span class="nmap-ic" aria-hidden="true">' + STICO("pin") + '</span><span class="nmap-t"><b>위치와 비용을 지도에서 한눈에</b><small>전국 ' + n + '곳, 지역과 조건으로 골라 보기</small></span>' + art + '<span class="nmap-go" aria-hidden="true">' + ARW + "</span></a></div></section>";
   }
   function homeHtml() {
     var A = window.App, S = A.SITE, esc = A.esc, F = A.FACILITIES, h = "";   // 맨 위 특별 혜택 슬라이드는 뺌(2027-01-02 대표님 지시), 메뉴의 "특별 혜택"으로 바로 이동
