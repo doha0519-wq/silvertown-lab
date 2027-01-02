@@ -10029,15 +10029,15 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "id": "gyeonggi-102",
     "name": "화성동탄2 헬스케어 리츠 시니어타운 (가칭)",
     "region": "경기",
     "district": "화성시",
-    "address": "경기도 화성시 동탄2택지개발지구 내 의료복지시설용지 약 18만㎡(블록·지번 미확인)",
+    "address": "경기도 화성시 목동 산 89-2 일원 (동탄2지구 의료복지시설용지)",
     "status": "계획",
     "openPlanned": "2030",
     "type": "임대형",
@@ -10121,9 +10121,11 @@ window.FACILITIES = [
         "2024-07-05 LH-엠디엠플러스 사업협약",
         "2025-06 MDM 2조원 규모 시니어타운 개발 보도",
         "2025-12 노인복지주택 2,898가구·오피스텔 1,150가구·한방병원, 총사업비 2.2조원, 2030 준공 예정 보도",
-        "2026-12 준공 목표 2030 유지, 일정 조정 중(고령자주택신문 2026-12-09)"
+        "2026-12 준공 목표 2030 유지, 일정 조정 중(고령자주택신문 2026-12-09)",
+        "2025-12 국내 첫 프로젝트 리츠로 승인(보도)",
+        "2026-12-14 땅값 잔금 낼 날짜(고령자주택신문 2026-12-20)"
       ],
-      "checkedAt": "2027-01-02"
+      "checkedAt": "2027-01-03"
     },
     "services": {
       "mealsPerDay": null,
@@ -10141,7 +10143,7 @@ window.FACILITIES = [
       "households": 2898,
       "floors": "",
       "builtYear": null,
-      "note": "가구수 엇갈림: 2024 계획 시니어주택 2,550가구(+오피스텔 874) vs 2025-12 보도 노인복지주택 2,898가구(+오피스텔 1,150). 최신 수치 기재, 확인 중."
+      "note": "노인복지주택 2,898세대, 연면적 약 58만 7,000㎡"
     },
     "meal": {
       "mandatory": null,
@@ -10191,6 +10193,10 @@ window.FACILITIES = [
       "note": "동탄2 내 별도 사업으로 700병상 상급종합병원(고려대의료원-우미건설 MOU, 2026-03 보도) 추진 중이나 본 사업과 다른 사업. 혼동 주의."
     },
     "sources": [
+      {
+        "label": "고령자주택신문 (2026-12-20)",
+        "url": "https://www.elderlypress.co.kr/news/articleView.html?idxno=57122"
+      },
       {
         "label": "아시아경제 동탄 '고령화 대응'(2025-12)",
         "url": "https://view.asiae.co.kr/article/2025122219022760157"
@@ -15047,6 +15053,34 @@ window.FACILITIES = [
         "alt": "에코뷰실버타운 배내골 계곡 사이 실버타운을 하늘에서 본 모습"
       },
       {
+        "src": "images/fac/gyeongnam-001-9.jpg",
+        "alt": "에코뷰실버타운 소파가 놓인 로비"
+      },
+      {
+        "src": "images/fac/gyeongnam-001-10.jpg",
+        "alt": "에코뷰실버타운 창밖이 보이는 식당"
+      },
+      {
+        "src": "images/fac/gyeongnam-001-11.jpg",
+        "alt": "에코뷰실버타운 바둑을 둘 수 있는 휴게실"
+      },
+      {
+        "src": "images/fac/gyeongnam-001-12.jpg",
+        "alt": "에코뷰실버타운 산이 보이는 운동실"
+      },
+      {
+        "src": "images/fac/gyeongnam-001-13.jpg",
+        "alt": "에코뷰실버타운 당구대"
+      },
+      {
+        "src": "images/fac/gyeongnam-001-14.jpg",
+        "alt": "에코뷰실버타운 나무로 된 사우나"
+      },
+      {
+        "src": "images/fac/gyeongnam-001-15.jpg",
+        "alt": "에코뷰실버타운 산 아래 텃밭"
+      },
+      {
         "src": "images/fac/gyeongnam-001-3.jpg",
         "alt": "에코뷰실버타운 산으로 둘러싸인 배추밭"
       },
@@ -15071,28 +15105,61 @@ window.FACILITIES = [
         "alt": "에코뷰실버타운 산책로 옆을 흐르는 계곡물"
       }
     ],
-    "summary": "양산 원동면 수목원 안에 있는 지하 1층·지상 4층 전원형 임대 실버타운. 텃밭을 가꾸는 영농작목반과 수목원 산책을 즐길 수 있습니다.",
+    "summary": "경남 양산에 있는 실버타운입니다. 19평형은 보증금 6,000만원에 1인 월 130만원입니다. 하루 세 끼 식사가 포함됩니다.",
     "tags": [
       "임대형",
-      "수목원",
-      "텃밭"
+      "보증금형 6,000만원부터",
+      "월 130만원부터",
+      "하루 세 끼 포함",
+      "텃밭·수목원",
+      "유료 살아보기"
     ],
     "prices": [
       {
-        "area": "확인중",
-        "deposit": 0,
+        "area": "19평형",
+        "deposit": 6000,
+        "monthly": 130,
+        "meal": 0,
+        "includes": [
+          "하루 세 끼",
+          "일반 관리비"
+        ],
+        "note": "공식 홈페이지 금액 · 1인 130만원, 부부 200만원. 전기요금 별도",
+        "mon1": 130,
+        "mon2": 200,
+        "monthly2": 200
+      },
+      {
+        "area": "21평형",
+        "deposit": 7000,
         "monthly": 0,
         "meal": 0,
         "includes": [],
-        "note": "공식 금액 확인 중 · 상담으로 안내"
+        "note": "공식 홈페이지 금액 · 월 관리비는 상담 때 확인"
+      },
+      {
+        "area": "23평형",
+        "deposit": 8000,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "공식 홈페이지 금액 · 월 관리비는 상담 때 확인"
+      },
+      {
+        "area": "38평형",
+        "deposit": 15000,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "공식 홈페이지 금액 · 월 관리비는 상담 때 확인"
       }
     ],
     "eligibility": {
       "minAge": 60,
       "independentLiving": true,
-      "couple": null,
+      "couple": true,
       "pet": null,
-      "note": ""
+      "note": "60세 이상, 부부는 한 명만 60세 이상이면 됩니다. 혼자 생활할 수 있는 분"
     },
     "deposit": {
       "guarantee": {
@@ -15118,45 +15185,59 @@ window.FACILITIES = [
         "deathOrHospital": "",
         "penalty": ""
       },
-      "checkedAt": "2027-01-02",
+      "checkedAt": "2027-01-03",
       "sources": []
     },
     "entities": {
       "developer": "",
       "builder": "아이티종합건축",
-      "builtYear": null,
-      "operator": "",
+      "builtYear": 2009,
+      "operator": "에코뷰카운티 (개인)",
       "operatingSince": null,
       "otherSites": null,
       "registered": {
-        "status": "확인중",
-        "authority": ""
+        "status": "있음",
+        "authority": "노인복지주택 (보건복지부 2026 현황)"
       },
       "auditReport": {
         "public": false,
         "url": ""
       },
-      "history": [],
-      "checkedAt": "2027-01-02"
+      "history": [
+        "2009-06 건물 사용승인",
+        "2021-10-18 노인복지주택 설치(보건복지부 현황)",
+        "2022-10 본바른병원과 협력"
+      ],
+      "checkedAt": "2027-01-03"
     },
     "services": {
-      "mealsPerDay": null,
+      "mealsPerDay": 3,
       "hospital": {
-        "name": "",
+        "name": "본바른병원(양산)",
         "distance": ""
       },
       "nurse": "",
-      "programs": [],
-      "list": [],
+      "programs": [
+        "차 모임",
+        "영농 활동",
+        "기체조와 요가",
+        "미술",
+        "시청각",
+        "인지 활동",
+        "레크리에이션"
+      ],
+      "list": [
+        "게스트하우스"
+      ],
       "shuttle": null
     },
     "trial": {
       "available": true,
       "options": [
-        "유료 체험 (살아보기)"
+        "유료 살아보기"
       ],
-      "price": "상담 시 안내",
-      "note": "공식 공지(2025년 3월): 체험은 유료로 진행"
+      "price": "1인 하루 8만원(19평형)",
+      "note": "체험은 유료(2025년 3월 공지)"
     },
     "mealTrial": {
       "available": null,
@@ -15167,19 +15248,36 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "location": {
-      "nearby": [],
-      "note": ""
+      "nearby": [
+        {
+          "label": "양산 나들목",
+          "dist": "차로 약 20분"
+        },
+        {
+          "label": "배내골 나들목",
+          "dist": "차로 약 10분"
+        }
+      ],
+      "note": "부산 30~40분, 울산 약 30분"
     },
     "sources": [
       {
-        "label": "에코뷰실버타운 공식 블로그",
-        "url": "https://blog.naver.com/ecoview589"
+        "label": "에코뷰실버타운 공식 홈페이지 (2027-01-03 확인)",
+        "url": "http://ecoview.co.kr/"
       },
       {
-        "label": "에코뷰실버타운 공식 홈페이지",
-        "url": "http://ecoview.co.kr/"
+        "label": "에코뷰카운티 공식 유튜브 (2025-10)",
+        "url": "https://www.youtube.com/watch?v=1KGAzUTCr4U"
+      },
+      {
+        "label": "보건복지부 2026 노인복지시설 현황 (2025년 12월 31일 기준)",
+        "url": "https://www.mohw.go.kr/boardDownload.es?bid=0019&list_no=1491006&seq=3"
+      },
+      {
+        "label": "에코뷰실버타운 공식 블로그",
+        "url": "https://blog.naver.com/ecoview589"
       },
       {
         "label": "헬스케어헤럴드 '노인복지주택 이야기 20'",
@@ -15188,25 +15286,36 @@ window.FACILITIES = [
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "locationType": "전원형",
     "meal": {
-      "mandatory": null,
+      "mandatory": 90,
       "mandatoryUnit": "식/월",
       "perMeal": null,
-      "kitchenInUnit": null,
+      "kitchenInUnit": true,
       "alternatives": [],
-      "note": "월 관리비에 하루 3식 포함(헬스케어헤럴드 2025)"
+      "note": "하루 세 끼, 월 관리비에 포함"
     },
     "scale": {
       "households": 35,
       "floors": "지하 1층~지상 4층",
       "builtYear": null,
-      "note": ""
+      "note": "공식 홈페이지 35세대, 보건복지부 현황 30세대"
     },
-    "community": [],
+    "community": [
+      "운동실",
+      "사우나",
+      "안마의자",
+      "당구대",
+      "탁구대",
+      "휴게실",
+      "강의실",
+      "텃밭",
+      "수목원 산책로",
+      "게스트하우스"
+    ],
     "medical": {
-      "inHouse": "",
+      "inHouse": "본바른병원 협력(2022년)",
       "nurse24": null,
       "generalHospital": {
         "name": "",
@@ -15216,7 +15325,7 @@ window.FACILITIES = [
     },
     "transport": {
       "subway": null,
-      "busStop": null,
+      "busStop": "에코뷰실버타운 정류장(8번, 1000번)",
       "shuttle": {
         "available": null,
         "route": "",
@@ -15242,14 +15351,15 @@ window.FACILITIES = [
     "openPlanned": "",
     "built": {
       "when": "2009년 6월",
-      "kind": "건물 준공"
+      "kind": "건물 사용승인"
     },
-    "imagesNote": "사진: 시설 공식 블로그 (2027-01 수집)",
+    "imagesNote": "사진: 시설 공식 홈페이지·블로그 (2027-01 수집)",
     "bldg": {
       "designer": "건축사사무소 솔",
       "land": "4,001㎡",
       "gross": "3,493.34㎡"
-    }
+    },
+    "priceBasis": "공식 홈페이지(2027년 1월 3일 확인, 홈페이지에 기준 날짜 없음)"
   },
   {
     "id": "gyeongnam-002",
@@ -15266,8 +15376,12 @@ window.FACILITIES = [
     "phone": "",
     "images": [
       {
-        "src": "images/fac/gyeongnam-002-1.jpg",
-        "alt": "일붕실버랜드 침대와 옷장이 있는 밝은 세대 방"
+        "src": "images/fac/gyeongnam-002-9.jpg",
+        "alt": "일붕실버랜드 산 아래 논 옆에 선 건물 전체 모습"
+      },
+      {
+        "src": "images/fac/gyeongnam-002-10.jpg",
+        "alt": "일붕실버랜드 침대와 옷장이 있는 방"
       },
       {
         "src": "images/fac/gyeongnam-002-2.jpg",
@@ -15276,6 +15390,10 @@ window.FACILITIES = [
       {
         "src": "images/fac/gyeongnam-002-3.jpg",
         "alt": "일붕실버랜드 식탁이 줄지어 놓인 넓은 식당"
+      },
+      {
+        "src": "images/fac/gyeongnam-002-1.jpg",
+        "alt": "일붕실버랜드 침대와 옷장이 있는 밝은 세대 방"
       },
       {
         "src": "images/fac/gyeongnam-002-4.jpg",
@@ -15294,15 +15412,26 @@ window.FACILITIES = [
         "alt": "일붕실버랜드 산 아래 텃밭을 일구는 입주민"
       },
       {
+        "src": "images/fac/gyeongnam-002-11.jpg",
+        "alt": "일붕실버랜드 당구대가 있는 방"
+      },
+      {
+        "src": "images/fac/gyeongnam-002-12.jpg",
+        "alt": "일붕실버랜드 침대와 휠체어가 있는 방"
+      },
+      {
         "src": "images/fac/gyeongnam-002-8.jpg",
         "alt": "일붕실버랜드 가을 나들이 돌계단"
       }
     ],
-    "summary": "사회복지법인 일붕복지관이 운영하는 전원형 유료양로시설. 보증금 없이 2년 선납제 또는 평생보장제로 입주하며 하루 3식과 관리비가 포함됩니다.",
+    "summary": "경남 의령에 있는 실버타운으로, 양로시설에 해당합니다. 보증금 없이 2년치 비용을 먼저 내거나 한 번 내고 평생 지내는 방식이 있습니다. 두 방식 모두 하루 세 끼와 관리비가 포함됩니다. 2026년 12월 보도에는 보증금을 내고 매달 생활비를 내는 방식도 나옵니다.",
     "tags": [
-      "보증금 없음",
-      "하루 3식",
-      "요양원 연계"
+      "보증금 없는 방식",
+      "월 환산 110만원부터",
+      "하루 세 끼 포함",
+      "요양원 연계",
+      "찜질방",
+      "차량 운행"
     ],
     "prices": [
       {
@@ -15351,9 +15480,9 @@ window.FACILITIES = [
     "eligibility": {
       "minAge": 60,
       "independentLiving": true,
-      "couple": null,
+      "couple": true,
       "pet": null,
-      "note": "거동이 불편하신 분은 별도 상담(공식)"
+      "note": "양로시설은 60세 이상이 기준. 거동이 불편한 분은 별도 상담(공식)"
     },
     "deposit": {
       "guarantee": {
@@ -15377,9 +15506,9 @@ window.FACILITIES = [
         "days": null,
         "deductions": "",
         "deathOrHospital": "",
-        "penalty": ""
+        "penalty": "평생보장제 중도 반환 기준은 확인되지 않음. 계약서에서 확인"
       },
-      "checkedAt": "2027-01-02",
+      "checkedAt": "2027-01-03",
       "sources": []
     },
     "entities": {
@@ -15390,32 +15519,41 @@ window.FACILITIES = [
       "operatingSince": 1996,
       "otherSites": null,
       "registered": {
-        "status": "확인중",
-        "authority": "경상남도 의령군"
+        "status": "있음",
+        "authority": "양로시설 (보건복지부 2026 현황)"
       },
       "auditReport": {
         "public": false,
         "url": ""
       },
-      "history": [],
-      "checkedAt": "2027-01-02"
+      "history": [
+        "1996-04-04 개관",
+        "2002-04 별관",
+        "2015 편백찜질방"
+      ],
+      "checkedAt": "2027-01-03"
     },
     "services": {
-      "mealsPerDay": null,
+      "mealsPerDay": 3,
       "hospital": {
-        "name": "",
+        "name": "의령병원",
         "distance": ""
       },
-      "nurse": "",
-      "programs": [],
-      "list": [
-        "1인 1실 아파트형",
-        "하루 3식",
-        "노인대학",
-        "텃밭(희망자)",
-        "협력병원 정기 방문"
+      "nurse": "간호사 2명 상주(2026년 12월 보도)",
+      "programs": [
+        "서예반",
+        "클래식과 통기타",
+        "시낭송회",
+        "파크골프",
+        "탁구 동호회",
+        "요가",
+        "온천 나들이"
       ],
-      "shuttle": null
+      "list": [
+        "편백찜질방",
+        "매달 첫 월요일 다과회"
+      ],
+      "shuttle": true
     },
     "trial": {
       "available": null,
@@ -15431,7 +15569,7 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "location": {
       "nearby": [],
       "note": ""
@@ -15444,27 +15582,47 @@ window.FACILITIES = [
       {
         "label": "일붕복지관 연혁",
         "url": "https://www.ilbung.co.kr/sub01/03_01.php"
+      },
+      {
+        "label": "일붕실버랜드 2027년 1월 일정표",
+        "url": "http://ilbung.co.kr/"
+      },
+      {
+        "label": "경남도민일보 (2026-12-29)",
+        "url": "https://www.idomin.com/news/articleView.html?idxno=2011681"
+      },
+      {
+        "label": "보건복지부 2026 노인복지시설 현황 (2025년 12월 31일 기준)",
+        "url": "https://www.mohw.go.kr/boardDownload.es?bid=0019&list_no=1491006&seq=3"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "locationType": "전원형",
     "meal": {
       "mandatory": 90,
       "mandatoryUnit": "식/월",
       "perMeal": null,
-      "kitchenInUnit": null,
+      "kitchenInUnit": true,
       "alternatives": [],
       "note": "하루 3식(월 90식) 이용료에 포함"
     },
     "scale": {
       "households": null,
-      "floors": "",
+      "floors": "지상 6층 (본관), 지하 1층~지상 3층 (별관), 지상 4층 (신관)",
       "builtYear": 1996,
-      "note": ""
+      "note": "정원 159명, 2025년 말 78명 생활"
     },
-    "community": [],
+    "community": [
+      "식당",
+      "편백찜질방",
+      "체력단련실",
+      "탁구장",
+      "당구대",
+      "텃밭",
+      "산책로"
+    ],
     "medical": {
       "inHouse": "",
       "nurse24": null,
@@ -15478,16 +15636,16 @@ window.FACILITIES = [
       "subway": null,
       "busStop": null,
       "shuttle": {
-        "available": null,
-        "route": "",
-        "freq": ""
+        "available": true,
+        "route": "의령, 마산, 궁류",
+        "freq": "요일별 운행(2027년 1월)"
       }
     },
     "green": {
       "garden": null,
-      "trail": null,
+      "trail": true,
       "parkNearby": "",
-      "farm": null,
+      "farm": true,
       "note": ""
     },
     "care": {
@@ -15520,28 +15678,74 @@ window.FACILITIES = [
     "type": "임대형",
     "category": [],
     "phone": "",
-    "images": [],
-    "summary": "가톨릭 재단이 1999년에 세운 원룸형 100실 노인복지주택(대건동 40실·윤일동 60실).",
+    "images": [
+      {
+        "src": "images/fac/gyeongbuk-001-1.jpg",
+        "alt": "월명성모의집 단지 전체 모습"
+      },
+      {
+        "src": "images/fac/gyeongbuk-001-2.jpg",
+        "alt": "월명성모의집 잔디밭에서 본 실버타운 건물"
+      },
+      {
+        "src": "images/fac/gyeongbuk-001-3.jpg",
+        "alt": "월명성모의집 싱크대가 있는 세대 방"
+      },
+      {
+        "src": "images/fac/gyeongbuk-001-4.jpg",
+        "alt": "월명성모의집 붙박이장과 발코니 창이 있는 세대 방"
+      },
+      {
+        "src": "images/fac/gyeongbuk-001-5.jpg",
+        "alt": "월명성모의집 꽃밭이 있는 정원"
+      },
+      {
+        "src": "images/fac/gyeongbuk-001-6.jpg",
+        "alt": "월명성모의집 나무 난간이 있는 데크길"
+      }
+    ],
+    "summary": "천주교 사회복지법인이 운영하는 100실 원룸형 실버타운입니다. 2026년 기준 혼자 살면 보증금 6,000만원에 월 생활비 90만 2,500원입니다. 입주비 600만원은 따로 냅니다. 월 생활비에는 식사와 관리비가 포함됩니다.",
     "tags": [
       "임대형",
-      "원룸형"
+      "보증금 6,000만원부터",
+      "월 90만원대",
+      "식사 포함",
+      "같은 곳 요양원·의원",
+      "체험 숙박 1박 3만원"
     ],
     "prices": [
       {
-        "area": "확인중",
-        "deposit": 0,
-        "monthly": 0,
+        "area": "원룸 14.5평(혼자)",
+        "deposit": 6000,
+        "monthly": 90.25,
         "meal": 0,
-        "includes": [],
-        "note": "공식 금액 확인 중 · 상담으로 안내"
+        "includes": [
+          "식대",
+          "전기·수도·난방"
+        ],
+        "note": "2026년 공식 금액 · 월 90만 2,500원 · 입주비 600만원 별도",
+        "mon1": 90.25
+      },
+      {
+        "area": "원룸 14.5평(부부)",
+        "deposit": 7000,
+        "monthly": null,
+        "meal": 0,
+        "includes": [
+          "식대",
+          "전기·수도·난방"
+        ],
+        "note": "2026년 공식 금액 · 월 143만 1,000원 · 입주비 700만원 별도",
+        "mon2": 143.1,
+        "monthly2": 143.1
       }
     ],
     "eligibility": {
       "minAge": 60,
       "independentLiving": true,
-      "couple": null,
+      "couple": true,
       "pet": null,
-      "note": ""
+      "note": "만 60세 이상, 거동과 인지 기능이 건강해 혼자 생활할 수 있는 분. 신원인수인 필요"
     },
     "deposit": {
       "guarantee": {
@@ -15563,30 +15767,36 @@ window.FACILITIES = [
       },
       "refundTerms": {
         "days": null,
-        "deductions": "",
+        "deductions": "보증금은 나갈 때 원금 반환",
         "deathOrHospital": "",
-        "penalty": ""
+        "penalty": "입주비는 2년 안에 나가면 계산식에 따라 일부 반환"
       },
-      "checkedAt": "2027-01-02",
-      "sources": []
+      "checkedAt": "2027-01-03",
+      "sources": [
+        "월명성모의집 2026년도 비용안내"
+      ]
     },
     "entities": {
       "developer": "",
       "builder": "",
-      "builtYear": null,
-      "operator": "재단법인 월명성모의집(가톨릭)",
+      "builtYear": 1999,
+      "operator": "사회복지법인 바오로복지재단",
       "operatingSince": 1999,
       "otherSites": null,
       "registered": {
-        "status": "확인중",
-        "authority": ""
+        "status": "있음",
+        "authority": "노인복지주택 (보건복지부 2026 현황)"
       },
       "auditReport": {
         "public": false,
         "url": ""
       },
-      "history": [],
-      "checkedAt": "2027-01-02"
+      "history": [
+        "1999-04-22 대건동 준공",
+        "1999-08-30 입주",
+        "2002-05-02 윤일동 준공"
+      ],
+      "checkedAt": "2027-01-03"
     },
     "services": {
       "mealsPerDay": null,
@@ -15594,15 +15804,27 @@ window.FACILITIES = [
         "name": "",
         "distance": ""
       },
-      "nurse": "",
-      "programs": [],
-      "list": [],
-      "shuttle": null
+      "nurse": "단지 의원 진료 주 2회",
+      "programs": [
+        "매일 미사",
+        "봄가을 나들이",
+        "매월 영화",
+        "토요일 노래방"
+      ],
+      "list": [
+        "장보기 대행",
+        "공과금 납부와 송금 대행",
+        "응급 상황 병원 동행"
+      ],
+      "shuttle": true
     },
     "trial": {
-      "available": null,
-      "options": [],
-      "price": ""
+      "available": true,
+      "options": [
+        "체험 숙박 1박"
+      ],
+      "price": "1박 3만원, 식사 한 끼 5,000원",
+      "note": "2명까지"
     },
     "mealTrial": {
       "available": null,
@@ -15613,42 +15835,67 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "location": {
-      "nearby": [],
+      "nearby": [
+        {
+          "label": "남김천 나들목",
+          "dist": "차로 3분"
+        }
+      ],
       "note": ""
     },
     "sources": [
       {
-        "label": "월명성모의집 공식 홈페이지",
-        "url": "http://www.wms.or.kr/"
+        "label": "월명성모의집 공식 입주안내 (2026년도 비용, 2025-12-28 게시)",
+        "url": "http://wms.or.kr/new/htm/sub06_2.htm?db=qna&amode=board_view&id=8780&type=read"
       },
       {
-        "label": "월명성모의집 연혁",
-        "url": "http://www.wms.or.kr/source/menu2e_01.html"
+        "label": "월명성모의집 공식 입주조건·절차",
+        "url": "http://wms.or.kr/new/htm/sub06_2.htm?db=qna&amode=board_view&id=8781&type=read"
+      },
+      {
+        "label": "월명성모의집 공식 체험숙박 안내",
+        "url": "http://wms.or.kr/new/htm/sub06_2.htm?db=qna&amode=board_view&id=8778&type=read"
+      },
+      {
+        "label": "보건복지부 2026 노인복지시설 현황 (2025년 12월 31일 기준)",
+        "url": "https://www.mohw.go.kr/boardDownload.es?bid=0019&list_no=1491006&seq=3"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "locationType": "전원형",
     "meal": {
       "mandatory": null,
       "mandatoryUnit": "식/월",
       "perMeal": null,
-      "kitchenInUnit": null,
+      "kitchenInUnit": true,
       "alternatives": [],
-      "note": ""
+      "note": "월 생활비에 한 달 식대 포함"
     },
     "scale": {
       "households": 100,
       "floors": "",
-      "builtYear": null,
-      "note": "대건동 40실·윤일동 60실"
+      "builtYear": 1999,
+      "note": "대건동 40실, 윤일동 60실. 2025년 말 92세대 입주"
     },
-    "community": [],
+    "community": [
+      "성당",
+      "휴게실",
+      "운동실",
+      "서예실",
+      "영화관",
+      "노래방",
+      "이미용실",
+      "텃밭",
+      "산책로",
+      "정원",
+      "데크길"
+    ],
     "medical": {
-      "inHouse": "",
+      "inHouse": "단지 의원 진료 주 2회",
       "nurse24": null,
       "generalHospital": {
         "name": "",
@@ -15660,21 +15907,21 @@ window.FACILITIES = [
       "subway": null,
       "busStop": null,
       "shuttle": {
-        "available": null,
-        "route": "",
-        "freq": ""
+        "available": true,
+        "route": "쇼핑, 온천, 대구 병원",
+        "freq": "정기 운행"
       }
     },
     "green": {
-      "garden": null,
-      "trail": null,
+      "garden": true,
+      "trail": true,
       "parkNearby": "",
-      "farm": null,
+      "farm": true,
       "note": ""
     },
     "care": {
-      "nursingHome": null,
-      "nursingHomeNote": "",
+      "nursingHome": true,
+      "nursingHomeNote": "같은 곳에 노인전문요양원",
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
@@ -15688,7 +15935,9 @@ window.FACILITIES = [
     },
     "bldg": {
       "dongs": 2
-    }
+    },
+    "imagesNote": "사진: 시설 공식 홈페이지 (2027-01-03 수집)",
+    "priceBasis": "2026년(공식 입주안내, 2025년 12월 28일 게시)"
   },
   {
     "id": "chungnam-001",
@@ -16583,19 +16832,22 @@ window.FACILITIES = [
     "category": [],
     "phone": "",
     "images": [],
-    "summary": "모악산 자락 전주 중인동의 446세대 분양형 노인복지주택(2013년 설치). 같은 주소에 요양병원이 있습니다.",
+    "summary": "모악산 자락 전주 중인동에 있는 446세대 분양형 노인복지주택입니다. 식당과 복지 서비스가 지금 운영되는지는 방문해서 확인해야 합니다.",
     "tags": [
       "분양형",
-      "446세대"
+      "446세대",
+      "모악산 자락",
+      "단지 텃밭",
+      "같은 주소에 별도 요양병원"
     ],
     "prices": [
       {
-        "area": "확인중",
+        "area": "19평형~32평형",
         "deposit": 0,
         "monthly": 0,
         "meal": 0,
         "includes": [],
-        "note": "공식 금액 확인 중 · 상담으로 안내"
+        "note": "지금 매매 가격은 상담 때 확인 · 2011년 분양가 3.3㎡당 최고 600만원"
       }
     ],
     "eligibility": {
@@ -16603,7 +16855,7 @@ window.FACILITIES = [
       "independentLiving": true,
       "couple": null,
       "pet": null,
-      "note": ""
+      "note": "지금 적용하는 입주 나이 제한은 확인 필요"
     },
     "deposit": {
       "guarantee": {
@@ -16629,7 +16881,7 @@ window.FACILITIES = [
         "deathOrHospital": "",
         "penalty": ""
       },
-      "checkedAt": "2027-01-02",
+      "checkedAt": "2027-01-03",
       "sources": []
     },
     "entities": {
@@ -16640,15 +16892,18 @@ window.FACILITIES = [
       "operatingSince": null,
       "otherSites": null,
       "registered": {
-        "status": "확인중",
-        "authority": ""
+        "status": "있음",
+        "authority": "노인복지주택 (보건복지부 2026 현황)"
       },
       "auditReport": {
         "public": false,
         "url": ""
       },
-      "history": [],
-      "checkedAt": "2027-01-02"
+      "history": [
+        "2011-10 분양",
+        "2013-05-30 노인복지주택 설치(보건복지부 현황)"
+      ],
+      "checkedAt": "2027-01-03"
     },
     "services": {
       "mealsPerDay": null,
@@ -16675,19 +16930,27 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "location": {
       "nearby": [],
-      "note": ""
+      "note": "모악산 자락, 중인동 시내버스 종점 근처"
     },
     "sources": [
       {
-        "label": "보건복지부 2026 노인복지시설 현황",
+        "label": "보건복지부 2026 노인복지시설 현황 (2025년 12월 31일 기준)",
         "url": "https://www.mohw.go.kr/boardDownload.es?bid=0019&list_no=1491006&seq=3"
       },
       {
         "label": "전북특별자치도 노인시설 현황",
         "url": "https://www.jeonbuk.go.kr/index.jeonbuk?menuCd=DOM_000000104001004012"
+      },
+      {
+        "label": "연합뉴스 (2011-10-10, 분양 기록)",
+        "url": "https://www.yna.co.kr/view/AKR20111010119400055"
+      },
+      {
+        "label": "전주시의회 회의록 (2013-10-21)",
+        "url": "https://council.jeonju.go.kr/"
       },
       {
         "label": "KB부동산 단지 정보",
@@ -16696,7 +16959,7 @@ window.FACILITIES = [
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "locationType": "도심근교형",
     "meal": {
       "mandatory": null,
@@ -16704,15 +16967,17 @@ window.FACILITIES = [
       "perMeal": null,
       "kitchenInUnit": null,
       "alternatives": [],
-      "note": ""
+      "note": "2013년 시의회에서 식당을 운영하지 않는다는 지적. 지금은 확인 필요"
     },
     "scale": {
       "households": 446,
       "floors": "최고 9층",
       "builtYear": 2013,
-      "note": ""
+      "note": "2025년 말 446세대 모두 입주"
     },
-    "community": [],
+    "community": [
+      "단지 텃밭"
+    ],
     "medical": {
       "inHouse": "",
       "nurse24": null,
@@ -16735,7 +17000,7 @@ window.FACILITIES = [
       "garden": null,
       "trail": null,
       "parkNearby": "",
-      "farm": null,
+      "farm": true,
       "note": ""
     },
     "care": {
@@ -16750,7 +17015,7 @@ window.FACILITIES = [
     "openPlanned": "",
     "built": {
       "when": "2013년 5월",
-      "kind": "준공"
+      "kind": "설치"
     },
     "bldg": {
       "dongs": 12,
@@ -16771,19 +17036,47 @@ window.FACILITIES = [
     "category": [],
     "phone": "",
     "images": [],
-    "summary": "정읍노인종합복지타운 안의 지상 7층 147세대 노인복지주택. 대부분 임대(137세대)이고 일부 분양(10세대)입니다.",
+    "summary": "정읍노인종합복지타운 안에 있는 147세대 아파트형 실버타운입니다. 임대 137세대, 분양 10세대입니다. 2026년 신규 임대 계약 중 가장 낮은 보증금은 1,950만원이며 월세는 16만원입니다. 시설이 정한 공식 가격은 아닙니다.",
     "tags": [
-      "임대형",
-      "147세대"
+      "임대형과 분양형",
+      "신규 임대 실거래 1,950만원부터",
+      "신규 계약 월세 16만원부터",
+      "147세대",
+      "같은 복지타운 요양원",
+      "실내 게이트볼장"
     ],
     "prices": [
       {
-        "area": "확인중",
-        "deposit": 0,
+        "area": "전용 32㎡(약 10평)",
+        "deposit": 1950,
         "monthly": 0,
         "meal": 0,
         "includes": [],
-        "note": "공식 금액 확인 중 · 상담으로 안내"
+        "note": "2026년 신규 임대 실거래 · 월세 16만원(관리비·식비 별도 확인)"
+      },
+      {
+        "area": "전용 45㎡(약 14평)",
+        "deposit": 3400,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "2026년 신규 임대 실거래 · 월세 16만원(관리비·식비 별도 확인)"
+      },
+      {
+        "area": "전용 59㎡(약 18평)",
+        "deposit": 4100,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "2026년 신규 임대 실거래 · 월세 24만원(관리비·식비 별도 확인)"
+      },
+      {
+        "area": "전용 84㎡(약 26평)",
+        "deposit": 7100,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "2026년 신규 임대 실거래 · 월세 25만원(관리비·식비 별도 확인)"
       }
     ],
     "eligibility": {
@@ -16791,7 +17084,7 @@ window.FACILITIES = [
       "independentLiving": true,
       "couple": null,
       "pet": null,
-      "note": ""
+      "note": "정확한 입주 나이와 자격은 상담 때 확인"
     },
     "deposit": {
       "guarantee": {
@@ -16817,26 +17110,29 @@ window.FACILITIES = [
         "deathOrHospital": "",
         "penalty": ""
       },
-      "checkedAt": "2027-01-02",
+      "checkedAt": "2027-01-03",
       "sources": []
     },
     "entities": {
       "developer": "지성주택건설",
       "builder": "",
-      "builtYear": null,
-      "operator": "",
+      "builtYear": 2008,
+      "operator": "유한회사 지성건설주택",
       "operatingSince": null,
       "otherSites": null,
       "registered": {
-        "status": "확인중",
-        "authority": ""
+        "status": "있음",
+        "authority": "노인복지주택 (보건복지부 2026 현황)"
       },
       "auditReport": {
         "public": false,
         "url": ""
       },
-      "history": [],
-      "checkedAt": "2027-01-02"
+      "history": [
+        "2008-09 준공",
+        "2011-11-16 노인복지주택 설치(보건복지부 현황)"
+      ],
+      "checkedAt": "2027-01-03"
     },
     "services": {
       "mealsPerDay": null,
@@ -16845,7 +17141,10 @@ window.FACILITIES = [
         "distance": ""
       },
       "nurse": "",
-      "programs": [],
+      "programs": [
+        "노인대학",
+        "게이트볼"
+      ],
       "list": [],
       "shuttle": null
     },
@@ -16863,19 +17162,27 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "location": {
       "nearby": [],
-      "note": ""
+      "note": "정읍노인종합복지타운 안"
     },
     "sources": [
       {
-        "label": "보건복지부 2026 노인복지시설 현황",
+        "label": "국토교통부 실거래가 공개시스템 (2027-01-03 조회)",
+        "url": "https://rt.molit.go.kr/"
+      },
+      {
+        "label": "보건복지부 2026 노인복지시설 현황 (2025년 12월 31일 기준)",
         "url": "https://www.mohw.go.kr/boardDownload.es?bid=0019&list_no=1491006&seq=3"
       },
       {
         "label": "전북특별자치도 노인시설 현황",
         "url": "https://www.jeonbuk.go.kr/index.jeonbuk?menuCd=DOM_000000104001004012"
+      },
+      {
+        "label": "전북도민일보 (2015-05-21)",
+        "url": "https://www.domin.co.kr/news/articleView.html?idxno=1068067"
       },
       {
         "label": "전북중앙신문",
@@ -16884,23 +17191,27 @@ window.FACILITIES = [
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "locationType": "도심근교형",
     "meal": {
       "mandatory": null,
       "mandatoryUnit": "식/월",
       "perMeal": null,
-      "kitchenInUnit": null,
+      "kitchenInUnit": true,
       "alternatives": [],
-      "note": ""
+      "note": "집에서 요리하거나 가까운 복지관 식당 이용(2014년 보도)"
     },
     "scale": {
       "households": 147,
       "floors": "지상 7층",
       "builtYear": 2008,
-      "note": "분양 10·임대 137세대(보건복지부 현황)"
+      "note": "임대 137세대, 분양 10세대. 2025년 말 139세대 입주"
     },
-    "community": [],
+    "community": [
+      "실버작은도서관",
+      "복지타운 실내 게이트볼장",
+      "노인복지관"
+    ],
     "medical": {
       "inHouse": "",
       "nurse24": null,
@@ -16927,8 +17238,8 @@ window.FACILITIES = [
       "note": ""
     },
     "care": {
-      "nursingHome": null,
-      "nursingHomeNote": "",
+      "nursingHome": true,
+      "nursingHomeNote": "같은 복지타운 안 요양원",
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
@@ -16939,7 +17250,8 @@ window.FACILITIES = [
     "built": {
       "when": "2008년 9월",
       "kind": "준공"
-    }
+    },
+    "priceBasis": "2026년 국토교통부 임대 실거래(2027년 1월 조회)"
   },
   {
     "id": "jeonbuk-004",
@@ -16955,19 +17267,39 @@ window.FACILITIES = [
     "category": [],
     "phone": "",
     "images": [],
-    "summary": "부영이 1999년에 세운 150세대 임대형 노인복지주택. 노인종합복지관·요양병원과 한 단지에 있습니다.",
+    "summary": "김제 노인종합복지타운 안에 있는 150세대 임대 아파트입니다. 2026년 신규 전세 계약은 보증금 2,244만원부터 신고됐습니다. 시설이 정한 공식 가격은 아닙니다. 복지관과 요양원이 한 단지에 있습니다.",
     "tags": [
       "임대형",
-      "150세대"
+      "전세 실거래 2,244만원부터",
+      "2026년 신규 계약 월세 0원",
+      "150세대",
+      "같은 단지 요양원",
+      "복지관 식당"
     ],
     "prices": [
       {
-        "area": "확인중",
-        "deposit": 0,
+        "area": "전용 23㎡(약 7평)",
+        "deposit": 2244,
         "monthly": 0,
         "meal": 0,
         "includes": [],
-        "note": "공식 금액 확인 중 · 상담으로 안내"
+        "note": "2026년 신규 전세 실거래 · 월세 0원"
+      },
+      {
+        "area": "전용 36㎡(약 11평)",
+        "deposit": 3359,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "2026년 신규 전세 실거래 3,359만원~3,432만원 · 월세 0원"
+      },
+      {
+        "area": "전용 48㎡(약 15평)",
+        "deposit": 4396,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "2026년 신규 전세 실거래 · 월세 0원"
       }
     ],
     "eligibility": {
@@ -16975,7 +17307,7 @@ window.FACILITIES = [
       "independentLiving": true,
       "couple": null,
       "pet": null,
-      "note": ""
+      "note": "만 60세 이상. 노인성 질환을 앓고 있거나 입원한 적이 있으면 입주 대상에서 제외(2022년 자료)"
     },
     "deposit": {
       "guarantee": {
@@ -17001,26 +17333,29 @@ window.FACILITIES = [
         "deathOrHospital": "",
         "penalty": ""
       },
-      "checkedAt": "2027-01-02",
+      "checkedAt": "2027-01-03",
       "sources": []
     },
     "entities": {
       "developer": "",
-      "builder": "",
-      "builtYear": null,
+      "builder": "부영주택",
+      "builtYear": 2000,
       "operator": "(주)부영",
       "operatingSince": null,
       "otherSites": null,
       "registered": {
-        "status": "확인중",
-        "authority": ""
+        "status": "있음",
+        "authority": "노인복지주택 (보건복지부 2026 현황)"
       },
       "auditReport": {
         "public": false,
         "url": ""
       },
-      "history": [],
-      "checkedAt": "2027-01-02"
+      "history": [
+        "1999-12-02 노인복지주택 설치(보건복지부 현황)",
+        "2000-10 사용승인"
+      ],
+      "checkedAt": "2027-01-03"
     },
     "services": {
       "mealsPerDay": null,
@@ -17029,8 +17364,14 @@ window.FACILITIES = [
         "distance": ""
       },
       "nurse": "",
-      "programs": [],
-      "list": [],
+      "programs": [
+        "복지관 취미 프로그램",
+        "게이트볼",
+        "노인대학"
+      ],
+      "list": [
+        "복지관 구내식당 이용(2022년 자료)"
+      ],
       "shuttle": null
     },
     "trial": {
@@ -17047,14 +17388,18 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "location": {
       "nearby": [],
-      "note": ""
+      "note": "김제 노인종합복지타운 안"
     },
     "sources": [
       {
-        "label": "보건복지부 2026 노인복지시설 현황",
+        "label": "국토교통부 실거래가 공개시스템 (2027-01-03 조회)",
+        "url": "https://rt.molit.go.kr/"
+      },
+      {
+        "label": "보건복지부 2026 노인복지시설 현황 (2025년 12월 31일 기준)",
         "url": "https://www.mohw.go.kr/boardDownload.es?bid=0019&list_no=1491006&seq=3"
       },
       {
@@ -17062,17 +17407,17 @@ window.FACILITIES = [
         "url": "https://www.jeonbuk.go.kr/index.jeonbuk?menuCd=DOM_000000104001004012"
       },
       {
-        "label": "김제시 노인전용주택 안내",
-        "url": "https://www.gimje.go.kr/index.gimje?menuCd=DOM_000002216003000000"
+        "label": "김제시 노인종합복지타운 안내",
+        "url": "https://www.gimje.go.kr/town/index.gimje?menuCd=DOM_000002216003001001"
       },
       {
-        "label": "모두의 단지 정보",
-        "url": "https://modoo.io/apartment/52210100223173"
+        "label": "건축공간연구원 고령친화 생활마을 연구 (2022-12)",
+        "url": "https://www.auri.re.kr/publicationFileDirect.es?bid=research&list_no=1930&seq=1"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "locationType": "도심근교형",
     "meal": {
       "mandatory": null,
@@ -17080,15 +17425,20 @@ window.FACILITIES = [
       "perMeal": null,
       "kitchenInUnit": null,
       "alternatives": [],
-      "note": ""
+      "note": "복지관 구내식당 이용(2022년 자료). 지금 식비는 확인 필요"
     },
     "scale": {
       "households": 150,
       "floors": "5층",
       "builtYear": 2000,
-      "note": ""
+      "note": "2025년 말 133세대 입주"
     },
-    "community": [],
+    "community": [
+      "텃밭",
+      "게이트볼장",
+      "야외공연장",
+      "노인종합복지관"
+    ],
     "medical": {
       "inHouse": "",
       "nurse24": null,
@@ -17111,12 +17461,12 @@ window.FACILITIES = [
       "garden": null,
       "trail": null,
       "parkNearby": "",
-      "farm": null,
+      "farm": true,
       "note": ""
     },
     "care": {
-      "nursingHome": null,
-      "nursingHomeNote": "",
+      "nursingHome": true,
+      "nursingHomeNote": "같은 단지 노인전문요양원(장기요양등급 필요)",
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
@@ -17126,11 +17476,13 @@ window.FACILITIES = [
     "openPlanned": "",
     "built": {
       "when": "2000년 10월",
-      "kind": "준공"
+      "kind": "사용승인"
     },
     "bldg": {
-      "dongs": 3
-    }
+      "dongs": 3,
+      "parking": "78대"
+    },
+    "priceBasis": "2026년 국토교통부 전세 실거래(2027년 1월 조회)"
   },
   {
     "id": "daegu-101",
@@ -17216,7 +17568,7 @@ window.FACILITIES = [
         "2026년 3월 땅 매각 추진 발표",
         "2026년 8월 기준 건축허가를 받지 못함"
       ],
-      "checkedAt": "2027-01-02"
+      "checkedAt": "2027-01-03"
     },
     "services": {
       "mealsPerDay": null,
@@ -17243,7 +17595,7 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "location": {
       "nearby": [],
       "note": ""
@@ -17268,7 +17620,7 @@ window.FACILITIES = [
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "locationType": "도심형",
     "meal": {
       "mandatory": null,
@@ -17280,7 +17632,7 @@ window.FACILITIES = [
     },
     "scale": {
       "households": 434,
-      "floors": "지하 6층~지상 49층 2개 동",
+      "floors": "지하 5층~지상 49층 2개 동",
       "builtYear": null,
       "note": ""
     },
@@ -17594,17 +17946,17 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "id": "seoul-104",
     "name": "은평 시니어 레지던스 (가칭)",
     "region": "서울",
     "district": "은평구",
     "address": "서울특별시 은평구 진관동 208-8 일원 (은평뉴타운 편익5블록)",
     "status": "공사중",
-    "openPlanned": "2028",
+    "openPlanned": "2028-05",
     "type": "임대형",
     "locationType": "도심형",
     "category": [
@@ -17612,7 +17964,7 @@ window.FACILITIES = [
       "복합개발",
       "은평뉴타운"
     ],
-    "summary": "은평뉴타운 진관동에 짓는 임대형 노인복지주택 214가구. 업무·문화·근린생활시설과 함께 짓는 복합 단지이며 2028년 준공 예정(보도)입니다.",
+    "summary": "은평뉴타운 진관동에 짓고 있는 214가구 임대형 노인복지주택입니다. 공사 기한은 2028년 5월 16일입니다. 2025년 말 기준 공정률은 약 16%입니다.",
     "tags": [
       "공사 중",
       "2028 준공 예정",
@@ -17684,9 +18036,11 @@ window.FACILITIES = [
         "2023-12-27 건축허가(보도)",
         "2024-12 본PF 2,500억원, 시공사 동원건설산업으로 변경(보도)",
         "2025-01 착공(보도)",
-        "2028 상반기 준공 예정(보도)"
+        "2028 상반기 준공 예정(보도)",
+        "2025년 말 공정률 15.89%(동원산업 공시)",
+        "2028-05-16 공사 기한(동원산업 공시)"
       ],
-      "checkedAt": "2027-01-02"
+      "checkedAt": "2027-01-03"
     },
     "services": {
       "mealsPerDay": null,
@@ -17774,7 +18128,7 @@ window.FACILITIES = [
     "group": "main",
     "notice": "공사 중인 곳입니다. 정식 이름, 운영사, 입주 조건은 아직 공개되지 않았습니다.",
     "built": {
-      "when": "2028년",
+      "when": "2028년 5월",
       "kind": "준공 예정"
     }
   },
@@ -17799,17 +18153,17 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "id": "seoul-105",
     "name": "쏠라체 북한산 (신한라이프케어)",
     "region": "서울",
     "district": "은평구",
-    "address": "서울특별시 은평구 (은평뉴타운, 정확한 주소 미공개)",
+    "address": "서울특별시 은평구 진관동 160-4",
     "status": "계획",
-    "openPlanned": "2029",
+    "openPlanned": "2030",
     "type": "임대형",
     "locationType": "도심형",
     "category": [
@@ -17817,10 +18171,10 @@ window.FACILITIES = [
       "요양원 연계",
       "복합시설"
     ],
-    "summary": "신한라이프케어가 은평구에 여는 실버타운과 요양원 복합시설. 2029년 개소 목표(2026년 10월 보도)입니다.",
+    "summary": "신한라이프케어가 은평구 진관동에 계획 중인 실버타운과 요양원 복합시설입니다. 2030년에 문을 여는 것이 목표입니다(2026년 12월 보도).",
     "tags": [
       "계획 단계",
-      "2029 목표",
+      "2030 목표",
       "요양원 연계",
       "보험사"
     ],
@@ -17888,9 +18242,10 @@ window.FACILITIES = [
       "history": [
         "2023 은평 사업부지 확보(보도)",
         "2026-09 일본 니켄세케이 설계 컨설팅 협약(신한금융 보도자료)",
-        "2029 개소 목표(2026-10 보도)"
+        "2030 개소 목표(2026년 10월, 12월 보도)",
+        "2026-02 은평구의회에서 착공 전 준비 단계로 보고"
       ],
-      "checkedAt": "2027-01-02"
+      "checkedAt": "2027-01-03"
     },
     "services": {
       "mealsPerDay": null,
@@ -17959,6 +18314,18 @@ window.FACILITIES = [
     },
     "sources": [
       {
+        "label": "땅집고 (2026-10-08)",
+        "url": "https://realty.chosun.com/site/data/html_dir/2026/10/08/2026100802929.html"
+      },
+      {
+        "label": "FETV (2026-12-31)",
+        "url": "https://www.fetv.co.kr/news/article.html?no=316003"
+      },
+      {
+        "label": "은평구의회 회의록 (2026-02-10)",
+        "url": "https://council.ep.go.kr/viewer/minutes.do?uid=3044"
+      },
+      {
         "label": "서울경제 신한라이프 청주 데이케어센터(2026-10-30)",
         "url": "https://www.sedaily.com/article/20108327"
       },
@@ -17978,7 +18345,7 @@ window.FACILITIES = [
     "group": "main",
     "notice": "개발 중인 곳입니다. 규모와 입주 조건은 아직 공개되지 않았습니다.",
     "built": {
-      "when": "2029년",
+      "when": "2030년",
       "kind": "개소 목표(보도)"
     }
   },
@@ -18003,15 +18370,15 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "id": "seoul-106",
     "name": "쏠라체 송파 (신한라이프케어)",
     "region": "서울",
     "district": "송파구",
-    "address": "서울특별시 송파구 위례지구 (정확한 주소 미공개)",
+    "address": "서울특별시 송파구 거여동 일대 (위례지구)",
     "status": "계획",
     "openPlanned": "2030",
     "type": "임대형",
@@ -18093,7 +18460,7 @@ window.FACILITIES = [
         "2026-07 실버타운 260여 세대·요양원 100명 규모 보도",
         "2030 개소 목표(2026-10 보도)"
       ],
-      "checkedAt": "2027-01-02"
+      "checkedAt": "2027-01-03"
     },
     "services": {
       "mealsPerDay": null,
@@ -18206,10 +18573,10 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "id": "seoul-107",
     "name": "고덕비즈밸리 시니어 복합시설 (가칭)",
     "region": "서울",
@@ -18296,7 +18663,7 @@ window.FACILITIES = [
         "2026-12-22 서울시 건축위원회 통과",
         "2027 착공, 2030 준공 목표(강동구)"
       ],
-      "checkedAt": "2027-01-02"
+      "checkedAt": "2027-01-03"
     },
     "services": {
       "mealsPerDay": null,
@@ -18406,10 +18773,10 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "id": "gyeonggi-106",
     "name": "구리갈매역세권 실버스테이 (가칭)",
     "region": "경기",
@@ -18495,9 +18862,10 @@ window.FACILITIES = [
       "history": [
         "2024-12 국토부·LH 실버스테이 시범사업 공모",
         "2025-04 우미건설 컨소시엄 우선협상대상자",
-        "2026-12 부지 매매계약 예정, 2027-01 착공·2029 말 입주 목표(보도)"
+        "2026-12 부지 매매계약 예정, 2027-01 착공·2029 말 입주 목표(보도)",
+        "2026-12 땅 계약, 2027-01 착공, 이르면 2029년 말 입주 목표(고령자주택신문 2026-12-20)"
       ],
-      "checkedAt": "2027-01-02"
+      "checkedAt": "2027-01-03"
     },
     "services": {
       "mealsPerDay": null,
@@ -18566,6 +18934,10 @@ window.FACILITIES = [
     },
     "sources": [
       {
+        "label": "고령자주택신문 (2026-12-20)",
+        "url": "https://www.elderlypress.co.kr/news/articleView.html?idxno=57122"
+      },
+      {
         "label": "고령자주택신문 신규 실버타운 7곳 점검(2026-12-09)",
         "url": "https://www.elderlypress.co.kr/news/articleView.html?idxno=56301"
       },
@@ -18606,10 +18978,10 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "id": "gyeonggi-107",
     "name": "의왕 백운밸리 시니어 레지던스 (가칭)",
     "region": "경기",
@@ -18695,9 +19067,10 @@ window.FACILITIES = [
       "history": [
         "2026-04 기공식(보도)",
         "2026-09 노인복지주택 1개 동·오피스텔 4개 동 선매각 추진(세빌스코리아)",
-        "2026-11 땅값 잔금이 늦어져 착공이 2027-03 뒤로 밀림(보도)"
+        "2026-11 땅값 잔금이 늦어져 착공이 2027-03 뒤로 밀림(보도)",
+        "2026-12 병원 개설 사전심의와 건축허가를 마쳤다고 의왕시의회에서 설명"
       ],
-      "checkedAt": "2027-01-02"
+      "checkedAt": "2027-01-03"
     },
     "services": {
       "mealsPerDay": null,
@@ -18813,10 +19186,10 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "id": "gyeonggi-108",
     "name": "케어닥 케어홈 골드라이스 (김포)",
     "region": "경기",
@@ -18902,7 +19275,7 @@ window.FACILITIES = [
       "history": [
         "2026-07 시공 본격화, 2028-01 준공 예정(케어닥 발표)"
       ],
-      "checkedAt": "2027-01-02"
+      "checkedAt": "2027-01-03"
     },
     "services": {
       "mealsPerDay": null,
@@ -18915,7 +19288,9 @@ window.FACILITIES = [
       "list": [],
       "shuttle": null
     },
-    "community": [],
+    "community": [
+      "1층 주간보호센터(계획)"
+    ],
     "scale": {
       "households": 180,
       "floors": "",
@@ -19007,15 +19382,15 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "id": "gyeonggi-109",
     "name": "과천 의료복합 시니어 레지던스 (가칭)",
     "region": "경기",
     "district": "과천시",
-    "address": "경기도 과천 공공주택지구 내 특별계획구역 (정확한 위치 미확인)",
+    "address": "경기도 과천시 막계동 1003-5 일원",
     "status": "계획",
     "openPlanned": "2032",
     "type": "임대형",
@@ -19024,7 +19399,7 @@ window.FACILITIES = [
       "대학병원 연계",
       "의료복합"
     ],
-    "summary": "과천시 의료복합개발사업(대학병원 유치) 안에 계획된 시니어 레지던스. 넷마블 자회사 엔탑자산관리가 개발과 임대·운영을 맡는다고 2026년 10월 밝혔습니다.",
+    "summary": "과천시 막계동 의료복합단지에 계획된 시니어 레지던스입니다. 2029년 착공, 2032년 준공이 목표입니다. 함께 들어설 예정인 아주대 과천병원은 경기도의 병원 개설 심의가 보류된 상태입니다(2026년 12월 보도).",
     "tags": [
       "계획 단계",
       "대학병원 연계",
@@ -19093,9 +19468,10 @@ window.FACILITIES = [
         "url": ""
       },
       "history": [
-        "2026-10-29 엔탑자산관리 사업 참여 공시(부동산 취득 1조 3,321억원)"
+        "2026-10-29 엔탑자산관리 사업 참여 공시(부동산 취득 1조 3,321억원)",
+        "2026-12 아주대 과천병원 경기도 개설 심의 보류(B tv 뉴스 2026-12-11)"
       ],
-      "checkedAt": "2027-01-02"
+      "checkedAt": "2027-01-03"
     },
     "services": {
       "mealsPerDay": null,
@@ -19164,6 +19540,10 @@ window.FACILITIES = [
     },
     "sources": [
       {
+        "label": "B tv 뉴스 (2026-12-11)",
+        "url": "https://news.skbroadband.com/news/articleView.html?idxno=245779"
+      },
+      {
         "label": "머니투데이 넷마블 자회사 과천 실버타운(2026-10-29)",
         "url": "https://www.mt.co.kr/tech/2026/10/29/2026102916301465502"
       },
@@ -19211,15 +19591,15 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "id": "gyeonggi-110",
     "name": "군포 대야미 실버스테이 (가칭)",
     "region": "경기",
     "district": "군포시",
-    "address": "경기도 군포시 대야미동 주상복합용지 M1",
+    "address": "경기도 군포시 둔대동 230 일원 (대야미지구 M1)",
     "status": "계획",
     "openPlanned": "2030",
     "type": "임대형",
@@ -19228,7 +19608,7 @@ window.FACILITIES = [
       "실버스테이",
       "공공지원 민간임대"
     ],
-    "summary": "이랜드건설이 HUG 실버스테이 공모 우선협상대상자로 선정된 336세대 사업. 20년 이상 장기 임대로 운영하는 제도입니다.",
+    "summary": "군포 대야미지구에 계획된 336세대 실버스테이입니다. 2026년 9월 4일 사업계획 승인 내용이 고시됐습니다. 20년 이상 장기 임대로 운영할 예정이며, 2030년 12월 준공이 목표입니다.",
     "tags": [
       "계획 단계",
       "실버스테이",
@@ -19297,9 +19677,10 @@ window.FACILITIES = [
         "url": ""
       },
       "history": [
-        "2026-06 HUG 2025년 제1차 공공지원 민간임대 민간제안 공모 우선협상대상자(보도)"
+        "2026-06 HUG 2025년 제1차 공공지원 민간임대 민간제안 공모 우선협상대상자(보도)",
+        "2026-09-04 군포시 주택건설사업계획 승인(고시 제2026-104호)"
       ],
-      "checkedAt": "2027-01-02"
+      "checkedAt": "2027-01-03"
     },
     "services": {
       "mealsPerDay": null,
@@ -19368,6 +19749,10 @@ window.FACILITIES = [
     },
     "sources": [
       {
+        "label": "군포시 고시 (2026-09-04, 토지이음)",
+        "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=642001"
+      },
+      {
         "label": "더벨 이랜드건설 시니어주거 사업(2026-06-18)",
         "url": "https://www.thebell.co.kr/front/newsview.asp?code=0407&key=202606181451498040102835"
       },
@@ -19408,10 +19793,10 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "id": "busan-101",
     "name": "부산 명지 실버스테이 (가칭)",
     "region": "부산",
@@ -19497,7 +19882,7 @@ window.FACILITIES = [
         "2022 부지 매입, 2025 건축허가(보도)",
         "2026-06 HUG 실버스테이 우선협상대상자(보도)"
       ],
-      "checkedAt": "2027-01-02"
+      "checkedAt": "2027-01-03"
     },
     "services": {
       "mealsPerDay": null,

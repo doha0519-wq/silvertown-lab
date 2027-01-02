@@ -335,7 +335,7 @@
     }
     function extraTables() {
       return (C.tables || []).map(function (tb) {
-        return '<h4 class="d2-sub">' + esc(tb.title) + '</h4><div class="d2-scroll" tabindex="0" role="region" aria-label="' + esc(tb.title) + '"><table class="d2-tbl d2-tbl--cmp"><thead><tr>' +
+        return '<h4 class="d2-sub">' + esc(tb.title) + '</h4><div class="d2-scroll" tabindex="0" role="region" aria-label="' + esc(tb.title) + '"><table class="d2-tbl d2-tbl--cmp' + (tb.head.length < 3 || tb.all ? " d2-tbl--keep" : "") + '"><thead><tr>' +
           tb.head.map(function (x) { return '<th scope="col">' + esc(x) + "</th>"; }).join("") + "</tr></thead><tbody>" +
           tb.rows.map(function (r) { return "<tr>" + r.map(function (c, i) { return i ? "<td>" + esc(c) + "</td>" : '<th scope="row">' + esc(c) + "</th>"; }).join("") + "</tr>"; }).join("") +
           "</tbody></table></div>" + (tb.note ? '<p class="d2-note">' + esc(tb.note) + "</p>" : "");
