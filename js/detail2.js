@@ -270,7 +270,7 @@
     /* ---------- 탭 1. 비용 ---------- */
     var calcRows = (f.prices || []).filter(function (p) { return p.mon1 > 0 || p.mon2 > 0; });
     var per = (f.meal || {}).perMeal > 0 ? f.meal.perMeal / 10000 : 0;
-    var adds = (per ? [{ k: "meal", name: "하루 한 끼 더", sub: "1인 월 30식", perMonth: per * 30 }] : []).concat(C.adds || []);
+    var adds = (per && !C.ownMealAdd ? [{ k: "meal", name: "하루 한 끼 더", sub: "1인 월 30식", perMonth: per * 30 }] : []).concat(C.adds || []);
     var depRange = {}; ((C.compare || {}).rows || []).forEach(function (r) { depRange[r[0]] = r[2]; });
     (C.types || []).forEach(function (t) { depRange[t.name] = t.dep; });
     function typeList() {
@@ -309,7 +309,7 @@
           "</div>" +
           '<div class="d2-out" aria-live="polite"><p class="d2-out-sel"></p><p class="d2-out-total"><small>한 달 예상 생활비</small><strong></strong></p>' +
           '<ul class="d2-out-rows"></ul><p class="d2-out-dep"><small>보증금</small><b></b></p></div></div>' +
-          '<p class="d2-note">전기·수도·냉난방 실비와 부가세는 별도입니다. 실제 금액은 상담과 계약서로 확인해 주세요.</p>';
+          '<p class="d2-note">' + esc(C.calcNote || "전기·수도·냉난방 실비와 부가세는 별도입니다. 실제 금액은 상담과 계약서로 확인해 주세요.") + "</p>";
       }
       if (C.compare && !C.types) {
         h += '<h4 class="d2-sub">전체 타입 비교</h4><div class="d2-scroll" tabindex="0" role="region" aria-label="전체 타입 비교 표"><table class="d2-tbl d2-tbl--cmp"><thead><tr>' +
@@ -436,7 +436,7 @@
     var VLX = C.layout === "vl";
     var PL = C.plan || autoPlan(f);
     if (PL) addP("plan", "📅", PL.tab || (/분양형/.test(f.type || "") ? "분양 일정" : "진행 일정"), PL.sub || "지금 상황 · 앞으로 일정", "SCHEDULE", PL.tab || (/분양형/.test(f.type || "") ? "분양 일정" : "진행 일정"), "", planHtml);
-    if (C.plans) addP("room", "🏠", "주거공간", C.vr ? "평면도 · 집 안 둘러보기" : "타입별 평면도 · 실내", "ROOMS", "주거공간", "타입별 평면도와 실내 사진입니다. 누르면 크게 보입니다.", roomHtml);
+    if (C.plans) addP("room", "🏠", "주거공간", (C.sub || {}).room || (C.vr ? "평면도 · 집 안 둘러보기" : "타입별 평면도 · 실내"), "ROOMS", "주거공간", C.roomLead || "타입별 평면도와 실내 사진입니다. 누르면 크게 보입니다.", roomHtml);
     addP("price", "💰", "입주비용", "보증금 · 월 이용료", "PRICE", "보증금 & 월 이용료", typeList().length ? "타입별 넓이와 금액을 한눈에 보세요." : "아직 공개된 금액이 없습니다. 나오면 바로 반영합니다.", function () { return typesHtml() + extraTables() + faqHtml(); });
     if (calcRows.length) addP("calc", "🧮", "생활비 계산", "타입·인원별 한 달 비용", "CALCULATOR", "한 달 생활비 계산", "타입과 인원을 누르면 바로 계산됩니다.", costHtml);
     var SB = C.sub || {};
