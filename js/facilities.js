@@ -15715,7 +15715,7 @@ window.FACILITIES = [
     ],
     "prices": [
       {
-        "area": "원룸 14.5평(혼자)",
+        "area": "원룸 14.5평, 혼자",
         "deposit": 6000,
         "monthly": 90.25,
         "meal": 0,
@@ -15727,7 +15727,7 @@ window.FACILITIES = [
         "mon1": 90.25
       },
       {
-        "area": "원룸 14.5평(부부)",
+        "area": "원룸 14.5평, 부부",
         "deposit": 7000,
         "monthly": null,
         "meal": 0,
