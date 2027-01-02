@@ -136,3 +136,17 @@ body.page-map { overflow: hidden; }
 .mp-fx.is-c .mp-fx-ph { width: 44px; height: 44px; }
 .mp-pin.is-fx { background: #1a1714; border-color: #1a1714; } .mp-pin.is-fx b { color: #f0d9a8; } .mp-pin.is-fx span { color: #fff; }
 .mp-pin.is-fx::after { border-top-color: #1a1714; filter: none; } .mp-pin.is-fx.pos-b::after { border-bottom-color: #1a1714; border-top-color: transparent; }
+
+/* 실버타운연구소 혜택 (VL르웨스트·파크로쉬): 금색 머리줄, 살짝 떠오르는 움직임, 사진 둘레 빛 */
+.mp-fx-c small:empty { display: none; }
+.mp-fx.is-lab { animation: mpFloat 2.6s ease-in-out infinite; }
+.mp-fx.is-lab .mp-fx-c { border-color: #b08d57; box-shadow: 0 6px 18px rgba(176,141,87,.45); }
+.mp-fx.is-lab .mp-fx-c i { background: linear-gradient(90deg, #8a6a35, #b08d57 50%, #8a6a35); background-size: 200% 100%; color: #fff; animation: mpShine 3s linear infinite; }
+.mp-fx.is-lab .mp-fx-n { background: #b08d57; }
+.mp-fx.is-lab .mp-fx-n em { color: #fff; }
+.mp-fx.is-lab .mp-fx-ph { border-color: #f0d9a8; }
+.mp-fx.is-lab .mp-fx-ph::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid #b08d57; animation: mpRing 2s ease-out infinite; }
+@keyframes mpFloat { 0%, 100% { transform: translate(-50%, -100%); } 50% { transform: translate(-50%, calc(-100% - 6px)); } }
+@keyframes mpShine { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+@keyframes mpRing { 0% { transform: scale(.9); opacity: .9; } 100% { transform: scale(1.45); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mp-fx.is-lab, .mp-fx.is-lab .mp-fx-c i, .mp-fx.is-lab .mp-fx-ph::before { animation: none; } }
