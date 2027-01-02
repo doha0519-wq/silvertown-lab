@@ -7,8 +7,8 @@
   var SITE = window.SITE || {};
   var ALL = window.FACILITIES || [];
   // group: "main"(수도권·부산 라우어/라티브, 메인 사이트) / "local"(지방, 별도 페이지)
-  var FACILITIES = ALL.filter(function (f) { return f.group !== "local"; });
-  var LOCAL = ALL.filter(function (f) { return f.group === "local"; });
+  var FACILITIES = ALL; // 2027-01-02: 지방 시설도 목록·찾기에 함께 보임
+  var LOCAL = ALL.filter(function (f) { return ["서울", "경기", "인천", "부산"].indexOf(f.region) < 0; }); // 지방(수도권·부산 밖) 묶음
   document.documentElement.classList.remove("no-js");
 
   /* ---------- 저장소 (막혀 있어도 오류 없이) ---------- */
@@ -428,7 +428,7 @@
       var cur = g.href.split("#")[0] === page && !g.dropdown && g.href.indexOf("#") < 0 ? ' aria-current="page"' : "";
       if (g.dropdown === "regions") {
         return '<li class="gnb-item"><button type="button" class="gnb-link" aria-expanded="false" aria-controls="drop-' + i + '">' + esc(g.label) + ' <span aria-hidden="true">▾</span></button>' +
-          '<ul class="gnb-drop" id="drop-' + i + '"><li><a href="list.html">전체 (수도권·부산)</a></li>' + regionLinks + '<li><a href="list.html?x=planned">개원 예정지</a></li><li><a href="local.html">지방 실버타운 (별도)</a></li></ul></li>';
+          '<ul class="gnb-drop" id="drop-' + i + '"><li><a href="list.html">전체</a></li>' + regionLinks + '<li><a href="list.html?x=planned">개원 예정지</a></li><li><a href="local.html">지방 실버타운</a></li></ul></li>';
       }
       return '<li class="gnb-item"><a class="gnb-link' + (g.primary ? " gnb-link--primary" : g.mark ? " gnb-link--mark" : "") + '" href="' + esc(g.href) + '"' + cur + ">" + (g.primary ? '<span class="gb-ico" aria-hidden="true">' + ICO("✍") + '</span>' : "") + esc(g.label) + "</a></li>";
     }).join("");
@@ -457,7 +457,7 @@
         '<div class="m-menu-head"><span class="logo">' + logo + '</span><button type="button" class="close-btn" data-close-menu>닫기 ✕</button></div>' +
         SITE.gnb.map(function (g) {
           var s = '<a class="m-link' + (g.mark ? " m-link--mark" : "") + '" href="' + esc(g.href) + '">' + esc(g.label) + "</a>";
-          if (g.dropdown === "regions") s += '<div class="m-sub">' + (SITE.regions || []).map(function (r) { return '<a href="list.html?region=' + encodeURIComponent(r.key) + '">' + esc(r.key) + "</a>"; }).join("") + '<a href="list.html?x=planned">개원 예정지</a><a href="local.html">지방 (별도)</a></div>';
+          if (g.dropdown === "regions") s += '<div class="m-sub">' + (SITE.regions || []).map(function (r) { return '<a href="list.html?region=' + encodeURIComponent(r.key) + '">' + esc(r.key) + "</a>"; }).join("") + '<a href="list.html?x=planned">개원 예정지</a><a href="local.html">지방 실버타운</a></div>';
           return s;
         }).join("") +
         '<div class="m-menu-foot"><button type="button" class="btn btn--block btn--app" data-app-install hidden>' + ICO("📲") + ' 실버타운연구소 앱 설치</button><button type="button" class="btn btn--block" data-fs-toggle></button>' +

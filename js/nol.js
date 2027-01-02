@@ -198,7 +198,7 @@
       l.slice(0, 3).map(function (f) { var m = A.minOf(f, "monthly"); return '<a href="' + A.detailUrl(f) + '">' + A.img(((f.images || [])[0] || {}).src, 320, 320, "") + "<b>" + A.esc(f.name.replace(/\s*\(.*\)$/, "")) + "</b><span>" + (m ? "월 " + wm(m) + "~" : "상담 확인") + "</span></a>"; }).join("") + "</div></section>";
   }
   /* 내 조건으로 찾기 (2027-01-02 사업 전략: 조건을 고르면 추천 → 조건 저장하고 소식 받기) */
-  var FIT = [["n", "몇 분이 입주하시나요?", ["혼자", "부부 두 분"], -1], ["rg", "희망 지역", ["지역 무관", "서울", "경기", "인천", "부산"], 0],
+  var FIT = [["n", "몇 분이 입주하시나요?", ["혼자", "부부 두 분"], -1], ["rg", "희망 지역", ["지역 무관", "서울", "경기·인천", "부산·경남", "그 외 지방"], 0],
     ["dep", "보증금 예산", ["3억 원 이하", "5억 원 이하", "10억 원 이하", "제한 없음"], 3], ["mon", "한 달 생활비", ["150만 원 이하", "250만 원 이하", "350만 원 이하", "제한 없음"], 3]];
   var FIT_DEP = [30000, 50000, 100000, Infinity], FIT_MON = [150, 250, 350, Infinity];
   function fitMon(p, two) { return two ? p.mon2 : (p.mon1 != null ? p.mon1 : p.mon2 != null ? 0 : p.monthly); }
@@ -264,7 +264,7 @@
       var pick = {}; FIT.forEach(function (q) { var c = fit.querySelector('input[name="' + q[0] + '"]:checked'); pick[q[0]] = c ? +c.value : -1; });
       if (pick.n < 0) { var er = fit.querySelector("#nfit-e"); er.textContent = "몇 분이 입주하시는지 골라 주세요."; fit.querySelector('input[name="n"]').focus(); er.closest(".nf").scrollIntoView({ block: "center" }); return; }
       var two = pick.n === 1, rg = pick.rg ? FIT[1][2][pick.rg] : "", dmax = [30000, 50000, 100000, Infinity][pick.dep], mmax = [150, 250, 350, Infinity][pick.mon], out = root.querySelector(".nfit-r");
-      var hit = F.filter(function (f) { return !A.isPlanned(f) && (!rg || A.matches(f, { region: [rg] })); }).map(function (f) {
+      var hit = F.filter(function (f) { return !A.isPlanned(f) && (!rg || (rg === "그 외 지방" ? ["서울", "경기", "인천", "부산", "울산", "경남"].indexOf(f.region) < 0 : A.regionGroup(f) === rg)); }).map(function (f) {
         var rows = fitRows(f, two, dmax, mmax), ms = rows.map(function (p) { return fitMon(p, two); }).filter(function (x) { return x > 0; }), ds = rows.map(function (p) { return p.deposit; }).filter(function (x) { return x > 0; });
         return { f: f, ok: rows.length > 0 || (dmax === Infinity && mmax === Infinity), c: ms.length ? Math.min.apply(null, ms) : 0, d: ds.length ? Math.min.apply(null, ds) : 0 };
       }).filter(function (x) { return x.ok; }).sort(function (a, b) { return (a.c || 9e9) - (b.c || 9e9); });

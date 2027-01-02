@@ -2729,7 +2729,7 @@ window.FACILITIES = [
       "입주 프로모션 진행 중",
       "계약 5년 (의무거주 2년)",
       "만 60세 이상 (부부는 한 분만)",
-            "KB골든라이프케어 직영",
+      "KB골든라이프케어 직영",
       "방문요양 연계",
       "의무식 월 60식 (1식 11,000원)",
       "북한산 자락·옥상정원"
@@ -2969,7 +2969,7 @@ window.FACILITIES = [
         "전문운동지도사 운동 코칭",
         "건강검진 서비스",
         "주 1회 하우스키핑",
-        "이불 세탁" 
+        "이불 세탁"
       ],
       "shuttle": false,
       "note": "서비스 내용은 운영 상황에 따라 달라질 수 있으며, 운영에 따라 유료로 제공될 수 있습니다 (공식 홈페이지)."
@@ -12023,22 +12023,46 @@ window.FACILITIES = [
     "category": [],
     "phone": "033-534-6600",
     "images": [],
-    "summary": "동해 망상 바닷가 근처 온천형 실버타운. 공빠TV 소개 기준 보증금 1억대, 월 생활비 약 140만원(하루 3식 포함)의 가성비 시설입니다.",
+    "summary": "동해 망상 바닷가 근처, 지하 온천탕이 있는 지상 10층 노인복지주택(2005년 입주 시작). 1~2년 단위로 계약합니다.",
     "tags": [
       "온천"
     ],
     "prices": [
       {
-        "area": "기본형",
-        "deposit": 10000,
+        "area": "69.42㎡ (21평, 바다 쪽)",
+        "deposit": 13000,
         "monthly": 140,
         "meal": 0,
         "includes": [
-          "하루 3식",
-          "온천"
+          "관리비"
         ],
-        "note": "공빠TV 영상(2026-09): 보증금 1억대, 월 생활비 140만원 (식사 포함) — 정확한 금액은 상담 시 확인",
+        "note": "공식 입주비용: 보증금 1억 3천만원, 1인 월 140만원(관리비 포함). 1~2년 계약",
         "mon1": 140
+      },
+      {
+        "area": "76.66㎡ (23평, 바다 쪽)",
+        "deposit": 15000,
+        "monthly": 150,
+        "meal": 0,
+        "includes": [
+          "관리비"
+        ],
+        "note": "공식: 보증금 1억 5천만원, 1인 150만원·2인 200만원",
+        "mon1": 150,
+        "monthly2": 200,
+        "mon2": 200
+      },
+      {
+        "area": "138.90㎡ (42평, 바다 쪽)",
+        "deposit": 25000,
+        "monthly": 220,
+        "meal": 0,
+        "includes": [
+          "관리비"
+        ],
+        "note": "공식: 보증금 2억 5천만원, 2인 220만원",
+        "mon2": 220,
+        "monthly2": 220
       }
     ],
     "eligibility": {
@@ -12120,12 +12144,16 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2026-12-02",
+    "updatedAt": "2027-01-02",
     "location": {
       "nearby": [],
       "note": "입지 유형 판단 근거: 동해시 망상동, 도보권 편의시설 없음, 셔틀 하루 2회(보도)"
     },
     "sources": [
+      {
+        "label": "동해약천온천실버타운 공식 입주비용",
+        "url": "http://donghaesilver.com/h/b2736/home.php?go=page&num=131"
+      },
       {
         "label": "강원특별자치도 누리집 노인주거복지 시설 정보",
         "url": "https://state.gwd.go.kr/portal/partinfo/senior/information/abode"
@@ -12148,7 +12176,7 @@ window.FACILITIES = [
     "checkedAt": "2026-12-02",
     "locationType": "전원형",
     "meal": {
-      "mandatory": 3,
+      "mandatory": null,
       "mandatoryUnit": "식/일",
       "perMeal": null,
       "kitchenInUnit": null,
@@ -12230,12 +12258,32 @@ window.FACILITIES = [
     ],
     "prices": [
       {
-        "area": "확인중",
-        "deposit": 0,
-        "monthly": 0,
+        "area": "B타입 (계약 24평, 전용 38㎡)",
+        "deposit": 9683,
+        "monthly": 127,
         "meal": 0,
-        "includes": [],
-        "note": "헬스케어헤럴드 2025-08 기사: 보증금은 기본형/보증금 증액형으로 구분, 식사 1식 8,000원, 공과금 별도. 보증금 금액 미확인."
+        "includes": [
+          "일반관리비",
+          "월 60식"
+        ],
+        "note": "공식 기본형(2026.7~): 보증금 9,683만~1억 2,010만원(과학기술인공제회 회원 기준, 일반인은 보증금 10% 더), 1인 월 127.1만~132.7만원, 2인 201.9만~208.7만원. 의무식 월 60식(1식 9,000원) 포함",
+        "mon1": 127.1,
+        "monthly2": 201.9,
+        "mon2": 201.9
+      },
+      {
+        "area": "A타입 (계약 40평, 전용 63㎡)",
+        "deposit": 16621,
+        "monthly": 177.9,
+        "meal": 0,
+        "includes": [
+          "일반관리비",
+          "월 60식"
+        ],
+        "note": "공식 기본형: 보증금 1억 6,621만~1억 9,823만원(회원 기준, 일반인 10% 더), 1인 177.9만~184.1만원, 2인 252.8만~260.0만원",
+        "mon1": 177.9,
+        "monthly2": 252.8,
+        "mon2": 252.8
       }
     ],
     "eligibility": {
@@ -12325,7 +12373,7 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2027-01-02",
     "location": {
       "nearby": [
         {
@@ -12337,6 +12385,10 @@ window.FACILITIES = [
     },
     "sources": [
       {
+        "label": "사이언스빌리지 공식 입주비용",
+        "url": "https://sciencevillage.or.kr/movein/cost"
+      },
+      {
         "label": "헬스케어헤럴드 '전호재의 노인복지주택 이야기 15. 사이언스빌리지'(2025-08)",
         "url": "https://www.healthcareherald.co.kr/news/articleView.html?idxno=54648"
       }
@@ -12346,12 +12398,12 @@ window.FACILITIES = [
     "checkedAt": "2026-11-30",
     "locationType": "도심형",
     "meal": {
-      "mandatory": null,
+      "mandatory": 60,
       "mandatoryUnit": "식/월",
-      "perMeal": 8000,
+      "perMeal": 9000,
       "kitchenInUnit": null,
       "alternatives": [],
-      "note": "1식 8,000원, 공과금 별도(2025-08 기사). 의무식 횟수 미확인"
+      "note": "월 60식(하루 2식) 의무, 1식 9,000원(공식)"
     },
     "scale": {
       "households": 240,
@@ -12411,8 +12463,8 @@ window.FACILITIES = [
     "id": "chungbuk-001",
     "name": "청주 아침햇살 실버빌리지",
     "region": "충북",
-    "district": "청주시",
-    "address": "충청북도 청주시",
+    "district": "청주시 청원구",
+    "address": "충청북도 청주시 청원구 사뜸로61번길 62 (율량동)",
     "geo": {
       "lat": 0,
       "lng": 0
@@ -12545,7 +12597,7 @@ window.FACILITIES = [
       "note": "별도 식당 없이 층별 식사 공간 이용, 월 생활비에 식사 포함(100만원대, 보도)"
     },
     "scale": {
-      "households": 29,
+      "households": 30,
       "floors": "5층(3~5층 실버타운)",
       "builtYear": null,
       "note": "1층 주야간보호센터, 2층 요양원(2025-08 기사)"
@@ -12599,7 +12651,7 @@ window.FACILITIES = [
     "name": "흰돌실버타운",
     "region": "부산",
     "district": "수영구",
-    "address": "부산광역시 수영구 망미동 수영로680번길 일대",
+    "address": "부산광역시 수영구 연수로260번길 53 (망미동)",
     "geo": {
       "lat": 35.170341,
       "lng": 129.099109
@@ -13877,6 +13929,1852 @@ window.FACILITIES = [
     "built": {
       "when": "2017년 10월",
       "kind": "개원"
+    }
+  },
+  {
+    "id": "gyeongnam-001",
+    "name": "에코뷰실버타운",
+    "region": "경남",
+    "district": "양산시",
+    "address": "경상남도 양산시 원동면 배내로 589",
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "type": "임대형",
+    "category": [],
+    "phone": "",
+    "images": [],
+    "summary": "양산 원동면 수목원 안에 있는 지하 1층·지상 4층 전원형 임대 실버타운. 텃밭을 가꾸는 영농작목반과 수목원 산책을 즐길 수 있습니다.",
+    "tags": [
+      "임대형",
+      "수목원",
+      "텃밭"
+    ],
+    "prices": [
+      {
+        "area": "확인중",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "공식 금액 확인 중 · 상담으로 안내"
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": true,
+      "couple": null,
+      "pet": null,
+      "note": ""
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": []
+    },
+    "entities": {
+      "developer": "",
+      "builder": "",
+      "builtYear": null,
+      "operator": "",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": ""
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "location": {
+      "nearby": [],
+      "note": ""
+    },
+    "sources": [
+      {
+        "label": "에코뷰실버타운 공식 홈페이지",
+        "url": "http://ecoview.co.kr/"
+      },
+      {
+        "label": "헬스케어헤럴드 '노인복지주택 이야기 20'",
+        "url": "https://www.healthcareherald.co.kr/news/articleView.html?idxno=54644"
+      }
+    ],
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "locationType": "전원형",
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": "월 관리비에 하루 3식 포함(헬스케어헤럴드 2025)"
+    },
+    "scale": {
+      "households": 35,
+      "floors": "",
+      "builtYear": null,
+      "note": ""
+    },
+    "community": [],
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "transport": {
+      "subway": null,
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": true,
+      "trail": true,
+      "parkNearby": "",
+      "farm": true,
+      "note": "단지 안 수목원과 작은 농장(공식 홈페이지)"
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "group": "local",
+    "status": "운영중",
+    "openPlanned": "",
+    "built": {
+      "when": "",
+      "kind": "확인 중"
+    }
+  },
+  {
+    "id": "gyeongnam-002",
+    "name": "일붕실버랜드",
+    "region": "경남",
+    "district": "의령군",
+    "address": "경상남도 의령군 궁류면 청정로 1180-42",
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "type": "임대형",
+    "category": [],
+    "phone": "",
+    "images": [],
+    "summary": "사회복지법인 일붕복지관이 운영하는 전원형 유료양로시설. 보증금 없이 2년 선납제 또는 평생보장제로 입주하며 하루 3식과 관리비가 포함됩니다.",
+    "tags": [
+      "보증금 없음",
+      "하루 3식",
+      "요양원 연계"
+    ],
+    "prices": [
+      {
+        "area": "10평형",
+        "deposit": 0,
+        "monthly": 110,
+        "meal": 0,
+        "includes": [
+          "월 90식",
+          "관리비"
+        ],
+        "note": "2년 선납제(24개월분 선납) 1인 110만원·2인 160만원. 평생보장제 1인 1억 6천만원·2인 2억 1천만원(일시납). 보증금 없음, 전기료 별도",
+        "mon1": 110,
+        "monthly2": 160,
+        "mon2": 160
+      },
+      {
+        "area": "15평형",
+        "deposit": 0,
+        "monthly": 130,
+        "meal": 0,
+        "includes": [
+          "월 90식",
+          "관리비"
+        ],
+        "note": "2년 선납제 1인 130만원·2인 170만원. 평생보장제 1인 1억 7천만원·2인 2억 2천만원",
+        "mon1": 130,
+        "monthly2": 170,
+        "mon2": 170
+      },
+      {
+        "area": "20평형",
+        "deposit": 0,
+        "monthly": 140,
+        "meal": 0,
+        "includes": [
+          "월 90식",
+          "관리비"
+        ],
+        "note": "2년 선납제 1인 140만원·2인 200만원. 평생보장제 1인 1억 9천만원·2인 2억 4천만원",
+        "mon1": 140,
+        "monthly2": 200,
+        "mon2": 200
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": true,
+      "couple": null,
+      "pet": null,
+      "note": "거동이 불편하신 분은 별도 상담(공식)"
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": []
+    },
+    "entities": {
+      "developer": "",
+      "builder": "",
+      "builtYear": null,
+      "operator": "사회복지법인 일붕복지관",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": "경상남도 의령군"
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [
+        "1인 1실 아파트형",
+        "하루 3식",
+        "노인대학",
+        "텃밭(희망자)",
+        "협력병원 정기 방문"
+      ],
+      "shuttle": null
+    },
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "location": {
+      "nearby": [],
+      "note": ""
+    },
+    "sources": [
+      {
+        "label": "일붕실버랜드 공식 입주안내",
+        "url": "http://ilbung.co.kr/sub03/01_01.php"
+      }
+    ],
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "locationType": "전원형",
+    "meal": {
+      "mandatory": 90,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": "하루 3식(월 90식) 이용료에 포함"
+    },
+    "scale": {
+      "households": null,
+      "floors": "",
+      "builtYear": null,
+      "note": ""
+    },
+    "community": [],
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "transport": {
+      "subway": null,
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "요양등급을 받으면 자체 요양원 연계, 재가 방문요양 가능(공식)",
+      "nearby": []
+    },
+    "group": "local",
+    "status": "운영중",
+    "openPlanned": "",
+    "built": {
+      "when": "",
+      "kind": "확인 중"
+    },
+    "priceBasis": "2024년 7월 기준(공식 입주안내)"
+  },
+  {
+    "id": "gyeongbuk-001",
+    "name": "월명성모의집 노인복지주택",
+    "region": "경북",
+    "district": "김천시",
+    "address": "경상북도 김천시 남면 주천로 1448-16",
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "type": "임대형",
+    "category": [],
+    "phone": "",
+    "images": [],
+    "summary": "가톨릭 재단이 1999년에 세운 원룸형 100실 노인복지주택(대건동 40실·윤일동 60실).",
+    "tags": [
+      "임대형",
+      "원룸형"
+    ],
+    "prices": [
+      {
+        "area": "확인중",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "공식 금액 확인 중 · 상담으로 안내"
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": true,
+      "couple": null,
+      "pet": null,
+      "note": ""
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": []
+    },
+    "entities": {
+      "developer": "",
+      "builder": "",
+      "builtYear": null,
+      "operator": "재단법인 월명성모의집(가톨릭)",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": ""
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "location": {
+      "nearby": [],
+      "note": ""
+    },
+    "sources": [
+      {
+        "label": "월명성모의집 공식 홈페이지",
+        "url": "http://www.wms.or.kr/"
+      }
+    ],
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "locationType": "전원형",
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "scale": {
+      "households": 100,
+      "floors": "",
+      "builtYear": null,
+      "note": "대건동 40실·윤일동 60실"
+    },
+    "community": [],
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "transport": {
+      "subway": null,
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "group": "local",
+    "status": "운영중",
+    "openPlanned": "",
+    "built": {
+      "when": "",
+      "kind": "확인 중"
+    }
+  },
+  {
+    "id": "chungnam-001",
+    "name": "공주원로원",
+    "region": "충남",
+    "district": "공주시",
+    "address": "충청남도 공주시 연수원길 47-30 (금흥동)",
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "type": "임대형",
+    "category": [],
+    "phone": "",
+    "images": [],
+    "summary": "한국장로교복지재단이 1996년에 연 전원형 노인복지주택. 같은 부지에서 요양원과 주간보호센터도 운영합니다.",
+    "tags": [
+      "임대형",
+      "요양원 같은 부지"
+    ],
+    "prices": [
+      {
+        "area": "확인중",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "공식 금액 확인 중 · 상담으로 안내"
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": true,
+      "couple": null,
+      "pet": null,
+      "note": ""
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": []
+    },
+    "entities": {
+      "developer": "",
+      "builder": "",
+      "builtYear": null,
+      "operator": "한국장로교복지재단",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": ""
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "location": {
+      "nearby": [],
+      "note": ""
+    },
+    "sources": [
+      {
+        "label": "충청남도 노인주거복지시설 현황",
+        "url": "https://www.chungnam.go.kr/welfare/main/contents.do?menuNo=2100073"
+      }
+    ],
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "locationType": "전원형",
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "scale": {
+      "households": null,
+      "floors": "",
+      "builtYear": null,
+      "note": ""
+    },
+    "community": [],
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "transport": {
+      "subway": null,
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "care": {
+      "nursingHome": true,
+      "nursingHomeNote": "같은 부지에 요양원·주간보호센터",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "group": "local",
+    "status": "운영중",
+    "openPlanned": "",
+    "built": {
+      "when": "",
+      "kind": "확인 중"
+    }
+  },
+  {
+    "id": "chungnam-002",
+    "name": "뉴천안실버타운",
+    "region": "충남",
+    "district": "천안시 동남구",
+    "address": "충청남도 천안시 동남구 목천읍 운전4길 20",
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "type": "임대형",
+    "category": [],
+    "phone": "",
+    "images": [],
+    "summary": "장기요양등급이 없는 어르신을 위한 단층 자립형 유료양로시설. 1인실·2인실이 있고 월 이용료에 식대가 포함됩니다.",
+    "tags": [
+      "1인실·2인실",
+      "식대 포함",
+      "단기 체험"
+    ],
+    "prices": [
+      {
+        "area": "1인실·2인실 (A형 화장실 있음, B형 공동화장실)",
+        "deposit": 5000,
+        "monthly": 210,
+        "meal": 0,
+        "includes": [
+          "식대"
+        ],
+        "note": "공식 입소안내: 보증금 5,000만~1억 2,000만원, 월 이용료 210만~250만원(식대 포함, 선불)",
+        "mon1": 210
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": true,
+      "couple": null,
+      "pet": null,
+      "note": "장기요양등급이 없는 분(공식)"
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": []
+    },
+    "entities": {
+      "developer": "",
+      "builder": "",
+      "builtYear": null,
+      "operator": "",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": ""
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "trial": {
+      "available": true,
+      "options": [
+        "3일 체험"
+      ],
+      "price": "1인 하루 15만원(보호자 동반 가능)"
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "location": {
+      "nearby": [],
+      "note": ""
+    },
+    "sources": [
+      {
+        "label": "천안실버타운 공식 입소안내",
+        "url": "http://cmedi.or.kr/s3_1.php"
+      }
+    ],
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "locationType": "전원형",
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "scale": {
+      "households": null,
+      "floors": "",
+      "builtYear": null,
+      "note": ""
+    },
+    "community": [],
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "transport": {
+      "subway": null,
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "group": "local",
+    "status": "운영중",
+    "openPlanned": "",
+    "built": {
+      "when": "",
+      "kind": "확인 중"
+    }
+  },
+  {
+    "id": "chungnam-003",
+    "name": "천안실버타운",
+    "region": "충남",
+    "district": "천안시 동남구",
+    "address": "충청남도 천안시 동남구 목천읍 운전4길 6",
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "type": "임대형",
+    "category": [],
+    "phone": "",
+    "images": [],
+    "summary": "뉴천안실버타운 바로 옆 단층 유료양로시설. 일반실과 돌봄이 필요한 분을 위한 케어홈이 있고 주간보호센터를 함께 운영합니다.",
+    "tags": [
+      "케어홈",
+      "식대 포함",
+      "단기 체험"
+    ],
+    "prices": [
+      {
+        "area": "1인실·2인실",
+        "deposit": 3000,
+        "monthly": 150,
+        "meal": 0,
+        "includes": [
+          "식대"
+        ],
+        "note": "공식 입소안내: 보증금 3,000만원, 월 이용료 150만~180만원(식대 포함, 선불)",
+        "mon1": 150
+      },
+      {
+        "area": "케어홈 2인실",
+        "deposit": 5000,
+        "monthly": 350,
+        "meal": 0,
+        "includes": [
+          "식대"
+        ],
+        "note": "공식 입소안내: 보증금 5,000만원, 월 350만원",
+        "mon1": 350
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": true,
+      "couple": null,
+      "pet": null,
+      "note": ""
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": []
+    },
+    "entities": {
+      "developer": "",
+      "builder": "",
+      "builtYear": null,
+      "operator": "",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": ""
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "trial": {
+      "available": true,
+      "options": [
+        "3일 체험"
+      ],
+      "price": "1인 하루 15만원(보호자 동반 가능)"
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "location": {
+      "nearby": [],
+      "note": ""
+    },
+    "sources": [
+      {
+        "label": "천안실버타운 공식 입소안내",
+        "url": "http://cmedi.or.kr/s3_1.php"
+      }
+    ],
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "locationType": "전원형",
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "scale": {
+      "households": null,
+      "floors": "",
+      "builtYear": null,
+      "note": ""
+    },
+    "community": [],
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "transport": {
+      "subway": null,
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "group": "local",
+    "status": "운영중",
+    "openPlanned": "",
+    "built": {
+      "when": "",
+      "kind": "확인 중"
+    }
+  },
+  {
+    "id": "jeonbuk-002",
+    "name": "옥성골든카운티",
+    "region": "전북",
+    "district": "전주시 완산구",
+    "address": "전북특별자치도 전주시 완산구 중인1길 136-20 (중인동)",
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "type": "분양형",
+    "category": [],
+    "phone": "",
+    "images": [],
+    "summary": "모악산 자락 전주 중인동의 446세대 분양형 노인복지주택(2013년 설치). 같은 주소에 요양병원이 있습니다.",
+    "tags": [
+      "분양형",
+      "446세대"
+    ],
+    "prices": [
+      {
+        "area": "확인중",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "공식 금액 확인 중 · 상담으로 안내"
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": true,
+      "couple": null,
+      "pet": null,
+      "note": ""
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": []
+    },
+    "entities": {
+      "developer": "",
+      "builder": "",
+      "builtYear": null,
+      "operator": "",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": ""
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "location": {
+      "nearby": [],
+      "note": ""
+    },
+    "sources": [
+      {
+        "label": "보건복지부 2026 노인복지시설 현황",
+        "url": "https://www.mohw.go.kr/boardDownload.es?bid=0019&list_no=1491006&seq=3"
+      },
+      {
+        "label": "전북특별자치도 노인시설 현황",
+        "url": "https://www.jeonbuk.go.kr/index.jeonbuk?menuCd=DOM_000000104001004012"
+      }
+    ],
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "locationType": "도심근교형",
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "scale": {
+      "households": 446,
+      "floors": "",
+      "builtYear": null,
+      "note": ""
+    },
+    "community": [],
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "transport": {
+      "subway": null,
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "group": "local",
+    "status": "운영중",
+    "openPlanned": "",
+    "built": {
+      "when": "2013년 5월",
+      "kind": "설치 (보건복지부 현황)"
+    }
+  },
+  {
+    "id": "jeonbuk-003",
+    "name": "내장산실버아파트",
+    "region": "전북",
+    "district": "정읍시",
+    "address": "전북특별자치도 정읍시 금붕1길 190 (금붕동)",
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "type": "임대형",
+    "category": [],
+    "phone": "",
+    "images": [],
+    "summary": "정읍노인종합복지타운 안의 지상 7층 147세대 노인복지주택. 대부분 임대(137세대)이고 일부 분양(10세대)입니다.",
+    "tags": [
+      "임대형",
+      "147세대"
+    ],
+    "prices": [
+      {
+        "area": "확인중",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "공식 금액 확인 중 · 상담으로 안내"
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": true,
+      "couple": null,
+      "pet": null,
+      "note": ""
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": []
+    },
+    "entities": {
+      "developer": "",
+      "builder": "",
+      "builtYear": null,
+      "operator": "",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": ""
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "location": {
+      "nearby": [],
+      "note": ""
+    },
+    "sources": [
+      {
+        "label": "보건복지부 2026 노인복지시설 현황",
+        "url": "https://www.mohw.go.kr/boardDownload.es?bid=0019&list_no=1491006&seq=3"
+      },
+      {
+        "label": "전북특별자치도 노인시설 현황",
+        "url": "https://www.jeonbuk.go.kr/index.jeonbuk?menuCd=DOM_000000104001004012"
+      }
+    ],
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "locationType": "도심근교형",
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "scale": {
+      "households": 147,
+      "floors": "",
+      "builtYear": null,
+      "note": "분양 10·임대 137세대(보건복지부 현황)"
+    },
+    "community": [],
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "transport": {
+      "subway": null,
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "group": "local",
+    "status": "운영중",
+    "openPlanned": "",
+    "built": {
+      "when": "",
+      "kind": "확인 중"
+    }
+  },
+  {
+    "id": "jeonbuk-004",
+    "name": "부영 노인복지주택 (김제)",
+    "region": "전북",
+    "district": "김제시",
+    "address": "전북특별자치도 김제시 하동1길 79-1",
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "type": "임대형",
+    "category": [],
+    "phone": "",
+    "images": [],
+    "summary": "부영이 1999년에 세운 150세대 임대형 노인복지주택. 노인종합복지관·요양병원과 한 단지에 있습니다.",
+    "tags": [
+      "임대형",
+      "150세대"
+    ],
+    "prices": [
+      {
+        "area": "확인중",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "공식 금액 확인 중 · 상담으로 안내"
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": true,
+      "couple": null,
+      "pet": null,
+      "note": ""
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": []
+    },
+    "entities": {
+      "developer": "",
+      "builder": "",
+      "builtYear": null,
+      "operator": "(주)부영",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": ""
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "location": {
+      "nearby": [],
+      "note": ""
+    },
+    "sources": [
+      {
+        "label": "보건복지부 2026 노인복지시설 현황",
+        "url": "https://www.mohw.go.kr/boardDownload.es?bid=0019&list_no=1491006&seq=3"
+      },
+      {
+        "label": "전북특별자치도 노인시설 현황",
+        "url": "https://www.jeonbuk.go.kr/index.jeonbuk?menuCd=DOM_000000104001004012"
+      }
+    ],
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "locationType": "도심근교형",
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "scale": {
+      "households": 150,
+      "floors": "",
+      "builtYear": null,
+      "note": ""
+    },
+    "community": [],
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "transport": {
+      "subway": null,
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "group": "local",
+    "status": "운영중",
+    "openPlanned": "",
+    "built": {
+      "when": "1999년 12월",
+      "kind": "설치 (보건복지부 현황)"
+    }
+  },
+  {
+    "id": "daegu-101",
+    "name": "동인동 시니어 레지던스 (가칭)",
+    "region": "대구",
+    "district": "중구",
+    "address": "대구광역시 중구 동인동 (대구시 동인청사 앞)",
+    "geo": {
+      "lat": 0,
+      "lng": 0
+    },
+    "type": "임대형",
+    "category": [],
+    "phone": "",
+    "images": [],
+    "summary": "지하 6층~지상 49층 2개 동 434실로 계획된 노인복지주택. 한화호텔앤드리조트가 운영할 예정이며 2025년 3월 건축심의를 조건부로 통과했습니다.",
+    "tags": [
+      "개원 예정",
+      "434실"
+    ],
+    "prices": [
+      {
+        "area": "확인중",
+        "deposit": 0,
+        "monthly": 0,
+        "meal": 0,
+        "includes": [],
+        "note": "공식 금액 확인 중 · 상담으로 안내"
+      }
+    ],
+    "eligibility": {
+      "minAge": 60,
+      "independentLiving": true,
+      "couple": null,
+      "pet": null,
+      "note": ""
+    },
+    "deposit": {
+      "guarantee": {
+        "status": "확인중",
+        "provider": "",
+        "scope": ""
+      },
+      "leaseRight": {
+        "status": "확인중",
+        "rank": ""
+      },
+      "seniorLiens": {
+        "status": "확인중",
+        "note": ""
+      },
+      "trust": {
+        "status": "확인중",
+        "agency": ""
+      },
+      "refundTerms": {
+        "days": null,
+        "deductions": "",
+        "deathOrHospital": "",
+        "penalty": ""
+      },
+      "checkedAt": "2027-01-02",
+      "sources": []
+    },
+    "entities": {
+      "developer": "",
+      "builder": "",
+      "builtYear": null,
+      "operator": "한화호텔앤드리조트(예정, 보도)",
+      "operatingSince": null,
+      "otherSites": null,
+      "registered": {
+        "status": "확인중",
+        "authority": ""
+      },
+      "auditReport": {
+        "public": false,
+        "url": ""
+      },
+      "history": [],
+      "checkedAt": "2027-01-02"
+    },
+    "services": {
+      "mealsPerDay": null,
+      "hospital": {
+        "name": "",
+        "distance": ""
+      },
+      "nurse": "",
+      "programs": [],
+      "list": [],
+      "shuttle": null
+    },
+    "trial": {
+      "available": null,
+      "options": [],
+      "price": ""
+    },
+    "mealTrial": {
+      "available": null,
+      "lunch": null,
+      "dinner": null,
+      "days": "",
+      "price": ""
+    },
+    "reviews": [],
+    "featured": false,
+    "updatedAt": "2027-01-02",
+    "location": {
+      "nearby": [],
+      "note": ""
+    },
+    "sources": [
+      {
+        "label": "영남일보 2025-04-22",
+        "url": "https://www.yeongnam.com/web/view.php?key=20250422026291058"
+      },
+      {
+        "label": "매일신문 2026-08-11",
+        "url": "https://www.imaeil.com/page/view/2026081111224722229"
+      }
+    ],
+    "verified": false,
+    "sample": false,
+    "checkedAt": "2027-01-02",
+    "locationType": "도심형",
+    "meal": {
+      "mandatory": null,
+      "mandatoryUnit": "식/월",
+      "perMeal": null,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": ""
+    },
+    "scale": {
+      "households": 434,
+      "floors": "지하 6층~지상 49층 2개 동",
+      "builtYear": null,
+      "note": ""
+    },
+    "community": [],
+    "medical": {
+      "inHouse": "",
+      "nurse24": null,
+      "generalHospital": {
+        "name": "",
+        "distance": "",
+        "minutes": null
+      }
+    },
+    "transport": {
+      "subway": null,
+      "busStop": null,
+      "shuttle": {
+        "available": null,
+        "route": "",
+        "freq": ""
+      }
+    },
+    "green": {
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
+      "farm": null,
+      "note": ""
+    },
+    "care": {
+      "nursingHome": null,
+      "nursingHomeNote": "",
+      "inHouseCare": null,
+      "inHouseCareNote": "",
+      "nearby": []
+    },
+    "group": "local",
+    "status": "계획",
+    "openPlanned": "",
+    "built": {
+      "when": "",
+      "kind": "확인 중"
     }
   }
 ];
