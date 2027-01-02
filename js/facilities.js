@@ -7835,7 +7835,24 @@ window.FACILITIES = [
       "lng": 127.057506
     },
     "phone": "",
-    "images": [],
+    "images": [
+      {
+        "src": "images/namhill/lounge.jpg",
+        "alt": "남판교 더힐 라운지 예시"
+      },
+      {
+        "src": "images/namhill/pool.jpg",
+        "alt": "남판교 더힐 실내 수영장 예시"
+      },
+      {
+        "src": "images/namhill/garden.jpg",
+        "alt": "남판교 더힐 단지 정원 예시"
+      },
+      {
+        "src": "images/namhill/living.jpg",
+        "alt": "남판교 더힐 거실 예시"
+      }
+    ],
     "trial": {
       "available": null,
       "options": [],
@@ -7855,10 +7872,10 @@ window.FACILITIES = [
     "sample": false,
     "checkedAt": "2027-01-02",
     "id": "gyeonggi-101",
-    "name": "남판교 더 힐 (고기동 노인복지주택)",
+    "name": "남판교 더힐",
     "region": "경기",
     "district": "용인시 수지구",
-    "address": "경기도 용인시 수지구 고기동 산20-12번지 일원(사업부지, 보도)",
+    "address": "경기도 용인시 수지구 고기동 산20-12번지 일원",
     "status": "계획",
     "openPlanned": "2030",
     "type": "분양형",
@@ -7867,30 +7884,30 @@ window.FACILITIES = [
       "대단지",
       "분양형"
     ],
-    "summary": "용인 수지구 고기동에 짓는 892세대 분양형 노인복지주택(분양 713·임대 179). 시행 ㈜시원, 위탁운영 케어닥(케어오퍼레이션) MOU. 2026년 12월 현대건설이 시공계약을 해지하기로 해 분양이 2027년 3월께로 미뤄졌습니다(보도).",
+    "summary": "용인 수지구 고기동에 짓는 892세대 노인복지주택(분양 713·임대 179). 만 60세 이상이면 내 이름으로 등기할 수 있습니다. 견본주택 오픈은 연기됐고, 분양은 2027년 3월께가 목표입니다.",
     "tags": [
       "분양형",
-      "노인복지주택",
-      "대단지",
-      "분양 2027-03 목표",
+      "892세대",
+      "견본주택 오픈 연기",
+      "2027년 3월께 분양 목표",
       "시공사 다시 선정"
     ],
     "prices": [
       {
-        "area": "확인중(전용 59~99㎡)",
+        "area": "전용 59~99㎡",
         "deposit": 0,
         "monthly": 0,
         "meal": 0,
         "includes": [],
-        "note": "분양가·관리비는 아직 공식 공고가 없습니다. 분양 공고가 나오면 반영합니다."
+        "note": "분양가는 견본주택을 열 때 공개됩니다."
       }
     ],
     "eligibility": {
       "minAge": 60,
       "independentLiving": null,
-      "couple": null,
+      "couple": true,
       "pet": null,
-      "note": "사업자 측: 만 60세 이상이면 청약통장·주택 보유 여부와 무관하게 신청 가능, 소유권 취득 가능(보도). 노인복지주택 입소 요건·배우자 조건은 확인 중."
+      "note": "청약은 공고일 기준 만 57세 이상(입주할 때 만 60세), 청약통장·주택 보유·거주지역 무관. 배우자와 부양하는 24세 미만 자녀·손자녀는 함께 입주 가능."
     },
     "deposit": {
       "guarantee": {
@@ -7916,16 +7933,16 @@ window.FACILITIES = [
         "deathOrHospital": "",
         "penalty": "분양형이므로 보증금 반환 구조 대신 소유권·전매·임대 제한(노인복지법상 60세 이상에게만 양도·임대 가능 여부) 확인 중"
       },
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2027-01-02",
       "sources": [
         "공개 자료(언론 보도)"
       ]
     },
     "entities": {
       "developer": "㈜시원",
-      "builder": "미정(현대건설 시공계약 해지, 2026-12 보도)",
+      "builder": "다시 선정 예정",
       "builtYear": null,
-      "operator": "케어닥 자회사 케어오퍼레이션(총괄 위탁운영 MOU 2026-04, 본계약 2026-05 예정으로 보도)",
+      "operator": "케어오퍼레이션(케어닥 자회사)",
       "operatingSince": null,
       "otherSites": null,
       "registered": {
@@ -7943,9 +7960,10 @@ window.FACILITIES = [
         "2025-12 행심위 간접강제 신청 기각(보도)",
         "2026-03 조건부 정리 후 본PF 약 900억원 조달(2026-06 보도)",
         "2026-11-10 서초동 홍보관 설명회 시작(보도)",
-        "2026-12-23 현대건설 시공계약 해지 결정, 연내 분양 무산, 2027-03께 분양 목표(보도)"
+        "2026-12-23 현대건설 시공계약 해지 결정, 연내 분양 무산, 2027-03께 분양 목표(보도)",
+        "2026-12 견본주택 오픈 연기, 새 날짜 미정(공식 홈페이지)"
       ],
-      "checkedAt": "2026-11-30"
+      "checkedAt": "2027-01-02"
     },
     "services": {
       "mealsPerDay": null,
@@ -7958,20 +7976,26 @@ window.FACILITIES = [
         "생애주기 맞춤 건강관리 프로그램(계획, 보도)"
       ],
       "list": [
-        "건강관리·응급대응·보호자 소통 중점(계획)",
-        "필요 시 인근 병원 연계 진료(계획)",
-        "식음 서비스, 현대그린푸드 업무협약 기반(계획)"
+        "24시간 의료지원센터(예정)",
+        "용인세브란스병원 전담창구 연계(예정)",
+        "식사유형 4가지 선택(예정)",
+        "게스트하우스"
       ],
       "shuttle": null
     },
     "community": [
-      "8개 층 규모 커뮤니티 시설(분양 측 설명, 세부 구성 미확인)"
+      "실내 수영장",
+      "사우나",
+      "연회장",
+      "게스트하우스",
+      "키즈그라운드",
+      "병·의원 입점 계획"
     ],
     "scale": {
       "households": 892,
-      "floors": "지상 최고 15층, 16개동(지하 3층/8층 자료마다 다름)",
+      "floors": "지하 8층~지상 최고 15층, 16개동",
       "builtYear": null,
-      "note": "892세대는 여러 보도 일치. 지하층수는 '지하3층'(경기일보 등)과 '지하8층'(브라보마이라이프 등)로 엇갈림."
+      "note": "공식 홈페이지 사업개요 기준. 대지 184,176㎡."
     },
     "meal": {
       "mandatory": null,
@@ -7979,22 +8003,22 @@ window.FACILITIES = [
       "perMeal": null,
       "kitchenInUnit": null,
       "alternatives": [],
-      "note": "현대그린푸드 협약 기반 식음 서비스 계획. 의무식 여부 미확인."
+      "note": "월 30식 기준, 4가지 식사유형 중 선택(적용 예정)"
     },
     "medical": {
       "inHouse": "",
       "nurse24": null,
       "generalHospital": {
-        "name": "",
         "distance": "",
-        "minutes": null
+        "minutes": null,
+        "name": "용인세브란스병원(연계 예정)"
       }
     },
     "care": {
       "nursingHome": null,
       "nursingHomeNote": "",
       "inHouseCare": null,
-      "inHouseCareNote": "케어닥(방문요양 등 시니어케어 기업)이 운영 예정이나 단지 내 요양서비스 구체 내용 미확인",
+      "inHouseCareNote": "",
       "nearby": []
     },
     "transport": {
@@ -8021,6 +8045,10 @@ window.FACILITIES = [
       "note": "판교·강남 접근성 강조(분양 측). 최근접 역(신분당선 동천역 등) 거리 미확인. 입지 유형 판단 근거: 용인 수지구 고기동 산지 부지"
     },
     "sources": [
+      {
+        "label": "남판교 더힐 공식 홈페이지",
+        "url": "https://www.the-hill.co.kr/teaser/"
+      },
       {
         "label": "고령자주택신문 남판교 더힐 연내 분양 무산(2026-12-24)",
         "url": "https://www.elderlypress.co.kr/news/articleView.html?idxno=57188"
@@ -8063,7 +8091,7 @@ window.FACILITIES = [
       }
     ],
     "group": "main",
-    "notice": "2026년 연내 분양이 무산됐습니다. 현대건설이 시공계약을 해지하기로 했고, 시행사는 2027년 3월께 분양을 목표로 합니다(2026-12 보도).",
+    "notice": "2026년 12월로 잡혔던 견본주택 오픈이 연기됐습니다(공식 공지). 분양은 2027년 3월께가 목표이고 시공사를 다시 정해야 합니다(보도).",
     "built": {
       "when": "2030년",
       "kind": "준공 목표"
