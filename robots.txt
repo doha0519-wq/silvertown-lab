@@ -7,3 +7,175 @@ Disallow: /detail.html
 Disallow: /images/promo/
 
 Sitemap: https://xn--2e0b69zpxdiqbq7gu7an84b.com/sitemap.xml
+
+# ------------------------------------------------------------
+# 실버타운연구소 자료 이용 안내
+# 영리적 사용 불가. AI 학습, AI 답변, 자동 수집, 다른 서비스에서의 이용은
+# 운영자의 사전 서면 동의 없이는 금지합니다.
+# 안내: https://xn--2e0b69zpxdiqbq7gu7an84b.com/terms.html  문의: doha00@naver.com
+# No commercial use. AI training, AI answers, scraping and reuse in other
+# services are prohibited without prior written consent.
+# 검색엔진(네이버, 구글, 다음, 빙)의 검색 수집은 위 규칙대로 허용합니다.
+# ------------------------------------------------------------
+
+User-agent: __usage_ai-training
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: OAI-SearchBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Google-CloudVertexBot
+Disallow: /
+
+User-agent: Google-NotebookLM
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: Perplexity-User
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: meta-externalfetcher
+Disallow: /
+
+User-agent: meta-webindexer
+Disallow: /
+
+User-agent: FacebookBot
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: Amzn-SearchBot
+Disallow: /
+
+User-agent: Amzn-User
+Disallow: /
+
+User-agent: bedrockbot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: TikTokSpider
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: cohere-training-data-crawler
+Disallow: /
+
+User-agent: MistralAI-User
+Disallow: /
+
+User-agent: MistralAI-Index
+Disallow: /
+
+User-agent: DeepSeekBot
+Disallow: /
+
+User-agent: ChatGLM-Spider
+Disallow: /
+
+User-agent: PanguBot
+Disallow: /
+
+User-agent: DuckAssistBot
+Disallow: /
+
+User-agent: YouBot
+Disallow: /
+
+User-agent: PhindBot
+Disallow: /
+
+User-agent: Andibot
+Disallow: /
+
+User-agent: AI2Bot
+Disallow: /
+
+User-agent: Ai2Bot-Dolma
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: Omgilibot
+Disallow: /
+
+User-agent: omgili
+Disallow: /
+
+User-agent: Webzio-Extended
+Disallow: /
+
+User-agent: ImagesiftBot
+Disallow: /
+
+User-agent: img2dataset
+Disallow: /
+
+User-agent: Timpibot
+Disallow: /
+
+User-agent: VelenPublicWebCrawler
+Disallow: /
+
+User-agent: ICC-Crawler
+Disallow: /
+
+User-agent: SBIntuitionsBot
+Disallow: /
+
+User-agent: FirecrawlAgent
+Disallow: /
+
+User-agent: Crawl4AI
+Disallow: /
+
+User-agent: ApifyBot
+Disallow: /
+
+User-agent: Scrapy
+Disallow: /
+
+User-agent: Brightbot
+Disallow: /
