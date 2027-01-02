@@ -92,13 +92,24 @@
     function clearMarks() { marks.forEach(function (m) { m.setMap(null); }); marks = []; }
     function mk(lat, lng, html, title, z, fn) { var m = new NM.Marker({ position: LL(lat, lng), map: map, title: title, zIndex: z || 0, icon: { content: '<div class="mp-pw">' + html + "</div>", anchor: new NM.Point(0, 0) } }); NM.Event.addListener(m, "click", fn); marks.push(m); return m; }
 
-    function pill(f) {
+    var CV = document.createElement("canvas").getContext("2d");
+    function tw(t, px) { CV.font = "800 " + px + "px Pretendard, sans-serif"; return CV.measureText(t).width; }
+    function shortTxt(f) { var m = minMon(f, C.n === 2); return planned(f) ? "예정" : m ? won(m) : "문의"; }
+    function pinSize(f, big, xs) {
+      if (xs) return { w: tw(shortTxt(f), 12.5) + 14, h: 24 };   // 말풍선 크기 어림 (글자 수 기준)
+      var d = minDep(f), m = minMon(f, C.n === 2), t = planned(f) ? "개원 예정" : [d != null ? (d === 0 ? "보증금 없음" : eok(d)) : "", m ? "월 " + won(m) : ""].filter(Boolean).join(" · ") || "금액 문의";
+      var nm = f.name.replace(/\s*\(.*?\)\s*/g, "").replace(/^KB골든라이프케어\s*/, "");
+      var w = Math.max(tw(t, big ? 14 : 12.5), big ? tw(nm, 13) : 0) + 22;
+      return { w: w, h: big ? 46 : 28 };
+    }
+    function pill(f, pos, xs) {
       var d = minDep(f), m = minMon(f, C.n === 2), z = map.getZoom(), pl = planned(f);
       var price = pl ? ({ "공사중": "공사 중", "분양중": "분양 중", "계획": "계획", "오픈예정": "개원 예정" })[f.status] || "개원 예정" : (d == null && m == null ? "금액 문의" : [d != null ? (d === 0 ? "보증금 없음" : eok(d)) : "", m ? "월 " + won(m) : ""].filter(Boolean).join(" · "));
       var nm = f.name.replace(/\s*\(.*?\)\s*/g, "").replace(/^KB골든라이프케어\s*/, "");
-      var big = z >= 11;
-      var html = '<div class="mp-pin' + (pl ? " is-plan" : "") + (sel === f.id ? " is-on" : "") + (big ? "" : " is-sm") + '">' + (big ? "<b>" + esc(nm) + "</b>" : "") + "<span>" + esc(price) + "</span></div>";
-      return mk(f.geo.lat, f.geo.lng, html, f.name, sel === f.id ? 1000 : 10, function () { pick(f.id, false); });
+      var big = z >= 11 && !xs;
+      if (xs) price = shortTxt(f);
+      var html = '<i class="mp-pt' + (pl ? " is-plan" : "") + (sel === f.id ? " is-on" : "") + '"></i><div class="mp-pin pos-' + (pos || "a") + (pl ? " is-plan" : "") + (sel === f.id ? " is-on" : "") + (big ? "" : " is-sm") + (xs ? " is-xs" : "") + '">' + (big ? "<b>" + esc(nm) + "</b>" : "") + "<span>" + esc(price) + "</span></div>";
+      return mk(f.geo.lat, f.geo.lng, html, f.name, sel === f.id ? 1000 : (pos === "a" ? 20 : 10), function () { pick(f.id, false); });
     }
     var SPOT = { "수도권": [37.9, 126.85], "강원": [37.9, 128.95], "대전·충청": [36.55, 126.95], "대구·경북": [36.35, 129.0], "광주·전라": [35.15, 126.85], "부산·경남": [35.05, 128.95] };   // 전국 화면에서 동그라미가 겹치지 않게 고정 자리
     function bubble(key, l) {
@@ -115,16 +126,34 @@
         // 서울과 경기·인천은 가까워 겹치므로 줌 8부터는 따로, 7 이하는 수도권으로 묶음
         if (z <= 7 && (g["서울"] || g["경기·인천"])) { g["수도권"] = (g["서울"] || []).concat(g["경기·인천"] || []); delete g["서울"]; delete g["경기·인천"]; }
         Object.keys(g).forEach(function (k) { bubble(k, g[k]); });
-      } else {   // 말풍선이 겹치면 뒤의 것은 작은 점으로 (네이버 부동산처럼)
-        var big = z >= 11, placed = [], dots = [], proj = map.getProjection();
+      } else {   // 모든 시설을 보이게: 말풍선이 겹치면 위·아래·오른쪽·왼쪽 중 빈 자리로 옮김 (점은 실제 위치)
+        var big = z >= 11, placed = [], proj = map.getProjection();
         var ord = shown.slice().sort(function (a, b) { return (b.id === sel) - (a.id === sel) || (planned(a) - planned(b)) || ((minMon(a, C.n === 2) || 9999) - (minMon(b, C.n === 2) || 9999)); });
-        ord.forEach(function (f) {
-          var pt = proj.fromCoordToOffset(LL(f.geo.lat, f.geo.lng)), w = 118, h = big ? 46 : 28;
-          var r = { l: pt.x - w / 2, r: pt.x + w / 2, t: pt.y - h - 8, b: pt.y };
-          var hit = placed.some(function (q) { return r.l < q.r && r.r > q.l && r.t < q.b && r.b > q.t; });
-          if (hit && f.id !== sel) dots.push(f); else { placed.push(r); pill(f); }
+        var pts = ord.map(function (f) { var p = proj.fromCoordToOffset(LL(f.geo.lat, f.geo.lng)); return { x: p.x, y: p.y }; });
+        function box(p, s, pos) {
+          if (pos === "b") return { l: p.x - s.w / 2, r: p.x + s.w / 2, t: p.y + 9, b: p.y + 9 + s.h };
+          if (pos === "r") return { l: p.x + 11, r: p.x + 11 + s.w, t: p.y - s.h / 2, b: p.y + s.h / 2 };
+          if (pos === "l") return { l: p.x - 11 - s.w, r: p.x - 11, t: p.y - s.h / 2, b: p.y + s.h / 2 };
+          return { l: p.x - s.w / 2, r: p.x + s.w / 2, t: p.y - s.h - 9, b: p.y - 9 };
+        }
+        function hits(r) { var n = 0; placed.forEach(function (q) { if (r.l < q.r + 2 && r.r > q.l - 2 && r.t < q.b + 2 && r.b > q.t - 2) n++; }); pts.forEach(function (p) { if (p.x > r.l && p.x < r.r && p.y > r.t && p.y < r.b) n++; }); return n; }
+        var grp = [];   // 화면에서 아주 가까운 곳(34px 안)은 "n곳" 묶음 (확대하면 풀림)
+        ord.forEach(function (f, i) { var g = z < 16 && grp.filter(function (g) { var dx = g.p.x - pts[i].x, dy = g.p.y - pts[i].y; return dx * dx + dy * dy < 34 * 34; })[0]; if (g && f.id !== sel) g.l.push(f); else grp.push({ p: pts[i], l: [f] }); });
+        grp.forEach(function (g) {
+          var best = null;
+          if (g.l.length > 1) {
+            var ms = g.l.map(function (f) { return minMon(f, C.n === 2); }).filter(function (x) { return x > 0; }), t = g.l.length + "곳" + (ms.length ? " · 월 " + won(Math.min.apply(null, ms)) + "~" : "");
+            var s = { w: tw(t, 13.5) + 22, h: 30 };
+            ["a", "b", "r", "l"].some(function (pos) { var r = box(g.p, s, pos), n = hits(r); if (!best || n < best.n) best = { pos: pos, r: r, n: n }; return n === 0; });
+            placed.push(best.r);
+            var lat = 0, lng = 0; g.l.forEach(function (f) { lat += f.geo.lat; lng += f.geo.lng; }); lat /= g.l.length; lng /= g.l.length;
+            mk(lat, lng, '<i class="mp-pt"></i><div class="mp-pin mp-cl pos-' + best.pos + '"><span>' + esc(t) + "</span></div>", g.l.map(function (f) { return f.name; }).join(", "), 30, function () { map.morph(LL(lat, lng), Math.min(18, map.getZoom() + 2)); });
+            return;
+          }
+          var f = g.l[0], i = ord.indexOf(f);
+          [false, true].some(function (xs) { var s = pinSize(f, big, xs); return ["a", "b", "r", "l"].some(function (pos) { var r = box(pts[i], s, pos), n = hits(r); if (!best || n < best.n) best = { pos: pos, r: r, n: n, xs: xs }; return n === 0; }); });
+          placed.push(best.r); pill(f, best.pos, best.xs);
         });
-        dots.forEach(function (f) { mk(f.geo.lat, f.geo.lng, '<div class="mp-dot' + (planned(f) ? " is-plan" : "") + '"></div>', f.name, 5, function () { sel = f.id; map.morph(LL(f.geo.lat, f.geo.lng), Math.min(18, map.getZoom() + 2)); pick(f.id, false); }); });
       }
       listView();
     }
