@@ -242,9 +242,9 @@
     (C.types || []).forEach(function (t) { depRange[t.name] = t.dep; });
     function typeList() {
       if (C.types) return C.types;
-      return (f.prices || []).filter(function (p) { return p.deposit || p.mon1 || p.monthly; }).map(function (p) {
-        var m1 = p.mon1 || p.monthly || 0, m2 = p.mon2 || p.monthly2 || 0;
-        return { name: tidy(p.area || "기본형"), plan: "", real: "", area: "", rooms: "", units: "", dep: p.deposit ? A.money(p.deposit) + "부터" : "문의", m1: m1 ? m1.toLocaleString("ko-KR") + "만원" : "문의", m2: m2 ? m2.toLocaleString("ko-KR") + "만원" : "" };
+      return (f.prices || []).filter(function (p) { return p.deposit || p.mon1 || p.mon2 || p.monthly; }).map(function (p) {
+        var m1 = p.mon1 || (p.mon2 ? 0 : p.monthly) || 0, m2 = p.mon2 || p.monthly2 || 0;
+        return { name: tidy(p.area || "기본형"), plan: "", real: "", area: "", rooms: "", units: "", dep: p.deposit ? A.money(p.deposit) + "부터" : /보증금 없음/.test(p.note || "") ? "없음" : "문의", m1: m1 ? m1.toLocaleString("ko-KR") + "만원" : "문의", m2: m2 ? m2.toLocaleString("ko-KR") + "만원" : "" };
       });
     }
     function typesHtml() {
@@ -510,7 +510,7 @@
         box.querySelector(".d2-out-sel").textContent = calcName(r) + " · " + (s.p === 2 ? "부부 2인" : "1인");
         box.querySelector(".d2-out-total strong").textContent = man(sum);
         box.querySelector(".d2-out-rows").innerHTML = rows;
-        box.querySelector(".d2-out-dep b").textContent = depRange[calcName(r)] || A.money(r.deposit) + "부터";
+        box.querySelector(".d2-out-dep b").textContent = depRange[calcName(r)] || (r.deposit ? A.money(r.deposit) + "부터" : /보증금 없음/.test(r.note || "") ? "없음" : "문의");
       }
       $(".d2-seg--types button").forEach(function (b) { b.addEventListener("click", function () { s.i = +b.getAttribute("data-i"); $(".d2-seg--types button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); calc(); }); });
       $(".d2-seg--ppl button").forEach(function (b) { b.addEventListener("click", function () { if (!b.disabled) { s.p = +b.getAttribute("data-p"); calc(); } }); });
