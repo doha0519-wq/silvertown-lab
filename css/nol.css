@@ -302,5 +302,5 @@ html[data-fs="xl"] .nsb.nbm .nbn-c { top: 8px; bottom: auto; transform-origin: r
 .nmap-art .d { fill: #b08d57; }
 .nmap-go { flex: 0 0 auto; display: grid; place-items: center; width: 22px; color: #8a7a62; }
 .nmap-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 420px) { .nmap-art { width: 64px; } .nmap-t b { font-size: 17px; } .nmap-t small { font-size: 14px; } }
+@media (max-width: 420px) { .nmap-art { display: none; } .nmap-t b { font-size: 17px; } .nmap-t small { font-size: 14px; } }
 @media (min-width: 900px) { .nmap { padding: 16px 22px 16px 16px; } .nmap-ic { width: 54px; height: 54px; } .nmap-t b { font-size: 20px; } .nmap-art { width: 140px; height: 56px; } }
