@@ -99,23 +99,45 @@
       if (xs) return { w: tw(shortTxt(f), 12.5) + 14, h: 24 };   // 말풍선 크기 어림 (글자 수 기준)
       var d = minDep(f), m = minMon(f, C.n === 2), t = planned(f) ? "개원 예정" : [d != null ? (d === 0 ? "보증금 없음" : eok(d)) : "", m ? "월 " + won(m) : ""].filter(Boolean).join(" · ") || "금액 문의";
       var nm = f.name.replace(/\s*\(.*?\)\s*/g, "").replace(/^KB골든라이프케어\s*/, "");
-      var w = Math.max(tw(t, big ? 14 : 12.5), big ? tw(nm, 13) : 0) + 22;
-      return { w: w, h: big ? 46 : 28 };
+      var w = Math.max(tw(t, 15), big ? tw(nm, 12) : 0) + 20;
+      return { w: w, h: big ? 44 : 28 };
+    }
+    var TAG = {   // 대표 시설 한 줄 (공식 자료 요약에서, 2027-01-02)
+      "seoul-005": "마곡역 지하 연결 · 서울식물원 앞",
+      "seoul-001": "건대입구역 바로 옆 · 건국대병원 가까움",
+      "seoul-003": "온천수 수영장 · 요양원까지 연속 케어",
+      "seoul-102": "광운대역 초역세권 · 2028년 7월 입주 예정"
+    };
+    var BEN = (window.BENEFITS && window.BENEFITS.items) || [], TODAY = new Date(Date.now() + 324e5).toISOString().slice(0, 10);
+    function benOf(id) { return BEN.filter(function (b) { return (!b.end || b.end >= TODAY) && b.ids.indexOf(id) > -1; })[0]; }
+    function isAd(f) { return !!TAG[f.id] || !!benOf(f.id); }
+    function adTxt(f) {
+      var b = benOf(f.id), d = minDep(f), m = minMon(f, C.n === 2);
+      var main = (d == null && m == null) ? "금액 상담 안내" : [d != null ? (d === 0 ? "보증금 없음" : eok(d)) : "", m ? "월 " + won(m) + "~" : ""].filter(Boolean).join(" · ");
+      return { mon: m ? "월 " + won(m) + "~" : (planned(f) ? "개원 예정" : "금액 문의"), head: b ? "특별 혜택 · " + b.h : TAG[f.id], main: main, sub: b && TAG[f.id] ? TAG[f.id] : (f.region + " " + (f.district || "").replace(/\s*\(.*\)/, "") + (f.locationType ? " · " + f.locationType : "")), nm: f.name.replace(/\s*\(.*?\)\s*/g, "").replace(/^KB골든라이프케어\s*/, "") };
+    }
+    function adSize(f, c) { var t = adTxt(f); if (c) return { w: tw(t.nm + " · " + t.mon, 12.5) + 30, h: 80 }; return { w: Math.min(214, Math.max(tw(t.head, 12), tw(t.main, 18), tw(t.sub, 12)) + 26), h: 140 }; }
+    function ad(f, c) {
+      var t = adTxt(f), s = ((f.images || [])[0] || {}).src;
+      if (c) t.nm = t.nm + " · " + t.mon;
+      var html = '<div class="mp-fx' + (c ? " is-c" : "") + (sel === f.id ? " is-on" : "") + '"><div class="mp-fx-c"><i>' + esc(t.head) + "</i><b>" + esc(t.main) + "</b><small>" + esc(t.sub) + '</small></div><span class="mp-fx-n">' + esc(t.nm) + ' <em aria-hidden="true">›</em></span><span class="mp-fx-ph">' + (s ? '<img src="' + esc(s) + '" alt="">' : ICO("building")) + "</span></div>";
+      return mk(f.geo.lat, f.geo.lng, html, f.name, sel === f.id ? 1000 : (c ? 40 : 50), function () { pick(f.id, false); });
     }
     function pill(f, pos, xs) {
       var d = minDep(f), m = minMon(f, C.n === 2), z = map.getZoom(), pl = planned(f);
       var price = pl ? ({ "공사중": "공사 중", "분양중": "분양 중", "계획": "계획", "오픈예정": "개원 예정" })[f.status] || "개원 예정" : (d == null && m == null ? "금액 문의" : [d != null ? (d === 0 ? "보증금 없음" : eok(d)) : "", m ? "월 " + won(m) : ""].filter(Boolean).join(" · "));
       var nm = f.name.replace(/\s*\(.*?\)\s*/g, "").replace(/^KB골든라이프케어\s*/, "");
-      var big = z >= 11 && !xs;
+      var big = !xs;
       if (xs) price = shortTxt(f);
-      var html = '<i class="mp-pt' + (pl ? " is-plan" : "") + (sel === f.id ? " is-on" : "") + '"></i><div class="mp-pin pos-' + (pos || "a") + (pl ? " is-plan" : "") + (sel === f.id ? " is-on" : "") + (big ? "" : " is-sm") + (xs ? " is-xs" : "") + '">' + (big ? "<b>" + esc(nm) + "</b>" : "") + "<span>" + esc(price) + "</span></div>";
+      var html = '<i class="mp-pt' + (pl ? " is-plan" : "") + (sel === f.id ? " is-on" : "") + '"></i><div class="mp-pin pos-' + (pos || "a") + (pl ? " is-plan" : "") + (sel === f.id ? " is-on" : "") + (big ? "" : " is-sm") + (xs ? " is-xs" : "") + (isAd(f) ? " is-fx" : "") + '">' + (big ? "<b>" + esc(nm) + "</b>" : "") + "<span>" + esc(price) + "</span></div>";
       return mk(f.geo.lat, f.geo.lng, html, f.name, sel === f.id ? 1000 : (pos === "a" ? 20 : 10), function () { pick(f.id, false); });
     }
     var SPOT = { "수도권": [37.9, 126.85], "강원": [37.9, 128.95], "대전·충청": [36.55, 126.95], "대구·경북": [36.35, 129.0], "광주·전라": [35.15, 126.85], "부산·경남": [35.05, 128.95] };   // 전국 화면에서 동그라미가 겹치지 않게 고정 자리
     function bubble(key, l) {
       var lat = 0, lng = 0; l.forEach(function (f) { lat += f.geo.lat; lng += f.geo.lng; }); lat /= l.length; lng /= l.length;
       if (map.getZoom() <= 7 && SPOT[key]) { lat = SPOT[key][0]; lng = SPOT[key][1]; }
-      var html = '<div class="mp-rg"><b>' + esc(key) + "</b><span>" + l.length + "곳</span></div>";
+      var ms = l.map(function (f) { return minMon(f, C.n === 2); }).filter(function (x) { return x > 0; });
+      var html = '<div class="mp-rg"><b>' + esc(key) + " " + l.length + "곳</b><span>" + (ms.length ? "월 " + won(Math.min.apply(null, ms)) + "~" : "") + "</span></div>";
       return mk(lat, lng, html, key + " " + l.length + "곳", 10, function () { fitTo(BB(l.map(function (f) { return [f.geo.lat, f.geo.lng]; }), 0.3), 12); });
     }
     function draw() {
@@ -137,8 +159,19 @@
           return { l: p.x - s.w / 2, r: p.x + s.w / 2, t: p.y - s.h - 9, b: p.y - 9 };
         }
         function hits(r) { var n = 0; placed.forEach(function (q) { if (r.l < q.r + 2 && r.r > q.l - 2 && r.t < q.b + 2 && r.b > q.t - 2) n++; }); pts.forEach(function (p) { if (p.x > r.l && p.x < r.r && p.y > r.t && p.y < r.b) n++; }); return n; }
+        var defer = {};
+        var adl = ord.map(function (f, i) { return { f: f, i: i }; }).filter(function (o) { return isAd(o.f); }).sort(function (a, b) { return (b.f.id === sel) - (a.f.id === sel) || (!!benOf(b.f.id) - !!benOf(a.f.id)) || (minMon(a.f, C.n === 2) || 9999) - (minMon(b.f, C.n === 2) || 9999); });
+        function abox(p, s) { return { l: p.x - s.w / 2, r: p.x + s.w / 2, t: p.y - s.h, b: p.y }; }
+        function ahit(r) { return placed.some(function (q) { return r.l < q.r + 4 && r.r > q.l - 4 && r.t < q.b + 4 && r.b > q.t - 4; }); }
+        var full = adl.map(function (o) { return abox(pts[o.i], adSize(o.f)); });
+        adl.forEach(function (o, k) {   // 크게 넣을 자리가 있으면 큰 표시, 없으면 사진+이름만
+          var r = full[k], others = full.filter(function (_, j) { return j !== k; });
+          var c = z < 12 || ahit(r) || (o.f.id !== sel && others.some(function (q, j) { return (j < k ? false : true) && r.l < q.r && r.r > q.l && r.t < q.b && r.b > q.t; }) && k > 0);
+          if (c) { r = abox(pts[o.i], adSize(o.f, true)); if (ahit(r) && o.f.id !== sel) { defer[o.f.id] = 1; return; } }
+          placed.push(r); ad(o.f, c);
+        });
         var grp = [];   // 화면에서 아주 가까운 곳(34px 안)은 "n곳" 묶음 (확대하면 풀림)
-        ord.forEach(function (f, i) { var g = z < 16 && grp.filter(function (g) { var dx = g.p.x - pts[i].x, dy = g.p.y - pts[i].y; return dx * dx + dy * dy < 34 * 34; })[0]; if (g && f.id !== sel) g.l.push(f); else grp.push({ p: pts[i], l: [f] }); });
+        ord.forEach(function (f, i) { if (isAd(f) && !defer[f.id]) return; var g = z < 16 && grp.filter(function (g) { var dx = g.p.x - pts[i].x, dy = g.p.y - pts[i].y; return dx * dx + dy * dy < 34 * 34; })[0]; if (g && f.id !== sel) g.l.push(f); else grp.push({ p: pts[i], l: [f] }); });
         grp.forEach(function (g) {
           var best = null;
           if (g.l.length > 1) {
