@@ -16122,7 +16122,32 @@ window.FACILITIES = [
       "lng": 127.003668
     },
     "phone": "",
-    "images": [],
+    "images": [
+      {
+        "src": "images/soyo/ext-namsan.jpg",
+        "alt": "남산을 바라보는 외관 (CG)"
+      },
+      {
+        "src": "images/soyo/ext-entry.jpg",
+        "alt": "단지 입구와 발렛 코트 (CG)"
+      },
+      {
+        "src": "images/soyo/ext-court.jpg",
+        "alt": "동 사이 중정 (CG)"
+      },
+      {
+        "src": "images/soyo/room-pha.jpg",
+        "alt": "세대 내부 · 펜트하우스 A 거실 (CG)"
+      },
+      {
+        "src": "images/soyo/room-phb.jpg",
+        "alt": "세대 내부 · 펜트하우스 B 코너 거실 (CG)"
+      },
+      {
+        "src": "images/soyo/room-suite.jpg",
+        "alt": "세대 내부 · 스위트 거실 (CG)"
+      }
+    ],
     "trial": {
       "available": null,
       "options": [],
@@ -16155,7 +16180,7 @@ window.FACILITIES = [
       "호텔 서비스",
       "도심형"
     ],
-    "summary": "한남동에 짓는 임대형 노인복지주택. 파르나스호텔이 생활 서비스를, 차움·차헬스케어가 건강관리를 맡습니다. 2026년 5월 청약을 마쳤고 2029년 2월 입주 예정(보도)입니다.",
+    "summary": "한남동에 짓는 96세대 임대형 노인복지주택. 파르나스호텔이 생활 서비스를, 차움·차헬스케어가 건강관리를 맡습니다. 보증금 전액 반환, 2029년 2월 입주 예정입니다.",
     "tags": [
       "공사 중",
       "2029 입주 예정",
@@ -16169,7 +16194,7 @@ window.FACILITIES = [
         "monthly": 0,
         "meal": 0,
         "includes": [],
-        "note": "공식 홈페이지에 금액이 없어 비워 둡니다. 임대형이며 보증금은 전액 반환된다고 공식 홈페이지에 적혀 있습니다."
+        "note": "공식 홈페이지에 금액이 없어 비워 둡니다. 임대형이며 보증금은 전액 반환된다고 공식 홈페이지에 적혀 있습니다. 평면과 세대 안내는 이태원 갤러리에서 합니다."
       }
     ],
     "eligibility": {
@@ -16194,22 +16219,22 @@ window.FACILITIES = [
         "note": ""
       },
       "trust": {
-        "status": "확인중",
-        "agency": ""
+        "status": "있음",
+        "agency": "한국토지신탁 (공식 홈페이지 신탁사)"
       },
       "refundTerms": {
         "days": null,
-        "deductions": "",
+        "deductions": "보증금 전액 반환 (공식 홈페이지)",
         "deathOrHospital": "",
         "penalty": ""
       },
       "checkedAt": "2027-01-02",
       "sources": [
-        "언론 보도"
+        "소요한남 공식 홈페이지"
       ]
     },
     "entities": {
-      "developer": "비케이파트너스(홍보 사이트 사업자 정보)",
+      "developer": "㈜소요한남레지던스 (공식 홈페이지 시행)",
       "builder": "포스코이앤씨",
       "builtYear": null,
       "operator": "파르나스호텔(생활 서비스), 차움·차헬스케어(건강관리)",
@@ -16234,7 +16259,7 @@ window.FACILITIES = [
       "mealsPerDay": null,
       "hospital": {
         "name": "순천향대학교 서울병원(협약, 약 500m, 공식 홈페이지)",
-        "distance": ""
+        "distance": "약 500m"
       },
       "nurse": "",
       "programs": [],
@@ -16251,9 +16276,9 @@ window.FACILITIES = [
     "community": [],
     "scale": {
       "households": 96,
-      "floors": "지하 5층~지상 7층, 3개 동",
+      "floors": "지하 5층~지상 7층",
       "builtYear": null,
-      "note": "공식 홈페이지는 96세대, 2026년 보도는 111가구로 적고 있습니다."
+      "note": "공식 홈페이지 96세대(2026년 보도는 111가구). 대지 6,673㎡, 연면적 39,620.59㎡."
     },
     "meal": {
       "mandatory": null,
@@ -16267,8 +16292,8 @@ window.FACILITIES = [
       "inHouse": "단지 안 의원 운영 계획(공식 홈페이지)",
       "nurse24": true,
       "generalHospital": {
-        "name": "",
-        "distance": "",
+        "name": "순천향대학교 서울병원 (협약)",
+        "distance": "약 500m",
         "minutes": null
       }
     },
@@ -16300,7 +16325,7 @@ window.FACILITIES = [
     },
     "location": {
       "nearby": [],
-      "note": ""
+      "note": "한강과 남산 사이, 한남대로. 갤러리: 이태원로27길 22(이태원역 2번 출구)"
     },
     "sources": [
       {
@@ -16320,7 +16345,7 @@ window.FACILITIES = [
     "notice": "공사 중인 곳입니다. 입주 조건과 금액은 공식 안내로 다시 확인해 주세요.",
     "built": {
       "when": "2029년 2월",
-      "kind": "입주 예정(보도)"
+      "kind": "입주 예정(공식 홈페이지)"
     }
   },
   {
