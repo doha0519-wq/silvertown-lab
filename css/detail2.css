@@ -511,3 +511,6 @@
 @media (min-width: 768px) { .d2-bldg dl { grid-template-columns: 1fr 1fr; column-gap: 32px; } .d2-bldg dl > div:nth-child(2) { border-top: 0; } }
 @media (max-width: 767px) { .d2-bldg { margin: 16px 16px 0; } }
 .d2-is-page .d2-bldg { display: none !important; }
+/* 두 칸 표는 긴 글이 잘리지 않게 줄을 바꿈 (2027-01-03) */
+.d2 .d2-tbl--two th, .d2 .d2-tbl--two td { white-space: normal; }
+.d2 .d2-tbl--two td { min-width: 50%; }
