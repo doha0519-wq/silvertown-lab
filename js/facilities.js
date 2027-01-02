@@ -5624,7 +5624,7 @@ window.FACILITIES = [
       "HJ매그놀리아국제병원 연계",
       "청평호·텃밭·둘레길",
       "종교 제한 없음",
-      "청평역 셔틀"
+      "생활 차량 하루 4회"
     ],
     "prices": [
       {
@@ -5777,7 +5777,7 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "location": {
       "nearby": [
         {
@@ -5815,11 +5815,15 @@ window.FACILITIES = [
       {
         "label": "청심빌리지 공식 블로그",
         "url": "https://blog.naver.com/cs2016"
+      },
+      {
+        "label": "청심빌리지 공식 유튜브",
+        "url": "https://www.youtube.com/channel/UC2V8hdveulTSi-WXFXjy8IA"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "locationType": "전원형",
     "meal": {
       "mandatory": 60,
@@ -5875,7 +5879,7 @@ window.FACILITIES = [
       "busStop": "단지 앞 청심빌리지 정류장 — 잠실역 5번 출구에서 7001번 · 서울양양고속도로 설악IC로 강남 약 40분",
       "shuttle": {
         "available": true,
-        "route": "청평역 · 설악면 중심가 · HJ매그놀리아국제병원 · 쇼핑",
+        "route": "설악면 장보기·볼일 (노선은 상담 확인)",
         "freq": "하루 4회 (시간표는 상담 시 확인)"
       }
     },
