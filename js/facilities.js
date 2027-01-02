@@ -13709,7 +13709,7 @@ window.FACILITIES = [
     "prices": [
       {
         "area": "47.09㎡",
-        "deposit": 0,
+        "deposit": 15400,
         "monthly": 17,
         "meal": 30,
         "includes": [],
@@ -13720,7 +13720,7 @@ window.FACILITIES = [
       },
       {
         "area": "66.84㎡",
-        "deposit": 0,
+        "deposit": 22000,
         "monthly": 24,
         "meal": 30,
         "includes": [],
@@ -13731,7 +13731,7 @@ window.FACILITIES = [
       },
       {
         "area": "72.47㎡",
-        "deposit": 0,
+        "deposit": 23100,
         "monthly": 26,
         "meal": 30,
         "includes": [],
@@ -13742,7 +13742,7 @@ window.FACILITIES = [
       },
       {
         "area": "92.04㎡",
-        "deposit": 0,
+        "deposit": 29700,
         "monthly": 36,
         "meal": 30,
         "includes": [],
@@ -13753,7 +13753,7 @@ window.FACILITIES = [
       },
       {
         "area": "94.56㎡",
-        "deposit": 0,
+        "deposit": 30800,
         "monthly": 34,
         "meal": 30,
         "includes": [],
@@ -13764,7 +13764,7 @@ window.FACILITIES = [
       },
       {
         "area": "109.07㎡",
-        "deposit": 0,
+        "deposit": 36300,
         "monthly": 40,
         "meal": 30,
         "includes": [],
@@ -14053,7 +14053,7 @@ window.FACILITIES = [
           ]
         ],
         "notes": [
-          "분양형 시설로 보증금(분양가)은 상담 시 안내",
+          "보증금은 5년 임대·기준층 기준 1억 5,400만~3억 6,300만원 (공식 표기: 세대당 분양가)",
           "별도 부과: 세대 내 난방비, 급탕비, 전기료, TV 수신료 등"
         ]
       },

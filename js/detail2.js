@@ -117,6 +117,26 @@
     }
   };
 
+  /* 상세 첫 화면 맨 앞에 바로 보이는 표 (2027-01-02 성과판 승인). 정적 글(st-*.html)의 같은 표와 내용을 맞춥니다 */
+  var TOP = {
+    "jeonbuk-001": [{
+      title: "고창타워 보증금·월 생활비",
+      lead: "5년 임대 기준 보증금은 1억 5,400만원부터, 월 생활비는 1인 47만 1,690원부터입니다.",
+      head: ["면적", "보증금", "월 1인", "월 2인"],
+      rows: [["47.09㎡", "1억 5,400만원", "47만 1,690원", "77만 1,690원"], ["66.84㎡", "2억 2,000만원", "54만 3,810원", "84만 3,810원"], ["72.47㎡", "2억 3,100만원", "56만 3,720원", "86만 3,720원"], ["92.04㎡", "2억 9,700만원", "65만 5,930원", "95만 5,930원"], ["94.56㎡", "3억 800만원", "64만 4,720원", "94만 4,720원"], ["109.07㎡", "3억 6,300만원", "69만 8,480원", "99만 8,480원"]],
+      note: "2027년 1월 공식 입주비용표 기준. 보증금은 표에 '세대당 분양가(기준층)'로 적힌 5년 임대 금액이며, 47.09㎡의 10년 임대는 1억 6,940만원, 영구임대는 1억 7,710만원입니다. 월 생활비는 관리비와 월 30식 식비이고 난방비, 급탕비, 전기료, TV 수신료는 따로 냅니다."
+    }],
+    "seoul-005": [{
+      title: "VL르웨스트 위치·교통·병원",
+      rows: [["위치", "서울 강서구 마곡중앙3로 16. 서울식물원이 바로 옆입니다."], ["지하철", "5호선 마곡역, 9호선·공항철도 마곡나루역과 지하 보행통로로 이어집니다."], ["건물 안 의원", "1층 마곡 보바스의원 (가정의학과·내과·신경과·재활의학과)"], ["큰 병원", "이대서울병원 약 1.6km (의료 협약)"]],
+      go: [["loc", "약도와 주변 보기"], ["care", "의료·요양 자세히"]]
+    }, {
+      title: "마곡 실버타운 평면과 방문 안내",
+      rows: [["51타입", "전용 51.80㎡, 방 1·드레스룸 1"], ["79타입", "전용 79.17~79.94㎡, 방 2·욕실 2"], ["97타입", "전용 97.53~97.98㎡, 방 2·알파룸 1"], ["큰 타입", "103타입, 149타입 (방 2·알파룸 1·드레스룸 1)"], ["방문", "1666-9389로 먼저 예약하시면 시간을 맞춰 안내해 드립니다."]],
+      go: [["room", "평면도 크게 보기"], ["vid", "영상·체험 보기"]]
+    }]
+  };
+
   /* 아이콘 (VL 홈페이지처럼 선 아이콘, 2026-12-30) */
   var ICON = {
     cost: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2M16 15v3"/>',
@@ -222,6 +242,19 @@
     }
     function mobSumHtml() { // 휴대폰: 보증금 · 월 생활비 요약 상자
       return '<div class="d2-mobsum">' + C.glance.slice(0, 2).map(function (g, k) { return "<div><span>" + emo(k) + esc(g[0]) + "</span><b>" + esc(g[1]) + "</b><small>" + esc(g[2]) + "</small></div>"; }).join("") + "</div>";
+    }
+
+    /* ---------- 맨 앞 표 ---------- */
+    function topHtml() {
+      var T = TOP[f.id]; if (!T) return "";
+      return '<style>.d2-top{margin:20px 0;padding:20px 22px;border:1.5px solid var(--d2-line);border-radius:14px;background:#fff}.d2-top h2{margin:0 0 6px;font-size:calc(22px * var(--scale,1));font-weight:800;line-height:1.35;word-break:keep-all}.d2-top p{word-break:keep-all}.d2-top table{width:100%;border-collapse:collapse;margin-top:12px;border-top:2px solid var(--d2-text)}.d2-top th,.d2-top td{padding:11px 8px;border-bottom:1px solid var(--d2-div);text-align:left;vertical-align:top;word-break:keep-all}.d2-top tbody th{font-weight:700;white-space:nowrap}.d2-top .d2-btnrow{margin-top:16px}.d2-is-page .d2-top{display:none}@media(max-width:767px){.d2-top{margin:16px 16px 0;padding:16px 12px}.d2-top--num th,.d2-top--num td{padding:10px 4px;font-size:calc(15px * var(--scale,1))}}</style>' +
+        T.map(function (b) {
+          return '<section class="d2-top' + (b.head ? " d2-top--num" : "") + '"><h2>' + esc(b.title) + "</h2>" + (b.lead ? "<p>" + esc(b.lead) + "</p>" : "") + "<table>" +
+            (b.head ? "<thead><tr>" + b.head.map(function (x) { return '<th scope="col">' + esc(x) + "</th>"; }).join("") + "</tr></thead>" : "") + "<tbody>" +
+            b.rows.map(function (r) { return "<tr>" + r.map(function (c, i) { return i ? "<td>" + esc(c) + "</td>" : '<th scope="row">' + esc(c) + "</th>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>" +
+            (b.note ? '<p class="d2-note">' + esc(b.note) + "</p>" : "") +
+            (b.go ? '<div class="d2-btnrow">' + b.go.map(function (g) { return '<a class="d2-btn d2-btn--line" href="#' + g[0] + '" data-go="' + g[0] + '">' + esc(g[1]) + "</a>"; }).join("") + "</div>" : "") + "</section>";
+        }).join("");
     }
 
     /* ---------- 건물 정보 (규모·준공·건설사·시행사) ---------- */
@@ -447,10 +480,10 @@
       return '<footer class="d2-foot"><p>' + esc(baseYm) + " 기준이며 비용·조건은 바뀔 수 있습니다. 정확한 금액은 상담으로 안내해 드립니다.</p></footer>";
     }
 
-    root.innerHTML = '<div class="d2-wrap">' + headHtml() + photosHtml() + mobSumHtml() + bldgHtml() +
+    root.innerHTML = '<div class="d2-wrap">' + headHtml() + (f.id === "jeonbuk-001" ? topHtml() : "") + photosHtml() + mobSumHtml() + bldgHtml() +
       '<div class="d2-layout"><div class="d2-main">' + glanceHtml() +
       (C.site ? '<a class="d2-hp" href="' + esc(C.site.url) + '" target="_blank" rel="noopener">' + ico("home") + '<span class="d2-hp-tx"><b>' + esc(C.site.label) + "</b><small>" + esc(C.site.sub || "") + '</small><em>' + esc(C.site.text) + '</em></span><span class="d2-hp-go">바로가기 ›</span></a>' : "") +
-      tabsHtml() +
+      tabsHtml() + (f.id === "jeonbuk-001" ? "" : topHtml()) +
       "</div>" + asideHtml() + "</div>" + footHtml() + "</div>" +
       '<div class="d2-bar"><a class="d2-btn d2-btn--tel" href="' + tel + '">전화하기</a><a class="d2-btn d2-btn--main" href="' + applyBase + 'consult">상담 신청</a></div>' +
       '<dialog class="d2-lb" id="d2-lb" aria-label="' + esc(f.name) + ' 사진"><div class="d2-lb-bar"><span class="d2-lb-count" aria-live="polite"></span><button type="button" class="d2-lb-x" data-lb-close>닫기</button></div>' +
