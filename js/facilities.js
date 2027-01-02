@@ -15834,7 +15834,7 @@ window.FACILITIES = [
     },
     "entities": {
       "developer": "",
-      "builder": "이평종합건설 (2005년 증축동)",
+      "builder": "",
       "builtYear": 1996,
       "operator": "사회복지법인 한국장로교복지재단",
       "operatingSince": 1996,
@@ -15850,6 +15850,7 @@ window.FACILITIES = [
       "history": [
         "1996-03 준공, 개원",
         "1996-07 충청남도 설치허가",
+        "2004-01 이평종합건설과 증축 공사 계약",
         "2005-07 아담스하우스 개관",
         "2024-01 치매전담시설 준공",
         "2025-02 주간보호센터 새 건물로 이전"
@@ -15955,7 +15956,7 @@ window.FACILITIES = [
     },
     "scale": {
       "households": 107,
-      "floors": "홍복섭하우스 지상 2층, 아담스하우스 지상 4층",
+      "floors": "지상 4층 (아담스하우스), 지상 2층 (홍복섭하우스)",
       "builtYear": 1996,
       "note": "2026년 가을 보도 기준"
     },
