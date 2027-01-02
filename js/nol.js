@@ -121,7 +121,7 @@
     l = l.filter(function (b) { return b.ids.indexOf("seoul-005") > -1; }).concat(l.filter(function (b) { return b.ids.indexOf("seoul-005") < 0; }));   // VL르웨스트를 맨 앞에 (2027-01-02 대표님 지시)
     return '<section class="nbn nsb' + (mini ? " nbm" : "") + '" aria-label="특별 혜택" aria-roledescription="넘겨 보는 배너" data-bn' + (mini ? ' data-ms="8000"' : "") + '><div class="nbn-w"><div class="nbn-t" tabindex="0" role="region" aria-label="특별 혜택 ' + l.length + '장">' + l.map(function (b, i) {
       var f = A.getFacility(b.ids[0]), P = f && f.images || [], im = P[(BPIC[b.ids[0]] || 1) - 1] || P[0] || {};
-      return '<a class="nbn-i" href="' + benHref(b.ids[0]) + '">' + A.img(im.src, 701, 480, "", !i) + '<span class="nsb-x"><i>특별 혜택' + "</i><small>" + esc(b.name) + "</small><b>" + esc(b.h) + "</b><em>" + (mini ? "혜택 자세히 보기" : "자료 받아보기") + ARW + "</em></span></a>";
+      return '<a class="nbn-i" href="' + benHref(b.ids[0]) + '">' + A.img(im.src, 701, 480, "", !i) + '<span class="nsb-x"><i>' + (mini ? '<span class="nbm-mk" aria-hidden="true">' + STICO("home") + "</span>" : "") + '특별 혜택' + "</i><small>" + esc(b.name) + "</small><b>" + esc(b.h) + "</b><em>" + (mini ? "혜택 자세히 보기" : "자료 받아보기") + ARW + "</em></span></a>";
     }).join("") + '</div><div class="nbn-c"><span class="nbn-n" aria-hidden="true">1 / ' + l.length + '</span><button type="button" class="nbn-s" aria-label="배너 자동 넘김 멈추기"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M9 6v12M15 6v12"/><path class="pl" d="M8.5 6l9 6-9 6z"/></svg></button></div></div>' + (mini ? '<div class="container nbm-all"><a href="benefit.html">전체 혜택 보기' + ARW + "</a></div>" : "") + "</section>";
   }
   function band() { // 메뉴 아래 얇은 띠 배너. 글과 주소는 data.js의 band에서 바꾼다
