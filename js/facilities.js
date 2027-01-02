@@ -4163,10 +4163,15 @@ window.FACILITIES = [
       "shuttle": true
     },
     "trial": {
-      "available": null,
-      "options": [],
-      "price": "",
-      "note": "운영 여부는 상담 시 확인"
+      "available": true,
+      "options": [
+        "1주 1인 90만원 · 2인 140만원",
+        "2주 1인 180만원 · 2인 230만원",
+        "3주 1인 250만원 · 2인 300만원",
+        "4주 1인 330만원 · 2인 380만원"
+      ],
+      "price": "1주 1인 90만원~",
+      "note": "A타입 83.06㎡ 객실 (공식 체험 안내)"
     },
     "mealTrial": {
       "available": null,
@@ -5677,7 +5682,7 @@ window.FACILITIES = [
         "1개월 힐링라이프 체험 (보증금 없는 1개월 계약)",
         "입주체험 이벤트 (정기)"
       ],
-      "price": "22평 1인 월 236만원 (1개월 계약 기준)",
+      "price": "22평 1인 230만원 · 2인 330만원 (1개월, 보증금 없음)",
       "note": "보증금 없이 한 달 단위로 살아보고 결정할 수 있음 · 일정은 상담으로 확인"
     },
     "mealTrial": {
@@ -8619,10 +8624,15 @@ window.FACILITIES = [
       "shuttle": null
     },
     "trial": {
-      "available": null,
-      "options": [],
-      "price": "",
-      "note": "단기 입주체험 문의가 접수되고 있음. 운영 여부·비용은 상담 시 확인"
+      "available": true,
+      "options": [
+        "1주 1인 62.5만원 · 2인 80만원",
+        "2주 1인 125만원 · 2인 160만원",
+        "3주 1인 187.5만원 · 2인 240만원",
+        "4주 1인 250만원 · 2인 320만원"
+      ],
+      "price": "1주 1인 62.5만원~",
+      "note": "A타입 119㎡ 객실 (공식 체험 안내)"
     },
     "mealTrial": {
       "available": null,
@@ -8947,10 +8957,15 @@ window.FACILITIES = [
       "shuttle": null
     },
     "trial": {
-      "available": null,
-      "options": [],
-      "price": "",
-      "note": "운영 여부·비용은 상담 시 확인"
+      "available": true,
+      "options": [
+        "1주 1인 80만원 · 2인 95만원",
+        "2주 1인 150만원 · 2인 180만원",
+        "3주 1인 215만원 · 2인 265만원",
+        "4주 1인 280만원 · 2인 350만원"
+      ],
+      "price": "1주 1인 80만원~",
+      "note": "NB2타입 41.42㎡ 객실, 2026년 3월 기준 · 계약하면 할인 혜택 (공식 체험 안내)"
     },
     "mealTrial": {
       "available": null,
@@ -14136,9 +14151,12 @@ window.FACILITIES = [
       "shuttle": null
     },
     "trial": {
-      "available": null,
-      "options": [],
-      "price": ""
+      "available": true,
+      "options": [
+        "유료 체험 (살아보기)"
+      ],
+      "price": "상담 시 안내",
+      "note": "공식 공지(2025년 3월): 체험은 유료로 진행"
     },
     "mealTrial": {
       "available": null,
