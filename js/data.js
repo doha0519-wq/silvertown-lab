@@ -253,7 +253,7 @@ window.SITE = {
   analytics: { ga4: "" },
 
   /* 월 생활비를 전화로 다시 확인할 시설. 확인이 끝나면 여기서 id를 지웁니다 (2027-01-01) */
-  costCheckIds: ["gyeonggi-004","incheon-002","seoul-101","seoul-007","seoul-008","seoul-009","gyeonggi-007","gyeonggi-008","gyeonggi-103"],
+  costCheckIds: ["gyeonggi-004","seoul-101","seoul-007","seoul-008","seoul-009","gyeonggi-007","gyeonggi-008","gyeonggi-103"],
   privacyRetention: "상담 종료 후 1년 (단, 관계 법령에 따라 보존이 필요한 경우 해당 기간)",
 
   /* 어려운 용어 풀이 ( (?) 버튼 ) */

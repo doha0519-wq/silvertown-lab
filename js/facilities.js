@@ -7090,7 +7090,7 @@ window.FACILITIES = [
       "3년 계약",
       "매일 미사·성당",
       "비신자 입주 가능",
-      "서해구청역 셔틀",
+      "백화점·마트·병원 셔틀",
       "입주 대기 2~3년+"
     ],
     "prices": [
@@ -7152,7 +7152,7 @@ window.FACILITIES = [
         "deathOrHospital": "",
         "penalty": "위약금 보증금의 5% (2년 이상 거주 시 면제) · 계약기간 3년"
       },
-      "checkedAt": "2027-01-02",
+      "checkedAt": "2027-01-03",
       "sources": [
         "마리스텔라 공식 홈페이지 (marisstella.or.kr, 2026-12-02 확인)"
       ]
@@ -7218,7 +7218,7 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "location": {
       "nearby": [
         {
@@ -7264,11 +7264,15 @@ window.FACILITIES = [
       {
         "label": "조선일보 2026-06-27 (대기 기간)",
         "url": "https://www.chosun.com/economy/startup_story/2026/06/27/Q4KV5IFGQZCPDAXDLSRZQXRL4M"
+      },
+      {
+        "label": "마리스텔라 공식 유튜브 홍보영상",
+        "url": "https://www.youtube.com/watch?v=BBQ-envRVt4"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "locationType": "도심형",
     "meal": {
       "mandatory": 45,
@@ -13145,139 +13149,39 @@ window.FACILITIES = [
     "phone": "",
     "images": [
       {
-        "src": "images/hindol/out-entrance.jpg",
-        "alt": "흰돌실버타운 카페 도네이션앤힐링 입구"
-      },
-      {
         "src": "images/fac/busan-001-1.jpg",
         "alt": "흰돌실버타운 정자와 나무 너머로 본 건물과 뒷산"
       },
       {
-        "src": "images/hindol/out-blossom.jpg",
-        "alt": "벚꽃 핀 흰돌실버타운 단지"
+        "src": "images/fac/busan-001-2.jpg",
+        "alt": "흰돌실버타운 입주민 성탄 선물 상자 (2026년 12월)"
       },
       {
-        "src": "images/hindol/out-gateball.jpg",
-        "alt": "흰돌실버타운 게이트볼장"
-      },
-      {
-        "src": "images/hindol/out-building.jpg",
-        "alt": "흰돌실버타운 건물 외벽"
-      },
-      {
-        "src": "images/hindol/fac-cafe.jpg",
-        "alt": "흰돌실버타운 카페에서 열린 체조 시간"
+        "src": "images/fac/busan-001-3.jpg",
+        "alt": "흰돌실버타운 숟가락 난타 수업 (2026년 12월)"
       }
     ],
-    "summary": "사회복지법인 로사사회봉사회가 2000년부터 운영하는 임대형 실버타운입니다. 부산 수영구 망미동에 있으며, 총 291세대입니다. 단지 안에 의원, 요양센터, 성당이 있습니다. 입주보증금은 퇴소할 때 모두 돌려받습니다.",
+    "summary": "사회복지법인 로사사회봉사회 운영, 291세대(17·20·25·34평형). 단지 내 복지관·요양센터·의원(언론 보도).",
     "tags": [
       "임대형",
-      "보증금 6,000만원부터",
-      "퇴소할 때 보증금 전액 반환",
-      "단지 안 의원·요양센터",
-      "간호사 매일 방문",
-      "월 45식 기본",
-      "게이트볼장·헬스장",
-      "배산역 걸어서 5~10분"
+      "배산역 도보 5분(보도)"
     ],
     "prices": [
       {
-        "area": "12평형",
-        "deposit": 6000,
-        "monthly": 103,
+        "area": "17·20·25·34평형",
+        "deposit": 0,
+        "monthly": 0,
         "meal": 0,
-        "includes": [
-          "시설이용료",
-          "관리비",
-          "월 45식",
-          "목욕 5회",
-          "전기·수도·케이블"
-        ],
-        "note": "1인만 입주 · 월 103만 2,000~106만 2,000원",
-        "mon1": 103.2
-      },
-      {
-        "area": "17평형",
-        "deposit": 8000,
-        "monthly": 118,
-        "meal": 0,
-        "includes": [
-          "시설이용료",
-          "관리비",
-          "월 45식",
-          "목욕 5회",
-          "전기·수도·케이블"
-        ],
-        "note": "165세대 · 1인 월 118만 3,900~123만 3,900원",
-        "mon1": 118.4
-      },
-      {
-        "area": "20평형 시티",
-        "deposit": 9000,
-        "monthly": 124,
-        "meal": 0,
-        "includes": [
-          "시설이용료",
-          "관리비",
-          "월 45식",
-          "목욕 5회",
-          "전기·수도·케이블"
-        ],
-        "note": "1인 월 124만 8,000~129만 8,000원",
-        "mon1": 124.8
-      },
-      {
-        "area": "20평형 마운틴",
-        "deposit": 10000,
-        "monthly": 129,
-        "meal": 0,
-        "includes": [
-          "시설이용료",
-          "관리비",
-          "월 45식",
-          "목욕 5회",
-          "전기·수도·케이블"
-        ],
-        "note": "1인 월 129만 8,000~133만 8,000원",
-        "mon1": 129.8
-      },
-      {
-        "area": "25평형",
-        "deposit": 12300,
-        "monthly": 154,
-        "meal": 0,
-        "includes": [
-          "시설이용료",
-          "관리비",
-          "월 45식",
-          "목욕 5회",
-          "전기·수도·케이블"
-        ],
-        "note": "23세대 · 1인 월 153만 9,600~158만 9,600원",
-        "mon1": 154
-      },
-      {
-        "area": "34평형",
-        "deposit": 13600,
-        "monthly": 177,
-        "meal": 0,
-        "includes": [
-          "시설이용료",
-          "관리비",
-          "월 45식",
-          "목욕 5회",
-          "전기·수도·케이블"
-        ],
-        "note": "20세대 · 1인 월 177만 5,100~182만 5,100원",
-        "mon1": 177.5
+        "includes": [],
+        "note": "헬스케어헤럴드 2025-08 기사: 식사 1식 5,500원, 목욕 1회 5,000원 별도. 보증금 금액 미확인."
       }
     ],
     "eligibility": {
       "minAge": 60,
       "independentLiving": true,
-      "couple": true,
+      "couple": null,
       "pet": null,
-      "note": "60~90세로 스스로 식사를 준비하고 생활할 수 있는 분. 부부는 한 분만 60세가 넘으면 됩니다. 재가 4등급은 건강 상태에 따라 입주할 수 있고, 시설등급을 받으면 퇴소해야 합니다."
+      "note": "60세 이상, 단독취사 가능(보도)"
     },
     "deposit": {
       "guarantee": {
@@ -13299,13 +13203,13 @@ window.FACILITIES = [
       },
       "refundTerms": {
         "days": null,
-        "deductions": "계약이 끝나거나 퇴소할 때 입주보증금 전액 반환",
+        "deductions": "기사상 '퇴소 시 보증금 전액 반환', 계약서 확인 중",
         "deathOrHospital": "",
-        "penalty": "계약 2년 · 시설이용료를 한 번에 냈을 때 중도 퇴소 정산은 계약 전 확인"
+        "penalty": ""
       },
-      "checkedAt": "2027-01-03",
+      "checkedAt": "2026-11-30",
       "sources": [
-        "흰돌실버타운 공식 홈페이지"
+        "공개 자료(언론 보도)"
       ]
     },
     "entities": {
@@ -13323,44 +13227,24 @@ window.FACILITIES = [
         "public": false,
         "url": ""
       },
-      "history": [
-        "2000-10 준공, 노인복지주택 설치 신고",
-        "2003-06 109동 준공",
-        "2017-10 10호동 준공 (20평형)"
-      ],
-      "checkedAt": "2027-01-03"
+      "history": [],
+      "checkedAt": "2027-01-02"
     },
     "services": {
-      "mealsPerDay": 3,
+      "mealsPerDay": null,
       "hospital": {
-        "name": "메리놀병원·성모병원·한서병원·동의병원 연계",
+        "name": "",
         "distance": ""
       },
-      "nurse": "간호사가 매일 각 세대를 방문, 직원 24시간 대기",
-      "programs": [
-        "노래교실",
-        "가곡교실",
-        "실버체조",
-        "웃음교실",
-        "숟가락 난타",
-        "영화 감상"
-      ],
-      "list": [
-        "간호사 매일 방문",
-        "안방·화장실 비상벨",
-        "직원 24시간 대기",
-        "월 1회 머리 자르기",
-        "보건소 건강강좌"
-      ],
+      "nurse": "",
+      "programs": [],
+      "list": [],
       "shuttle": null
     },
     "trial": {
-      "available": true,
-      "options": [
-        "방문객 숙소 체험 숙박"
-      ],
-      "price": "평일 4만 6,000원, 주말·공휴일 5만 1,000원",
-      "note": "오래 묵으면 5~20% 할인. 명절과 휴가철에는 예약이 어려울 수 있습니다."
+      "available": null,
+      "options": [],
+      "price": ""
     },
     "mealTrial": {
       "available": null,
@@ -13371,28 +13255,20 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2027-01-03",
+    "updatedAt": "2027-01-02",
     "location": {
       "nearby": [
         {
-          "label": "배산역(부산 3호선) 1번 출구",
-          "dist": "걸어서 5~10분"
-        },
-        {
-          "label": "망미1파출소 버스 정류장",
-          "dist": "걸어서 5~10분"
+          "label": "배산역(부산 3호선)",
+          "dist": "도보 5분 이내(언론 보도)"
         }
       ],
-      "note": "도심형, 금련산 자락"
+      "note": "입지 유형 판단 근거: 부산 수영구, 배산역 도보 5분 이내(보도)"
     },
     "sources": [
       {
-        "label": "흰돌실버타운 공식 홈페이지 (입주비용·월 생활비·입주절차·질문답변, 2027-01-03 확인)",
+        "label": "흰돌실버타운 공식 홈페이지",
         "url": "http://www.rosa.or.kr/"
-      },
-      {
-        "label": "흰돌실버타운 2027년 사업계획서 공고(2026-12-22)",
-        "url": "http://www.rosa.or.kr/community/notice.php?mode=view&uid=102"
       },
       {
         "label": "헬스케어헤럴드 '전호재의 노인복지주택 이야기 13. 흰돌실버타운'(2025-08-13)",
@@ -13405,55 +13281,41 @@ window.FACILITIES = [
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-03",
+    "checkedAt": "2027-01-02",
     "locationType": "도심형",
     "meal": {
-      "mandatory": 45,
+      "mandatory": null,
       "mandatoryUnit": "식/월",
-      "perMeal": 6500,
-      "kitchenInUnit": true,
-      "alternatives": [
-        "월 60식 선택 (한 끼 6,000원)",
-        "세대 안 주방"
-      ],
-      "note": "하루 3식 운영 · 기본 월 45식(29만 2,500원), 1식 6,500원 · 월 금액에 포함"
+      "perMeal": 5500,
+      "kitchenInUnit": null,
+      "alternatives": [],
+      "note": "1식 5,500원(2025-08 기사). 의무식 횟수 미확인"
     },
     "scale": {
       "households": 291,
       "floors": "지하 2층~지상 9층",
       "builtYear": 2000,
-      "note": "17평형 165 · 20평형 83 · 25평형 23 · 34평형 20세대"
+      "note": "기존관·신관, 17·20·25·34평형(2025-08 기사)"
     },
     "community": [
-      "헬스장",
-      "게이트볼장",
-      "산책길·야외 운동시설",
-      "목욕탕",
-      "카페",
-      "도서실",
-      "영화관람실",
-      "바둑실·서예실·화실·당구실",
-      "미용실",
-      "매점",
-      "흰돌성당",
-      "문화센터",
-      "부산종합사회복지관"
+      "종합사회복지관",
+      "문화센터"
     ],
     "medical": {
-      "inHouse": "흰돌의원 (내과·이비인후과, 물리치료실, 평일 9~17시)",
+      "inHouse": "단지 내 의원(보도)",
       "nurse24": null,
       "generalHospital": {
-        "name": "메리놀병원·성모병원·한서병원·동의병원 (연계)",
+        "name": "",
         "distance": "",
         "minutes": null
       }
     },
     "transport": {
       "subway": {
-        "name": "배산역(부산 3호선) 1번 출구",
+        "name": "배산역(부산 3호선)",
         "walkMinutes": 5
       },
-      "busStop": "망미1파출소 (5-1·20·51·57·62·63·131·141번), 입구에 마을버스 연제구 6번",
+      "busStop": null,
       "shuttle": {
         "available": null,
         "route": "",
@@ -13461,15 +13323,15 @@ window.FACILITIES = [
       }
     },
     "green": {
-      "garden": true,
-      "trail": true,
-      "parkNearby": "금련산",
+      "garden": null,
+      "trail": null,
+      "parkNearby": "",
       "farm": null,
-      "note": "단지 산책길과 야외 운동시설, 게이트볼장"
+      "note": "인근 망미국민체육센터 2027년 완공 예정(보도)"
     },
     "care": {
-      "nursingHome": true,
-      "nursingHomeNote": "같은 단지에 흰돌요양센터(노인요양시설), 입소는 따로 신청",
+      "nursingHome": null,
+      "nursingHomeNote": "단지 내 '요양센터'가 있다고 보도, 노인요양시설(요양원) 여부 확인 중",
       "inHouseCare": null,
       "inHouseCareNote": "",
       "nearby": []
@@ -13489,8 +13351,7 @@ window.FACILITIES = [
     "bldg": {
       "designer": "한솔건축사사무소",
       "land": "14,318㎡",
-      "gross": "28,141.9㎡",
-      "dongs": 4
+      "gross": "28,141.9㎡"
     }
   },
   {
