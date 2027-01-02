@@ -63,7 +63,7 @@
 .mp-go, .mp-ap { display: grid; place-items: center; min-height: 48px; border-radius: 12px; font-size: 16px; font-weight: 800; text-decoration: none; }
 .mp-go { border: 1.5px solid #1a1714; color: #1a1714; background: #fff; }
 .mp-ap { background: #1a1714; color: #fff; }
-.mp-me { position: absolute; z-index: 999; right: 10px; top: 92px; width: 34px; height: 34px; display: grid; place-items: center; border: 2px solid rgba(0, 0, 0, .2); border-radius: 4px; background: #fff; cursor: pointer; }
+.mp-me { position: absolute; z-index: 999; right: 10px; bottom: 24px; width: 34px; height: 34px; display: grid; place-items: center; border: 2px solid rgba(0, 0, 0, .2); border-radius: 4px; background: #fff; cursor: pointer; }
 .mp-me svg { width: 20px; height: 20px; fill: none; stroke: #1a1714; stroke-width: 1.8; }
 .mp .leaflet-control-attribution { font-size: 10px; }
 
@@ -81,3 +81,6 @@
 .mp-dot { width: 16px; height: 16px; transform: translate(-50%, -50%); border-radius: 50%; background: #1a1714; border: 3px solid #f0d9a4; box-shadow: 0 2px 6px rgba(0,0,0,.3); cursor: pointer; }
 .mp-dot.is-plan { background: #8c8478; }
 body.page-map { overflow: hidden; }
+.mp-map .mp-pw { position: relative; }
+.mp-fail { padding: 40px 16px; font-size: 17px; text-align: center; }
+@media (max-width: 899px) { .mp-me { bottom: 84px; } }
