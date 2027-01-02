@@ -4051,7 +4051,7 @@ window.FACILITIES = [
       "lat": 37.347121,
       "lng": 127.12377
     },
-    "type": "분양형",
+    "type": "임대형",
     "category": [],
     "phone": "",
     "images": [
@@ -4060,7 +4060,7 @@ window.FACILITIES = [
         "alt": "서울시니어스 분당타워 외관"
       }
     ],
-    "summary": "2003년 문을 연 254세대 실버타운. 분당서울대병원 바로 앞, 불곡산이 가까워 도시 속 자연을 누립니다.",
+    "summary": "2003년 문을 연 254세대 실버타운. 분당서울대병원이 걸어서 약 5분, 불곡산과 탄천 사이에서 도시 속 자연을 누립니다.",
     "tags": [
       "분당서울대병원 앞",
       "자율선택식(월 최소 47만원)",
@@ -4199,16 +4199,16 @@ window.FACILITIES = [
         "deathOrHospital": "",
         "penalty": ""
       },
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2027-01-02",
       "sources": [
-        "공개 자료(언론 보도)"
+        "서울시니어스타워 공식 홈페이지"
       ]
     },
     "entities": {
       "developer": "",
       "builder": "",
-      "builtYear": null,
-      "operator": "서울시니어스타워㈜",
+      "builtYear": 2003,
+      "operator": "서울시니어스타워(주)",
       "operatingSince": 2003,
       "otherSites": 5,
       "registered": {
@@ -4220,13 +4220,13 @@ window.FACILITIES = [
         "url": ""
       },
       "history": [],
-      "checkedAt": "2026-11-30"
+      "checkedAt": "2027-01-02"
     },
     "services": {
-      "mealsPerDay": null,
+      "mealsPerDay": 3,
       "hospital": {
         "name": "분당서울대학교병원",
-        "distance": "도보 5분 이내(언론 보도)"
+        "distance": "걸어서 약 5분"
       },
       "nurse": "",
       "programs": [],
@@ -4251,7 +4251,7 @@ window.FACILITIES = [
         "4주 1인 330만원 · 2인 380만원"
       ],
       "price": "1주 1인 90만원~",
-      "note": "A타입 83.06㎡ 객실 (공식 체험 안내)"
+      "note": "83.06㎡ 객실, 하루 3끼·주 2회 청소 포함 (공식 체험 안내)"
     },
     "mealTrial": {
       "available": null,
@@ -4262,29 +4262,33 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2026-12-02",
+    "updatedAt": "2027-01-02",
     "location": {
       "nearby": [
         {
           "label": "분당서울대학교병원",
-          "dist": "도보 5분 이내(언론 보도)"
+          "dist": "걸어서 약 5분"
         },
         {
-          "label": "미금역",
-          "dist": "버스 약 5분(언론 보도)"
+          "label": "미금역(수인분당선)",
+          "dist": "3번 출구에서 마을버스 2번, 걸어서 약 15분"
         }
       ],
-      "note": "입지 유형 판단 근거: 경기 성남 분당(수도권 신도시), 미금역 버스 약 5분"
+      "note": "입지 유형 판단 근거: 경기 성남 분당(수도권 신도시), 미금역 걸어서 약 15분"
     },
     "sources": [
       {
-        "label": "서울시니어스타워 공식 홈페이지 (m.sst.co.kr, 2026-12-02 확인)",
-        "url": "https://m.sst.co.kr"
+        "label": "서울시니어스타워 공식 홈페이지 분당타워 (sstower.co.kr, 2027-01-02 확인)",
+        "url": "https://www.sstower.co.kr/seniors/bundang.asp"
+      },
+      {
+        "label": "서울시니어스타워 공식 블로그",
+        "url": "https://blog.naver.com/sstower"
       }
     ],
-    "verified": false,
+    "verified": true,
     "sample": false,
-    "checkedAt": "2026-12-02",
+    "checkedAt": "2027-01-02",
     "locationType": "도심근교형",
     "meal": {
       "mandatory": 0,
@@ -4313,7 +4317,7 @@ window.FACILITIES = [
       "바둑실"
     ],
     "medical": {
-      "inHouse": "단지 내 의원·물리치료실",
+      "inHouse": "타워 안 의원·약국·물리치료실",
       "nurse24": true,
       "generalHospital": {
         "name": "분당서울대학교병원 (바로 앞)",
@@ -4326,7 +4330,7 @@ window.FACILITIES = [
         "name": "미금역(분당선) 3번 출구 → 마을버스 2번",
         "walkMinutes": 15
       },
-      "busStop": "직행 9607",
+      "busStop": "마을 2·19 (시니어스타워앞), 직행 9607",
       "shuttle": {
         "available": true,
         "route": "",
@@ -4358,7 +4362,7 @@ window.FACILITIES = [
     "openPlanned": "",
     "priceTables": [
       {
-        "title": "입주 보증금·월 생활비 (식비 별도)",
+        "title": "입주 보증금·월 생활비 (5년 임대, 식비 별도)",
         "head": [
           "면적",
           "입주 보증금",
@@ -4430,7 +4434,7 @@ window.FACILITIES = [
     ],
     "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
     "built": {
-      "when": "2003년",
+      "when": "2003년 8월",
       "kind": "개원"
     }
   },
