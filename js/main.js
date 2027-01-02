@@ -818,6 +818,36 @@
     var m = s.match(/^.*?\.(?=\s|$)/);
     return (m ? m[0] : s).trim();
   }
+  /* 건물 정보 (2027-01-02): 규모·준공·건설사·시행사·운영사. facilities.js 의 scale·built·entities 를 짧게 다듬고, bldg 칸이 있으면 그 값을 먼저 쓴다 */
+  function bldg(f) {
+    var b = f.bldg || {}, e = f.entities || {}, s = f.scale || {}, w = f.built || {};
+    function cut(v) {
+      v = String(v || "").replace(/\s*\([^()]*\)/g, function (m) { return /^\s*\((주|재|사|유|학)\)$/.test(m) ? m : ""; }).split(/ — | → | · | \/ /)[0].replace(/\s*(본사 직영|직접 보유·운영|직접 운영)$/, "").trim();
+      return /표기 없음|확인|미정|아님|다시 선정|공식 자료|리모델링/.test(v) ? "" : v;
+    }
+    var kind = String(w.kind || "").replace(/\s*\([^()]*\)/g, ""), when = /\d{4}/.test(w.when || "") && !/확인/.test(w.kind || "") ? w.when + " " + (kind || "준공") : "";
+    if (!when) { var y = s.builtYear || e.builtYear || e.operatingSince; when = y ? y + "년 " + (e.operatingSince ? "개원" : "준공") : ""; }
+    var fl = String(b.floors || s.floors || "").replace(/\s*\([^()]*\)/g, ""), dm = fl.match(/(\d+)\s*개\s?동/), dn = b.dongs || (dm && dm[1]);
+    fl = fl.replace(/(타워\s*)?\d+\s*개\s?동/, "").replace(/^[\s,]+|[\s,]+$/g, "").replace(/(지하|지상)(\d)/g, "$1 $2").replace(/\s*~\s*/g, "~");
+    return {
+      size: [households(f) ? households(f).toLocaleString("ko-KR") + "세대" : "", dn ? dn + "개 동" : ""].filter(Boolean).join(" · "),
+      floors: fl,
+      when: (b.when || when).replace(/(건물 )?(준공|사용승인)/, "완공"), builder: b.builder || cut(e.builder), developer: b.developer || cut(e.developer), operator: b.operator || cut(e.operator),
+      designer: b.designer || "", land: b.land || "", gross: b.gross || "", parking: b.parking || "",
+      soon: f.status !== "운영중", tbd: /미정|다시 선정/.test(e.builder || "")
+    };
+  }
+  function bldgWhenLabel(b) { // 완공 날짜인지 문 연 날짜인지에 따라 줄 이름이 달라짐
+    var open = /개원|입주|개소/.test(b.when) && !/완공/.test(b.when);
+    return b.soon ? (open ? "입주 예정" : "완공 예정") : (open ? "문 연 때" : "완공 시기");
+  }
+  function bldgLines(f) { // 목록 카드: 규모·완공·건설사·시행사 중 아는 것만
+    var b = bldg(f), top = (b.floors.split(" · 신관")[0].match(/(?:지상|최고)[^,·]*?(\d+)층/) || [])[1];
+    var size = [b.size.split(" · ")[0], top ? "지상 " + top + "층" : ""].filter(Boolean).join(", ");
+    var w = bldgWhenLabel(b), when = b.soon && !/멈춰/.test(b.when) ? "" : b.when.replace(/ (완공·개원|완공·입주|본관 완공|완공|개원|개소|입주 시작|입주)$/, "");
+    var r = [["규모", size], [w === "문 연 때" ? "개원" : "완공", when], ["건설사", b.builder], ["시행사", b.developer]].filter(function (x) { return x[1]; });
+    return r.length ? '<span class="nrow-f">' + r.map(function (x) { return "<span><i>" + x[0] + "</i>" + esc(x[1]) + "</span>"; }).join("") + "</span>" : "";
+  }
   function facilityCard(f, opts) {
     opts = opts || {};
     var im = (f.images && f.images[0]) || {};
@@ -825,9 +855,9 @@
     /* 2027-01-02: 왼쪽 사진 + 오른쪽 정보 한 줄 (휴대폰·PC 같은 모양) */
     return '<article class="nrow" data-id="' + esc(f.id) + '">' +
       '<a class="nrow-a" href="' + detailUrl(f) + '"><span class="nrow-i">' + img(im.src, 480, 640, im.alt || f.name + " 사진") + imgBadges(f) + "</span>" +
-        '<span class="nrow-b"><span class="nrow-k">' + [f.locationType, f.type && f.type !== "확인중" ? f.type : "", households(f) ? households(f) + "세대" : ""].filter(Boolean).map(esc).join(" · ") + "</span>" +
+        '<span class="nrow-b"><span class="nrow-k">' + [f.locationType, f.type && f.type !== "확인중" ? f.type : ""].filter(Boolean).map(esc).join(" · ") + "</span>" +
           '<b class="nrow-n">' + esc(nm) + "</b>" +
-          '<span class="nrow-p">' + ICO("📍") + esc(shortPlace(f)) + "</span>" + statusBadge(f) +
+          '<span class="nrow-p">' + ICO("📍") + esc(shortPlace(f)) + "</span>" + statusBadge(f) + bldgLines(f) +
           quickBadges(f, 2) +
           '<span class="nrow-w"><i>보증금</i><b>' + (dep ? nw(moneyShort(dep) + "원~") : "상담 확인") + '</b></span>' +
           '<span class="nrow-w"><i>월 생활비</i><b>' + (mon ? nw(mon.toLocaleString("ko-KR") + "만원~") : "상담 확인") + "</b></span>" + costNote(f) +
@@ -1111,7 +1141,7 @@
     money: money, moneyMonthly: moneyMonthly, nw: nw, typeLabel: typeLabel, img: img, imgSrc: imgSrc,
     getFacility: getFacility, regionGroup: regionGroup, minOf: minOf, maxOf: maxOf, costCheck: costCheck, costNote: costNote, monthlyInBand: monthlyInBand, priceFrom: priceFrom,
     hasProtectInfo: hasProtectInfo, moneyShort: moneyShort, matches: matches, filterGroups: filterGroups, bandOf: bandOf, households: households, initTabs: initTabs, statusHtml: statusHtml, term: term,
-    facilityCard: facilityCard, pushLayer: pushLayer, popLayer: popLayer, imgBadges: imgBadges, badgeRank: badgeRank, ytId: ytId, YT_LOGO: YT_LOGO, mealPer: mealPer, mealLabel: mealLabel, mealWon: mealWon, carousel: carousel, initCarousels: initCarousels, initReveal: initReveal,
+    facilityCard: facilityCard, bldg: bldg, bldgWhenLabel: bldgWhenLabel, pushLayer: pushLayer, popLayer: popLayer, imgBadges: imgBadges, badgeRank: badgeRank, ytId: ytId, YT_LOGO: YT_LOGO, mealPer: mealPer, mealLabel: mealLabel, mealWon: mealWon, carousel: carousel, initCarousels: initCarousels, initReveal: initReveal,
     detailUrl: detailUrl, getUtm: getUtm, currentFs: currentFs, isMember: isMember, setMember: setMember, goJoin: goJoin, route: route, fixLinks: fixLinks
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

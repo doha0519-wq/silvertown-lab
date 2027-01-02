@@ -493,7 +493,7 @@ window.FACILITIES = [
     },
     "entities": {
       "developer": "서울시니어스타워㈜ (모기업 의료법인 서울송도병원, 직접 시행·소유)",
-      "builder": "공식 자료에 별도 표기 없음 (상담 시 확인)",
+      "builder": "롯데건설",
       "builtYear": 1998,
       "operator": "서울시니어스타워㈜",
       "operatingSince": 1998,
@@ -509,7 +509,7 @@ window.FACILITIES = [
       "history": [
         "1998년 9월 19일 개원 — 국내 최초 도심형 노인복지주택"
       ],
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2027-01-02"
     },
     "services": {
       "mealsPerDay": null,
@@ -592,6 +592,10 @@ window.FACILITIES = [
       {
         "label": "서울시니어스타워 공식 홈페이지 서울타워 입주비용·체험입주 (2027-01-02 확인)",
         "url": "https://www.sstower.co.kr/seniors/seoul.asp"
+      },
+      {
+        "label": "헬스케어헤럴드 (건축물대장 인용)",
+        "url": "https://www.healthcareherald.co.kr/news/articleView.html?idxno=54596"
       }
     ],
     "verified": false,
@@ -740,7 +744,10 @@ window.FACILITIES = [
       "when": "1998년",
       "kind": "개원"
     },
-    "contractDocs": "전 세대 임대 보증금 방식 · 최소 의무 거주기간 3년 (3년 이내 개인 사유 해지 시 총 보증금의 5% 위약금)"
+    "contractDocs": "전 세대 임대 보증금 방식 · 최소 의무 거주기간 3년 (3년 이내 개인 사유 해지 시 총 보증금의 5% 위약금)",
+    "bldg": {
+      "designer": "동우건축사사무소"
+    }
   },
   {
     "id": "seoul-003",
@@ -934,7 +941,7 @@ window.FACILITIES = [
     },
     "entities": {
       "developer": "백마씨앤엘㈜ (옛 백마건설)",
-      "builder": "공식 자료에 별도 표기 없음 (상담 시 확인)",
+      "builder": "대명건설",
       "builtYear": 2008,
       "operator": "백마씨앤엘㈜ (대표 한문희)",
       "operatingSince": 2008,
@@ -951,7 +958,7 @@ window.FACILITIES = [
         "2008년 노블레스타워Ⅰ(본관 205세대) 준공",
         "2010~2013년 노블레스타워Ⅱ(신관) 증축, 백마요양원 준공"
       ],
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2027-01-02"
     },
     "services": {
       "mealsPerDay": null,
@@ -1036,6 +1043,14 @@ window.FACILITIES = [
       {
         "label": "굿닥 '노블레스타워 부속의원'(성북구 종암로 90 1층)",
         "url": "https://www.goodoc.co.kr/hospitals/88000"
+      },
+      {
+        "label": "헬스케어헤럴드 (건축물대장 인용)",
+        "url": "https://www.healthcareherald.co.kr/news/articleView.html?idxno=54631"
+      },
+      {
+        "label": "CNB뉴스",
+        "url": "https://m.cnbnews.com/m/m_article.html?no=33044"
       }
     ],
     "verified": false,
@@ -1282,10 +1297,14 @@ window.FACILITIES = [
     ],
     "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
     "built": {
-      "when": "2008년",
+      "when": "2008년 4월",
       "kind": "본관 준공"
     },
-    "contractDocs": "계약 시 보증금 10%, 입주 시 잔금 · 구비서류 계약금·신분증·도장 · 대기 청약금 100만원 (취소 시 전액 반환) · 입주 후 전입신고·확정일자·전세권 설정"
+    "contractDocs": "계약 시 보증금 10%, 입주 시 잔금 · 구비서류 계약금·신분증·도장 · 대기 청약금 100만원 (취소 시 전액 반환) · 입주 후 전입신고·확정일자·전세권 설정",
+    "bldg": {
+      "land": "5,348.7㎡",
+      "gross": "23,232.9㎡"
+    }
   },
   {
     "id": "seoul-004",
@@ -4205,8 +4224,8 @@ window.FACILITIES = [
       ]
     },
     "entities": {
-      "developer": "",
-      "builder": "",
+      "developer": "서울시니어스타워㈜",
+      "builder": "롯데건설",
       "builtYear": 2003,
       "operator": "서울시니어스타워(주)",
       "operatingSince": 2003,
@@ -4284,6 +4303,14 @@ window.FACILITIES = [
       {
         "label": "서울시니어스타워 공식 블로그",
         "url": "https://blog.naver.com/sstower"
+      },
+      {
+        "label": "고령자주택신문 (건축물대장 인용)",
+        "url": "https://www.elderlypress.co.kr/news/articleView.html?idxno=52854"
+      },
+      {
+        "label": "경향신문 2001-12-16",
+        "url": "https://www.khan.co.kr/article/200112162026131"
       }
     ],
     "verified": true,
@@ -4436,6 +4463,10 @@ window.FACILITIES = [
     "built": {
       "when": "2003년 8월",
       "kind": "개원"
+    },
+    "bldg": {
+      "land": "8,668.2㎡",
+      "gross": "40,788.51㎡"
     }
   },
   {
@@ -4680,7 +4711,7 @@ window.FACILITIES = [
     },
     "entities": {
       "developer": "사회복지법인 유당마을 (1985년 법인 설립, 직접 시행·소유)",
-      "builder": "공식 자료에 별도 표기 없음 (상담 시 확인)",
+      "builder": "서희건설 (신관 증축, 2011~2013)",
       "builtYear": 1988,
       "operator": "사회복지법인 유당마을 (비영리 공익법인)",
       "operatingSince": 1988,
@@ -4700,7 +4731,7 @@ window.FACILITIES = [
         "2020년 부속의원·한의원 리모델링",
         "2026년 6월 스마트 요양시설 유당케어홈 신축 준공"
       ],
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2027-01-02"
     },
     "services": {
       "mealsPerDay": null,
@@ -4780,6 +4811,14 @@ window.FACILITIES = [
       {
         "label": "유당마을 공식 홈페이지 (yudang.co.kr, 2026-12-02 확인)",
         "url": "https://www.yudang.co.kr/"
+      },
+      {
+        "label": "서희건설 시공 실적",
+        "url": "https://www.seohee.co.kr/home/seohees/base/v2.seohee.sub02/v2.seohee.sub02.php"
+      },
+      {
+        "label": "고령자주택신문 (건축물대장 인용)",
+        "url": "https://www.elderlypress.co.kr/news/articleView.html?idxno=52920"
       }
     ],
     "verified": false,
@@ -4801,7 +4840,7 @@ window.FACILITIES = [
     },
     "scale": {
       "households": 278,
-      "floors": "",
+      "floors": "지하 3층~지상 12층",
       "builtYear": 1988,
       "note": "신관 157세대 + 본관 72세대 + 유당케어홈 49세대 (공식 자료 기준 — 정리 자료에는 본관 66·신관 159세대로 표기) · 본관 15·24·30·35평 / 신관 20·25·27·30·42평 9개 타입 · 1988년 본관 개원 → 신관 증축·2020년 의원·한의원 리모델링 → 2026년 6월 스마트 케어홈 신축 준공"
     },
@@ -5013,7 +5052,13 @@ window.FACILITIES = [
       "when": "1988년",
       "kind": "개원"
     },
-    "contractDocs": "전 세대 임대 보증금 방식 (퇴거 시 원금 반환) · 계약기간 3년 (이후 자동 연장) · 계약 후 2개월 안에 잔금·입주"
+    "contractDocs": "전 세대 임대 보증금 방식 (퇴거 시 원금 반환) · 계약기간 3년 (이후 자동 연장) · 계약 후 2개월 안에 잔금·입주",
+    "bldg": {
+      "builder": "서희건설(신관)",
+      "dongs": 3,
+      "land": "12,525㎡",
+      "gross": "32,438.35㎡"
+    }
   },
   {
     "id": "gyeonggi-004",
@@ -6689,7 +6734,7 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": true,
-    "updatedAt": "2027-01-01",
+    "updatedAt": "2027-01-02",
     "location": {
       "nearby": [
         {
@@ -6719,11 +6764,15 @@ window.FACILITIES = [
       {
         "label": "더 시그넘하우스 청라 공식 홈페이지 (cheongna.signumhaus.com, 2026-12-01 확인)",
         "url": "https://cheongna.signumhaus.com/"
+      },
+      {
+        "label": "땅집고 2025-02-02",
+        "url": "https://realty.chosun.com/site/data/html_dir/2025/02/02/2025020200148.html"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "locationType": "도심근교형",
     "meal": {
       "mandatory": 60,
@@ -6944,7 +6993,10 @@ window.FACILITIES = [
         "url": "https://www.youtube.com/watch?v=Bh9VKDDmEYE",
         "title": "더시그넘하우스 청라, 소개합니다."
       }
-    ]
+    ],
+    "bldg": {
+      "land": "4,177㎡"
+    }
   },
   {
     "id": "incheon-002",
@@ -7446,10 +7498,10 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": true,
-    "updatedAt": "2026-12-03",
+    "updatedAt": "2027-01-02",
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2027-01-02",
     "id": "seoul-101",
     "name": "위례 심포니아",
     "region": "서울",
@@ -7551,7 +7603,7 @@ window.FACILITIES = [
     },
     "entities": {
       "developer": "위례심포니아 주식회사 (시행) · 한미글로벌디앤아이 (한미글로벌 부동산 개발 자회사, 개발·운영 총괄)",
-      "builder": "공식 자료에 별도 표기 없음 — 한미글로벌 건설사업관리(PM)",
+      "builder": "한미글로벌이앤씨",
       "builtYear": 2025,
       "operator": "한미글로벌디앤아이 · 식사 위탁 삼성웰스토리",
       "operatingSince": 2025,
@@ -7565,7 +7617,7 @@ window.FACILITIES = [
         "url": ""
       },
       "history": [],
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2027-01-02"
     },
     "services": {
       "mealsPerDay": null,
@@ -7741,6 +7793,10 @@ window.FACILITIES = [
       {
         "label": "한국경제 집코노미 강남권 근처 노인을 위한 집(2025-05)",
         "url": "https://www.hankyung.com/article/202505191849i"
+      },
+      {
+        "label": "아시아경제 2026-05",
+        "url": "https://view.asiae.co.kr/article/2026052411344278781"
       }
     ],
     "group": "main",
@@ -9030,7 +9086,7 @@ window.FACILITIES = [
     },
     "entities": {
       "developer": "서울시니어스타워㈜ (모기업 의료법인 서울송도병원, 직접 시행·운영)",
-      "builder": "공식 자료에 별도 표기 없음 (상담 시 확인)",
+      "builder": "롯데건설",
       "builtYear": 2007,
       "operator": "서울시니어스타워㈜",
       "operatingSince": 2007,
@@ -9046,7 +9102,7 @@ window.FACILITIES = [
       "history": [
         "2007년 12월 27일 개원"
       ],
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2027-01-02"
     },
     "services": {
       "mealsPerDay": null,
@@ -9088,7 +9144,7 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2026-12-03",
+    "updatedAt": "2027-01-02",
     "location": {
       "nearby": [
         {
@@ -9118,11 +9174,15 @@ window.FACILITIES = [
       {
         "label": "서울시니어스타워 공식 홈페이지 (m.sst.co.kr, 2026-12-02 확인)",
         "url": "https://m.sst.co.kr"
+      },
+      {
+        "label": "서울시니어스타워 보도자료 2006-01-17",
+        "url": "https://www.newswire.co.kr/newsRead.php?no=115802"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2027-01-02",
     "locationType": "도심형",
     "meal": {
       "mandatory": 60,
@@ -9623,7 +9683,7 @@ window.FACILITIES = [
     },
     "entities": {
       "developer": "서울시니어스타워㈜ (모기업 의료법인 서울송도병원, 직접 시행·운영)",
-      "builder": "공식 자료에 별도 표기 없음 (상담 시 확인)",
+      "builder": "현대산업개발",
       "builtYear": 2015,
       "operator": "서울시니어스타워㈜",
       "operatingSince": 2015,
@@ -9640,7 +9700,7 @@ window.FACILITIES = [
         "2015년 4월 3일 개원",
         "2015년 4월 28일 노인복지주택 설치신고"
       ],
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2027-01-02"
     },
     "services": {
       "mealsPerDay": null,
@@ -9677,7 +9737,7 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2026-12-03",
+    "updatedAt": "2027-01-02",
     "location": {
       "nearby": [
         {
@@ -9711,11 +9771,15 @@ window.FACILITIES = [
       {
         "label": "서울시니어스타워 공식 홈페이지 (m.sst.co.kr, 2026-12-02 확인)",
         "url": "https://m.sst.co.kr"
+      },
+      {
+        "label": "헬스케어헤럴드 (건축물대장 인용)",
+        "url": "https://www.healthcareherald.co.kr/news/articleView.html?idxno=54599"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2027-01-02",
     "locationType": "도심형",
     "meal": {
       "mandatory": 60,
@@ -9889,7 +9953,11 @@ window.FACILITIES = [
       "when": "2015년 4월",
       "kind": "개원"
     },
-    "contractDocs": "전 세대 임대 보증금 방식 · 의무거주 3년 — 3년 내 개인 사유 해지 시 총 보증금 5% 위약금 · 직접 내방 문진(건강 인터뷰) 통과 후 입주 또는 대기자 등록"
+    "contractDocs": "전 세대 임대 보증금 방식 · 의무거주 3년 — 3년 내 개인 사유 해지 시 총 보증금 5% 위약금 · 직접 내방 문진(건강 인터뷰) 통과 후 입주 또는 대기자 등록",
+    "bldg": {
+      "designer": "남산종합건축사사무소",
+      "gross": "7,896.68㎡"
+    }
   },
   {
     "geo": {
@@ -9984,7 +10052,7 @@ window.FACILITIES = [
       ]
     },
     "entities": {
-      "developer": "엠디엠플러스(MDM그룹) 설립 리츠 / 토지공급 LH",
+      "developer": "엠디엠그룹 리츠 (동탄 헬스케어 리츠) / 토지공급 LH",
       "builder": "",
       "builtYear": null,
       "operator": "리츠가 노인복지주택·병원 직접 임대·운영(보도), 실제 운영사 미정/미확인",
@@ -10006,7 +10074,7 @@ window.FACILITIES = [
         "2025-12 노인복지주택 2,898가구·오피스텔 1,150가구·한방병원, 총사업비 2.2조원, 2030 준공 예정 보도",
         "2026-12 준공 목표 2030 유지, 일정 조정 중(고령자주택신문 2026-12-09)"
       ],
-      "checkedAt": "2026-11-30"
+      "checkedAt": "2027-01-02"
     },
     "services": {
       "mealsPerDay": null,
@@ -10105,6 +10173,10 @@ window.FACILITIES = [
       {
         "label": "서울STV뉴스 국토부 실버스테이 공급 확대(2026-02)",
         "url": "https://www.stvnews.kr/news/articleView.html?idxno=14902"
+      },
+      {
+        "label": "더벨 2025-12-11",
+        "url": "https://m.thebell.co.kr/m/newsview.asp?newskey=202512101526336560105124"
       }
     ],
     "group": "main",
@@ -12262,8 +12334,8 @@ window.FACILITIES = [
       "developer": "",
       "builder": "",
       "builtYear": null,
-      "operator": "대진복지재단(보도)",
-      "operatingSince": 2004,
+      "operator": "사회복지법인 대진복지재단",
+      "operatingSince": 2005,
       "otherSites": null,
       "registered": {
         "status": "확인중",
@@ -12274,7 +12346,7 @@ window.FACILITIES = [
         "url": ""
       },
       "history": [],
-      "checkedAt": "2026-11-30"
+      "checkedAt": "2027-01-02"
     },
     "services": {
       "mealsPerDay": null,
@@ -12330,7 +12402,7 @@ window.FACILITIES = [
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-12-02",
+    "checkedAt": "2027-01-02",
     "locationType": "전원형",
     "meal": {
       "mandatory": null,
@@ -12342,8 +12414,8 @@ window.FACILITIES = [
     },
     "scale": {
       "households": 146,
-      "floors": "",
-      "builtYear": 2004,
+      "floors": "지하 2층~지상 10층",
+      "builtYear": 2005,
       "note": ""
     },
     "community": [
@@ -12390,10 +12462,13 @@ window.FACILITIES = [
     "status": "운영중",
     "openPlanned": "",
     "built": {
-      "when": "2004년",
-      "kind": "개원"
+      "when": "2005년 3월",
+      "kind": "입주"
     },
-    "imagesNote": "사진: 시설 공식 홈페이지 (2027-01 수집)"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2027-01 수집)",
+    "bldg": {
+      "gross": "15,849.59㎡"
+    }
   },
   {
     "id": "daejeon-001",
@@ -12511,7 +12586,7 @@ window.FACILITIES = [
     },
     "entities": {
       "developer": "과학기술인공제회",
-      "builder": "",
+      "builder": "덕청건설",
       "builtYear": 2019,
       "operator": "과학기술인공제회",
       "operatingSince": 2019,
@@ -12525,7 +12600,7 @@ window.FACILITIES = [
         "url": ""
       },
       "history": [],
-      "checkedAt": "2026-11-30"
+      "checkedAt": "2027-01-02"
     },
     "services": {
       "mealsPerDay": null,
@@ -12578,11 +12653,15 @@ window.FACILITIES = [
       {
         "label": "헬스케어헤럴드 '전호재의 노인복지주택 이야기 15. 사이언스빌리지'(2025-08)",
         "url": "https://www.healthcareherald.co.kr/news/articleView.html?idxno=54648"
+      },
+      {
+        "label": "고령자주택신문 (건축물대장 인용)",
+        "url": "https://www.elderlypress.co.kr/news/articleView.html?idxno=53021"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2027-01-02",
     "locationType": "도심형",
     "meal": {
       "mandatory": 60,
@@ -12645,7 +12724,12 @@ window.FACILITIES = [
       "when": "2019년",
       "kind": "준공"
     },
-    "imagesNote": "사진: 시설 공식 홈페이지 (2027-01 수집)"
+    "imagesNote": "사진: 시설 공식 홈페이지 (2027-01 수집)",
+    "bldg": {
+      "designer": "서한종합건축사사무소",
+      "land": "9,468.4㎡",
+      "gross": "27,553.38㎡"
+    }
   },
   {
     "id": "chungbuk-001",
@@ -12717,8 +12801,8 @@ window.FACILITIES = [
       "developer": "",
       "builder": "",
       "builtYear": null,
-      "operator": "",
-      "operatingSince": null,
+      "operator": "개인 운영",
+      "operatingSince": 2023,
       "otherSites": null,
       "registered": {
         "status": "확인중",
@@ -12729,7 +12813,7 @@ window.FACILITIES = [
         "url": ""
       },
       "history": [],
-      "checkedAt": "2026-11-30"
+      "checkedAt": "2027-01-02"
     },
     "services": {
       "mealsPerDay": null,
@@ -12761,7 +12845,7 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2027-01-02",
     "location": {
       "nearby": [],
       "note": "입지 유형 판단 근거: 청주 도심권, 교통 편리(보도). 광역시가 아닌 지방 도시 도심"
@@ -12770,11 +12854,15 @@ window.FACILITIES = [
       {
         "label": "헬스케어헤럴드 '전호재의 노인복지주택 이야기 19. 아침햇살빌리지'(2025-08-13)",
         "url": "https://www.healthcareherald.co.kr/news/articleView.html?idxno=54650"
+      },
+      {
+        "label": "충청북도 노인복지시설 현황",
+        "url": "https://www.chungbuk.go.kr/welfare/contents.do?key=1079"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2027-01-02",
     "locationType": "도심형",
     "meal": {
       "mandatory": null,
@@ -12786,7 +12874,7 @@ window.FACILITIES = [
     },
     "scale": {
       "households": 30,
-      "floors": "5층(3~5층 실버타운)",
+      "floors": "지하 2층~지상 5층 (실버타운은 3~5층)",
       "builtYear": null,
       "note": "1층 주야간보호센터, 2층 요양원(2025-08 기사)"
     },
@@ -12830,8 +12918,8 @@ window.FACILITIES = [
     "status": "운영중",
     "openPlanned": "",
     "built": {
-      "when": "",
-      "kind": "확인 중"
+      "when": "2023년 9월",
+      "kind": "개원"
     }
   },
   {
@@ -12913,11 +13001,11 @@ window.FACILITIES = [
       ]
     },
     "entities": {
-      "developer": "",
-      "builder": "",
-      "builtYear": null,
-      "operator": "사회복지법인 로사사회봉사회(보도)",
-      "operatingSince": null,
+      "developer": "사회복지법인 로사사회봉사회",
+      "builder": "경동",
+      "builtYear": 2000,
+      "operator": "사회복지법인 로사사회봉사회",
+      "operatingSince": 2000,
       "otherSites": null,
       "registered": {
         "status": "확인중",
@@ -12928,7 +13016,7 @@ window.FACILITIES = [
         "url": ""
       },
       "history": [],
-      "checkedAt": "2026-11-30"
+      "checkedAt": "2027-01-02"
     },
     "services": {
       "mealsPerDay": null,
@@ -12973,11 +13061,15 @@ window.FACILITIES = [
       {
         "label": "헬스케어헤럴드 '전호재의 노인복지주택 이야기 13. 흰돌실버타운'(2025-08-13)",
         "url": "https://www.healthcareherald.co.kr/news/articleView.html?idxno=54636"
+      },
+      {
+        "label": "로사사회봉사회 흰돌실버타운 연혁",
+        "url": "https://www.rosa.or.kr/about-town/operating-status.php"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2027-01-02",
     "locationType": "도심형",
     "meal": {
       "mandatory": null,
@@ -12989,8 +13081,8 @@ window.FACILITIES = [
     },
     "scale": {
       "households": 291,
-      "floors": "",
-      "builtYear": null,
+      "floors": "지하 2층~지상 9층",
+      "builtYear": 2000,
       "note": "기존관·신관, 17·20·25·34평형(2025-08 기사)"
     },
     "community": [
@@ -13040,10 +13132,15 @@ window.FACILITIES = [
       "note": ""
     },
     "built": {
-      "when": "2017년 10월",
-      "kind": "사용승인 (건축물 정보 기준)"
+      "when": "2000년 10월",
+      "kind": "준공"
     },
-    "imagesNote": "사진: 시설 공식 홈페이지(로사사회봉사회) (2027-01 수집)"
+    "imagesNote": "사진: 시설 공식 홈페이지(로사사회봉사회) (2027-01 수집)",
+    "bldg": {
+      "designer": "한솔건축사사무소",
+      "land": "14,318㎡",
+      "gross": "28,141.9㎡"
+    }
   },
   {
     "id": "busan-002",
@@ -13754,8 +13851,8 @@ window.FACILITIES = [
       ]
     },
     "entities": {
-      "developer": "",
-      "builder": "",
+      "developer": "서울시니어스타워㈜",
+      "builder": "우평코리아",
       "builtYear": null,
       "operator": "서울시니어스타워㈜",
       "operatingSince": 2017,
@@ -13769,7 +13866,7 @@ window.FACILITIES = [
         "url": ""
       },
       "history": [],
-      "checkedAt": "2026-11-30"
+      "checkedAt": "2027-01-02"
     },
     "services": {
       "mealsPerDay": null,
@@ -13802,7 +13899,7 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": false,
-    "updatedAt": "2026-12-02",
+    "updatedAt": "2027-01-02",
     "location": {
       "nearby": [
         {
@@ -13816,11 +13913,19 @@ window.FACILITIES = [
       {
         "label": "서울시니어스타워 공식 홈페이지 (m.sst.co.kr, 2026-12-02 확인)",
         "url": "https://m.sst.co.kr"
+      },
+      {
+        "label": "웰파크시티 고창타워 안내",
+        "url": "http://wellparkcity.com/wellpark/gochang.asp"
+      },
+      {
+        "label": "고령자주택신문 (건축물대장 인용)",
+        "url": "https://www.elderlypress.co.kr/news/articleView.html?idxno=52855"
       }
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2026-12-02",
+    "checkedAt": "2027-01-02",
     "locationType": "전원형",
     "meal": {
       "mandatory": 30,
@@ -14135,6 +14240,12 @@ window.FACILITIES = [
     "built": {
       "when": "2017년 10월",
       "kind": "개원"
+    },
+    "bldg": {
+      "dongs": 9,
+      "designer": "남산종합건축사사무소",
+      "land": "17,297㎡",
+      "gross": "49,313.56㎡"
     }
   },
   {
@@ -14236,7 +14347,7 @@ window.FACILITIES = [
     },
     "entities": {
       "developer": "",
-      "builder": "",
+      "builder": "아이티종합건축",
       "builtYear": null,
       "operator": "",
       "operatingSince": null,
@@ -14313,7 +14424,7 @@ window.FACILITIES = [
     },
     "scale": {
       "households": 35,
-      "floors": "",
+      "floors": "지하 1층~지상 4층",
       "builtYear": null,
       "note": ""
     },
@@ -14354,10 +14465,15 @@ window.FACILITIES = [
     "status": "운영중",
     "openPlanned": "",
     "built": {
-      "when": "",
-      "kind": "확인 중"
+      "when": "2009년 6월",
+      "kind": "건물 준공"
     },
-    "imagesNote": "사진: 시설 공식 블로그 (2027-01 수집)"
+    "imagesNote": "사진: 시설 공식 블로그 (2027-01 수집)",
+    "bldg": {
+      "designer": "건축사사무소 솔",
+      "land": "4,001㎡",
+      "gross": "3,493.34㎡"
+    }
   },
   {
     "id": "gyeongnam-002",
@@ -14495,7 +14611,7 @@ window.FACILITIES = [
       "builder": "",
       "builtYear": null,
       "operator": "사회복지법인 일붕복지관",
-      "operatingSince": null,
+      "operatingSince": 1996,
       "otherSites": null,
       "registered": {
         "status": "확인중",
@@ -14548,6 +14664,10 @@ window.FACILITIES = [
       {
         "label": "일붕실버랜드 공식 입주안내",
         "url": "http://ilbung.co.kr/sub03/01_01.php"
+      },
+      {
+        "label": "일붕복지관 연혁",
+        "url": "https://www.ilbung.co.kr/sub01/03_01.php"
       }
     ],
     "verified": false,
@@ -14565,7 +14685,7 @@ window.FACILITIES = [
     "scale": {
       "households": null,
       "floors": "",
-      "builtYear": null,
+      "builtYear": 1996,
       "note": ""
     },
     "community": [],
@@ -14605,8 +14725,8 @@ window.FACILITIES = [
     "status": "운영중",
     "openPlanned": "",
     "built": {
-      "when": "",
-      "kind": "확인 중"
+      "when": "1996년 4월",
+      "kind": "개원"
     },
     "priceBasis": "2024년 7월 기준(공식 입주안내)",
     "imagesNote": "사진: 시설 공식 홈페이지 (2027-01 수집)"
@@ -14679,7 +14799,7 @@ window.FACILITIES = [
       "builder": "",
       "builtYear": null,
       "operator": "재단법인 월명성모의집(가톨릭)",
-      "operatingSince": null,
+      "operatingSince": 1999,
       "otherSites": null,
       "registered": {
         "status": "확인중",
@@ -14726,6 +14846,10 @@ window.FACILITIES = [
       {
         "label": "월명성모의집 공식 홈페이지",
         "url": "http://www.wms.or.kr/"
+      },
+      {
+        "label": "월명성모의집 연혁",
+        "url": "http://www.wms.or.kr/source/menu2e_01.html"
       }
     ],
     "verified": false,
@@ -14783,8 +14907,11 @@ window.FACILITIES = [
     "status": "운영중",
     "openPlanned": "",
     "built": {
-      "when": "",
-      "kind": "확인 중"
+      "when": "1999년 8월",
+      "kind": "입주"
+    },
+    "bldg": {
+      "dongs": 2
     }
   },
   {
@@ -14888,7 +15015,7 @@ window.FACILITIES = [
       "builder": "",
       "builtYear": null,
       "operator": "한국장로교복지재단",
-      "operatingSince": null,
+      "operatingSince": 1996,
       "otherSites": null,
       "registered": {
         "status": "확인중",
@@ -14939,6 +15066,14 @@ window.FACILITIES = [
       {
         "label": "충청남도 노인주거복지시설 현황",
         "url": "https://www.chungnam.go.kr/welfare/main/contents.do?menuNo=2100073"
+      },
+      {
+        "label": "동아일보 2025-01-21",
+        "url": "https://www.donga.com/news/Health/article/all/20250121/130900135/2"
+      },
+      {
+        "label": "평안신문",
+        "url": "https://www.penews.co.kr/news/articleView.html?idxno=25354"
       }
     ],
     "verified": false,
@@ -14954,7 +15089,7 @@ window.FACILITIES = [
       "note": ""
     },
     "scale": {
-      "households": null,
+      "households": 105,
       "floors": "",
       "builtYear": null,
       "note": ""
@@ -14996,8 +15131,8 @@ window.FACILITIES = [
     "status": "운영중",
     "openPlanned": "",
     "built": {
-      "when": "",
-      "kind": "확인 중"
+      "when": "1996년 3월",
+      "kind": "개원"
     },
     "imagesNote": "사진: 시설 공식 홈페이지(공주원로원) (2027-01 수집)"
   },
@@ -15093,7 +15228,7 @@ window.FACILITIES = [
       "developer": "",
       "builder": "",
       "builtYear": null,
-      "operator": "",
+      "operator": "개인 운영",
       "operatingSince": null,
       "otherSites": null,
       "registered": {
@@ -15147,6 +15282,10 @@ window.FACILITIES = [
       {
         "label": "천안실버타운 공식 입소안내",
         "url": "http://cmedi.or.kr/s3_1.php"
+      },
+      {
+        "label": "여성경제신문",
+        "url": "https://www.womaneconomy.co.kr/news/articleView.html?idxno=237716"
       }
     ],
     "verified": false,
@@ -15312,8 +15451,8 @@ window.FACILITIES = [
       "developer": "",
       "builder": "",
       "builtYear": null,
-      "operator": "",
-      "operatingSince": null,
+      "operator": "개인 운영",
+      "operatingSince": 2013,
       "otherSites": null,
       "registered": {
         "status": "확인중",
@@ -15366,6 +15505,14 @@ window.FACILITIES = [
       {
         "label": "천안실버타운 공식 입소안내",
         "url": "http://cmedi.or.kr/s3_1.php"
+      },
+      {
+        "label": "충청일보",
+        "url": "https://www.ccdailynews.com/news/articleView.html?idxno=2048348"
+      },
+      {
+        "label": "여성경제신문",
+        "url": "https://www.womaneconomy.co.kr/news/articleView.html?idxno=237716"
       }
     ],
     "verified": false,
@@ -15423,8 +15570,8 @@ window.FACILITIES = [
     "status": "운영중",
     "openPlanned": "",
     "built": {
-      "when": "",
-      "kind": "확인 중"
+      "when": "2013년",
+      "kind": "개원"
     },
     "imagesNote": "사진: 시설 공식 홈페이지, 뉴천안실버타운과 같은 단지 (2027-01 수집)"
   },
@@ -15492,10 +15639,10 @@ window.FACILITIES = [
       "sources": []
     },
     "entities": {
-      "developer": "",
-      "builder": "",
-      "builtYear": null,
-      "operator": "",
+      "developer": "옥성건설",
+      "builder": "옥성건설",
+      "builtYear": 2013,
+      "operator": "(유)옥성",
       "operatingSince": null,
       "otherSites": null,
       "registered": {
@@ -15547,6 +15694,10 @@ window.FACILITIES = [
       {
         "label": "전북특별자치도 노인시설 현황",
         "url": "https://www.jeonbuk.go.kr/index.jeonbuk?menuCd=DOM_000000104001004012"
+      },
+      {
+        "label": "KB부동산 단지 정보",
+        "url": "https://kbland.kr/se/c/30719"
       }
     ],
     "verified": false,
@@ -15563,8 +15714,8 @@ window.FACILITIES = [
     },
     "scale": {
       "households": 446,
-      "floors": "",
-      "builtYear": null,
+      "floors": "최고 9층",
+      "builtYear": 2013,
       "note": ""
     },
     "community": [],
@@ -15605,7 +15756,11 @@ window.FACILITIES = [
     "openPlanned": "",
     "built": {
       "when": "2013년 5월",
-      "kind": "설치 (보건복지부 현황)"
+      "kind": "준공"
+    },
+    "bldg": {
+      "dongs": 12,
+      "parking": "556대"
     }
   },
   {
@@ -15672,7 +15827,7 @@ window.FACILITIES = [
       "sources": []
     },
     "entities": {
-      "developer": "",
+      "developer": "지성주택건설",
       "builder": "",
       "builtYear": null,
       "operator": "",
@@ -15727,6 +15882,10 @@ window.FACILITIES = [
       {
         "label": "전북특별자치도 노인시설 현황",
         "url": "https://www.jeonbuk.go.kr/index.jeonbuk?menuCd=DOM_000000104001004012"
+      },
+      {
+        "label": "전북중앙신문",
+        "url": "http://www.jjn.co.kr/news/articleView.html?idxno=488808"
       }
     ],
     "verified": false,
@@ -15743,8 +15902,8 @@ window.FACILITIES = [
     },
     "scale": {
       "households": 147,
-      "floors": "",
-      "builtYear": null,
+      "floors": "지상 7층",
+      "builtYear": 2008,
       "note": "분양 10·임대 137세대(보건복지부 현황)"
     },
     "community": [],
@@ -15784,8 +15943,8 @@ window.FACILITIES = [
     "status": "운영중",
     "openPlanned": "",
     "built": {
-      "when": "",
-      "kind": "확인 중"
+      "when": "2008년 9월",
+      "kind": "준공"
     }
   },
   {
@@ -15907,6 +16066,14 @@ window.FACILITIES = [
       {
         "label": "전북특별자치도 노인시설 현황",
         "url": "https://www.jeonbuk.go.kr/index.jeonbuk?menuCd=DOM_000000104001004012"
+      },
+      {
+        "label": "김제시 노인전용주택 안내",
+        "url": "https://www.gimje.go.kr/index.gimje?menuCd=DOM_000002216003000000"
+      },
+      {
+        "label": "모두의 단지 정보",
+        "url": "https://modoo.io/apartment/52210100223173"
       }
     ],
     "verified": false,
@@ -15923,8 +16090,8 @@ window.FACILITIES = [
     },
     "scale": {
       "households": 150,
-      "floors": "",
-      "builtYear": null,
+      "floors": "5층",
+      "builtYear": 2000,
       "note": ""
     },
     "community": [],
@@ -15964,8 +16131,11 @@ window.FACILITIES = [
     "status": "운영중",
     "openPlanned": "",
     "built": {
-      "when": "1999년 12월",
-      "kind": "설치 (보건복지부 현황)"
+      "when": "2000년 10월",
+      "kind": "준공"
+    },
+    "bldg": {
+      "dongs": 3
     }
   },
   {
@@ -15982,10 +16152,10 @@ window.FACILITIES = [
     "category": [],
     "phone": "",
     "images": [],
-    "summary": "지하 6층~지상 49층 2개 동 434실로 계획된 노인복지주택. 한화호텔앤드리조트가 운영할 예정이며 2025년 3월 건축심의를 조건부로 통과했습니다.",
+    "summary": "434실 규모로 계획된 노인복지주택입니다. 2026년 3월 사업자가 땅을 팔겠다고 밝혀 현재 사업이 멈춰 있습니다.",
     "tags": [
-      "개원 예정",
-      "434실"
+      "사업 멈춤",
+      "434실 계획"
     ],
     "prices": [
       {
@@ -16032,7 +16202,7 @@ window.FACILITIES = [
       "sources": []
     },
     "entities": {
-      "developer": "",
+      "developer": "에이리츠",
       "builder": "",
       "builtYear": null,
       "operator": "한화호텔앤드리조트(예정, 보도)",
@@ -16046,7 +16216,12 @@ window.FACILITIES = [
         "public": false,
         "url": ""
       },
-      "history": [],
+      "history": [
+        "2020년 9월 에이리츠가 땅 매입",
+        "2025년 4월 건축심의 조건부 통과 보도",
+        "2026년 3월 땅 매각 추진 발표",
+        "2026년 8월 기준 건축허가를 받지 못함"
+      ],
       "checkedAt": "2027-01-02"
     },
     "services": {
@@ -16087,6 +16262,14 @@ window.FACILITIES = [
       {
         "label": "매일신문 2026-08-11",
         "url": "https://www.imaeil.com/page/view/2026081111224722229"
+      },
+      {
+        "label": "매일신문 2026-03-04",
+        "url": "https://www.imaeil.com/page/view/2026030311595871522"
+      },
+      {
+        "label": "아주경제 2026-06-01",
+        "url": "https://www.ajunews.com/view/20260601130146537"
       }
     ],
     "verified": false,
@@ -16146,7 +16329,11 @@ window.FACILITIES = [
     "built": {
       "when": "",
       "kind": "확인 중"
-    }
+    },
+    "bldg": {
+      "when": "사업이 멈춰 있음"
+    },
+    "notice": "현재 입주 신청을 받지 않습니다. 2026년 3월 사업자가 땅을 팔겠다고 밝혔으며, 2026년 8월 기준 건축허가도 받지 못했습니다."
   },
   {
     "geo": {
@@ -16725,7 +16912,7 @@ window.FACILITIES = [
     "community": [],
     "scale": {
       "households": null,
-      "floors": "",
+      "floors": "지상 14층",
       "builtYear": null,
       "note": ""
     },
@@ -16788,6 +16975,10 @@ window.FACILITIES = [
       {
         "label": "프레스맨 신한라이프 요양사업(2026-11-24)",
         "url": "https://www.pressman.kr/news/articleView.html?idxno=104630"
+      },
+      {
+        "label": "땅집고 2026-02-12",
+        "url": "https://realty.chosun.com/site/data/html_dir/2026/02/11/2026021101824.html"
       }
     ],
     "group": "main",
@@ -16924,7 +17115,7 @@ window.FACILITIES = [
     "community": [],
     "scale": {
       "households": 260,
-      "floors": "",
+      "floors": "지하 3층~지상 10층",
       "builtYear": null,
       "note": "실버타운 260여 세대 + 요양원 100명(2026-07 보도). 개소 시기는 2028년(7월 보도)에서 2030년(10월 보도)으로 바뀌어 보도됨."
     },
@@ -16983,6 +17174,10 @@ window.FACILITIES = [
       {
         "label": "서울경제 신한라이프 청주 데이케어센터(2026-10-30)",
         "url": "https://www.sedaily.com/article/20108327"
+      },
+      {
+        "label": "머니투데이방송 2025-08-21",
+        "url": "https://news.mtn.co.kr/news-detail/2025082113404763855"
       }
     ],
     "group": "main",
@@ -16990,6 +17185,10 @@ window.FACILITIES = [
     "built": {
       "when": "2030년",
       "kind": "개소 목표(보도)"
+    },
+    "bldg": {
+      "land": "10,136㎡",
+      "gross": "59,534㎡"
     }
   },
   {
@@ -17174,6 +17373,10 @@ window.FACILITIES = [
       {
         "label": "고령자주택신문 고덕비즈밸리 410실(2026-12-27)",
         "url": "https://www.elderlypress.co.kr/news/articleView.html?idxno=57405"
+      },
+      {
+        "label": "강동구 보도자료 2026-12-23",
+        "url": "https://www.gangdong.go.kr:8080/web/newportal/press/15705"
       }
     ],
     "group": "main",
@@ -17181,6 +17384,11 @@ window.FACILITIES = [
     "built": {
       "when": "2030년",
       "kind": "준공 예정"
+    },
+    "bldg": {
+      "dongs": 2,
+      "land": "10,124㎡",
+      "gross": "92,419.68㎡"
     }
   },
   {
@@ -17277,7 +17485,7 @@ window.FACILITIES = [
     },
     "entities": {
       "developer": "우미건설 컨소시엄(2025-04 우선협상대상자)",
-      "builder": "",
+      "builder": "우미건설",
       "builtYear": null,
       "operator": "미정",
       "operatingSince": null,
@@ -17370,6 +17578,10 @@ window.FACILITIES = [
       {
         "label": "한국경제 실버스테이 1기 구리갈매 우미건설 컨소시엄(2026-01)",
         "url": "https://www.hankyung.com/article/202601262735i"
+      },
+      {
+        "label": "뉴스핌 2025-04-18",
+        "url": "https://www.newspim.com/news/view/20250418000473"
       }
     ],
     "group": "main",
@@ -17472,7 +17684,7 @@ window.FACILITIES = [
       ]
     },
     "entities": {
-      "developer": "해밀리 PFV",
+      "developer": "해밀리의왕백운의료복합단지개발PFV",
       "builder": "",
       "builtYear": null,
       "operator": "의왕해밀리병원·해밀리(책임임차, 보도)",
@@ -17487,8 +17699,9 @@ window.FACILITIES = [
         "url": ""
       },
       "history": [
+        "2026-04 기공식(보도)",
         "2026-09 노인복지주택 1개 동·오피스텔 4개 동 선매각 추진(세빌스코리아)",
-        "2026-11 착공 목표, 2030 초 준공 목표(보도)"
+        "2026-11 땅값 잔금이 늦어져 착공이 2027-03 뒤로 밀림(보도)"
       ],
       "checkedAt": "2027-01-02"
     },
@@ -17505,10 +17718,10 @@ window.FACILITIES = [
     },
     "community": [],
     "scale": {
-      "households": null,
+      "households": 124,
       "floors": "",
       "builtYear": null,
-      "note": ""
+      "note": "노인복지주택 1개 동 124실. 같은 단지 오피스텔 4개 동도 시니어 레지던스로 운영할 계획(보도)"
     },
     "meal": {
       "mandatory": null,
@@ -17561,13 +17774,28 @@ window.FACILITIES = [
       {
         "label": "연합뉴스 의왕 백운밸리 시니어 레지던스 선매각(2026-09-07)",
         "url": "https://www.yna.co.kr/view/AKR20260907097200008"
+      },
+      {
+        "label": "서울경제 2026-09-02",
+        "url": "https://www.sedaily.com/article/20086195"
+      },
+      {
+        "label": "경인일보 2026-11-27",
+        "url": "https://www.kyeongin.com/article/1775542"
+      },
+      {
+        "label": "서울경제TV 2026-12-02",
+        "url": "https://www.sentv.co.kr/article/view/sentv202612020073"
       }
     ],
     "group": "main",
-    "notice": "착공 전후 단계입니다(2026년 11월 착공 목표 보도, 실제 착공은 확인 못 함). 백운호수 푸르지오 숲속의 아침과는 다른 곳입니다.",
+    "notice": "땅값 잔금 지급이 늦어져 공사 시작이 2027년 3월 이후로 미뤄졌다고 보도됐습니다. 완공 시기도 바뀔 수 있습니다. 백운호수 푸르지오 숲속의 아침과는 다른 시설입니다.",
     "built": {
       "when": "2030년 초",
-      "kind": "준공 예정"
+      "kind": "준공 목표"
+    },
+    "bldg": {
+      "dongs": 1
     }
   },
   {
@@ -17666,7 +17894,7 @@ window.FACILITIES = [
       "developer": "해피니어",
       "builder": "",
       "builtYear": null,
-      "operator": "케어닥(케어오퍼레이션)",
+      "operator": "케어오퍼레이션(케어닥)",
       "operatingSince": null,
       "otherSites": null,
       "registered": {
@@ -17795,7 +18023,7 @@ window.FACILITIES = [
     "district": "과천시",
     "address": "경기도 과천 공공주택지구 내 특별계획구역 (정확한 위치 미확인)",
     "status": "계획",
-    "openPlanned": "",
+    "openPlanned": "2032",
     "type": "임대형",
     "locationType": "도심근교형",
     "category": [
@@ -17806,7 +18034,7 @@ window.FACILITIES = [
     "tags": [
       "계획 단계",
       "대학병원 연계",
-      "일정 미정",
+      "2032 목표",
       "이름 확인 중"
     ],
     "prices": [
@@ -17856,7 +18084,7 @@ window.FACILITIES = [
       ]
     },
     "entities": {
-      "developer": "엔탑자산관리(별도 PFV 추진)",
+      "developer": "메디파크원PFV",
       "builder": "",
       "builtYear": null,
       "operator": "엔탑자산관리(임대·운영)",
@@ -17948,13 +18176,24 @@ window.FACILITIES = [
       {
         "label": "청년일보 엔탑자산관리 과천 의료복합개발(2026-10-29)",
         "url": "https://www.youthdaily.co.kr/news/article.html?no=229085"
+      },
+      {
+        "label": "디지털투데이 2026-10-29",
+        "url": "https://www.digitaltoday.co.kr/disclosure/articleView.html?idxno=711114"
+      },
+      {
+        "label": "과천시 보도자료 2026-04-22",
+        "url": "https://www.gccity.go.kr/portal/newsList/view.do?idx=2051&mId=0301140000"
       }
     ],
     "group": "main",
-    "notice": "초기 계획 단계입니다. 규모와 일정은 공개되지 않았습니다.",
+    "notice": "2029년에 공사를 시작해 2032년에 마치는 것이 목표입니다. 세대 수와 입주 비용은 아직 공개되지 않았습니다.",
     "built": {
-      "when": "미정",
-      "kind": "일정 미공개"
+      "when": "2032년",
+      "kind": "준공 목표"
+    },
+    "bldg": {
+      "gross": "228,099㎡"
     }
   },
   {
@@ -17988,7 +18227,7 @@ window.FACILITIES = [
     "district": "군포시",
     "address": "경기도 군포시 대야미동 주상복합용지 M1",
     "status": "계획",
-    "openPlanned": "",
+    "openPlanned": "2030",
     "type": "임대형",
     "locationType": "도심근교형",
     "category": [
@@ -18082,7 +18321,7 @@ window.FACILITIES = [
     "community": [],
     "scale": {
       "households": 336,
-      "floors": "",
+      "floors": "지하 2층~지상 15층",
       "builtYear": null,
       "note": ""
     },
@@ -18137,13 +18376,21 @@ window.FACILITIES = [
       {
         "label": "더벨 이랜드건설 시니어주거 사업(2026-06-18)",
         "url": "https://www.thebell.co.kr/front/newsview.asp?code=0407&key=202606181451498040102835"
+      },
+      {
+        "label": "경인일보 2026-09-08",
+        "url": "https://www.kyeongin.com/article/1770440"
       }
     ],
     "group": "main",
-    "notice": "우선협상대상자 선정 단계입니다. 일정과 금액은 공개되지 않았습니다.",
+    "notice": "2027년 10월에 공사를 시작해 2030년 12월에 마칠 계획이라고 보도됐습니다. 실버스테이로 공급할지는 아직 정해지지 않았습니다.",
     "built": {
-      "when": "미정",
-      "kind": "일정 미공개"
+      "when": "2030년 12월",
+      "kind": "준공 목표"
+    },
+    "bldg": {
+      "dongs": 5,
+      "land": "16,455㎡"
     }
   },
   {

@@ -224,6 +224,16 @@
       return '<div class="d2-mobsum">' + C.glance.slice(0, 2).map(function (g, k) { return "<div><span>" + emo(k) + esc(g[0]) + "</span><b>" + esc(g[1]) + "</b><small>" + esc(g[2]) + "</small></div>"; }).join("") + "</div>";
     }
 
+    /* ---------- 건물 정보 (규모·준공·건설사·시행사) ---------- */
+    function bldgHtml() {
+      var b = A.bldg(f), pend = '<span class="d2-pending">확인 중</span>';
+      function row(k, v) { return "<div><dt>" + k + "</dt><dd>" + (v ? esc(v) : pend) + "</dd></div>"; }
+      var more = [["설계", b.designer], ["대지면적", b.land], ["전체 건물 면적", b.gross], ["주차 대수", b.parking]].filter(function (r) { return r[1]; });
+      return '<section class="d2-bldg" aria-labelledby="d2-bldg-t"><h2 id="d2-bldg-t">' + window.STICO("🏢") + "건물 정보</h2><dl>" +
+        row("규모", b.size) + (b.floors ? row("층수", b.floors) : "") + row(A.bldgWhenLabel(b), b.when) + row("건설사", b.builder || (b.tbd ? "새로 정하는 중" : "")) + row("시행사", b.developer) + (b.operator ? row("운영사", b.operator) : "") +
+        more.map(function (r) { return row(r[0], r[1]); }).join("") + "</dl></section>";
+    }
+
     /* ---------- 탭 1. 비용 ---------- */
     var calcRows = (f.prices || []).filter(function (p) { return p.mon1 > 0 || p.mon2 > 0; });
     var per = (f.meal || {}).perMeal > 0 ? f.meal.perMeal / 10000 : 0;
@@ -437,7 +447,7 @@
       return '<footer class="d2-foot"><p>' + esc(baseYm) + " 기준이며 비용·조건은 바뀔 수 있습니다. 정확한 금액은 상담으로 안내해 드립니다.</p></footer>";
     }
 
-    root.innerHTML = '<div class="d2-wrap">' + headHtml() + photosHtml() + mobSumHtml() +
+    root.innerHTML = '<div class="d2-wrap">' + headHtml() + photosHtml() + mobSumHtml() + bldgHtml() +
       '<div class="d2-layout"><div class="d2-main">' + glanceHtml() +
       (C.site ? '<a class="d2-hp" href="' + esc(C.site.url) + '" target="_blank" rel="noopener">' + ico("home") + '<span class="d2-hp-tx"><b>' + esc(C.site.label) + "</b><small>" + esc(C.site.sub || "") + '</small><em>' + esc(C.site.text) + '</em></span><span class="d2-hp-go">바로가기 ›</span></a>' : "") +
       tabsHtml() +
