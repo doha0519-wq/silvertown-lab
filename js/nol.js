@@ -22,7 +22,7 @@
   ];
   /* ---------- 테마 메뉴 12개 (q: 목록 화면 조건) ---------- */
   var THEMES = [
-    { key: "deposit",  label: "보증금",     icon: "won",      q: { dep: ["d1", "d2"] }, desc: "보증금 3억 이하" },
+    { key: "deposit",  label: "보증금",     icon: "calc",     q: { dep: ["d1", "d2"] }, desc: "보증금 3억 이하" },
     { key: "monthly",  label: "월 생활비",  icon: "receipt",  q: { x: ["mon200"] },     desc: "월 200만원 이하" },
     { key: "couple",   label: "부부 입주",  icon: "heart",    q: { x: ["couple"] },     desc: "부부 비용을 볼 수 있는 곳" },
     { key: "trial",    label: "체험 숙박",  icon: "bed",      q: { x: ["trial"] },      desc: "며칠 살아 볼 수 있는 곳" },
@@ -197,9 +197,9 @@
       l.slice(0, 3).map(function (f) { var m = A.minOf(f, "monthly"); return '<a href="' + A.detailUrl(f) + '">' + A.img(((f.images || [])[0] || {}).src, 320, 320, "") + "<b>" + A.esc(f.name.replace(/\s*\(.*\)$/, "")) + "</b><span>" + (m ? "월 " + wm(m) + "~" : "상담 확인") + "</span></a>"; }).join("") + "</div></section>";
   }
   function homeHtml() {
-    var A = window.App, S = A.SITE, esc = A.esc, F = A.FACILITIES, h = benSlides();
+    var A = window.App, S = A.SITE, esc = A.esc, F = A.FACILITIES, h = "";   // 맨 위 특별 혜택 슬라이드는 뺌(2027-01-02 대표님 지시), 메뉴의 "특별 혜택"으로 바로 이동
     h += '<section class="ntop" aria-labelledby="ntop-h"><div class="container"><h1 id="ntop-h">어떤 실버타운을 찾으세요?</h1>' +
-      '<nav class="ngrid" aria-label="테마별 실버타운">' + THEMES.map(function (t) { return '<a href="' + themeHref(t) + '"><span class="ngi" aria-hidden="true">' + STICO(t.icon) + "</span><b>" + t.label + '</b><small class="sr-only">' + t.desc + " " + themeList(t).length + "곳</small></a>"; }).join("") + "</nav></div></section>";
+      '<nav class="ngrid" aria-label="테마별 실버타운">' + '<a href="benefit.html"><span class="ngi" aria-hidden="true">' + STICO("won") + '</span><b>특별 혜택</b><small class="sr-only">실버타운별 입주 혜택 모아보기</small></a>' + THEMES.map(function (t) { return '<a href="' + themeHref(t) + '"><span class="ngi" aria-hidden="true">' + STICO(t.icon) + "</span><b>" + t.label + '</b><small class="sr-only">' + t.desc + " " + themeList(t).length + "곳</small></a>"; }).join("") + "</nav></div></section>";
     h += band();
     h += '<div id="nmine"></div>';
     h += sec("ncost", "실버타운 비용 비교", "보증금과 월 생활비를 비교해 보세요.", chipTabs("실버타운 종류", ["전체", "도심형", "도심근교형", "전원형", "개원 예정"]) + '<div id="ncost-l"></div>', ["전체보기", "list.html"]);

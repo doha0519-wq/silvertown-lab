@@ -526,7 +526,7 @@
       '<button type="button" class="hq-tab" aria-controls="hqForm" aria-expanded="false" aria-label="빠른 상담 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg><i>빠른</i><i>상담</i></button>';
     // 휴대폰·태블릿: 화면 맨 아래 고정 메뉴 5개 (2027-01-02, 상담을 누르면 상담 상자가 아래에서 올라옴)
     var here = location.pathname.split("/").pop() || "index.html";
-    var TABS = [["index.html", "home", "홈", /^index/], ["list.html", "search", "찾아보기", /^(list|area-|local)/], ["benefit.html", "won", "특별 혜택", /^benefit/], ["saved.html", "heart", "찜한 곳", /^saved/]];
+    var TABS = [["index.html", "home", "홈", /^index/], ["list.html", "search", "찾아보기", /^(list|area-|local)/], ["news.html", "spark", "새소식", /^(news|alarm)/], ["saved.html", "heart", "찜한 곳", /^saved/]];
     var dim = document.createElement("div"); dim.className = "hq-dim"; wrap.appendChild(dim);
     var cta = document.createElement("nav");
     cta.className = "ntab"; cta.setAttribute("aria-label", "아래 메뉴");
