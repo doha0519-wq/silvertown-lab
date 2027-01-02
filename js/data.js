@@ -72,6 +72,8 @@ window.SITE = {
     newIds: ["seoul-005", "seoul-101"],   // ★ 대표 사진에 'NEW' 표시 (오픈 예정 시설과 문을 연 지 2년 미만 시설은 자동으로 NEW)
     kakaoMapKey: "",   // ★ 카카오 개발자 사이트의 JavaScript 키. 넣으면 상세 페이지에 실제 카카오 지도(주소로 위치 자동 표시)가 보입니다.
     hours: "평일 09:00~18:00 · 토요일 10:00~15:00",
+    hoursRows: [["평일", "09:00~18:00"], ["토요일", "10:00~15:00"]],   // 하단 "전화 상담 시간" 표
+    kakaoChat: "",                                 // ★ 24시간 카카오톡 상담 주소 (채널을 공개한 뒤 https://pf.kakao.com/_ZkxkeX/chat 을 넣으면 하단에 나옵니다)
     replyPromise: "영업일 기준 1일"         // 완료 화면 "○○ 안에 전화드리겠습니다"
   },
 
@@ -232,23 +234,15 @@ window.SITE = {
   /* 부가 서비스 */
   /* 부가 서비스 카드 (img: 옆에 붙는 그림, fx: 움직임 — drive=차가 들어옴, float=둥실) */
   services: [
-    { key: "move",  icon: "🚚", img: "images/svc-move.jpg",  fx: "drive", color: "green",
-      title: "이사 서비스", desc: "짐 줄이기부터 입주 당일 정리까지 실버타운 입주에 필요한 이사 업체를 연결해 드립니다.",
-      points: ["무료 견적 상담", "짐 줄이기·정리", "입주 당일 정돈"], cta: "이사 서비스 문의하기" },
-    { key: "legal", icon: "⚖", img: "images/svc-legal.jpg", fx: "float", color: "gold",
-      title: "상속·증여 상담 연계", desc: "주택 처분, 상속·증여 등 입주 전 정리할 법률·세무 문제를 전문가와 상담하실 수 있게 안내합니다.",
-      points: ["주택 처분", "상속·증여", "세무 상담"], cta: "상속·증여 상담 문의하기" },
-    { key: "life",  icon: "🚘", img: "images/svc-car.jpg",   fx: "drive", color: "teal", badge: "NEW",
-      title: "생활 지원 서비스", desc: "병원 가는 날, 외출·장보는 날 기사님이 모시는 일일 기사와 필요한 날만 쓰는 차량 대여를 신청받아 연결해 드립니다.",
-      points: ["일일 기사", "차량 대여", "병원·외출 동행"], cta: "생활 지원 서비스 신청하기" }
+    { key: "legal", img: "images/svc-legal.jpg", label: "실버타운연구소 특별 상담",
+      title: "상속·증여 세무 상담", desc: "입주 전 주택 처분, 상속·증여 세금 문제를 전문가와 상담하실 수 있게 연결해 드립니다.",
+      points: ["상속·증여", "주택 처분", "세금 상담"], cta: "세무 상담 신청하기" }
   ],
 
 
   /* 부가 서비스 제휴사 (신청 폼의 [선택] 제휴사 제공 동의에 표시) */
   partners: [
-    { service: "이사",              name: "{{제휴 이사업체명}}",   purpose: "이사 견적 및 일정 상담", items: "이름, 휴대폰 번호, 이사 희망 시기, 입주 시설", retention: "상담 완료 후 1년" },
-    { service: "상속·증여 상담 연계", name: "{{제휴 법률·세무 사무소명}}", purpose: "상속·증여 관련 상담 일정 안내", items: "이름, 휴대폰 번호, 문의 내용", retention: "상담 완료 후 1년" },
-    { service: "생활 지원 서비스", name: "{{제휴 생활지원 업체명}}", purpose: "일일 기사·차량 대여 일정 안내", items: "이름, 휴대폰 번호, 이용 희망일, 문의 내용", retention: "이용 완료 후 1년" }
+    { service: "상속·증여 세무 상담", name: "{{제휴 법률·세무 사무소명}}", purpose: "상속·증여 관련 상담 일정 안내", items: "이름, 휴대폰 번호, 문의 내용", retention: "상담 완료 후 1년" }
   ],
 
   /* 동의 문구 버전 (문구를 바꾸면 버전도 꼭 바꿔 주세요. 신청 DB에 함께 저장됩니다) */
@@ -310,35 +304,17 @@ window.SITE = {
   ],
 
   footer: {
-    columns: [
-      { title: "실버타운 찾기", links: [
-        { label: "전체 실버타운", href: "list.html" },
-        { label: "서울 실버타운", href: "area-seoul.html" },
-        { label: "경기 실버타운", href: "area-gyeonggi.html" },
-        { label: "인천 실버타운", href: "area-incheon.html" },
-        { label: "부산 실버타운", href: "area-busan.html" },
-        { label: "개원 예정지", href: "list.html?x=planned" },
-        { label: "지방 실버타운 (별도)", href: "local.html" } ] },
-      { title: "신청하기", links: [
-        { label: "상담 신청", href: "apply.html?type=consult" },
-        { label: "방문 상담", href: "apply.html?type=visit" },
-        { label: "체험 입주", href: "apply.html?type=trial" },
-        { label: "식사 체험", href: "apply.html?type=meal" },
-        { label: "입주 혜택 자료 받아보기", href: "benefit.html#apply" },
-        { label: "관심 실버타운 소식 받기", href: "alarm.html" } ] },
-      { title: "안내", links: [
-        { label: "실버타운 특별 혜택", href: "benefit.html" },
-        { label: "실버타운 새소식", href: "news.html" },
-        { label: "보증금 안전 가이드", href: "guide.html" },
-        { label: "100문 100답", href: "qna.html" },
-        { label: "Q&A 도우미", href: "index.html#chat" },
-        { label: "네이버 카페", href: "https://cafe.naver.com/silvertown100" },
-        { label: "실버타운 고르는 법", href: "index.html#stories" },
-        { label: "부가 서비스", href: "index.html#services" } ] },
-      { title: "회사", links: [
-        { label: "개인정보처리방침", href: "privacy.html", strong: true },
-        { label: "제휴 문의", href: "apply.html?type=service" },
-        { label: "관리자", href: "admin.html" } ] }
+    /* 하단 메뉴: 꼭 필요한 것만 한 줄로 (2027-01-02 대표님 지시로 축소) */
+    links: [
+      { label: "실버타운 찾기", href: "list.html" },
+      { label: "지도로 찾기", href: "map.html" },
+      { label: "특별 혜택", href: "benefit.html" },
+      { label: "새소식", href: "news.html" },
+      { label: "100문 100답", href: "qna.html" },
+      { label: "상담 신청", href: "apply.html" },
+      { label: "네이버 카페", href: "https://cafe.naver.com/silvertown100" },
+      { label: "개인정보처리방침", href: "privacy.html", strong: true },
+      { label: "관리자", href: "admin.html" }
     ],
     company: [
       "상호 케이디에이치컴퍼니 · 대표 김대한 · 사업자등록번호 714-24-01759",

@@ -35,6 +35,7 @@ function sendLead(payload) {
     var p = new URLSearchParams(location.search);
     var preIds = (p.get("id") || "").split(",").filter(A.getFacility);
     var preDep = (p.get("dep") || "").split(",").map(function (k) { return DEP_MAP[k]; }).filter(Boolean).slice(0, 1);
+    var isTax = p.get("service") === "legal";
     var preFac = preIds.map(function (id) { return A.getFacility(id).name; }).join(", ");
 
     /* ---------- 작은 입력 부품 (VL르웨스트 예약 폼과 같은 모양) ---------- */
@@ -124,7 +125,7 @@ function sendLead(payload) {
         '<div class="ap-ov"><p class="ap-k">SILVERTOWN LAB</p><p class="ap-kt">입주 상담</p></div></div>' +
       '<div class="container section" style="padding-top:1.6rem"><div class="form-wrap">' +
       '<nav class="breadcrumb ap-bc" aria-label="현재 위치"><a href="index.html">처음</a> › 상담 신청</nav>' +
-      '<div class="ap-intro"><p class="ap-kk">FREE CONSULTATION</p><h1 class="ap-h1">실버타운 입주 상담 신청</h1>' +
+      '<div class="ap-intro"><p class="ap-kk">FREE CONSULTATION</p><h1 class="ap-h1">' + (isTax ? "상속·증여 세무 상담 신청" : "실버타운 입주 상담 신청") + '</h1>' +
         '<a class="ap-call" href="' + A.telHref(phone) + '">' + gi("call") + '<span>전화 상담</span><b>' + esc(phone) + '</b></a>' +
         '<ul class="ap-badges"><li>' + gi("free") + '상담 <b class="ap-red">무료</b></li><li>' + gi("compare") + '여러 곳 <b>비교</b></li><li>' + gi("car") + '견학 <b>일정 안내</b></li></ul>' +
         '<p class="ap-lead"><b class="ap-red">성함과 연락처</b>만 남겨 주시면<br>확인 후 <b class="ap-gold">먼저 연락</b>드립니다.</p></div>' +

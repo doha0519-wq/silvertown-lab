@@ -597,25 +597,30 @@
     el.className = "notice";
     el.innerHTML = '<h2 class="sr-only">유의사항</h2><ul>' + (SITE.notice || []).map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>";
   }
+  var KAKAO_MARK = '<svg class="ft2-kk" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#FEE500"/><path d="M20 10.5c-6.4 0-11.5 4-11.5 9 0 3.2 2.1 6 5.3 7.6l-1.1 4.1c-.1.4.3.7.6.5l4.9-3.2c.6.1 1.2.1 1.8.1 6.4 0 11.5-4 11.5-9s-5.1-9.1-11.5-9.1z" fill="#3C1E1E"/></svg>';
   function renderFooter() {
     var el = document.getElementById("site-footer"); if (!el) return;
-    var F = SITE.footer;
+    var F = SITE.footer, C = SITE.contact;
+    var links = F.links || [].concat.apply([], (F.columns || []).map(function (c) { return c.links; }));
+    var rows = C.hoursRows || [["상담 시간", C.hours]];
     el.className = "site-footer";
     el.innerHTML = '<div class="container">' +
-      '<div class="footer-cols">' +
-        F.columns.map(function (c) {
-          return '<div class="footer-col"><h3>' + esc(c.title) + "</h3><ul>" + c.links.map(function (l) {
-            return '<li><a href="' + esc(l.href) + '"' + (/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : "") + (l.bold ? ' class="is-key"' : l.strong ? ' class="is-strong"' : "") + ">" + esc(l.label) + "</a></li>";
-          }).join("") + "</ul></div>";
-        }).join("") +
-        '<div class="footer-call"><strong>상담 전화</strong><a class="num" href="' + telHref(SITE.contact.phone) + '">' + esc(SITE.contact.phone) + "</a>" +
-        "<span>" + esc(SITE.contact.hours) + "</span>" +
-        '<button type="button" class="btn btn--app" data-app-install hidden>' + ICO("📲") + ' 앱 설치하기</button></div>' +
+      '<div class="ft2-call">' +
+        '<div class="ft2-box"><p class="ft2-lb">' + ICO("phone") + '전화 상담</p>' +
+          '<a class="ft2-num" href="' + telHref(C.phone) + '">' + esc(C.phone) + "</a>" +
+          '<dl class="ft2-hr">' + rows.map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl></div>" +
+        (C.kakaoChat ? '<a class="ft2-box ft2-kakao" href="' + esc(C.kakaoChat) + '" target="_blank" rel="noopener">' + KAKAO_MARK +
+          '<span class="ft2-kt"><small>24시간 상담</small><b>카카오톡 채널 상담</b><span>언제든 남겨 주시면 차례로 답해 드립니다</span></span><i aria-hidden="true">›</i></a>' : "") +
       "</div>" +
+      '<button type="button" class="btn btn--app" data-app-install hidden>' + ICO("📲") + ' 앱 설치하기</button>' +
+      '<nav class="ft2-links" aria-label="하단 메뉴">' + links.map(function (l) {
+        return '<a href="' + esc(l.href) + '"' + (/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : "") + (l.strong ? ' class="is-strong"' : "") + ">" + esc(l.label) + "</a>";
+      }).join("") + "</nav>" +
       '<div class="footer-company">' + F.company.filter(function (c) { return c.indexOf("{{") < 0; }).map(function (c) { return "<p>" + esc(c) + "</p>"; }).join("") +
         '<p class="footer-copy">' + esc(F.copyright.indexOf("{{") < 0 ? F.copyright : "© " + SITE.brand.name) + "</p></div>" +
     "</div>";
   }
+
 
   /* ---------- 유튜브 쇼츠 바로 보기 (누르면 화면 위에서 바로 재생) ---------- */
   var YT_LOGO = '<svg class="yt-logo" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#FF0000"/><path d="M11.2 5.6v8.8L18.8 10z" fill="#fff"/></svg>';
@@ -893,21 +898,12 @@
       }).join(""), S.title) +
     "</div></section>";
 
-    // 부가 서비스
-    html += '<section class="section" id="services" aria-labelledby="svc-title" data-reveal><div class="container">' +
-      '<h2 class="section-title" id="svc-title">입주 준비부터 입주 후까지</h2>' +
-      '<p class="section-desc">실버타운을 정한 뒤에도 할 일이 많습니다. 필요한 서비스를 함께 연결해 드립니다.</p>' +
-      '<div class="svc-grid">' + SITE.services.map(function (s) {
-        return '<div class="box svc svc--' + esc(s.color || "green") + '">' +
-          '<div class="svc-top">' +
-            (s.img ? '<div class="svc-art svc-art--' + esc(s.fx || "float") + '" aria-hidden="true"><img src="' + esc(s.img) + '" alt="" width="640" height="640" loading="lazy"><i class="svc-spark"></i></div>' : '<span class="ico" aria-hidden="true">' + ICO(s.icon) + "</span>") +
-            '<div class="svc-txt">' + (s.badge ? '<span class="svc-badge">' + esc(s.badge) + "</span>" : "") + "<h3>" + esc(s.title) + "</h3>" +
-              (s.points ? '<ul class="svc-points">' + s.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" : "") + "</div>" +
-          "</div>" +
-          "<p>" + esc(s.desc) + "</p>" +
-          '<a class="btn btn--fill" href="apply.html?type=service&service=' + s.key + '">' + esc(s.cta || s.title + " 문의하기") + "</a></div>";
-      }).join("") + "</div></div></section>";
-
+    // 특별 세무 상담 (이사·생활 지원은 지원하지 않아 뺌, 2027-01-02)
+    html += '<section class="section tax-sec" id="services" aria-label="실버타운연구소 특별 상담"><div class="container">' + SITE.services.map(function (s) {
+        return '<div class="tax">' + (s.img ? '<img class="tax-img" src="' + esc(s.img) + '" alt="" width="640" height="640" loading="lazy">' : "") +
+          '<div class="tax-t"><p class="tax-lb">' + esc(s.label || "") + "</p><h2>" + esc(s.title) + "</h2><p>" + esc(s.desc) + "</p></div>" +
+          '<a class="tax-btn" href="apply.html?type=service&service=' + esc(s.key) + '">' + esc(s.cta || "상담 신청하기") + " ›</a></div>";
+      }).join("") + "</div></section>";
     main.innerHTML = html;
     if (window.NOL) window.NOL.initHome(main);
     colorTitles();
