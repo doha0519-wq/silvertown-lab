@@ -8078,43 +8078,43 @@ window.FACILITIES = [
     "images": [
       {
         "src": "images/fac/seoul-102-1.jpg?v=20261203",
-        "alt": "파크로쉬 서울원 투시도 (CG) — 서울원 복합단지와 광운대역 연결 보행교"
+        "alt": "파크로쉬 서울원 투시도 — 서울원 복합단지와 광운대역 연결 보행교"
       },
       {
         "src": "images/fac/seoul-102-2.jpg?v=20261203",
-        "alt": "단지 내 상가 거리와 조경 투시도 (CG)"
+        "alt": "단지 내 상가 거리와 조경 투시도"
       },
       {
         "src": "images/fac/seoul-102-3.jpg?v=20261203",
-        "alt": "커뮤니티 라운지 투시도 (CG)"
+        "alt": "커뮤니티 라운지 투시도"
       },
       {
         "src": "images/fac/seoul-102-4.jpg?v=20261203",
-        "alt": "피트니스 투시도 (CG)"
+        "alt": "피트니스 투시도"
       },
       {
         "src": "images/fac/seoul-102-5.jpg?v=20261203",
-        "alt": "정원 산책로와 파크로쉬 표지석 투시도 (CG)"
+        "alt": "정원 산책로와 파크로쉬 표지석 투시도"
       },
       {
         "src": "images/fac/seoul-102-6.jpg?v=20261203",
-        "alt": "주동 타워 투시도 (CG)"
+        "alt": "주동 타워 투시도"
       },
       {
         "src": "images/fac/seoul-102-7.jpg?v=20261203",
-        "alt": "서울원 단지 야경 투시도 (CG)"
+        "alt": "서울원 단지 야경 투시도"
       },
       {
         "src": "images/fac/seoul-102-8.jpg?v=20261203",
-        "alt": "중앙 광장·분수 투시도 (CG)"
+        "alt": "중앙 광장·분수 투시도"
       },
       {
         "src": "images/fac/seoul-102-9.jpg?v=20261203",
-        "alt": "업무·문화시설 사이 보행로 투시도 (CG)"
+        "alt": "업무·문화시설 사이 보행로 투시도"
       },
       {
         "src": "images/fac/seoul-102-10.jpg?v=20261203",
-        "alt": "복합 쇼핑몰 내부 투시도 (CG)"
+        "alt": "복합 쇼핑몰 내부 투시도"
       },
       {
         "src": "images/fac/seoul-102-11.jpg?v=20261203",
@@ -10856,39 +10856,39 @@ window.FACILITIES = [
     "images": [
       {
         "src": "images/fac/gyeonggi-103-1.jpg",
-        "alt": "더네이버스타운 투시도 (CG)"
+        "alt": "더네이버스타운 투시도"
       },
       {
         "src": "images/fac/gyeonggi-103-2.jpg",
-        "alt": "옥상정원과 앞 공원 조감 (CG)"
+        "alt": "옥상정원과 앞 공원 조감"
       },
       {
         "src": "images/fac/gyeonggi-103-3.jpg",
-        "alt": "커뮤니티 라운지 (CG)"
+        "alt": "커뮤니티 라운지"
       },
       {
         "src": "images/fac/gyeonggi-103-4.jpg",
-        "alt": "레스토랑 (CG)"
+        "alt": "레스토랑"
       },
       {
         "src": "images/fac/gyeonggi-103-5.jpg",
-        "alt": "북카페 (CG)"
+        "alt": "북카페"
       },
       {
         "src": "images/fac/gyeonggi-103-6.jpg",
-        "alt": "피트니스 (CG)"
+        "alt": "피트니스"
       },
       {
         "src": "images/fac/gyeonggi-103-7.jpg",
-        "alt": "1층 테라스 (CG)"
+        "alt": "1층 테라스"
       },
       {
         "src": "images/fac/gyeonggi-103-8.jpg",
-        "alt": "7층 테라스 세대 (CG)"
+        "alt": "7층 테라스 세대"
       },
       {
         "src": "images/fac/gyeonggi-103-9.jpg",
-        "alt": "세미나실 (CG)"
+        "alt": "세미나실"
       }
     ],
     "summary": "굿네이버스 미래재단(비영리)이 직접 운영하는 58세대 소규모 시니어타운(2026-09-14 개소, 시흥 배곧신도시). 보증금 2억 9,400만원~, 월 생활비 1인 158만원~ (관리비 + 의무식 60식). 바로 앞 공원·해안 산책로, 간호사·사회복지사 건강관리, 전세권 설정 가능.",
@@ -16129,31 +16129,31 @@ window.FACILITIES = [
     "images": [
       {
         "src": "images/soyo/ext-namsan.jpg",
-        "alt": "남산을 바라보는 외관 (CG)"
+        "alt": "남산을 바라보는 외관"
       },
       {
         "src": "images/soyo/ext-aerial.jpg",
-        "alt": "한남대로에서 본 단지 전경 (CG)"
+        "alt": "한남대로에서 본 단지 전경"
       },
       {
         "src": "images/soyo/ext-entry.jpg",
-        "alt": "단지 입구와 발렛 코트 (CG)"
+        "alt": "단지 입구와 발렛 코트"
       },
       {
         "src": "images/soyo/ext-court.jpg",
-        "alt": "동 사이 중정 (CG)"
+        "alt": "동 사이 중정"
       },
       {
         "src": "images/soyo/room-pha.jpg",
-        "alt": "세대 내부 · 펜트하우스 A 거실 (CG)"
+        "alt": "세대 내부 · 펜트하우스 A 거실"
       },
       {
         "src": "images/soyo/room-phb.jpg",
-        "alt": "세대 내부 · 펜트하우스 B 코너 거실 (CG)"
+        "alt": "세대 내부 · 펜트하우스 B 코너 거실"
       },
       {
         "src": "images/soyo/room-suite.jpg",
-        "alt": "세대 내부 · 스위트 거실 (CG)"
+        "alt": "세대 내부 · 스위트 거실"
       },
       {
         "src": "images/soyo/map-area.jpg",
