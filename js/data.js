@@ -74,6 +74,7 @@ window.SITE = {
     hours: "평일 09:00~18:00 · 토요일 10:00~15:00",
     hoursRows: [["평일", "09:00~18:00"], ["토요일", "10:00~15:00"]],   // 하단 "전화 상담 시간" 표
     kakaoChat: "https://pf.kakao.com/_ZkxkeX/chat",                                 // ★ 24시간 카카오톡 상담 주소 (채널을 공개한 뒤 https://pf.kakao.com/_ZkxkeX/chat 을 넣으면 하단에 나옵니다)
+    openChat: "https://open.kakao.com/o/gojeAd4i",   // ★ 카카오톡 오픈채팅방 "실버타운연구소 | 실버타운 비용·입주 정보방" (2027-01-02 개설). 비우면 하단 버튼이 사라집니다
     replyPromise: "영업일 기준 1일"         // 완료 화면 "○○ 안에 전화드리겠습니다"
   },
 

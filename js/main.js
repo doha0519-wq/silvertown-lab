@@ -609,8 +609,10 @@
         '<div class="ft2-box"><p class="ft2-lb">' + ICO("phone") + '전화 상담</p>' +
           '<a class="ft2-num" href="' + telHref(C.phone) + '">' + esc(C.phone) + "</a>" +
           '<dl class="ft2-hr">' + rows.map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl></div>" +
-        (C.kakaoChat ? '<a class="ft2-box ft2-kakao" href="' + esc(C.kakaoChat) + '" target="_blank" rel="noopener">' + KAKAO_MARK +
+        '<div class="ft2-col">' + (C.kakaoChat ? '<a class="ft2-box ft2-kakao" href="' + esc(C.kakaoChat) + '" target="_blank" rel="noopener">' + KAKAO_MARK +
           '<span class="ft2-kt"><small>24시간 상담</small><b>카카오톡 채널 상담</b><span>언제든 남겨 주시면 차례로 답해 드립니다</span></span><i aria-hidden="true">›</i></a>' : "") +
+        (C.openChat ? '<a class="ft2-box ft2-kakao" href="' + esc(C.openChat) + '" target="_blank" rel="noopener">' + KAKAO_MARK +
+          '<span class="ft2-kt"><small>실버타운 정보방</small><b>오픈채팅방 참여</b><span>새소식을 받아 보고 편하게 물어보세요</span></span><i aria-hidden="true">›</i></a>' : "") + "</div>" +
       "</div>" +
       '<button type="button" class="btn btn--app" data-app-install hidden>' + ICO("📲") + ' 앱 설치하기</button>' +
       '<nav class="ft2-links" aria-label="하단 메뉴">' + links.map(function (l) {
