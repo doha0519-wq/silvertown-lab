@@ -5993,31 +5993,47 @@ window.FACILITIES = [
         "alt": "실내수영장 (25m)"
       },
       {
+        "src": "images/baekwoon/fac-exterior.jpg",
+        "alt": "건물 외관"
+      },
+      {
+        "src": "images/baekwoon/fac-hall.jpg",
+        "alt": "온마당 (유리 지붕 광장)"
+      },
+      {
         "src": "images/fac/gyeonggi-006-2.jpg",
-        "alt": "아워홈 수라간 식당"
+        "alt": "1단지 식당 수라간"
       },
       {
         "src": "images/fac/gyeonggi-006-3.jpg",
         "alt": "스위트 세대 거실"
       },
       {
+        "src": "images/baekwoon/fac-aerial.jpg",
+        "alt": "하늘에서 본 단지와 백운호수"
+      },
+      {
         "src": "images/fac/gyeonggi-006-4.jpg",
-        "alt": "달빛서가 (도서관)"
+        "alt": "도서관 달빛서가"
       },
       {
         "src": "images/fac/gyeonggi-006-5.jpg",
-        "alt": "골프클럽 (스크린 타석)"
+        "alt": "골프 타석"
+      },
+      {
+        "src": "images/baekwoon/fac-lake.jpg",
+        "alt": "백운호수"
       }
     ],
-    "summary": "백운호수·바라산 자락 리조트급 임대형 노인복지주택(스위트 536세대, 2025년 11월 말 입주 시작). 대우건설 시공·엠디엠 시행·엠포레 운영. 1만 1,000㎡ '클럽 포시즌' 커뮤니티, 아워홈 식사(월 30식), 24시간 건강관리센터가 생활비에 포함됩니다.",
+    "summary": "경기 의왕시 백운호수 옆에 있는 536세대 임대형 노인복지주택입니다. 보증금은 5억 4,500만원부터, 월 생활비는 1인 190만원부터입니다. 매월 식사 30끼와 주 2회 청소, 수영장과 골프장 이용이 생활비에 포함됩니다. 간호사도 24시간 근무합니다.",
     "tags": [
       "임대형 노인복지주택 (2년)",
       "생활비에 월 30식 포함",
-      "1만 1,000㎡ 클럽 포시즌",
-      "실내·실외 수영장",
-      "24시간 건강관리센터",
+      "25m 실내수영장·골프",
+      "간호사 24시간 근무",
+      "연 1회 대학병원 건강검진",
       "인덕원역·판교역 셔틀",
-      "전세권 설정",
+      "전세권 설정 가능",
       "60~85세 입주, 초과 시 심사"
     ],
     "prices": [
@@ -6082,13 +6098,13 @@ window.FACILITIES = [
       },
       "refundTerms": {
         "days": null,
-        "deductions": "",
+        "deductions": "원상회복 뒤 미납 생활비와 관리비를 정산하고 반환",
         "deathOrHospital": "",
         "penalty": "계약기간 2년 · 의무거주 2년"
       },
-      "checkedAt": "2027-01-02",
+      "checkedAt": "2027-01-03",
       "sources": [
-        "공개 자료(언론 보도)"
+        "시설 공식 자료"
       ]
     },
     "entities": {
@@ -6107,7 +6123,7 @@ window.FACILITIES = [
         "url": ""
       },
       "history": [],
-      "checkedAt": "2027-01-02"
+      "checkedAt": "2027-01-03"
     },
     "services": {
       "mealsPerDay": null,
@@ -6150,12 +6166,12 @@ window.FACILITIES = [
     },
     "reviews": [],
     "featured": true,
-    "updatedAt": "2027-01-02",
+    "updatedAt": "2027-01-03",
     "location": {
       "nearby": [
         {
           "label": "롯데프리미엄아울렛 타임빌라스 의왕",
-          "dist": "인접"
+          "dist": "걸어서 10분대"
         },
         {
           "label": "이마트·CGV",
@@ -6174,20 +6190,24 @@ window.FACILITIES = [
           "dist": "차량 이동권"
         }
       ],
-      "note": "전원형 호숫가 환경과 아울렛·대형마트·영화관 등 도심 편의를 함께 누리는 입지"
+      "note": "호숫가 산책길과 아울렛, 대형마트, 영화관을 함께 누릴 수 있습니다."
     },
     "sources": [
       {
+        "label": "대표 공식 홈페이지 (baekwoonlakeprugio.com, 대표님 지정 2027-01-03)",
+        "url": "https://baekwoonlakeprugio.com/"
+      },
+      {
+        "label": "실버타운(스위트) 공식 홈페이지 입주정보·시설·Q&A (2027-01-03 확인)",
+        "url": "https://baekwoonlakeprugio.co.kr/"
+      },
+      {
+        "label": "공식 유튜브 (@seniorplus_M)",
+        "url": "https://www.youtube.com/@seniorplus_M"
+      },
+      {
         "label": "백운호수 푸르지오 숲속의 아침 스위트 항목별 정리 (사용자 제공, 2026-12)",
         "url": ""
-      },
-      {
-        "label": "백운호수 푸르지오 숲속의 아침 공식 홈페이지 (baekwoonlakeprugio.co.kr, 2026-12-02 확인)",
-        "url": "https://baekwoonlakeprugio.co.kr/"
-      },
-      {
-        "label": "공식 홈페이지 입주정보·Q&A (2026-12-23)",
-        "url": "https://baekwoonlakeprugio.co.kr/"
       },
       {
         "label": "단지 사업개요",
@@ -6204,7 +6224,7 @@ window.FACILITIES = [
     ],
     "verified": false,
     "sample": false,
-    "checkedAt": "2027-01-02",
+    "checkedAt": "2027-01-03",
     "locationType": "도심근교형",
     "meal": {
       "mandatory": 30,
@@ -6230,37 +6250,37 @@ window.FACILITIES = [
     "community": [
       "클럽 포시즌 (입주민 전용 약 1만 1,000㎡)",
       "실내수영장 (25m)",
-      "실외 썬큰 수영장",
-      "아쿠아 키즈존",
+      "어린이 수영장·자쿠지",
+      "아쿠아 키즈존 (야외 물놀이장)",
       "호텔식 스파·사우나",
       "피트니스·GX·스피닝·기구 필라테스",
       "골프클럽 (스크린·파크골프룸)",
       "시네마룸",
       "당구·탁구·바둑",
       "강의실·아카데미룸·올데이클래스",
-      "음악실",
+      "파티룸",
       "달빛서가 (북카페·도서관)",
       "쿠킹룸",
       "누리마당 (체육관)",
       "폴바셋 카페",
       "바디케어센터",
-      "게스트룸"
+      "게스트하우스"
     ],
     "medical": {
-      "inHouse": "단지 내 입점 병원 없음 · 24시간 건강관리센터(의료센터): 건강검진, 24시간 응급 대응, 건강증진 프로그램, 심리상담, 생활습관질환 관리",
+      "inHouse": "단지 안 병원은 없음 · 건강관리센터에서 간호사가 24시간 근무 (건강 상담, 응급 대응, 연 1회 건강검진, 심리상담)",
       "nurse24": true,
       "generalHospital": {
-        "name": "한림대학교성심병원 · 서울아산병원 · 판교 메디피움 (협약) · 백운밸리 250병상 종합병원 (예정)",
+        "name": "한림대학교성심병원 · 서울아산병원 · 판교 메디피움 (협약)",
         "distance": "차량 이동권",
         "minutes": null
       }
     },
     "transport": {
       "subway": {
-        "name": "도보권 역 없음 — 4호선 인덕원역 (셔틀) · 신분당선 판교역 (셔틀) · 월곶~판교선 청계역 (예정) · 위례과천선 연장 추진",
+        "name": "걸어갈 수 있는 역 없음, 4호선 인덕원역과 신분당선 판교역까지 셔틀 이용",
         "walkMinutes": null
       },
-      "busStop": "백운밸리·백운중앙로 정류장 — 의왕 시내·마을버스 (05-1번 등)로 인덕원역·의왕역·안양 방면 · 과천·판교·분당·안양 10분대, 강남 20분대",
+      "busStop": "백운밸리·백운중앙로 정류장에서 의왕 시내버스와 마을버스 이용 (인덕원역·의왕역·안양 방면)",
       "shuttle": {
         "available": true,
         "route": "인덕원역 노선 (롯데아울렛·청계동 주민센터·한림대병원 정차) · 판교역 노선",
@@ -6272,13 +6292,13 @@ window.FACILITIES = [
       "trail": true,
       "parkNearby": "백운호수 공원·3km 둘레길, 바라산 자연휴양림, 의왕무민공원",
       "farm": null,
-      "note": "백운호수·바라산 자연휴양림이 감싼 숲세권·호수세권 — 백운호수 생태탐방로·둘레길 산책과 트레킹"
+      "note": "백운호수와 바라산 자연휴양림이 가까워 둘레길 산책을 하기 좋습니다."
     },
     "care": {
       "nursingHome": false,
-      "nursingHomeNote": "단지 내 입소형 너싱홈(요양원) 없음 — 자립형 노인복지주택",
+      "nursingHomeNote": "단지 안 요양원 없음 (스스로 생활할 수 있는 분을 위한 노인복지주택)",
       "inHouseCare": false,
-      "inHouseCareNote": "단지 자체 24시간 중증 간병·집중 요양은 없음. 장기요양등급을 받으면 외부 재가장기요양기관 방문요양을 세대에서 이용 가능, 중증 단계는 외부 요양시설로 이동 · 간병인은 출퇴근만 가능하며, 입주 세대에서 숙박할 수 없습니다.",
+      "inHouseCareNote": "간병인은 미리 등록하면 출퇴근할 수 있고, 집에서 숙박할 수는 없습니다. 장기요양등급을 받으면 외부 방문요양을 집에서 이용할 수 있습니다. 오래 돌봄이 필요하면 외부 요양시설로 옮겨야 합니다.",
       "nearby": []
     },
     "group": "main",
@@ -6369,7 +6389,7 @@ window.FACILITIES = [
         ]
       }
     ],
-    "imagesNote": "사진: 시설 공식 홈페이지 (2026-12 수집), 일부 저해상도 사진은 선명하게 보정",
+    "imagesNote": "사진: 시설 공식 홈페이지",
     "built": {
       "when": "2025년 10월",
       "kind": "준공 (11월 입주)"
@@ -6379,7 +6399,13 @@ window.FACILITIES = [
       "land": "40,246㎡ (단지 전체)",
       "gross": "약 302,800㎡ (단지 전체)",
       "parking": "2,036대 (단지 전체)"
-    }
+    },
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=2XNhOqYLrT0",
+        "title": "백운호수 푸르지오 숲속의 아침, 내 손주가 왔다 (공식)"
+      }
+    ]
   },
   {
     "id": "incheon-001",
