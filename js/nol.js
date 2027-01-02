@@ -5,7 +5,7 @@
    ========================================================================= */
 (function () {
   "use strict";
-  function wm(v) { var a = Math.floor(v), b = Math.round((v - a) * 10); return a.toLocaleString("ko-KR") + "만" + (b ? " " + b + ",000" : "") + "원"; }
+  function wm(v) { var a = Math.floor(v), b = Math.round((v - a) * 10000); return a.toLocaleString("ko-KR") + "만" + (b ? " " + b.toLocaleString("ko-KR") : "") + "원"; }
   var ALARM_URL = "https://script.google.com/macros/s/AKfycbx8gzEyEjfLuAbD-nRq1D0ml3DLJqyA5wLPVcUoQ3UWLz5PB7y69LBiI7RHoSarYFy6/exec"; // form.js 와 같은 접수 프로그램 (시트 "소식 알림 신청" 탭에 쌓임)
   var NEWS = window.NEWS || { checked: "", items: [] };
   function G(o, p) { return p.split(".").reduce(function (x, k) { return x == null ? x : x[k]; }, o); }

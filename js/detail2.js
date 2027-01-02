@@ -198,7 +198,7 @@
       return '<table class="d2-tbl">' + (cap ? '<caption class="d2-cap">' + esc(cap) + "</caption>" : "") + "<tbody>" +
         rows.filter(function (r) { return r[1] && String(r[1]).charAt(0) !== "@"; }).map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + "</th><td>" + cellHtml(r[1]) + "</td></tr>"; }).join("") + "</tbody></table>";
     }
-    function man(v) { return (Math.round(v * 10) / 10).toLocaleString("ko-KR") + "만원"; }
+    function man(v) { return (Math.round(v * 100) / 100).toLocaleString("ko-KR") + "만원"; }
     function calcName(p) { return String(p.area || "").split(/ · | \(|\(/)[0].trim() || "기본형"; }
 
     /* ---------- 사진 ---------- */
@@ -335,7 +335,7 @@
     }
     function extraTables() {
       return (C.tables || []).map(function (tb) {
-        return '<h4 class="d2-sub">' + esc(tb.title) + '</h4><div class="d2-scroll" tabindex="0" role="region" aria-label="' + esc(tb.title) + '"><table class="d2-tbl d2-tbl--cmp' + (tb.head.length < 3 || tb.all ? " d2-tbl--keep" : "") + '"><thead><tr>' +
+        return '<h4 class="d2-sub">' + esc(tb.title) + '</h4><div class="d2-scroll" tabindex="0" role="region" aria-label="' + esc(tb.title) + '"><table class="d2-tbl d2-tbl--cmp' + (tb.head.length < 3 || tb.all ? " d2-tbl--keep" : "") + (tb.head.length < 3 ? " d2-tbl--two" : "") + '"><thead><tr>' +
           tb.head.map(function (x) { return '<th scope="col">' + esc(x) + "</th>"; }).join("") + "</tr></thead><tbody>" +
           tb.rows.map(function (r) { return "<tr>" + r.map(function (c, i) { return i ? "<td>" + esc(c) + "</td>" : '<th scope="row">' + esc(c) + "</th>"; }).join("") + "</tr>"; }).join("") +
           "</tbody></table></div>" + (tb.note ? '<p class="d2-note">' + esc(tb.note) + "</p>" : "");
