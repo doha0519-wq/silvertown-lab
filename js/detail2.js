@@ -481,7 +481,9 @@
     var checked = (f.deposit || {}).checkedAt || f.updatedAt || "";
     var baseYm = /^(\d{4})-(\d{2})/.test(checked) ? checked.replace(/^(\d{4})-(\d{2}).*/, function (m, y, mo) { return y + "년 " + (+mo) + "월"; }) : "최근";
     function footHtml() {
-      return '<footer class="d2-foot"><p>' + esc(baseYm) + " 기준이며 비용·조건은 바뀔 수 있습니다. 정확한 금액은 상담으로 안내해 드립니다.</p></footer>";
+      /* 금액이 있고 확인이 끝난 시설만 "실버타운연구소가 확인한 금액"이라고 적는다. VL르웨스트와 costCheckIds 시설은 예전 문장 그대로 */
+      var okCost = f.id !== "seoul-005" && (SITE.costCheckIds || []).indexOf(f.id) < 0 && (f.prices || []).some(function (x) { return x.deposit || x.monthly; });
+      return '<footer class="d2-foot"><p>' + (okCost && baseYm !== "최근" ? "실버타운연구소가 " + esc(baseYm) + "에 공개 자료를 바탕으로 확인한 금액입니다. 비용과 입주 조건은 바뀔 수 있으니 정확한 내용은 상담을 통해 확인해 주세요." : esc(baseYm) + " 기준이며 비용·조건은 바뀔 수 있습니다. 정확한 금액은 상담으로 안내해 드립니다.") + "</p></footer>";
     }
 
     root.innerHTML = '<div class="d2-wrap">' + headHtml() + (f.id === "jeonbuk-001" ? topHtml() : "") + photosHtml() + mobSumHtml() + bldgHtml() +
