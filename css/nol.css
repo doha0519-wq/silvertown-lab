@@ -255,7 +255,7 @@ html[data-fs="xl"] .nlist-o { flex-wrap: wrap; } html[data-fs="xl"] .nrow-w { fl
 @media (min-width: 768px) { .nsb .nbn-t { gap: 16px; } .nsb .nbn-i { flex-basis: calc(50% - 8px); min-height: 320px; } .nband { padding: 18px 32px; } .nband b { font-size: 1.5rem; } } @media (min-width: 1200px) { .nsb .nbn-i { min-height: 360px; } .nsb-x { padding: 80px 28px 26px; } .nsb-x b { font-size: 2rem; } .nsb .nbn-c { bottom: 26px; } }
 
 /* 메뉴에 "특별 혜택" 추가로 13칸 (2027-01-02) */
-@media (min-width: 1200px) { .ngrid { grid-template-columns: repeat(14, 1fr); } }
+@media (min-width: 1200px) { .ngrid { grid-template-columns: repeat(12, 1fr); } }
 
 /* ---------- 2027-01-02 사업 전략 반영: 작은 혜택 슬라이드, 내 조건으로 찾기 ---------- */
 .nsb.nbm { padding-top: 18px; }
@@ -285,3 +285,22 @@ html[data-fs="xl"] .nsb.nbm .nbn-c { top: 8px; bottom: auto; transform-origin: r
 .nsb.nbm .nsb-x i { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 3px; }
 .nbm-mk { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #1a1714; color: #e6c07a; }
 .nbm-mk svg { width: 14px; height: 14px; }
+
+/* ---------- 지도로 찾기 한 줄 카드 (혜택 배너 아래, 2027-01-02) ---------- */
+.nmapb { padding-top: 12px; }
+.nmap { display: flex; align-items: center; gap: 14px; padding: 14px 16px 14px 14px; border: 1px solid #e6dcc8; border-radius: 16px; background: #fff; color: var(--n-ink, #1a1714); text-decoration: none; transition: border-color .15s ease, box-shadow .15s ease; }
+.nmap:hover { border-color: #b08d57; box-shadow: 0 6px 18px rgba(26, 23, 20, .08); }
+.nmap:focus-visible { outline: 3px solid #b08d57; outline-offset: 2px; }
+.nmap-ic { flex: 0 0 auto; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #eadbb9; color: #1a1714; font-size: 26px; }
+.nmap-t { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.nmap-t b { font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
+.nmap-t small { font-size: 15px; color: #6a6258; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nmap-art { flex: 0 0 auto; width: 96px; height: 52px; border-radius: 10px; background: #f4eee3; }
+.nmap-art .r { fill: none; stroke: #e0d3b8; stroke-width: 5; stroke-linecap: round; }
+.nmap-art .g { fill: none; stroke: #ebe2cf; stroke-width: 1.2; }
+.nmap-art .p path { fill: #1a1714; } .nmap-art .p circle { fill: #f0d9a8; }
+.nmap-art .d { fill: #b08d57; }
+.nmap-go { flex: 0 0 auto; display: grid; place-items: center; width: 22px; color: #8a7a62; }
+.nmap-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 420px) { .nmap-art { width: 64px; } .nmap-t b { font-size: 17px; } .nmap-t small { font-size: 14px; } }
+@media (min-width: 900px) { .nmap { padding: 16px 22px 16px 16px; } .nmap-ic { width: 54px; height: 54px; } .nmap-t b { font-size: 20px; } .nmap-art { width: 140px; height: 56px; } }
