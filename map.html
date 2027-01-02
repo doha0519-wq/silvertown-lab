@@ -41,8 +41,7 @@
 <link rel="stylesheet" href="css/components.css?v=20270102060000">
 <link rel="stylesheet" href="css/pages.css?v=20270102060000">
 <link rel="stylesheet" href="css/nol.css?v=20270102060000">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="css/map.css?v=20270102180000">
+<link rel="stylesheet" href="css/map.css?v=20270102200000">
 <script>try{var f=localStorage.getItem("fontScale");if(f)document.documentElement.setAttribute("data-fs",f)}catch(e){}</script>
 </head>
 <body class="page-map" data-no-float>
@@ -58,7 +57,8 @@
 <script src="js/benefit.js?v=20270102060000"></script>
 <script src="js/main.js?v=20270102060000"></script>
 <script src="js/nol.js?v=20270102060000"></script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="js/map.js?v=20270102180000"></script>
+<script>window.navermap_authFailure=function(){var r=document.getElementById("map-page");if(r)r.innerHTML='<p class="container mp-fail">지도를 불러오지 못했습니다. <a href="list.html">실버타운 목록으로 보기</a></p>'};</script>
+<script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=68y6gq3lm9"></script>
+<script src="js/map.js?v=20270102200000"></script>
 </body>
 </html>
