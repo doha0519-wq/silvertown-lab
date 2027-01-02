@@ -2,7 +2,7 @@
    레이아웃 — 기본 리셋, 헤더, 푸터, 고정 상담 바, 공통 섹션
    ========================================================================= */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 6rem; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; scroll-padding-top: 6rem; }
 body {
   margin: 0; background: var(--c-bg); color: var(--c-text);
   font-family: var(--font); font-size: var(--fs-body); line-height: 1.6;
