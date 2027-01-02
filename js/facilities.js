@@ -4022,7 +4022,6 @@ window.FACILITIES = [
       {
         "area": "신관 30평",
         "deposit": 35500,
-        "monthly": 414,
         "meal": 0,
         "includes": [
           "식사 90식"
@@ -4033,7 +4032,6 @@ window.FACILITIES = [
       {
         "area": "신관 42평",
         "deposit": 43000,
-        "monthly": 433,
         "meal": 0,
         "includes": [
           "식사 90식"
@@ -4066,7 +4064,7 @@ window.FACILITIES = [
         "mon2": 394
       },
       {
-        "area": "본관 30평 (1인 가능)",
+        "area": "본관 30평 1·2인용",
         "deposit": 32000,
         "monthly": 266,
         "meal": 0,
@@ -4079,9 +4077,8 @@ window.FACILITIES = [
         "mon2": 412
       },
       {
-        "area": "본관 30평 (2인)",
+        "area": "본관 30평 2인용",
         "deposit": 33000,
-        "monthly": 412,
         "meal": 0,
         "includes": [
           "식사 90식"
@@ -4092,7 +4089,6 @@ window.FACILITIES = [
       {
         "area": "본관 35평",
         "deposit": 37000,
-        "monthly": 420,
         "meal": 0,
         "includes": [
           "식사 90식"
@@ -4103,7 +4099,6 @@ window.FACILITIES = [
       {
         "area": "본관 38평",
         "deposit": 43000,
-        "monthly": 425,
         "meal": 0,
         "includes": [
           "식사 90식"
@@ -4114,7 +4109,6 @@ window.FACILITIES = [
       {
         "area": "본관 41평",
         "deposit": 46400,
-        "monthly": 430,
         "meal": 0,
         "includes": [
           "식사 90식"
@@ -4125,7 +4119,6 @@ window.FACILITIES = [
       {
         "area": "본관 43평",
         "deposit": 50100,
-        "monthly": 435,
         "meal": 0,
         "includes": [
           "식사 90식"
@@ -4136,7 +4129,6 @@ window.FACILITIES = [
       {
         "area": "본관 52평",
         "deposit": 58800,
-        "monthly": 447,
         "meal": 0,
         "includes": [
           "식사 90식"
@@ -4428,13 +4420,13 @@ window.FACILITIES = [
             "394만원"
           ],
           [
-            "본관 30평 (1인 가능)",
+            "본관 30평 1·2인용",
             "3억 2,000만원",
             "266만원",
             "412만원"
           ],
           [
-            "본관 30평 (2인)",
+            "본관 30평 2인용",
             "3억 3,000만원",
             "-",
             "412만원"
