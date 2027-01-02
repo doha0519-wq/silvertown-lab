@@ -422,7 +422,7 @@
     }
     function vidHtml() {
       if (C.videos) return '<h3 class="d2-title">' + esc(C.vid.title) + "</h3>" + rowsTable(C.vid.rows) +
-        ytBox({ id: C.videos[0].id, title: C.videos[0].title, channel: C.videoChannel, src: C.videos[0].src, img: C.videos[0].img }, true) +
+        (!C.videos.length ? "" : ytBox({ id: C.videos[0].id, title: C.videos[0].title, channel: C.videoChannel, src: C.videos[0].src, img: C.videos[0].img }, true)) +
         (C.videos.length > 1 ? '<h4 class="d2-sub">영상 더 보기</h4><div class="d2-vids">' + C.videos.slice(1).map(function (x) { return ytBox({ id: x.id, title: x.title, src: x.src, img: x.img }, false); }).join("") + "</div>" : "");
       var v = (f.videos || []).map(function (x) { var y = A.ytId(x.url); return y ? { id: y, url: x.url, title: x.title || f.name, img: x.img } : null; }).filter(Boolean)[0];
       return '<h3 class="d2-title">' + esc(C.vid.title) + "</h3>" +
