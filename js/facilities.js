@@ -16128,6 +16128,10 @@ window.FACILITIES = [
         "alt": "남산을 바라보는 외관 (CG)"
       },
       {
+        "src": "images/soyo/ext-aerial.jpg",
+        "alt": "한남대로에서 본 단지 전경 (CG)"
+      },
+      {
         "src": "images/soyo/ext-entry.jpg",
         "alt": "단지 입구와 발렛 코트 (CG)"
       },
@@ -16146,6 +16150,10 @@ window.FACILITIES = [
       {
         "src": "images/soyo/room-suite.jpg",
         "alt": "세대 내부 · 스위트 거실 (CG)"
+      },
+      {
+        "src": "images/soyo/map-area.jpg",
+        "alt": "주변 약도 (한강진역·나인원한남·순천향대병원)"
       }
     ],
     "trial": {
@@ -16339,6 +16347,10 @@ window.FACILITIES = [
       {
         "label": "비즈워치 시니어 바라보는 건설업계(2026-06-23)",
         "url": "http://news.bizwatch.co.kr/article/real_estate/2026/06/23/0021"
+      },
+      {
+        "label": "공빠TV 블로그 소요한남 소개(2026-03)",
+        "url": "https://blog.naver.com/gongbba-blog/224208164530"
       }
     ],
     "group": "main",
