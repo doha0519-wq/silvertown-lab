@@ -123,6 +123,7 @@ window.SITE = {
 
   gnb: [
     { label: "실버타운 찾기", href: "list.html" },
+    { label: "지도로 찾기", href: "map.html" },
     { label: "지역별 보기", href: "list.html", dropdown: "regions" },
     { label: "특별 혜택", href: "benefit.html", mark: true },
     { label: "새소식", href: "news.html" },

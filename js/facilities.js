@@ -749,8 +749,8 @@ window.FACILITIES = [
     "district": "성북구",
     "address": "서울특별시 성북구 종암로 90",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.598438,
+      "lng": 127.035557
     },
     "type": "임대형",
     "category": [],
@@ -2615,8 +2615,8 @@ window.FACILITIES = [
     "district": "종로구",
     "address": "서울특별시 종로구 평창문화로 87 (평창동)",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.607277,
+      "lng": 126.970791
     },
     "type": "임대형",
     "category": [],
@@ -3968,8 +3968,8 @@ window.FACILITIES = [
     "district": "성남시 분당구",
     "address": "경기도 성남시 분당구 구미로173번길 47",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.347121,
+      "lng": 127.12377
     },
     "type": "분양형",
     "category": [],
@@ -5883,8 +5883,8 @@ window.FACILITIES = [
     "district": "의왕시",
     "address": "경기도 의왕시 백운중앙로1길 10",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.370756,
+      "lng": 127.000608
     },
     "type": "임대형",
     "category": [],
@@ -6265,8 +6265,8 @@ window.FACILITIES = [
     "district": "서구",
     "address": "인천광역시 서해구 담지로 60",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.53556,
+      "lng": 126.661067
     },
     "type": "임대형",
     "category": [],
@@ -7742,8 +7742,8 @@ window.FACILITIES = [
   },
   {
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.356421,
+      "lng": 127.057506
     },
     "phone": "",
     "images": [],
@@ -7982,8 +7982,8 @@ window.FACILITIES = [
   },
   {
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.620328,
+      "lng": 127.066182
     },
     "phone": "",
     "images": [
@@ -9385,8 +9385,8 @@ window.FACILITIES = [
     "district": "강남구",
     "address": "서울특별시 강남구 자곡로 100-2",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.471495,
+      "lng": 127.095746
     },
     "type": "임대형",
     "category": [],
@@ -9993,8 +9993,8 @@ window.FACILITIES = [
     "district": "하남시",
     "address": "경기도 하남시 하남대로 770",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.539854,
+      "lng": 127.211356
     },
     "type": "분양형",
     "category": [],
@@ -10392,8 +10392,8 @@ window.FACILITIES = [
     "district": "남양주시",
     "address": "경기도 남양주시 수동면 비룡로 801-88",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.709943,
+      "lng": 127.319833
     },
     "type": "임대형",
     "category": [],
@@ -11309,8 +11309,8 @@ window.FACILITIES = [
     "district": "양주시",
     "address": "경기도 양주시 장흥면 가마골로100번길 68-28",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.727343,
+      "lng": 126.980357
     },
     "type": "임대형",
     "category": [
@@ -11690,8 +11690,8 @@ window.FACILITIES = [
     "district": "용인시 처인구",
     "address": "경기도 용인시 처인구 모현읍 오산로 185-1",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.318264,
+      "lng": 127.153847
     },
     "type": "임대형",
     "category": [
@@ -12016,8 +12016,8 @@ window.FACILITIES = [
     "district": "동해시",
     "address": "강원특별자치도 동해시 석두골길 145 (망상동)",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 37.594153,
+      "lng": 129.066916
     },
     "type": "임대형",
     "category": [],
@@ -12526,8 +12526,8 @@ window.FACILITIES = [
     "district": "청주시 청원구",
     "address": "충청북도 청주시 청원구 사뜸로61번길 62 (율량동)",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 36.666954,
+      "lng": 127.476873
     },
     "type": "임대형",
     "category": [],
@@ -12924,8 +12924,8 @@ window.FACILITIES = [
     "district": "기장군",
     "address": "부산광역시 기장군 기장읍 동부산관광1로 60 (오시리아관광단지)",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 35.19174,
+      "lng": 129.209632
     },
     "type": "임대형",
     "category": [
@@ -13483,8 +13483,8 @@ window.FACILITIES = [
     "district": "고창군",
     "address": "전북특별자치도 고창군 고창읍 석정2로 153",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 35.431195,
+      "lng": 126.738355
     },
     "type": "분양형",
     "category": [
@@ -14016,8 +14016,8 @@ window.FACILITIES = [
     "district": "양산시",
     "address": "경상남도 양산시 원동면 배내로 589",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 35.499719,
+      "lng": 128.992987
     },
     "type": "임대형",
     "category": [],
@@ -14235,8 +14235,8 @@ window.FACILITIES = [
     "district": "의령군",
     "address": "경상남도 의령군 궁류면 청정로 1180-42",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 35.43571,
+      "lng": 128.238538
     },
     "type": "임대형",
     "category": [],
@@ -14487,8 +14487,8 @@ window.FACILITIES = [
     "district": "김천시",
     "address": "경상북도 김천시 남면 주천로 1448-16",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 36.051725,
+      "lng": 128.27215
     },
     "type": "임대형",
     "category": [],
@@ -14663,8 +14663,8 @@ window.FACILITIES = [
     "district": "공주시",
     "address": "충청남도 공주시 연수원길 47-30 (금흥동)",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 36.484759,
+      "lng": 127.14577
     },
     "type": "임대형",
     "category": [],
@@ -14877,8 +14877,8 @@ window.FACILITIES = [
     "district": "천안시 동남구",
     "address": "충청남도 천안시 동남구 목천읍 운전4길 20",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 36.764709,
+      "lng": 127.23091
     },
     "type": "임대형",
     "category": [],
@@ -15085,8 +15085,8 @@ window.FACILITIES = [
     "district": "천안시 동남구",
     "address": "충청남도 천안시 동남구 목천읍 운전4길 6",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 36.765286,
+      "lng": 127.230553
     },
     "type": "임대형",
     "category": [],
@@ -15304,8 +15304,8 @@ window.FACILITIES = [
     "district": "전주시 완산구",
     "address": "전북특별자치도 전주시 완산구 중인1길 136-20 (중인동)",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 35.767642,
+      "lng": 127.090139
     },
     "type": "분양형",
     "category": [],
@@ -15484,8 +15484,8 @@ window.FACILITIES = [
     "district": "정읍시",
     "address": "전북특별자치도 정읍시 금붕1길 190 (금붕동)",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 35.55284,
+      "lng": 126.893766
     },
     "type": "임대형",
     "category": [],
@@ -15664,8 +15664,8 @@ window.FACILITIES = [
     "district": "김제시",
     "address": "전북특별자치도 김제시 하동1길 79-1",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 35.814288,
+      "lng": 126.895777
     },
     "type": "임대형",
     "category": [],
@@ -15844,8 +15844,8 @@ window.FACILITIES = [
     "district": "중구",
     "address": "대구광역시 중구 동인동 (대구시 동인청사 앞)",
     "geo": {
-      "lat": 0,
-      "lng": 0
+      "lat": 35.867912,
+      "lng": 128.60915
     },
     "type": "임대형",
     "category": [],
