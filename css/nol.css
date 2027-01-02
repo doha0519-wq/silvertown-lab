@@ -345,3 +345,5 @@ a.ft2-kakao:hover { border-color: #b08d57; }
 /* 첫 화면 아이콘 메뉴 10칸 (전원생활·개원 예정 뺌, 2027-01-02) */
 .ngrid { grid-template-columns: repeat(5, 1fr); }
 @media (min-width: 1200px) { .ngrid { grid-template-columns: repeat(10, 1fr); } }
+/* 목록 카드 건물 정보 (2027-01-02) */
+.nrow-f { display: flex; flex-direction: column; gap: 1px; width: 100%; margin-top: 4px; font-size: var(--n-xs); line-height: 1.5; color: #3a332b; } .nrow-f > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nrow-f i { display: inline-block; min-width: 3.1em; margin-right: 4px; font-style: normal; color: var(--n-sub); }

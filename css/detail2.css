@@ -498,3 +498,15 @@
 .d2 .d2-pg-ic .ic { width: 60%; height: 60%; vertical-align: 0; }
 .d2 .d2-type-grid h5 .ic, .d2 .d2-sub .ic { color: #b08d57; }
 @media (max-width: 767px) { .d2 .d2-emo .ic { width: 30px; height: 30px; } }
+
+/* ---------- 건물 정보 (2027-01-02) ---------- */
+.d2-bldg { margin-top: 16px; border: 1.5px solid var(--d2-line); border-radius: 14px; padding: 14px 18px 8px; background: #fff; }
+.d2-bldg h2 { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; font-size: calc(19px * var(--scale, 1)); font-weight: 800; }
+.d2-bldg dl { margin: 0; display: grid; grid-template-columns: 1fr; }
+.d2-bldg dl > div { display: grid; grid-template-columns: 6.2em 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--d2-div); font-size: var(--d2-fs); line-height: 1.45; }
+.d2-bldg dl > div:first-child { border-top: 0; }
+.d2-bldg dt { color: var(--d2-sub); font-weight: 600; }
+.d2-bldg dd { margin: 0; font-weight: 700; word-break: keep-all; }
+@media (min-width: 768px) { .d2-bldg dl { grid-template-columns: 1fr 1fr; column-gap: 32px; } .d2-bldg dl > div:nth-child(2) { border-top: 0; } }
+@media (max-width: 767px) { .d2-bldg { margin: 16px 16px 0; } }
+.d2-is-page .d2-bldg { display: none !important; }
