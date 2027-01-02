@@ -307,3 +307,37 @@ html[data-fs="xl"] .nsb.nbm .nbn-c { top: 8px; bottom: auto; transform-origin: r
 .nmapb { padding-top: 1.75rem; }
 .nmap-h { margin-bottom: .875rem; font-size: 1.5rem; line-height: 1.3; font-weight: 800; color: var(--n-ink, #1a1714); }
 @media (min-width: 900px) { .nmap-h { font-size: 2.125rem; } }
+
+/* ---------- 하단 줄임 + 전화/24시간 카카오톡 상담 (2027-01-02) ---------- */
+.ft2-call { display: grid; gap: .75rem; }
+@media (min-width: 768px) { .ft2-call { grid-template-columns: 1fr 1fr; } }
+.ft2-box { display: block; padding: 1.125rem 1.25rem; border-radius: 16px; background: #f4eee3; color: #1a1714; text-decoration: none; }
+.ft2-lb { display: flex; align-items: center; gap: .375rem; margin: 0; font-size: .9375rem; font-weight: 800; color: #6b5a45; }
+.ft2-lb .ic { width: 1.125rem; height: 1.125rem; }
+.ft2-num { display: flex; align-items: center; min-height: 44px; font-size: 1.75rem; font-weight: 900; letter-spacing: -.01em; color: #1a1714; text-decoration: none; }
+.ft2-hr { display: grid; grid-template-columns: auto 1fr; gap: .125rem .875rem; margin: 0; font-size: .9375rem; }
+.ft2-hr dt { font-weight: 800; color: #1a1714; }
+.ft2-hr dd { margin: 0; color: #4a443d; }
+a.ft2-kakao { display: flex; align-items: center; gap: .875rem; min-height: 0; background: #fff; border: 1.5px solid #eadbb9; }
+a.ft2-kakao:hover { border-color: #b08d57; }
+.ft2-kk { flex: none; width: 3rem; height: 3rem; }
+.ft2-kt { flex: 1; min-width: 0; display: grid; gap: .125rem; }
+.ft2-kt small { font-size: .875rem; font-weight: 800; color: #c2412d; }
+.ft2-kt b { font-size: 1.1875rem; font-weight: 900; }
+.ft2-kt span { font-size: .875rem; color: #6b5a45; }
+.ft2-kakao i { font-style: normal; font-size: 1.5rem; color: #b08d57; }
+.site-footer .btn--app { margin-top: .75rem; width: 100%; }
+.ft2-links { display: flex; flex-wrap: wrap; gap: 0 1.125rem; margin-top: 1.25rem; padding: .5rem 0; border-top: 1px solid #ece6db; border-bottom: 1px solid #ece6db; }
+.ft2-links a { min-height: 44px; display: inline-flex; align-items: center; font-size: .9375rem; color: #4a443d; text-decoration: none; }
+.ft2-links a:hover { text-decoration: underline; }
+.ft2-links a.is-strong { font-weight: 800; color: #1a1714; }
+/* 특별 세무 상담 한 칸 */
+.tax-sec { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.tax { display: grid; grid-template-columns: 4.5rem 1fr; gap: .5rem 1rem; align-items: center; padding: 1.125rem; border: 1.5px solid #eadbb9; border-radius: 18px; background: #fff; }
+.tax-img { width: 4.5rem; height: 4.5rem; border-radius: 14px; object-fit: cover; background: #f4eee3; }
+.tax-t { min-width: 0; }
+.tax-lb { margin: 0; font-size: .8125rem; font-weight: 800; color: #b08d57; }
+.tax h2 { margin: .125rem 0 .25rem; font-size: 1.25rem; font-weight: 900; color: #1a1714; line-height: 1.3; }
+.tax-t p:last-child { margin: 0; font-size: .9375rem; line-height: 1.5; color: #6b5a45; }
+.tax-btn { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 12px; background: #1a1714; color: #fff; font-weight: 800; text-decoration: none; }
+@media (min-width: 768px) { .tax { grid-template-columns: 5.5rem 1fr auto; padding: 1.25rem 1.5rem; } .tax-img { width: 5.5rem; height: 5.5rem; } .tax-btn { grid-column: auto; padding: 0 1.5rem; } }
