@@ -212,7 +212,7 @@
   function homeHtml() {
     var A = window.App, S = A.SITE, esc = A.esc, F = A.FACILITIES, h = "";   // 맨 위 특별 혜택 슬라이드는 뺌(2027-01-02 대표님 지시), 메뉴의 "특별 혜택"으로 바로 이동
     h += '<section class="ntop" aria-labelledby="ntop-h"><div class="container"><h1 id="ntop-h">어떤 실버타운을 찾으세요?</h1>' +
-      '<nav class="ngrid" aria-label="테마별 실버타운">' + THEMES.map(function (t) { return '<a href="' + themeHref(t) + '"><span class="ngi" aria-hidden="true">' + STICO(t.icon) + "</span><b>" + t.label + '</b><small class="sr-only">' + t.desc + " " + themeList(t).length + "곳</small></a>"; }).join("") + "</nav></div></section>";
+      '<nav class="ngrid" aria-label="테마별 실버타운">' + THEMES.filter(function (t) { return t.key !== "nature" && t.key !== "planned"; }).map(function (t) { return '<a href="' + themeHref(t) + '"><span class="ngi" aria-hidden="true">' + STICO(t.icon) + "</span><b>" + t.label + '</b><small class="sr-only">' + t.desc + " " + themeList(t).length + "곳</small></a>"; }).join("") + "</nav></div></section>";
     h += benSlides(true) || band();   // 작은 혜택 슬라이드(없으면 띠 배너)
     h += mapBand();   // 혜택 배너 아래 "지도로 찾기" 한 줄 카드 (2027-01-02 대표님 지시: 메뉴에서 빼서 따로)
     h += '<div id="nmine"></div>';
