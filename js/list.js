@@ -183,7 +183,7 @@
         ["너싱홈", function (f) { return yn((f.care || {}).nursingHome); }],
         ["요양 서비스", function (f) { return yn((f.care || {}).inHouseCare, "시설 내 가능", "시설 내 없음"); }],
         ["셔틀버스", function (f) { var s = ((f.transport || {}).shuttle) || {}; return yn(s.available, "운행 " + esc([s.route, s.freq].filter(Boolean).join(" · ")), "없음"); }],
-        ["입주 조건", function (f) { var e = f.eligibility || {}; return esc((e.minAge ? "만 " + e.minAge + "세 이상" : "") + (e.couple ? " · 부부 가능" : "") + (e.pet ? " · 반려동물 가능" : "")); }],
+        ["입주 조건", function (f) { var e = f.eligibility || {}; return esc((e.minAge ? "만 " + e.minAge + (e.maxAge ? "~" + e.maxAge + "세" : "세 이상") + (e.ageNote ? " (" + e.ageNote + ")" : "") : "") + (e.couple ? " · 부부 가능" : "") + (e.pet ? " · 반려동물 가능" : "")); }],
         [A.term("전세권", "전세권 설정등기"), function (f) { return A.statusHtml(((f.deposit || {}).leaseRight || {}).status); }],
         ["운영사", function (f) { var o = (f.entities || {}).operator; return o ? esc(o) : A.statusHtml("확인중"); }]
       ];

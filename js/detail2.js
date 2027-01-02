@@ -669,8 +669,8 @@
       ],
       faq: f.contractDocs ? [["계약할 때 필요한 서류는?", f.contractDocs]] : [],
       move: {
-        title: el.minAge ? "만 " + el.minAge + "세 이상 입주할 수 있습니다" : "입주 조건",
-        rows: [["나이", el.minAge ? "만 " + el.minAge + "세 이상" : PEND], ["건강 상태", el.healthNote || (el.independentLiving ? "혼자 생활할 수 있는 분" : PEND)], ["부부 입주", yn(el.couple, "가능", "불가")], ["반려동물", yn(el.pet, "가능", "불가")]],
+        title: el.minAge ? "만 " + el.minAge + (el.maxAge ? "~" + el.maxAge + "세가" : "세 이상") + " 입주할 수 있습니다" : "입주 조건",
+        rows: [["나이", el.minAge ? "만 " + el.minAge + (el.maxAge ? "~" + el.maxAge + "세" : "세 이상") + (el.ageNote ? " (" + el.ageNote + ")" : "") : PEND], ["건강 상태", el.healthNote || (el.independentLiving ? "혼자 생활할 수 있는 분" : PEND)], ["부부 입주", yn(el.couple, "가능", "불가")], ["반려동물", yn(el.pet, "가능", "불가")]].concat(el.withFamily ? [["함께 살 수 있는 가족", el.withFamily]] : []),
         safe: [["계약 유형", A.typeLabel(f)], ["전세권 설정", (d.leaseRight || {}).status && d.leaseRight.status !== "확인중" ? d.leaseRight.status : PEND], ["시행사", en.developer || PEND], ["시공 · 운영", [en.builder, en.operator].filter(Boolean).join(" · ") || PEND], ["설치 신고", (en.registered || {}).status && en.registered.status !== "확인중" ? en.registered.status : PEND], ["재무 정보", (en.auditReport || {}).public ? "감사보고서 공개" : PEND]]
       },
       care: { title: "의료·요양", rows: [["건물 안 병원", med.inHouse || PEND], ["응급 대응", med.nurse24 ? "간호사 24시간 상주" : PEND], ["종합병원", gh.name ? gh.name + (gh.distance ? " " + gh.distance : "") : PEND], ["요양 서비스", c.inHouseCareNote || yn(c.inHouseCare, "가능", "없음")], ["너싱홈", c.nursingHomeNote || yn(c.nursingHome, "단지 안에 있음", "단지 안에는 없음")]] },
