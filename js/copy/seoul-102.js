@@ -624,10 +624,28 @@ window.ST_COPY["seoul-102"] = {
    "img": "images/parkroche/vid-intro.jpg"
   },
   {
+   "id": "vimeo-1217571810",
+   "title": "서비스 영상 (4분 57초)",
+   "src": "https://player.vimeo.com/video/1217571810?autoplay=1&dnt=1",
+   "img": "images/parkroche/vid-service.jpg"
+  },
+  {
+   "id": "vimeo-1217571564",
+   "title": "브랜드 영상 (2분 32초)",
+   "src": "https://player.vimeo.com/video/1217571564?autoplay=1&dnt=1",
+   "img": "images/parkroche/vid-brand.jpg"
+  },
+  {
    "id": "vimeo-1201658645",
-   "title": "TV 광고 (15초)",
+   "title": "TV 광고 1 (15초)",
    "src": "https://player.vimeo.com/video/1201658645?autoplay=1&dnt=1",
    "img": "images/parkroche/vid-tv.jpg"
+  },
+  {
+   "id": "vimeo-1202009523",
+   "title": "TV 광고 2 (15초)",
+   "src": "https://player.vimeo.com/video/1202009523?autoplay=1&dnt=1",
+   "img": "images/parkroche/vid-tv2.jpg"
   }
  ],
  "videoChannel": "IPARK현대산업개발"
