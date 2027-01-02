@@ -341,3 +341,7 @@ a.ft2-kakao:hover { border-color: #b08d57; }
 .tax-t p:last-child { margin: 0; font-size: .9375rem; line-height: 1.5; color: #6b5a45; }
 .tax-btn { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 12px; background: #1a1714; color: #fff; font-weight: 800; text-decoration: none; }
 @media (min-width: 768px) { .tax { grid-template-columns: 5.5rem 1fr auto; padding: 1.25rem 1.5rem; } .tax-img { width: 5.5rem; height: 5.5rem; } .tax-btn { grid-column: auto; padding: 0 1.5rem; } }
+
+/* 첫 화면 아이콘 메뉴 10칸 (전원생활·개원 예정 뺌, 2027-01-02) */
+.ngrid { grid-template-columns: repeat(5, 1fr); }
+@media (min-width: 1200px) { .ngrid { grid-template-columns: repeat(10, 1fr); } }
